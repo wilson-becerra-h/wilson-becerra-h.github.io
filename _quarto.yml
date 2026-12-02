@@ -4,7 +4,6 @@ project:
   render:
     - "*.qmd"
     - "recursos/*/index.ipynb"
-    - "!README.md"
   resources:
     - assets/img/
     - assets/cv.pdf

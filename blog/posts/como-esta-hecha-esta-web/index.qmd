@@ -9,7 +9,7 @@ Esta web está construida con [Quarto](https://quarto.org), el sistema de public
 
 ## La idea
 
-Cada página es un archivo de texto (`.qmd`) que mezcla texto y código. Al publicar, Quarto ejecuta el código y genera una web estática con los resultados y los gráficos. Los notebooks de Python (`.ipynb`) se publican tal cual.
+Cada página es un archivo de texto (`.qmd`) que mezcla texto y código. Al publicar, Quarto ejecuta el código y genera una web estática con los resultados y los gráficos. La psicometría la trabajo en R y la ciencia de datos en Python, con notebooks (`.ipynb`) que puedes abrir en Google Colab.
 
 ## Cómo se organiza
 

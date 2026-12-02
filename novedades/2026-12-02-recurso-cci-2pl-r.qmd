@@ -1,0 +1,10 @@
+---
+title: "Nuevo recurso: curvas características del ítem en R"
+description: "Curvas características e información de un modelo 2PL de TRI con ggplot2, y estimación con mirt."
+date: 2026-12-02
+categories: [recurso]
+---
+
+He publicado un recurso en R que explica y dibuja las **curvas características del ítem (CCI)** del modelo logístico de dos parámetros (2PL), con su función de información y un ejemplo de estimación con `mirt`.
+
+[Ver el recurso →](../recursos/cci-2pl-r/index.html)
