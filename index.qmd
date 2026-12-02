@@ -1,5 +1,5 @@
 ---
-pagetitle: "Wilson Becerra · Psicometría y ciencia de datos"
+pagetitle: "Psicometría y ciencia de datos"
 description: "Psicometría y ciencia de datos con R y Python: recursos, blog y proyectos de Wilson Alexis Becerra Herrera."
 page-layout: custom
 section-divs: false
