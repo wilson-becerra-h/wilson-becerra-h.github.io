@@ -1,0 +1,13 @@
+---
+title: "Contacto"
+description: "Escríbeme para comentar un proyecto, una duda de psicometría o una colaboración."
+---
+
+```{=html}
+<div class="wb-grid-3" style="margin-top:2rem">
+  <a class="wb-card" href="mailto:wilsonbe@ucm.es"><span class="wb-meta"><span class="wb-tag">Correo</span></span><h3>wilsonbe@ucm.es</h3><span class="wb-more">Escribir →</span></a>
+  <a class="wb-card" href="https://github.com/wilson-becerra-h"><span class="wb-meta"><span class="wb-tag">GitHub</span></span><h3>wilson-becerra-h</h3><span class="wb-more">Ver código →</span></a>
+  <a class="wb-card" href="https://www.linkedin.com/in/wilson-becerra-h"><span class="wb-meta"><span class="wb-tag">LinkedIn</span></span><h3>wilson-becerra-h</h3><span class="wb-more">Conectar →</span></a>
+</div>
+<p style="margin-top:2rem;color:#A1A1AA">Ubicación: Madrid, España.</p>
+```

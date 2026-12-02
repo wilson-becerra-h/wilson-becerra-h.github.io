@@ -1,0 +1,15 @@
+---
+title: "Estreno nueva web"
+description: "Nueva casa para mis recursos de psicometría y ciencia de datos, con blog incluido."
+date: 2026-12-02
+categories: [noticia]
+destacada: true
+---
+
+He renovado la web por completo. A partir de ahora aquí encontrarás:
+
+- **Recursos**: scripts de R y notebooks de Python listos para usar.
+- **Blog**: tutoriales y notas sobre psicometría, metodología y análisis de datos.
+- **Novedades**: avisos cuando publique algo nuevo.
+
+Si quieres enterarte de lo que publico, puedes suscribirte al [RSS del blog](../blog/index.xml).

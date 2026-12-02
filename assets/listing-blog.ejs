@@ -1,0 +1,10 @@
+```{=html}
+<div class="wb-rows list">
+<% for (const item of items) { %>
+<a class="wb-row wb-reveal" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+  <span class="wb-date"><%= item.date %></span>
+  <span class="wb-row-body"><span class="wb-row-title"><%= item.title %></span><% if (item.description) { %><span class="wb-row-desc"><%= item.description %><% if (item['reading-time']) { %> · <%= String(item['reading-time']).replace(/^1 minutos$/, '1 minuto') %><% } %></span><% } %></span>
+</a>
+<% } %>
+</div>
+```

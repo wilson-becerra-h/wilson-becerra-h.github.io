@@ -1,0 +1,36 @@
+---
+title: "Sobre mí"
+description: "Psicólogo y estudiante de máster en la UCM. Psicometría y ciencia de datos."
+---
+
+```{=html}
+<div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem">
+  <!-- Para poner tu foto: guarda la imagen como assets/img/foto.jpg y cambia este div por:
+       <img class="wb-avatar" src="/assets/img/foto.jpg" alt="Foto de Wilson Becerra"> -->
+  <div class="wb-monogram" aria-hidden="true">WB</div>
+  <div>
+    <p class="wb-eyebrow" style="margin:0">Psicometría · Ciencia de datos</p>
+    <p style="margin:.2rem 0 0;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;color:#EDEDEF">Wilson Alexis Becerra Herrera</p>
+    <p style="margin:0;color:#A1A1AA">Madrid, España</p>
+  </div>
+</div>
+```
+
+[Dos o tres párrafos sobre ti: de dónde vienes, qué te llevó a la psicometría y a la ciencia de datos, y en qué estás trabajando ahora.]
+
+## Formación
+
+- **[Nombre del máster]**, Universidad Complutense de Madrid · [años], en curso.
+- **[Grado en Psicología]**, [universidad] · [años].
+
+## Herramientas
+
+R (tidyverse, lavaan, psych, mirt) · Python (pandas, NumPy, matplotlib, scikit-learn) · Quarto · Git y GitHub.
+
+## Intereses
+
+- Teoría de respuesta al ítem y validación de escalas.
+- Modelos de ecuaciones estructurales e invarianza de medida.
+- Ciencia de datos e IA aplicadas a la investigación en psicología.
+
+[Descargar CV (PDF)](assets/cv.pdf){.wb-btn .wb-btn-ghost}

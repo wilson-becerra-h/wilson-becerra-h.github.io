@@ -1,0 +1,31 @@
+---
+title: "Cómo está hecha esta web"
+description: "Quarto, GitHub Pages y un poco de automatización: la base técnica de este sitio."
+date: 2026-12-02
+categories: [quarto, reproducibilidad]
+---
+
+Esta web está construida con [Quarto](https://quarto.org), el sistema de publicación científica de Posit. Es la misma herramienta que se usa para escribir informes reproducibles en R y Python, así que encaja de forma natural con lo que hago.
+
+## La idea
+
+Cada página es un archivo de texto (`.qmd`) que mezcla texto y código. Al publicar, Quarto ejecuta el código y genera una web estática con los resultados y los gráficos. Los notebooks de Python (`.ipynb`) se publican tal cual.
+
+## Cómo se organiza
+
+| Carpeta | Contenido |
+|---|---|
+| `blog/posts/` | Una carpeta por entrada del blog |
+| `recursos/` | Scripts de R y notebooks de Python |
+| `novedades/` | Avisos cortos que aparecen en el banner de la portada |
+| `_plantillas/` | Plantillas para crear contenido nuevo en segundos |
+
+## Publicación automática
+
+Cada vez que subo un cambio al repositorio, una GitHub Action construye la web y la publica en GitHub Pages. Gracias a la opción `freeze` de Quarto, los análisis se ejecutan una sola vez en mi ordenador y el servidor solo reutiliza los resultados.
+
+## Por qué así
+
+- **Reproducible**: el código y los resultados viven juntos.
+- **Abierto**: todo el código fuente está en [GitHub](https://github.com/wilson-becerra-h/wilson-becerra-h.github.io).
+- **Rápido**: es HTML estático, sin bases de datos ni servidores.

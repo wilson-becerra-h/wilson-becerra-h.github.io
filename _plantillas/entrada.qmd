@@ -1,0 +1,28 @@
+---
+# Crea una carpeta blog/posts/titulo-corto/ y copia este archivo dentro como index.qmd
+title: "[Título de la entrada]"
+description: "[Resumen de una línea]"
+date: AAAA-MM-DD
+categories: [psicometría]
+image: portada.png         # opcional: imagen para compartir en redes
+---
+
+## El problema
+
+[Qué pregunta responde esta entrada.]
+
+## Un poco de teoría
+
+[Lo justo para entender el resto.]
+
+## En la práctica
+
+[Código y resultados.]
+
+## Conclusión
+
+[Qué te llevas.]
+
+## Referencias
+
+[APA 7.]

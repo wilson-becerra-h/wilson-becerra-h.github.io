@@ -1,0 +1,200 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// Paleta negro y dorado
+$wb-black:   #000000;
+$wb-alt:     #070708;
+$wb-card:    #0F0F11;
+$wb-card-2:  #141416;
+$wb-line:    #26262B;
+$wb-line-2:  #1C1C1F;
+$wb-text:    #EDEDEF;
+$wb-soft:    #C8C8CE;
+$wb-muted:   #A1A1AA;
+$wb-gold:    #E3B95F;
+$wb-gold-hi: #F0D08F;
+$wb-ivory:   #E8E2D4;
+$wb-sage:    #8FB8A8;
+
+$body-bg: $wb-black;
+$body-color: $wb-soft;
+$primary: $wb-gold;
+$secondary: $wb-ivory;
+$success: $wb-sage;
+$link-color: $wb-gold;
+$link-hover-color: $wb-gold-hi;
+$link-decoration: none;
+$border-color: $wb-line;
+
+$font-family-sans-serif: 'Source Serif 4', Georgia, serif;
+$headings-font-family: 'Space Grotesk', system-ui, sans-serif;
+$font-family-monospace: 'JetBrains Mono', ui-monospace, monospace;
+$headings-color: $wb-text;
+$headings-font-weight: 600;
+$font-size-root: 18px;
+$line-height-base: 1.65;
+
+$navbar-bg: rgba(0, 0, 0, 0.78);
+$navbar-fg: $wb-muted;
+$navbar-hl: $wb-text;
+$footer-bg: $wb-black;
+$footer-fg: $wb-muted;
+
+$code-color: $wb-gold-hi;
+$code-block-bg: $wb-card;
+$input-bg: $wb-card;
+$input-color: $wb-text;
+
+/*-- scss:rules --*/
+:root { color-scheme: dark; }
+::selection { background: rgba(227, 185, 95, .35); color: #fff; }
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
+.wb-section h2, .wb-wrap h2 { border-bottom: 0; padding-bottom: 0; }
+a { transition: color .2s ease; }
+a:focus-visible, button:focus-visible { outline: 2px solid $wb-gold; outline-offset: 3px; border-radius: 6px; }
+
+// ---------- Barra superior ----------
+.headroom, #quarto-header { transition: transform .3s ease; }
+body.nav-fixed { padding-top: 0 !important; }
+#quarto-header.headroom--unpinned { transform: none !important; }
+#quarto-header {
+  position: sticky !important; top: 0; z-index: 1030;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid $wb-line-2;
+}
+.navbar { padding-top: .6rem; padding-bottom: .6rem; transition: padding .25s ease; }
+body.wb-scrolled .navbar { padding-top: .25rem; padding-bottom: .25rem; }
+.navbar-brand .navbar-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: $wb-text; }
+.navbar-logo { max-height: 26px; }
+.navbar .nav-link { font-family: 'Space Grotesk', sans-serif; font-size: .9rem; padding: .55rem .8rem !important; }
+.navbar .nav-link.active { color: $wb-text !important; box-shadow: inset 0 -2px 0 $wb-gold; }
+.navbar .nav-item:last-child .nav-link {
+  background: $wb-gold; color: #000 !important; border-radius: 10px; font-weight: 600; margin-left: .4rem; box-shadow: none;
+  &:hover { background: $wb-gold-hi; }
+}
+.aa-DetachedSearchButton, #quarto-search .aa-DetachedSearchButton { border: 1px solid $wb-line; border-radius: 10px; }
+
+// ---------- Banner de novedad ----------
+.wb-banner {
+  position: relative; background: $wb-card-2; border-bottom: 1px solid $wb-line;
+  font-family: 'Space Grotesk', sans-serif; font-size: .82rem;
+  display: flex; justify-content: center; align-items: center; gap: .8rem; flex-wrap: wrap;
+  padding: .45rem 3.5rem; min-height: 44px; z-index: 1031;
+  .wb-pill { background: $wb-ivory; color: #000; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; font-size: .7rem; letter-spacing: .05em; }
+  .wb-banner-text { color: $wb-soft; }
+  .wb-close { position: absolute; right: .5rem; top: 0; width: 44px; height: 44px; background: none; border: 0; color: $wb-muted; cursor: pointer; }
+  .wb-close:hover { color: $wb-text; }
+}
+#banner-listing .quarto-listing-container-custom, #banner-listing { margin: 0; }
+
+// ---------- Utilidades de portada ----------
+.wb-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.wb-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .1em; color: $wb-ivory; text-transform: uppercase; margin: 0 0 .5rem; }
+.wb-section { padding: 88px 0; }
+.wb-section.wb-alt { background: $wb-alt; border-top: 1px solid $wb-line-2; border-bottom: 1px solid $wb-line-2; }
+.wb-section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+  h2 { margin: 0; font-size: 2.2rem; border: 0; padding: 0; }
+  > a { font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+}
+.wb-btn { display: inline-block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; padding: .8rem 1.5rem; border-radius: 10px; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.wb-btn:hover { transform: translateY(-2px); }
+.wb-btn-primary { background: $wb-gold; color: #000 !important; }
+.wb-btn-primary:hover { background: $wb-gold-hi; }
+.wb-btn-ghost { border: 1px solid #3A3A42; color: $wb-text !important; }
+.wb-btn-ghost:hover { border-color: $wb-gold; }
+
+// ---------- Hero ----------
+.wb-hero { position: relative; overflow: hidden; padding: 100px 0 80px; }
+.wb-hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px;
+  background: radial-gradient(closest-side, rgba(227,185,95,.16), transparent 70%); pointer-events: none; }
+.wb-hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+.wb-hero-text { flex: 999 1 520px; min-width: 0; }
+.wb-hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.04; letter-spacing: -0.025em; margin: 0; color: $wb-text; }
+.wb-hero h1 em { font-style: normal; color: $wb-gold; }
+.wb-hero .wb-lead { font-size: 1.15rem; color: $wb-soft; max-width: 560px; margin: 1.6rem 0 0; }
+.wb-hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2.2rem; }
+.wb-hero-figure { flex: 1 1 380px; min-width: 0; margin: 0; }
+.wb-icc path.wb-curve { stroke-dasharray: 700; stroke-dashoffset: 700; animation: wb-draw 2.2s cubic-bezier(.6,.1,.2,1) forwards; }
+.wb-icc path.wb-curve:nth-of-type(2) { animation-delay: .25s; }
+.wb-icc path.wb-curve:nth-of-type(3) { animation-delay: .5s; }
+.wb-icc circle { opacity: 0; animation: wb-fade .5s ease forwards; animation-delay: calc(1.4s + var(--i, 0) * 60ms); }
+@keyframes wb-draw { to { stroke-dashoffset: 0; } }
+@keyframes wb-fade { to { opacity: .8; } }
+
+// ---------- Tarjetas ----------
+.wb-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.wb-card {
+  position: relative; display: flex; flex-direction: column; gap: .6rem; height: 100%;
+  background: $wb-card; border: 1px solid $wb-line; border-radius: 16px; padding: 1.6rem; color: $wb-soft !important;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  h3 { font-size: 1.2rem; margin: 0; line-height: 1.3; }
+  p { margin: 0; font-size: .95rem; }
+}
+a.wb-card:hover, .wb-card.wb-hover:hover { transform: translateY(-4px); border-color: rgba(227,185,95,.6); box-shadow: 0 18px 40px -20px rgba(227,185,95,.35); }
+.wb-card.wb-featured { border-color: $wb-ivory; background: $wb-card-2; }
+.wb-meta { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: $wb-muted; }
+.wb-tag { border: 1px solid #5C4A20; color: $wb-gold; padding: .1rem .5rem; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.wb-tag.wb-solid { background: $wb-ivory; border-color: $wb-ivory; color: #000; }
+.wb-area h3 { color: $wb-gold; }
+.wb-area:nth-child(2) h3 { color: $wb-ivory; }
+.wb-area:nth-child(3) h3 { color: $wb-sage; }
+.wb-thumb { margin: -1.6rem -1.6rem .6rem; aspect-ratio: 16 / 9; border-bottom: 1px solid $wb-line; border-radius: 16px 16px 0 0; overflow: hidden; background: $wb-alt; }
+.wb-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+a.wb-card:hover .wb-thumb img { transform: scale(1.04); }
+.wb-more { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: $wb-gold; margin-top: auto; padding-top: .4rem; }
+
+// ---------- Filas del blog ----------
+.wb-rows { border-top: 1px solid $wb-line; }
+.wb-row { display: flex; flex-wrap: wrap; gap: .4rem 2rem; padding: 1.5rem .5rem; border-bottom: 1px solid $wb-line; color: $wb-text !important; transition: background .2s ease, padding .2s ease;
+  .wb-date { flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: $wb-muted; padding-top: .45rem; }
+  .wb-row-body { flex: 999 1 400px; min-width: 0; }
+  .wb-row-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; }
+  .wb-row-desc { display: block; color: $wb-muted; margin-top: .3rem; font-size: .95rem; }
+  &:hover { background: $wb-alt; padding-left: 1rem; }
+  &:hover .wb-row-title { color: $wb-gold; }
+}
+
+// ---------- Sobre mí / contacto ----------
+.wb-about { display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch; }
+.wb-about-text { flex: 999 1 480px; min-width: 0; }
+.wb-contact { flex: 1 1 340px; background: $wb-card; border: 1px solid $wb-line; border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.wb-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid $wb-gold; }
+.wb-monogram { width: 96px; height: 96px; border-radius: 50%; border: 2px solid $wb-gold; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 2rem; color: $wb-gold; background: $wb-card; }
+
+// ---------- Aparición al hacer scroll ----------
+.wb-js .wb-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.wb-js .wb-reveal.is-visible { opacity: 1; transform: none; }
+
+// ---------- Páginas interiores ----------
+#title-block-header .title { color: $wb-text; }
+.quarto-title-meta-heading, .quarto-title-meta-contents { color: $wb-muted; }
+.listing-category, .quarto-category { border-color: #5C4A20 !important; color: $wb-gold !important; border-radius: 6px; }
+.quarto-listing-category-title { color: $wb-ivory; }
+div.sourceCode, pre.sourceCode { border: 1px solid $wb-line; border-radius: 12px; }
+.callout { border-radius: 12px; }
+figure img, .figure-img { border-radius: 12px; }
+.nav-footer { border-top: 1px solid $wb-line-2; font-family: 'Space Grotesk', sans-serif; font-size: .8rem; }
+
+// Barra de progreso de lectura
+#wb-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, $wb-gold, $wb-ivory); z-index: 2000; transition: width .1s linear; }
+// Botón volver arriba
+#wb-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid $wb-line; background: rgba(15,15,17,.9); color: $wb-gold; display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s ease; z-index: 1040; }
+#wb-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+#wb-top:hover { border-color: $wb-gold; }
+
+// Colab
+.wb-colab { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #5C4A20; padding: .5rem 1rem; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+.wb-colab:hover { border-color: $wb-gold; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .wb-icc path.wb-curve { stroke-dashoffset: 0; }
+  .wb-icc circle { opacity: .8; }
+  .wb-js .wb-reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 991px) {
+  .navbar-brand .navbar-title { font-size: 1.05rem; }
+  .navbar .nav-item:last-child .nav-link { margin: .4rem 0 0; display: inline-block; }
+  .wb-section { padding: 64px 0; }
+}

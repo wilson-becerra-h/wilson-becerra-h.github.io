@@ -1,0 +1,13 @@
+```{=html}
+<div class="wb-grid-3 list">
+<% for (const item of items) { const lang = item.lenguaje || ""; %>
+<a class="wb-card wb-reveal" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+  <% if (item.image) { %><div class="wb-thumb"><img src="<%- item.image %>" alt="<%= item['image-alt'] || '' %>" loading="lazy"></div><% } %>
+  <span class="wb-meta"><% if (lang) { %><span class="wb-tag wb-solid"><%= lang %></span><% } %><% for (const c of (item.categories || [])) { %><span class="wb-tag"><%= c %></span><% } %></span>
+  <h3><%= item.title %></h3>
+  <% if (item.description) { %><p><%= item.description %></p><% } %>
+  <span class="wb-more">Ver recurso →</span>
+</a>
+<% } %>
+</div>
+```

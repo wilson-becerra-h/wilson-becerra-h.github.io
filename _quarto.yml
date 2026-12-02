@@ -1,0 +1,71 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "recursos/*/index.ipynb"
+    - "!README.md"
+  resources:
+    - assets/img/
+    - assets/cv.pdf
+    - .nojekyll
+
+execute:
+  freeze: auto   # R y Python se ejecutan en tu ordenador; GitHub solo reutiliza los resultados
+
+lang: es
+
+website:
+  title: "Wilson Becerra"
+  description: "Psicometría y ciencia de datos con R y Python. Recursos, proyectos y blog de Wilson Alexis Becerra Herrera."
+  site-url: "https://wilson-becerra-h.github.io"
+  repo-url: "https://github.com/wilson-becerra-h/wilson-becerra-h.github.io"
+  favicon: assets/img/favicon.svg
+  image: assets/img/og-image.png
+  open-graph:
+    locale: es_ES
+  twitter-card: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: assets/img/logo.svg
+    logo-alt: "Logotipo: dos curvas características del ítem"
+    title: "Wilson Becerra"
+    left: []
+    right:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Recursos"
+        href: recursos/index.qmd
+      - text: "Novedades"
+        href: novedades/index.qmd
+      - text: "Sobre mí"
+        href: sobre-mi.qmd
+      - text: "Contacto"
+        href: contacto.qmd
+  page-footer:
+    left: "© 2026 Wilson Alexis Becerra Herrera · Madrid · Hecho con [Quarto](https://quarto.org)"
+    right:
+      - icon: github
+        href: https://github.com/wilson-becerra-h
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/wilson-becerra-h
+        aria-label: LinkedIn
+      - icon: rss
+        href: blog/index.xml
+        aria-label: RSS del blog
+  back-to-top-navigation: false
+
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    highlight-style: github-dark
+    toc: false
+    code-copy: true
+    smooth-scroll: true
+    anchor-sections: true
+    include-after-body: assets/site.html   # JavaScript de la web (banner, animaciones, etc.)

@@ -1,0 +1,28 @@
+---
+# Crea una carpeta recursos/nombre-del-recurso/ y copia este archivo dentro como index.qmd
+# (o usa un notebook index.ipynb con estos mismos campos en su primera celda)
+title: "[Título del recurso]"
+description: "[Qué hace y para qué sirve, en una línea]"
+date: AAAA-MM-DD
+categories: [TRI]          # TRI | AFE/AFC | fiabilidad | datos | visualización | modelos | ...
+lenguaje: R                # R | Python
+image: thumbnail.png       # gráfico de resultado para la tarjeta (guárdalo desde el código)
+image-alt: "[Descripción del gráfico]"
+---
+
+[Introducción: qué problema resuelve y cuándo usarlo.]
+
+## Código
+
+```{r}
+# tu código aquí
+# ggplot2::ggsave("thumbnail.png", width = 8, height = 4.5, dpi = 150)
+```
+
+## Interpretación
+
+[Cómo leer los resultados.]
+
+## Referencias
+
+[Referencias en formato APA 7.]

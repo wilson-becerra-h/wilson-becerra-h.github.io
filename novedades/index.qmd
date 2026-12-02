@@ -1,0 +1,12 @@
+---
+title: "Novedades"
+description: "Avisos, noticias y nuevos recursos."
+listing:
+  contents: "*.qmd"
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories, description]
+  categories: true
+  feed: true
+  date-format: "D MMM YYYY"
+---

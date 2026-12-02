@@ -1,0 +1,12 @@
+---
+title: "Blog"
+description: "Ideas, tutoriales y notas sobre psicometría, metodología y ciencia de datos."
+listing:
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  template: ../assets/listing-blog.ejs
+  fields: [title, date, description, reading-time, categories]
+  categories: true
+  feed: true
+  date-format: "D MMM YYYY"
+---

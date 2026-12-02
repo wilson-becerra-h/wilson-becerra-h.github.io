@@ -1,0 +1,11 @@
+```{=html}
+<div class="wb-grid-3 list">
+<% for (const item of items) { const destacada = item.destacada === true || item.destacada === "true"; const tipo = (item.categories && item.categories.length) ? item.categories[0] : "noticia"; %>
+<a class="wb-card wb-reveal <%= destacada ? 'wb-featured' : '' %>" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+  <span class="wb-meta"><span class="wb-tag <%= destacada ? 'wb-solid' : '' %>"><%= destacada ? 'Destacada' : tipo %></span><span><%= item.date %></span></span>
+  <h3><%= item.title %></h3>
+  <% if (item.description) { %><p><%= item.description %></p><% } %>
+</a>
+<% } %>
+</div>
+```

@@ -1,0 +1,75 @@
+<script>
+// Mejoras de la web de Wilson Becerra: banner, animaciones, progreso de lectura y volver arriba.
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("wb-js");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function store(key, val) {
+    try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); }
+    catch (e) { return null; }
+  }
+
+  // 1. Banner de la última novedad: arriba del todo y se puede cerrar (se recuerda por novedad)
+  var banner = document.querySelector(".wb-banner");
+  if (banner) {
+    var id = "wb-banner-closed:" + (banner.getAttribute("data-id") || "");
+    if (store(id) === "1") {
+      banner.remove();
+    } else {
+      document.body.insertBefore(banner, document.body.firstChild);
+      var close = banner.querySelector(".wb-close");
+      if (close) close.addEventListener("click", function () { store(id, "1"); banner.remove(); });
+    }
+  }
+
+  // 2. Barra superior más compacta al hacer scroll
+  function onScroll() {
+    var y = window.scrollY || 0;
+    document.body.classList.toggle("wb-scrolled", y > 40);
+    if (topBtn) topBtn.classList.toggle("is-visible", y > 700);
+    if (bar) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    }
+  }
+
+  // 3. Barra de progreso de lectura en las entradas del blog y recursos
+  var bar = null;
+  if (/\/(blog\/posts|recursos)\/[^/]+\//.test(location.pathname)) {
+    bar = document.createElement("div");
+    bar.id = "wb-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+  }
+
+  // 4. Botón "volver arriba"
+  var topBtn = document.createElement("button");
+  topBtn.id = "wb-top";
+  topBtn.type = "button";
+  topBtn.setAttribute("aria-label", "Volver arriba");
+  topBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  document.body.appendChild(topBtn);
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 5. Aparición suave de las secciones al hacer scroll
+  var items = document.querySelectorAll(".wb-reveal");
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  // 6. Puntos del gráfico de la portada: aparecen en cascada
+  document.querySelectorAll(".wb-icc circle").forEach(function (c, i) { c.style.setProperty("--i", i); });
+})();
+</script>

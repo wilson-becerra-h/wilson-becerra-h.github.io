@@ -1,0 +1,10 @@
+---
+title: "Recursos"
+description: "Scripts de R y notebooks de Python que puedes ver, copiar y ejecutar."
+listing:
+  contents: "*/index.*"
+  sort: "date desc"
+  template: ../assets/listing-recursos.ejs
+  fields: [title, date, description, categories, image, image-alt, lenguaje]
+  categories: true
+---

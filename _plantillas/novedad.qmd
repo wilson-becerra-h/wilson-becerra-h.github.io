@@ -1,0 +1,12 @@
+---
+# Copia este archivo en novedades/ con el nombre AAAA-MM-DD-titulo-corto.qmd
+title: "[Título corto de la novedad]"
+description: "[Una línea que resuma la novedad]"
+date: AAAA-MM-DD
+categories: [noticia]   # noticia | recurso | blog | evento | publicación
+destacada: false        # true = aparece resaltada en la portada
+---
+
+[Texto breve de la novedad. Si enlaza a algo, añade el enlace:]
+
+[Ver más →](../ruta/al/contenido.html)

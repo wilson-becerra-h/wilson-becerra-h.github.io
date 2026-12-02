@@ -1,0 +1,10 @@
+---
+title: "Nuevo recurso: curvas características del ítem en Python"
+description: "Notebook que simula y dibuja las curvas de un modelo 2PL de TRI. Se puede abrir en Colab."
+date: 2026-12-02
+categories: [recurso]
+---
+
+He publicado un notebook de Python que explica y dibuja las **curvas características del ítem (CCI)** del modelo logístico de dos parámetros (2PL).
+
+[Ver el recurso →](../recursos/cci-2pl-python/index.html)

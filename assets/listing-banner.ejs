@@ -1,0 +1,10 @@
+```{=html}
+<div class="list"><% for (const item of items) { %>
+<div class="wb-banner" role="region" aria-label="Última novedad" data-id="<%- item.path %>">
+  <span class="wb-pill">NOVEDAD</span>
+  <span class="wb-banner-text"><%= item.title %></span>
+  <a href="<%- item.path %>">Leer más →</a>
+  <button type="button" class="wb-close" aria-label="Cerrar aviso de novedad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<% } %></div>
+```
