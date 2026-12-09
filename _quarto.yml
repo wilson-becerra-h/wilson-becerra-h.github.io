@@ -32,6 +32,7 @@ website:
     style: simple
     palette: dark
     language: es
+    prefs-text: "Preferencias de cookies"
   search:
     location: navbar
     type: overlay
