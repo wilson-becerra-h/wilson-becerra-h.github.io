@@ -24,6 +24,14 @@ website:
   open-graph:
     locale: es_ES
   twitter-card: true
+  google-analytics:
+    tracking-id: "G-5XN3YSV84F"
+    anonymize-ip: true
+  cookie-consent:              # Analytics solo cuenta a quien acepta (RGPD)
+    type: express
+    style: simple
+    palette: dark
+    language: es
   search:
     location: navbar
     type: overlay
