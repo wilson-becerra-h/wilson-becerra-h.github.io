@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio MPT · Aprende jugando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --navy:#E3B95F; --blue:#E3B95F; --orange:#8FB8A8; --aqua:#9AA7C7; --red:#E07A6B;
+  --bg:#000000; --card:#0F0F11; --card2:#141416; --ink:#EDEDEF; --text:#C8C8CE; --muted:#A1A1AA; --line:#26262B; --soft:#17171A;
+  --gold:#E3B95F; --goldhi:#F0D08F; --ivory:#E8E2D4; --sage:#8FB8A8;
+  --radius:16px; --ui:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(1200px 380px at 50% -40%,rgba(227,185,95,.22),transparent 70%),#000;border-bottom:1px solid var(--line);padding:40px 24px 84px;text-align:center}
+header h1{margin:0 0 8px;font-family:var(--ui);font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+header h1 .acc{color:var(--gold)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:rgba(15,15,17,.9);backdrop-filter:blur(10px);border:1px solid var(--line);margin-top:-48px;border-radius:14px;max-width:1100px;margin-left:auto;margin-right:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+nav button{flex:0 0 auto;border:0;background:transparent;padding:9px 14px;border-radius:999px;font-family:var(--ui);font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--gold);color:#0F0F11;font-weight:600}
+nav button .ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3A3A40;margin-right:6px;vertical-align:middle}
+nav button.done .ok{background:var(--sage)}
+main{max-width:1100px;margin:22px auto 60px;padding:0 16px}
+section{display:none;animation:fade .35s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
+h2{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+h3{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .5rem;font-size:1.1rem;font-weight:600}
+b,strong{color:var(--ink)}
+.step{display:inline-block;background:transparent;border:1px solid #5C4A20;color:var(--gold);border-radius:999px;padding:2px 11px;font-family:var(--ui);font-size:.75rem;font-weight:600;margin-right:10px;vertical-align:3px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.ctrl{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;margin:8px 0}
+.ctrl label{font-family:var(--ui);font-weight:500;font-size:.9rem;color:var(--ink)}
+.ctrl output{font-family:var(--ui);font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold);text-align:right}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number],input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:var(--card2)!important;color:var(--ink)}
+.btn{border:1px solid transparent;background:var(--gold);color:#0F0F11;padding:10px 16px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:.92rem;cursor:pointer;margin:6px 6px 0 0;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--goldhi)}
+.btn.alt{background:transparent;border-color:#3A3A40;color:var(--ink)}
+.btn.alt:hover{border-color:var(--gold);background:transparent}
+.btn.orange{background:var(--sage);color:#0F0F11}
+.btn.orange:hover{background:#A6CABC}
+.formula{background:var(--card2);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-family:"Cambria Math",Cambria,"Source Serif 4",Georgia,serif;font-size:1.08rem;margin:10px 0;overflow-x:auto;color:var(--ivory)}
+.calc{background:var(--card2);border:1px dashed #3A3A40;border-radius:10px;padding:12px 14px;font-variant-numeric:tabular-nums;font-size:.95rem}
+.calc b{color:var(--gold)}
+.big{font-family:var(--ui);font-size:2rem;font-weight:700;color:var(--gold)}
+.tip{background:rgba(143,184,168,.08);border-left:3px solid var(--sage);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.good{color:var(--sage);font-weight:700}.bad{color:var(--red);font-weight:700}
+svg text{font-family:"Space Grotesk",system-ui,sans-serif}
+.legend{display:flex;gap:16px;font-family:var(--ui);font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-family:var(--ui);font-weight:600;color:var(--gold);background:var(--card2)}
+tr.best td{background:rgba(227,185,95,.12);color:var(--ink);font-weight:700}
+.tooltip{position:fixed;pointer-events:none;background:#1C1C1F;border:1px solid #3A3A40;color:var(--ink);padding:6px 9px;border-radius:8px;font-family:var(--ui);font-size:.82rem;opacity:0;transition:opacity .12s;z-index:50}
+.quiz-q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card2)}
+.quiz-q p{margin:0 0 8px;font-weight:600;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:9px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:rgba(143,184,168,.14);border-color:var(--sage);color:var(--ink)}
+.opt.wrong{background:rgba(224,122,107,.12);border-color:var(--red)}
+.fb{font-size:.92rem;margin-top:6px;color:var(--muted)}
+.score{position:sticky;bottom:12px;background:var(--gold);color:#0F0F11;border-radius:999px;padding:10px 18px;display:inline-block;font-family:var(--ui);font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--gold);font-family:var(--ui);font-size:.8rem;font-weight:500;margin:2px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hero-grid .card{cursor:pointer;transition:transform .15s,border-color .2s;background:var(--card2)}
+.hero-grid .card:hover{transform:translateY(-3px);border-color:#5C4A20}
+.emoji{font-size:1.8rem}
+footer{text-align:center;color:var(--muted);font-family:var(--ui);font-size:.8rem;padding:20px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio <span class="acc">MPT</span></h1>
+  <p>Aprende los modelos en árbol de procesamiento multinomial tocando, moviendo y jugando. Sin prisa y de uno en uno: cada pestaña es un paso.</p>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+
+<!-- 0 INICIO -->
+<section id="s0" data-title="Inicio">
+  <div class="card">
+    <h2>¿Por dónde empiezo?</h2>
+    <p>Sigue las pestañas en orden. En cada una hay algo que <b>mover</b> (deslizadores), algo que <b>calcular</b> (los pasos aparecen solos) y una <b>idea clave</b>. Al final, pon a prueba lo aprendido en el <b>quiz</b>.</p>
+    <div class="hero-grid" id="heroGrid"></div>
+  </div>
+</section>
+
+<!-- 1 BINOMIAL -->
+<section id="s1" data-title="1 · Binomial">
+  <div class="card">
+    <h2><span class="step">Paso 1</span>La distribución binomial (K = 2)</h2>
+    <p>Imagina un test de <b>N</b> ítems de verdadero/falso. Cada ítem se acierta con probabilidad <b>π</b>. ¿Cuántos aciertos esperas? Mueve los deslizadores y <b>pasa el ratón por las barras</b>.</p>
+    <div class="formula">f(x; N, π) = C(N, x) · π<sup>x</sup> · (1 − π)<sup>N − x</sup></div>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>N (ensayos)</label><input type="range" id="bN" min="1" max="30" value="10"><output id="bNo"></output></div>
+        <div class="ctrl"><label>π (prob. acierto)</label><input type="range" id="bP" min="0" max="1" step="0.05" value="0.6"><output id="bPo"></output></div>
+        <div class="ctrl"><label>x (aciertos)</label><input type="range" id="bX" min="0" max="10" value="6"><output id="bXo"></output></div>
+        <div class="calc" id="bCalc"></div>
+        <button class="btn orange" id="bSim">🎲 Simular 200 tests</button>
+        <button class="btn alt" id="bReset">Borrar simulación</button>
+      </div>
+      <div>
+        <svg id="bChart" viewBox="0 0 520 300" width="100%"></svg>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Probabilidad teórica</span><span><i style="background:var(--orange)"></i>Proporción simulada</span></div>
+      </div>
+    </div>
+    <div class="tip">💡 <b>Idea clave:</b> la barra más alta está cerca de <b>N·π</b> (el valor esperado). Con muchas simulaciones, las barras naranjas se parecen cada vez más a las azules.</div>
+  </div>
+</section>
+
+<!-- 2 MULTINOMIAL -->
+<section id="s2" data-title="2 · Multinomial">
+  <div class="card">
+    <h2><span class="step">Paso 2</span>La distribución multinomial (K &gt; 2)</h2>
+    <p>Un ítem con <b>3 categorías</b>: acierto (C1), distractor (C2) y omisión (C3). Las tres probabilidades <b>suman siempre 1</b>: mueve π1 y π2 y mira cómo π3 se ajusta solo.</p>
+    <div class="formula">f(x₁, x₂, x₃) = N! / (x₁!·x₂!·x₃!) · π₁<sup>x₁</sup> · π₂<sup>x₂</sup> · π₃<sup>x₃</sup></div>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>π₁</label><input type="range" id="mP1" min="0" max="1" step="0.05" value="0.5"><output id="mP1o"></output></div>
+        <div class="ctrl"><label>π₂</label><input type="range" id="mP2" min="0" max="1" step="0.05" value="0.3"><output id="mP2o"></output></div>
+        <div class="ctrl"><label>π₃ = 1 − π₁ − π₂</label><div id="mBar" style="height:22px;border-radius:8px;overflow:hidden;display:flex"></div><output id="mP3o"></output></div>
+        <div class="grid2" style="grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
+          <div><label>x₁</label><input type="number" id="mX1" min="0" max="12" value="2"></div>
+          <div><label>x₂</label><input type="number" id="mX2" min="0" max="12" value="1"></div>
+          <div><label>x₃</label><input type="number" id="mX3" min="0" max="12" value="1"></div>
+        </div>
+      </div>
+      <div class="calc" id="mCalc"></div>
+    </div>
+    <div class="tip">💡 <b>Idea clave:</b> con K = 2 la multinomial es exactamente la binomial. En un MPT, cada árbol (cada tipo de estímulo) es una multinomial, y todas juntas forman una <b>multinomial conjunta</b>.</div>
+  </div>
+</section>
+
+<!-- 3 ÁRBOL -->
+<section id="s3" data-title="3 · El árbol">
+  <div class="card">
+    <h2><span class="step">Paso 3</span>Construye las probabilidades con un árbol</h2>
+    <p>Un árbol binario con tres parámetros (θ₁, θ₂, θ₃) y tres respuestas posibles. El grosor de cada rama es su probabilidad. <b>Regla de oro:</b> en una rama se <b>multiplica</b>; si varias ramas acaban en la misma categoría, se <b>suman</b>.</p>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>θ₁</label><input type="range" id="t1" min="0" max="1" step="0.05" value="0.6"><output id="t1o"></output></div>
+        <div class="ctrl"><label>θ₂</label><input type="range" id="t2" min="0" max="1" step="0.05" value="0.5"><output id="t2o"></output></div>
+        <div class="ctrl"><label>θ₃</label><input type="range" id="t3" min="0" max="1" step="0.05" value="0.3"><output id="t3o"></output></div>
+        <div class="calc" id="tCalc"></div>
+        <button class="btn orange" id="tRun">▶ Lanzar 1 ensayo</button>
+        <button class="btn" id="tRun50">⏩ Lanzar 100</button>
+        <button class="btn alt" id="tClr">Reiniciar contador</button>
+        <div class="calc" id="tCount" style="margin-top:10px"></div>
+      </div>
+      <svg id="tree" viewBox="0 0 520 330" width="100%"></svg>
+    </div>
+    <div class="tip">💡 <b>Supuesto 3 de los MPT:</b> fíjate en que C1 se puede alcanzar por <b>dos caminos</b>. Viendo solo la respuesta C1, no sabes qué camino siguió la persona. Por eso hace falta un modelo.</div>
+  </div>
+</section>
+
+<!-- 4 ESTIMACIÓN -->
+<section id="s4" data-title="4 · Estimación">
+  <div class="card">
+    <h2><span class="step">Paso 4</span>Máxima verosimilitud: busca la cima</h2>
+    <p>Ahora conoces los <b>datos</b> y buscas el <b>parámetro</b>. Mueve π hasta encontrar el valor que hace <b>más probables</b> tus datos. ¿Coincide con x/N?</p>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>N</label><input type="range" id="lN" min="2" max="40" value="20"><output id="lNo"></output></div>
+        <div class="ctrl"><label>x observado</label><input type="range" id="lX" min="0" max="20" value="14"><output id="lXo"></output></div>
+        <div class="ctrl"><label>π candidata</label><input type="range" id="lP" min="0.01" max="0.99" step="0.01" value="0.4"><output id="lPo"></output></div>
+        <div class="calc" id="lCalc"></div>
+        <button class="btn" id="lMax">🏔️ Llévame a la cima</button>
+      </div>
+      <svg id="lChart" viewBox="0 0 520 280" width="100%"></svg>
+    </div>
+    <div class="formula">∂l/∂π = x/π − (N − x)/(1 − π) = 0 &nbsp;⟹&nbsp; π̂ = x / N</div>
+  </div>
+  <div class="card">
+    <h3>Aplicado a un MPT: modelo de un umbral (1HT) / decisión léxica con g<sub>P</sub> = g<sub>NP</sub></h3>
+    <p>P(acierto) = D + (1 − D)·g &nbsp;·&nbsp; P(falsa alarma) = g. Introduce tus proporciones:</p>
+    <div class="ctrl"><label>Aciertos H</label><input type="range" id="hH" min="0" max="1" step="0.01" value="0.8"><output id="hHo"></output></div>
+    <div class="ctrl"><label>Falsas alarmas F</label><input type="range" id="hF" min="0" max="0.99" step="0.01" value="0.2"><output id="hFo"></output></div>
+    <div class="calc" id="hCalc"></div>
+  </div>
+</section>
+
+<!-- 5 AJUSTE -->
+<section id="s5" data-title="5 · Ajuste">
+  <div class="card">
+    <h2><span class="step">Paso 5</span>¿Ajusta el modelo? G², χ² y grados de libertad</h2>
+    <p>Compara las frecuencias <b>observadas</b> con las <b>esperadas</b> por el modelo (N·f<sub>j</sub>(θ̂)). Cambia los números y mira el veredicto.</p>
+    <div class="grid2">
+      <div>
+        <table>
+          <tr><th>Categoría</th><th>Observada n<sub>j</sub></th><th>Prob. del modelo</th></tr>
+          <tr><td>C1</td><td><input type="number" id="g_n1" value="55"></td><td><input type="number" id="g_p1" step="0.01" value="0.50"></td></tr>
+          <tr><td>C2</td><td><input type="number" id="g_n2" value="30"></td><td><input type="number" id="g_p2" step="0.01" value="0.35"></td></tr>
+          <tr><td>C3</td><td><input type="number" id="g_n3" value="15"></td><td><input type="number" id="g_p3" step="0.01" value="0.15"></td></tr>
+        </table>
+        <div class="ctrl" style="grid-template-columns:200px 1fr 40px"><label>Parámetros estimados s</label><input type="range" id="g_s" min="0" max="2" value="0"><output id="g_so"></output></div>
+      </div>
+      <div class="calc" id="gCalc"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Identificabilidad en un vistazo</h3>
+    <p>P(C) = θ·(1 − θ). Mueve θ: ¿hay <b>otro</b> θ que da la misma probabilidad?</p>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>θ</label><input type="range" id="iT" min="0" max="1" step="0.01" value="0.2"><output id="iTo"></output></div>
+        <div class="calc" id="iCalc"></div>
+      </div>
+      <svg id="iChart" viewBox="0 0 520 240" width="100%"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6 EJEMPLO -->
+<section id="s6" data-title="6 · Ejemplo resuelto">
+  <div class="card">
+    <h2><span class="step">Paso 6</span>Un ejemplo con tres árboles</h2>
+    <p>Un modelo con tres tipos de estímulo (A1, A2, A3) y tres respuestas (C1, C2, C3). Cada estímulo se presenta 200 veces a dos personas ficticias (<b>datos simulados</b>). Elige una persona y observa los modelos ajustados por máxima verosimilitud. La fila resaltada es la que <b>gana por AIC</b>.</p>
+    <div style="overflow-x:auto"><table style="margin:6px 0 14px">
+      <tr><th>Estímulo</th><th>P(C1)</th><th>P(C2)</th><th>P(C3)</th></tr>
+      <tr><td>A1</td><td>D1·a + (1 − D1)·b1</td><td>D1·(1 − a)</td><td>(1 − D1)(1 − b1)</td></tr>
+      <tr><td>A2</td><td>D2·(1 − a)</td><td>D2·a + (1 − D2)·b1</td><td>(1 − D2)(1 − b1)</td></tr>
+      <tr><td>A3</td><td>g·b2</td><td>g·(1 − b2)</td><td>1 − g</td></tr>
+    </table></div>
+    <div class="calc" id="eData" style="margin-bottom:10px"></div>
+    <button class="btn" data-p="1" id="eP1">Persona A</button>
+    <button class="btn alt" data-p="2" id="eP2">Persona B</button>
+    <div style="overflow-x:auto;margin-top:12px"><table id="eTable"></table></div>
+    <svg id="eChart" viewBox="0 0 640 220" width="100%" style="margin-top:12px"></svg>
+    <div class="tip" id="eTip"></div>
+    <div class="calc"><b>Recuerda:</b> gl = Σ(J<sub>i</sub> − 1) − s = 6 − s · AIC = −2·log L + 2·s · el modelo D1 = D2 no aparece porque <b>no es identificable</b> (cumple la regla de contar, pero A1 y A2 pasan a dar la misma información).</div>
+  </div>
+</section>
+
+<!-- 7 PSICOMETRÍA -->
+<section id="s7" data-title="7 · Psicometría">
+  <div class="card">
+    <h2><span class="step">Paso 7</span>Un MPT dentro de cada examen tipo test</h2>
+    <p>Teoría: con probabilidad θ la persona <b>sabe</b>; si no sabe, <b>adivina</b> entre K alternativas. P(acierto) = θ + (1 − θ)/K.</p>
+    <div class="grid2">
+      <div>
+        <div class="ctrl"><label>Nº ítems n</label><input type="range" id="pN" min="10" max="100" value="40"><output id="pNo"></output></div>
+        <div class="ctrl"><label>Aciertos A</label><input type="range" id="pA" min="0" max="40" value="28"><output id="pAo"></output></div>
+        <div class="ctrl"><label>Alternativas K</label><input type="range" id="pK" min="2" max="6" value="4"><output id="pKo"></output></div>
+        <div class="calc" id="pCalc"></div>
+      </div>
+      <div>
+        <h3>Respuesta aleatorizada (Warner)</h3>
+        <p style="font-size:.92rem">Con probabilidad p se responde a "Sí, he copiado"; con 1 − p a "No he copiado". P(sí) = pπ + (1 − p)(1 − π).</p>
+        <div class="ctrl"><label>p</label><input type="range" id="rP" min="0.55" max="0.95" step="0.05" value="0.7"><output id="rPo"></output></div>
+        <div class="ctrl"><label>% de "sí"</label><input type="range" id="rS" min="0" max="1" step="0.01" value="0.4"><output id="rSo"></output></div>
+        <div class="calc" id="rCalc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 RETOS -->
+<section id="s9" data-title="8 · Retos de cálculo">
+  <div class="card">
+    <h2><span class="step">Paso 8</span>Retos de cálculo infinitos 🧮</h2>
+    <p>Cada reto se genera al azar, como en un examen. Resuélvelo en papel, escribe el resultado (con coma o punto) y comprueba. Si fallas, verás la solución paso a paso.</p>
+    <div style="margin:8px 0">
+      <span class="pill">Tipo:</span>
+      <select id="rtType" style="padding:8px;border-radius:9px;border:1px solid var(--line);font:inherit">
+        <option value="mix">Mezcla (todos)</option>
+        <option value="binom">Probabilidad binomial</option>
+        <option value="ht1">Estimar D en el 1HT</option>
+        <option value="ht2">Estimar D en el 2HT (Do = Dn)</option>
+        <option value="mc">Corrección del azar</option>
+        <option value="gl">Grados de libertad</option>
+        <option value="pc">Pair-clustering: estimar u</option>
+        <option value="aic">AIC</option>
+        <option value="ci">Intervalo de confianza de π</option>
+      </select>
+      <button class="btn" id="rtNew">🎲 Nuevo reto</button>
+    </div>
+    <div class="quiz-q"><p id="rtQ"></p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="text" id="rtA" placeholder="Tu respuesta" style="max-width:200px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit"><button class="btn orange" id="rtCheck">Comprobar</button><button class="btn alt" id="rtShow">Ver solución</button></div>
+      <div class="fb" id="rtFb"></div>
+    </div>
+    <div class="score" id="rtScore">Racha: 0 · Aciertos: 0 / 0</div>
+  </div>
+</section>
+
+<!-- 8 QUIZ -->
+<section id="s8" data-title="9 · Quiz final">
+  <div class="card">
+    <h2><span class="step">Paso 9</span>Quiz final 🏆</h2>
+    <p>Responde y recibe la explicación al momento. Puedes repetirlo cuantas veces quieras.</p>
+    <div id="quiz"></div>
+    <div class="score" id="score">Puntuación: 0 / 0</div>
+    <button class="btn alt" id="qReset">Repetir quiz</button>
+  </div>
+</section>
+
+</main>
+<footer>Laboratorio MPT · Wilson Becerra · Referencias: Riefer y Batchelder (1988), Batchelder y Riefer (1999), Erdfelder et al. (2009) y Moshagen (2010). Los datos del ejemplo son simulados.</footer>
+<div class="tooltip" id="tt"></div>
+
+<script>
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const fmt=(v,d=3)=>Number(v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lnFact=n=>{let s=0;for(let i=2;i<=n;i++)s+=Math.log(i);return s};
+const fact=n=>{let s=1;for(let i=2;i<=n;i++)s*=i;return s};
+const comb=(n,k)=>Math.round(Math.exp(lnFact(n)-lnFact(k)-lnFact(n-k)));
+const binom=(x,N,p)=>{if(p===0)return x===0?1:0;if(p===1)return x===N?1:0;return Math.exp(lnFact(N)-lnFact(x)-lnFact(N-x)+x*Math.log(p)+(N-x)*Math.log(1-p))};
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e}
+const tt=$('tt');
+function tip(e,html){tt.innerHTML=html;tt.style.opacity=1;tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-10)+'px'}
+function untip(){tt.style.opacity=0}
+// chi-cuadrado: p = 1 - P(gl/2, x/2) (gamma incompleta regularizada)
+function gammaP(a,x){if(x<=0)return 0;if(x<a+1){let sum=1/a,t=1/a;for(let n=1;n<200;n++){t*=x/(a+n);sum+=t;if(t<sum*1e-12)break}return sum*Math.exp(-x+a*Math.log(x)-lnGamma(a))}
+ let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<200;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break}return 1-Math.exp(-x+a*Math.log(x)-lnGamma(a))*h}
+function lnGamma(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lnGamma(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x)}
+const chiP=(x,df)=>1-gammaP(df/2,x/2);
+const crit={1:3.84,2:5.99,3:7.81,4:9.49};
+
+/* ---------- navegación ---------- */
+const secs=[...document.querySelectorAll('section')];
+const nav=$('nav'); const visited=new Set();
+secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span class="ok"></span>'+s.dataset.title;b.onclick=()=>go(i);nav.appendChild(b)});
+const heroInfo=[['🎯','Binomial','Aciertos en N ítems'],['🎨','Multinomial','Más de 2 categorías'],['🌳','El árbol','Multiplicar y sumar ramas'],['🏔️','Estimación','Buscar la cima de la verosimilitud'],["📏","Ajuste","G², gl e identificabilidad"],['🧪','Ejemplo resuelto','Tres árboles, dos personas'],['📝','Psicometría','Corrección del azar'],['🧮','Retos','Problemas de cálculo al azar'],['🏆','Quiz','Ponte a prueba']];
+heroInfo.forEach((h,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="emoji">${h[0]}</div><h3>${i+1} · ${h[1]}</h3><p style="margin:0;color:var(--muted)">${h[2]}</p>`;d.onclick=()=>go(i+1);$('heroGrid').appendChild(d)});
+function go(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));[...nav.children].forEach((b,j)=>{b.classList.toggle('on',i===j)});visited.add(i);[...nav.children].forEach((b,j)=>b.classList.toggle('done',visited.has(j)&&j!==i));window.scrollTo({top:0,behavior:'smooth'})}
+go(0);
+
+/* ---------- 1 binomial ---------- */
+let sim=null;
+function drawBinom(){
+  const N=+$('bN').value,p=+$('bP').value;$('bX').max=N;if(+$('bX').value>N)$('bX').value=N;const x=+$('bX').value;
+  $('bNo').textContent=N;$('bPo').textContent=fmt(p,2);$('bXo').textContent=x;
+  const P=binom(x,N,p);
+  $('bCalc').innerHTML=`<b>P(X = ${x})</b> = C(${N}, ${x}) · ${fmt(p,2)}<sup>${x}</sup> · ${fmt(1-p,2)}<sup>${N-x}</sup><br>= ${comb(N,x)} · ${fmt(Math.pow(p,x),4)} · ${fmt(Math.pow(1-p,N-x),4)} = <span class="big">${fmt(P,4)}</span><br>Valor esperado N·π = <b>${fmt(N*p,1)}</b>`;
+  const svg=$('bChart');svg.innerHTML='';const W=520,H=300,m={l:44,r:10,t:14,b:34};const pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const probs=[...Array(N+1)].map((_,k)=>binom(k,N,p));let ymax=Math.max(...probs);if(sim)ymax=Math.max(ymax,...sim.map(c=>c/sim.total));ymax=Math.max(ymax*1.1,0.05);
+  for(let g=0;g<=4;g++){const y=m.t+ph-ph*g/4;el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'#26262B'},svg);el('text',{x:m.l-6,y:y+4,'text-anchor':'end','font-size':10,fill:'#A1A1AA'},svg,fmt(ymax*g/4,2))}
+  const bw=pw/(N+1);
+  probs.forEach((pr,k)=>{const cx=m.l+bw*(k+.5);const w=Math.min(bw*(sim?.4:.62),26);const h=ph*pr/ymax;
+    const r=el('rect',{x:cx-(sim?w:w/2),y:m.t+ph-h,width:w,height:Math.max(h,0),rx:3,fill:k===x?'#E8E2D4':'#E3B95F'},svg);
+    r.onmousemove=e=>tip(e,`x = ${k}<br>P = ${fmt(pr,4)}`);r.onmouseleave=untip;r.onclick=()=>{$('bX').value=k;drawBinom()};r.style.cursor='pointer';
+    if(sim){const sp=sim[k]/sim.total;const h2=ph*sp/ymax;const r2=el('rect',{x:cx+1,y:m.t+ph-h2,width:w,height:h2,rx:3,fill:'#8FB8A8'},svg);r2.onmousemove=e=>tip(e,`x = ${k}<br>simulado: ${fmt(sp,3)}`);r2.onmouseleave=untip}
+    if(N<=20||k%2===0)el('text',{x:cx,y:H-m.b+16,'text-anchor':'middle','font-size':10,fill:'#A1A1AA'},svg,k)});
+  el('text',{x:m.l+pw/2,y:H-4,'text-anchor':'middle','font-size':11,fill:'#A1A1AA'},svg,'x = número de aciertos');
+}
+['bN','bP','bX'].forEach(i=>$(i).oninput=()=>{if(i!=='bX')sim=null;drawBinom()});
+$('bSim').onclick=()=>{const N=+$('bN').value,p=+$('bP').value;if(!sim){sim=Array(N+1).fill(0);sim.total=0}for(let r=0;r<200;r++){let c=0;for(let k=0;k<N;k++)if(Math.random()<p)c++;sim[c]++;sim.total++}drawBinom()};
+$('bReset').onclick=()=>{sim=null;drawBinom()};
+drawBinom();
+
+/* ---------- 2 multinomial ---------- */
+function drawMulti(){
+  let p1=+$('mP1').value,p2=+$('mP2').value;if(p1+p2>1){p2=+(1-p1).toFixed(2);$('mP2').value=p2}
+  const p3=Math.max(0,1-p1-p2);$('mP1o').textContent=fmt(p1,2);$('mP2o').textContent=fmt(p2,2);$('mP3o').textContent=fmt(p3,2);
+  $('mBar').innerHTML=`<div style="width:${p1*100}%;background:#E3B95F"></div><div style="width:${p2*100}%;background:#8FB8A8"></div><div style="width:${p3*100}%;background:#9AA7C7"></div>`;
+  const x=[+$('mX1').value,+$('mX2').value,+$('mX3').value].map(v=>Math.max(0,Math.min(12,Math.round(v||0))));const N=x[0]+x[1]+x[2];const ps=[p1,p2,p3];
+  const coef=fact(N)/(fact(x[0])*fact(x[1])*fact(x[2]));const pow=ps.reduce((a,p,i)=>a*Math.pow(p,x[i]),1);
+  $('mCalc').innerHTML=`<b>N</b> = ${x.join(' + ')} = <b>${N}</b><br><br><b>1. Coeficiente:</b> ${N}! / (${x[0]}!·${x[1]}!·${x[2]}!) = ${fact(N)} / ${fact(x[0])*fact(x[1])*fact(x[2])} = <b>${fmt(coef,0)}</b><br><b>2. Potencias:</b> ${ps.map((p,i)=>fmt(p,2)+'<sup>'+x[i]+'</sup>').join(' · ')} = <b>${fmt(pow,5)}</b><br><b>3. Resultado:</b> ${fmt(coef,0)} · ${fmt(pow,5)} = <span class="big">${fmt(coef*pow,4)}</span><br><br>Frecuencias esperadas N·π: ${ps.map(p=>fmt(N*p,2)).join(' · ')}`;
+}
+['mP1','mP2','mX1','mX2','mX3'].forEach(i=>$(i).oninput=drawMulti);drawMulti();
+
+/* ---------- 3 árbol ---------- */
+let counts=[0,0,0];
+const nodes={R:[40,165],A:[200,85],B:[200,245],C1a:[400,40],C2:[400,130],C1b:[400,200],C3:[400,290]};
+function drawTree(path){
+  const t1=+$('t1').value,t2=+$('t2').value,t3=+$('t3').value;['t1','t2','t3'].forEach(i=>$(i+'o').textContent=fmt($(i).value,2));
+  const B=[t1*t2,t1*(1-t2),(1-t1)*t3,(1-t1)*(1-t3)];const C1=B[0]+B[2],C2=B[1],C3=B[3];
+  $('tCalc').innerHTML=`<b>Ramas (multiplicar)</b><br>B1 = θ₁·θ₂ = ${fmt(B[0])} · B2 = θ₁(1−θ₂) = ${fmt(B[1])}<br>B3 = (1−θ₁)θ₃ = ${fmt(B[2])} · B4 = (1−θ₁)(1−θ₃) = ${fmt(B[3])}<br><b>Categorías (sumar)</b><br>P(C1) = B1 + B3 = <b style="color:#E3B95F">${fmt(C1)}</b> · P(C2) = <b style="color:#8FB8A8">${fmt(C2)}</b> · P(C3) = <b style="color:#9AA7C7">${fmt(C3)}</b><br>Suma = ${fmt(C1+C2+C3)} ✔`;
+  const svg=$('tree');svg.innerHTML='';
+  const edges=[['R','A',t1,'θ₁'],['R','B',1-t1,'1−θ₁'],['A','C1a',t2,'θ₂'],['A','C2',1-t2,'1−θ₂'],['B','C1b',t3,'θ₃'],['B','C3',1-t3,'1−θ₃']];
+  edges.forEach(([a,b,p,lab],ei)=>{const [x1,y1]=nodes[a],[x2,y2]=nodes[b];const on=path&&path.includes(b);const xe=(b==='A'||b==='B')?x2:x2-34;
+    el('line',{x1,y1,x2:xe,y2,stroke:on?'#8FB8A8':'#E8E2D4','stroke-width':1.5+10*p,'stroke-linecap':'round',opacity:on?1:.75},svg);
+    const up=ei%2===0;const lx=x1+(xe-x1)*0.55,ly=y1+(y2-y1)*0.55+(up?-14:22);
+    el('text',{x:lx,y:ly,'text-anchor':'middle','font-size':13,fill:'#E8E2D4','font-weight':700,stroke:'#0F0F11','stroke-width':4,'paint-order':'stroke'},svg,`${lab} = ${fmt(p,2)}`)});
+  el('circle',{cx:40,cy:165,r:22,fill:'#E8E2D4'},svg);el('text',{x:40,y:169,'text-anchor':'middle',fill:'#0F0F11','font-size':11,'font-weight':700},svg,'Estím.');
+  ['A','B'].forEach(n=>el('circle',{cx:nodes[n][0],cy:nodes[n][1],r:7,fill:'#0F0F11',stroke:'#E8E2D4','stroke-width':2},svg));
+  const col={C1a:'#E3B95F',C1b:'#E3B95F',C2:'#8FB8A8',C3:'#9AA7C7'};const name={C1a:'C1',C1b:'C1',C2:'C2',C3:'C3'};const bp={C1a:B[0],C2:B[1],C1b:B[2],C3:B[3]};
+  Object.keys(col).forEach(k=>{const [x,y]=nodes[k];const on=path&&path.includes(k);el('rect',{x:x-34,y:y-17,width:110,height:34,rx:9,fill:col[k],opacity:on?1:.88,stroke:on?'#EDEDEF':'none','stroke-width':3},svg);el('text',{x:x+21,y:y+5,'text-anchor':'middle',fill:'#0F0F11','font-size':13,'font-weight':700},svg,`${name[k]} · ${fmt(bp[k],3)}`)});
+  $('tCount').innerHTML=`<b>Contador de ensayos simulados:</b> C1 = ${counts[0]} · C2 = ${counts[1]} · C3 = ${counts[2]} (total ${counts[0]+counts[1]+counts[2]})${counts[0]+counts[1]+counts[2]>0?`<br>Proporciones: ${counts.map(c=>fmt(c/(counts[0]+counts[1]+counts[2]),3)).join(' · ')}`:''}`;
+}
+function trial(){const t1=+$('t1').value,t2=+$('t2').value,t3=+$('t3').value;if(Math.random()<t1){if(Math.random()<t2){counts[0]++;return['A','C1a']}counts[1]++;return['A','C2']}if(Math.random()<t3){counts[0]++;return['B','C1b']}counts[2]++;return['B','C3']}
+['t1','t2','t3'].forEach(i=>$(i).oninput=()=>drawTree());
+$('tRun').onclick=()=>{const p=trial();drawTree(p)};
+$('tRun50').onclick=()=>{let p;for(let i=0;i<100;i++)p=trial();drawTree()};
+$('tClr').onclick=()=>{counts=[0,0,0];drawTree()};drawTree();
+
+/* ---------- 4 verosimilitud ---------- */
+function drawLik(){
+  const N=+$('lN').value;$('lX').max=N;if(+$('lX').value>N)$('lX').value=N;const x=+$('lX').value,p=+$('lP').value;
+  $('lNo').textContent=N;$('lXo').textContent=x;$('lPo').textContent=fmt(p,2);
+  const L=binom(x,N,p),l=Math.log(Math.max(L,1e-300));const hat=x/N;
+  $('lCalc').innerHTML=`L(π = ${fmt(p,2)}) = <b>${fmt(L,4)}</b> · log L = ${fmt(l,3)}<br>Máximo teórico: π̂ = x/N = ${x}/${N} = <b>${fmt(hat,3)}</b>, L(π̂) = ${fmt(binom(x,N,Math.min(Math.max(hat,1e-9),1-1e-9)),4)}<br>${Math.abs(p-hat)<0.015?'<span class="good">🎉 ¡Estás en la cima!</span>':(p<hat?'➡️ Sube π: la cima está a la derecha':'⬅️ Baja π: la cima está a la izquierda')}`;
+  const svg=$('lChart');svg.innerHTML='';const W=520,H=280,m={l:46,r:12,t:12,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const pts=[];let ymax=0;for(let i=1;i<200;i++){const q=i/200;const v=binom(x,N,q);pts.push([q,v]);ymax=Math.max(ymax,v)}ymax*=1.12;
+  const X=q=>m.l+pw*q,Y=v=>m.t+ph-ph*v/ymax;
+  for(let g=0;g<=4;g++){const y=m.t+ph*g/4;el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'#26262B'},svg)}
+  for(let g=0;g<=10;g+=2)el('text',{x:X(g/10),y:H-m.b+16,'text-anchor':'middle','font-size':10,fill:'#A1A1AA'},svg,fmt(g/10,1));
+  el('path',{d:'M'+pts.map(([q,v])=>X(q)+','+Y(v)).join('L'),fill:'none',stroke:'#E3B95F','stroke-width':2.5},svg);
+  el('line',{x1:X(hat),x2:X(hat),y1:m.t,y2:m.t+ph,stroke:'#6B6B73','stroke-dasharray':'4 4'},svg);
+  el('line',{x1:X(p),x2:X(p),y1:Y(L),y2:m.t+ph,stroke:'#8FB8A8','stroke-width':1.5},svg);
+  el('circle',{cx:X(p),cy:Y(L),r:7,fill:'#8FB8A8',stroke:'#0F0F11','stroke-width':2},svg);
+  el('text',{x:m.l+pw/2,y:H-4,'text-anchor':'middle','font-size':11,fill:'#A1A1AA'},svg,'π candidata');
+  el('text',{x:14,y:m.t+ph/2,'text-anchor':'middle','font-size':11,fill:'#A1A1AA',transform:`rotate(-90 14 ${m.t+ph/2})`},svg,'L(π; x, N)');
+}
+['lN','lX','lP'].forEach(i=>$(i).oninput=drawLik);
+$('lMax').onclick=()=>{const target=+$('lX').value/+$('lN').value;const start=+$('lP').value;let k=0;const it=setInterval(()=>{k++;const v=start+(target-start)*k/25;$('lP').value=Math.min(.99,Math.max(.01,v));drawLik();if(k>=25)clearInterval(it)},30)};
+drawLik();
+function drawHT(){const H=+$('hH').value,F=+$('hF').value;$('hHo').textContent=fmt(H,2);$('hFo').textContent=fmt(F,2);const D=(H-F)/(1-F);
+  $('hCalc').innerHTML=`<b>1.</b> Del árbol de no-palabras / ítems nuevos: ĝ = F = <b>${fmt(F,2)}</b><br><b>2.</b> Del árbol de palabras: H = D + (1 − D)·g ⟹ D̂ = (H − F)/(1 − F) = (${fmt(H,2)} − ${fmt(F,2)}) / ${fmt(1-F,2)} = <span class="big">${fmt(D,3)}</span><br>${D<0?'<span class="bad">⚠️ D̂ < 0: imposible (fuera de [0, 1]). Con estos datos el modelo no se sostiene; la estimación ML quedaría en la frontera D = 0.</span>':`Interpretación: se reconoce de verdad el ${fmt(D*100,1)} % de los ítems; si no se reconoce, se adivina "sí" el ${fmt(F*100,0)} % de las veces.`}`}
+['hH','hF'].forEach(i=>$(i).oninput=drawHT);drawHT();
+
+/* ---------- 5 ajuste ---------- */
+function drawG(){const n=[1,2,3].map(i=>+$('g_n'+i).value||0),p=[1,2,3].map(i=>+$('g_p'+i).value||0);const s=+$('g_s').value;$('g_so').textContent=s;const N=n.reduce((a,b)=>a+b,0);const ps=p.reduce((a,b)=>a+b,0);
+  if(Math.abs(ps-1)>0.001){$('gCalc').innerHTML=`<span class="bad">Las probabilidades del modelo deben sumar 1 (ahora suman ${fmt(ps,2)}).</span>`;return}
+  const E=p.map(q=>N*q);let G=0,X=0,rows='';n.forEach((o,j)=>{const g=o>0?o*Math.log(o/E[j]):0;const x2=E[j]>0?(o-E[j])**2/E[j]:0;G+=g;X+=x2;rows+=`<tr><td>C${j+1}</td><td>${o}</td><td>${fmt(E[j],1)}</td><td>${fmt(g,3)}</td><td>${fmt(x2,3)}</td></tr>`});G*=2;
+  const df=2-s;let verdict;if(df<=0)verdict='gl = 0 → modelo <b>saturado</b>: no se puede contrastar el ajuste.';else{const pv=chiP(G,df);verdict=`gl = 2 − ${s} = <b>${df}</b> · valor crítico (5 %) = ${fmt(crit[df],2)} · p = <b>${fmt(pv,4)}</b><br>${G>crit[df]?'<span class="bad">❌ G² supera el crítico: el modelo NO ajusta.</span>':'<span class="good">✅ G² no supera el crítico: el modelo ajusta.</span>'}`}
+  $('gCalc').innerHTML=`<table><tr><th></th><th>n<sub>j</sub></th><th>E<sub>j</sub> = N·f<sub>j</sub></th><th>n·ln(n/E)</th><th>(n−E)²/E</th></tr>${rows}</table><br><b>G²</b> = 2 · Σ = <span class="big">${fmt(G,3)}</span> &nbsp; <b>X²</b> = ${fmt(X,3)}<br>${verdict}`}
+['g_n1','g_n2','g_n3','g_p1','g_p2','g_p3','g_s'].forEach(i=>$(i).oninput=drawG);drawG();
+function drawId(){const t=+$('iT').value;$('iTo').textContent=fmt(t,2);const v=t*(1-t);const t2=1-t;
+  $('iCalc').innerHTML=`P(C) = ${fmt(t,2)} · ${fmt(1-t,2)} = <b>${fmt(v,4)}</b><br>${Math.abs(t-0.5)<0.005?'θ = 0,5 es el único valor que da 0,25.':`¡θ = <b>${fmt(t2,2)}</b> da exactamente lo mismo! Dos parámetros distintos → misma probabilidad → <span class="bad">no identificable</span>.`}`;
+  const svg=$('iChart');svg.innerHTML='';const W=520,H=240,m={l:40,r:12,t:10,b:28},pw=W-m.l-m.r,ph=H-m.t-m.b;const X=q=>m.l+pw*q,Y=v=>m.t+ph-ph*v/0.27;
+  let d='';for(let i=0;i<=100;i++){const q=i/100;d+=(i?'L':'M')+X(q)+','+Y(q*(1-q))}el('path',{d,fill:'none',stroke:'#E3B95F','stroke-width':2.5},svg);
+  el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#E07A6B','stroke-width':2},svg);
+  [t,t2].forEach(q=>{el('line',{x1:X(q),x2:X(q),y1:Y(v),y2:m.t+ph,stroke:'#C08A3E','stroke-width':2,'stroke-dasharray':'4 3'},svg);el('circle',{cx:X(q),cy:Y(v),r:6,fill:'#8FB8A8',stroke:'#0F0F11','stroke-width':2},svg)});
+  for(let g=0;g<=10;g+=2)el('text',{x:X(g/10),y:H-8,'text-anchor':'middle','font-size':10,fill:'#A1A1AA'},svg,fmt(g/10,1));}
+$('iT').oninput=drawId;drawId();
+
+/* ---------- 6 ejemplo ---------- */
+const EX={1:[['M0 · completo','D1 .57, D2 .40, a .27, b1 .91, b2 .69, g .465',6,-14.957,0,0,null,41.915],['M2 · b1 = b2','D1 .88, D2 .77, a .57, b .70, g .465',5,-16.769,3.623,1,0.0570,43.538],['M3 · D1 = D2, b1 = b2','D .85, a .58, b .69, g .465',4,-18.157,6.399,2,0.0408,44.314],['M4 · a = 0,5','D1 .80, D2 .60, b1 .84, b2 .69, g .465',5,-15.457,0.999,1,0.3176,40.914]],
+2:[['M0 · completo','D1 .85, D2 .43, a .70, b1 .54, b2 .65, g .46',6,-15.449,0,0,null,42.898],['M2 · b1 = b2','D1 .81, D2 .36, a .67, b .62, g .46',5,-16.088,1.278,1,0.2582,42.177],['M3 · D1 = D2, b1 = b2','D .53, a .63, b .65, g .46',4,-31.553,32.208,2,0.000001,71.106],['M4 · a = 0,5','D1 .60, D2 .24, b1 .72, b2 .65, g .46',5,-20.760,10.622,1,0.0011,51.520]]};
+const EXDATA={1:[[109,83,8],[59,130,11],[64,29,107]],2:[[135,51,14],[26,122,52],[60,32,108]]};
+const exTip={1:'Persona A: gana <b>M4 (a = 0,5)</b>, con el menor AIC y buen ajuste (p = 0,32). Imponer además D1 = D2 (M3) se rechaza (p = 0,04). Fíjate en que el modelo completo M0 da estimaciones poco estables: con gl = 0 reproduce los datos, pero no se puede contrastar.',2:'Persona B: gana <b>M2 (b1 = b2)</b>, que ajusta bien (p = 0,26). Imponer D1 = D2 dispara G² hasta 32,2: las dos detecciones son muy diferentes (0,81 frente a 0,36). Tampoco se sostiene a = 0,5 (p = 0,001).'};
+function drawEx(pp){$('eP1').className='btn'+(pp===1?'':' alt');$('eP2').className='btn'+(pp===2?'':' alt');const rows=EX[pp];const best=Math.min(...rows.map(r=>r[7]));
+  $('eTable').innerHTML='<tr><th>Modelo</th><th>Estimaciones</th><th>s</th><th>log L</th><th>G²</th><th>gl</th><th>p</th><th>AIC</th></tr>'+rows.map(r=>`<tr class="${r[7]===best?'best':''}"><td style="text-align:left">${r[0]}</td><td style="text-align:left;font-size:.85rem">${r[1].replace(/\./g,'0,')}</td><td>${r[2]}</td><td>${fmt(r[3],2)}</td><td>${fmt(r[4],2)}</td><td>${r[5]}</td><td>${r[6]===null?'—':(r[6]<0.001?'< 0,001':fmt(r[6],3))}</td><td>${fmt(r[7],2)}</td></tr>`).join('');
+  const svg=$('eChart');svg.innerHTML='';const m={l:170,r:60,t:8},bh=36,max=80;rows.forEach((r,i)=>{const y=m.t+i*(bh+12);const w=(640-m.l-m.r)*r[7]/max;el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end','font-size':12,fill:'#C8C8CE'},svg,r[0]);const rc=el('rect',{x:m.l,y,width:0,height:bh,rx:4,fill:r[7]===best?'#9AA7C7':'#E3B95F'},svg);rc.animate([{width:'0px'},{width:w+'px'}],{duration:600,fill:'forwards',easing:'ease-out'});rc.setAttribute('width',w);el('text',{x:m.l+w+6,y:y+bh/2+4,'font-size':12,fill:'#EDEDEF','font-weight':700},svg,fmt(r[7],2))});
+  $('eTip').innerHTML='💡 '+exTip[pp];const d=EXDATA[pp];$('eData').innerHTML='<b>Frecuencias observadas</b> (C1 · C2 · C3, N = 200 por estímulo): A1 = '+d[0].join(' · ')+' &nbsp;|&nbsp; A2 = '+d[1].join(' · ')+' &nbsp;|&nbsp; A3 = '+d[2].join(' · ')}
+$('eP1').onclick=()=>drawEx(1);$('eP2').onclick=()=>drawEx(2);drawEx(1);
+
+/* ---------- 7 psicometría ---------- */
+function drawPs(){const n=+$('pN').value;$('pA').max=n;if(+$('pA').value>n)$('pA').value=n;const A=+$('pA').value,K=+$('pK').value;const E=n-A;$('pNo').textContent=n;$('pAo').textContent=A;$('pKo').textContent=K;
+  const p=A/n,th=(p-1/K)/(1-1/K);const corr=A-E/(K-1);
+  $('pCalc').innerHTML=`Proporción de aciertos p = ${A}/${n} = <b>${fmt(p,3)}</b><br>θ̂ = (p − 1/K)/(1 − 1/K) = (${fmt(p,3)} − ${fmt(1/K,3)}) / ${fmt(1-1/K,3)} = <span class="big">${fmt(th,3)}</span><br>Puntuación corregida A − E/(K − 1) = ${A} − ${E}/${K-1} = <b>${fmt(corr,2)}</b> = n·θ̂ ✔<br>${th<0?'<span class="bad">θ̂ < 0: acierta menos que el azar.</span>':`De ${A} aciertos, unos <b>${fmt(A-corr,1)}</b> se explican por adivinación.`}`}
+['pN','pA','pK'].forEach(i=>$(i).oninput=drawPs);drawPs();
+function drawRR(){const p=+$('rP').value,S=+$('rS').value;$('rPo').textContent=fmt(p,2);$('rSo').textContent=fmt(S*100,0)+' %';const pi=(S-(1-p))/(2*p-1);
+  $('rCalc').innerHTML=`π̂ = (P(sí) − (1 − p)) / (2p − 1) = (${fmt(S,2)} − ${fmt(1-p,2)}) / ${fmt(2*p-1,2)} = <span class="big">${fmt(pi,3)}</span><br>${pi<0||pi>1?'<span class="bad">Fuera de [0, 1]: estimación en la frontera.</span>':`Se estima que el ${fmt(pi*100,1)} % ha copiado, sin saber quién.`}`}
+['rP','rS'].forEach(i=>$(i).oninput=drawRR);drawRR();
+
+
+/* ---------- 9 retos ---------- */
+const R=(a,b,st=1)=>a+st*Math.floor(Math.random()*((b-a)/st+1));
+let rt=null,streak=0,rOk=0,rTot=0;
+const gens={
+ binom(){const N=R(4,8),x=R(1,N-1),p=R(2,8)/10;const v=binom(x,N,p);return{q:`Binomial: N = ${N} ensayos, π = ${fmt(p,1)}. Calcula P(X = ${x}) (4 decimales).`,a:v,tol:.0006,sol:`C(${N}, ${x}) = ${comb(N,x)} · ${fmt(p,1)}<sup>${x}</sup> · ${fmt(1-p,1)}<sup>${N-x}</sup> = ${comb(N,x)} · ${fmt(p**x,5)} · ${fmt((1-p)**(N-x),5)} = <b>${fmt(v,4)}</b>`}},
+ ht1(){const F=R(5,40)/100,H=R(Math.round(F*100)+10,98)/100;const D=(H-F)/(1-F);return{q:`Modelo 1HT: tasa de aciertos H = ${fmt(H,2)} y de falsas alarmas F = ${fmt(F,2)}. Estima D (3 decimales).`,a:D,tol:.002,sol:`ĝ = F = ${fmt(F,2)}. D̂ = (H − F)/(1 − F) = ${fmt(H-F,2)}/${fmt(1-F,2)} = <b>${fmt(D,3)}</b>`}},
+ ht2(){const F=R(5,40)/100,H=R(Math.round(F*100)+10,98)/100;const D=H-F;return{q:`Modelo 2HT con Do = Dn: H = ${fmt(H,2)}, F = ${fmt(F,2)}. Estima D (2 decimales).`,a:D,tol:.002,sol:`H − F = D + (1 − D)g − (1 − D)g = D → D̂ = <b>${fmt(D,2)}</b>; ĝ = F/(1 − D̂) = ${fmt(F/(1-D),3)}`}},
+ mc(){const K=R(2,5),n=R(20,60,5),A=R(Math.ceil(n/K)+2,n-1),E=n-A;const c=A-E/(K-1);return{q:`Test de ${n} ítems de ${K} alternativas, sin omisiones: ${A} aciertos. Puntuación corregida por azar (2 decimales).`,a:c,tol:.01,sol:`E = ${n} − ${A} = ${E}. A − E/(K − 1) = ${A} − ${E}/${K-1} = <b>${fmt(c,2)}</b> → θ̂ = ${fmt(c/n,3)}`}},
+ gl(){const L=R(2,4),J=R(2,4),S=R(1,L*(J-1)),r=R(0,Math.min(2,S-1));const g=L*(J-1)-(S-r);return{q:`Modelo con ${L} árboles de ${J} categorías cada uno, ${S} parámetros y ${r} restricción(es) de igualdad. ¿Grados de libertad?`,a:g,tol:.01,sol:`Σ(J − 1) = ${L}·${J-1} = ${L*(J-1)}; s = ${S} − ${r} = ${S-r}; gl = <b>${g}</b>${g===0?' (saturado)':''}`}},
+ pc(){const n2=R(5,40),n3=R(10,80);const u=2*n2/(2*n2+n3);return{q:`Pair-clustering: E2 (ambas separadas) = ${n2}, E3 (solo una) = ${n3}. Estima u (3 decimales).`,a:u,tol:.002,sol:`E2/E3 = u/[2(1 − u)] → û = 2·${n2}/(2·${n2} + ${n3}) = <b>${fmt(u,3)}</b>`}},
+ aic(){const l=-R(200,900)/10,s=R(2,8);const a=-2*l+2*s;return{q:`Un modelo tiene log L = ${fmt(l,1)} y ${s} parámetros estimados. Calcula su AIC.`,a:a,tol:.05,sol:`AIC = −2·(${fmt(l,1)}) + 2·${s} = ${fmt(-2*l,1)} + ${2*s} = <b>${fmt(a,1)}</b>`}},
+ ci(){const N=R(50,400,50),x=R(Math.round(N*.2),Math.round(N*.8));const p=x/N,se=Math.sqrt(p*(1-p)/N);return{q:`${x} aciertos en ${N} ensayos. Límite SUPERIOR del IC al 95 % de π (3 decimales).`,a:p+1.96*se,tol:.003,sol:`π̂ = ${fmt(p,3)}; σ = √(π̂(1 − π̂)/N) = ${fmt(se,4)}; IC = ${fmt(p,3)} ± 1,96·${fmt(se,4)} = [${fmt(p-1.96*se,3)}; <b>${fmt(p+1.96*se,3)}</b>]`}}
+};
+function newRt(){let t=$('rtType').value;if(t==='mix'){const k=Object.keys(gens);t=k[Math.floor(Math.random()*k.length)]}rt=gens[t]();rt.done=false;$('rtQ').innerHTML=rt.q;$('rtA').value='';$('rtFb').innerHTML='';$('rtA').focus()}
+function rtScore(){$('rtScore').textContent=`Racha: ${streak} · Aciertos: ${rOk} / ${rTot}`+(streak>=5?' 🔥':'')}
+$('rtNew').onclick=newRt;$('rtType').onchange=newRt;
+$('rtCheck').onclick=()=>{if(!rt)return;const v=parseFloat($('rtA').value.replace(',','.'));if(isNaN(v)){$('rtFb').innerHTML='Escribe un número.';return}
+ const ok=Math.abs(v-rt.a)<=rt.tol;if(!rt.done){rTot++;if(ok){rOk++;streak++}else streak=0;rt.done=true}
+ $('rtFb').innerHTML=(ok?'<span class="good">¡Correcto! ✔</span> ':'<span class="bad">No es correcto.</span> ')+'<br>'+rt.sol;rtScore()};
+$('rtShow').onclick=()=>{if(!rt)return;if(!rt.done){rTot++;streak=0;rt.done=true;rtScore()}$('rtFb').innerHTML=rt.sol};
+$('rtA').addEventListener('keydown',e=>{if(e.key==='Enter')$('rtCheck').click()});
+newRt();rtScore();
+
+/* ---------- 8 quiz ---------- */
+const Q=[
+['Una tarea tiene 2 categorías de respuesta. ¿Qué distribución siguen las frecuencias?',['Normal','Binomial','Multinomial con K = 5','Uniforme'],1,'Con K = 2 la distribución es binomial; con K > 2, multinomial.'],
+['En un árbol MPT, la probabilidad de una rama se obtiene…',['Sumando los parámetros del camino','Multiplicando las probabilidades del camino','Con la media de los parámetros','Dividiendo por K'],1,'A lo largo de una rama se multiplica; las ramas que acaban en la misma categoría se suman.'],
+['¿Qué supuesto de los MPT hace necesario un modelo para saber qué proceso actuó?',['Hay un número finito de estados','Diferentes secuencias pueden acabar en la misma respuesta','Los θ están entre 0 y 1','N es grande'],1,'Como varias rutas llevan a la misma respuesta, la respuesta sola no revela la ruta.'],
+['14 aciertos en 20 ítems. ¿Estimador ML de π?',['0,14','0,50','0,70','14'],2,'π̂ = x/N = 14/20 = 0,70.'],
+['P(acierto) = 0,80 y P(falsa alarma) = 0,20 en el modelo 1HT. ¿D̂?',['0,60','0,75','0,80','0,25'],1,'D̂ = (0,80 − 0,20)/(1 − 0,20) = 0,75.'],
+['3 árboles de 3 categorías y 4 parámetros estimados. ¿gl?',['2','4','6','5'],0,'Σ(J − 1) = 6; gl = 6 − 4 = 2.'],
+['Si gl = 0, el modelo es…',['No identificable seguro','Saturado','Rechazado','Perfecto para contrastar la teoría'],1,'Saturado: tantos parámetros como datos libres; su ajuste no se puede contrastar.'],
+['G² = 5,2 con gl = 1 (crítico 3,84). Conclusión:',['El modelo ajusta','El modelo se rechaza','Faltan datos','El AIC es 5,2'],1,'5,2 > 3,84 → se rechaza el modelo al 5 %.'],
+['P(C) = θ(1 − θ). ¿Por qué no es identificable?',['Porque θ > 1','Porque θ y 1 − θ dan la misma probabilidad','Porque tiene gl = 0','Porque es binomial'],1,'Valores distintos de θ (0,2 y 0,8) producen la misma probabilidad.'],
+['¿Cumplir S ≤ Σ(Jᵢ − 1) garantiza la identificabilidad?',['Sí, siempre','No: es necesaria pero no suficiente','Solo si K = 2','Solo con restricciones de orden'],1,'Ejemplo: en el modelo de tres árboles del paso 6, imponer D1 = D2 cumple la regla y aun así no es identificable.'],
+['Modelo A: AIC = 48; modelo B: AIC = 50. ¿Cuál se elige?',['A','B','Ninguno','El de más parámetros'],0,'Se elige el de menor AIC.'],
+['Con una restricción de igualdad θ₁ = θ₂ en un modelo con S = 6, s vale…',['6','5','7','4'],1,'s = S − nº de restricciones = 6 − 1 = 5.'],
+['Test de 4 alternativas: 28 aciertos y 12 errores. Puntuación corregida por azar:',['28','24','16','25'],1,'A − E/(K − 1) = 28 − 12/3 = 24. Sale del MPT P(acierto) = θ + (1 − θ)/K.'],
+['Para λ = 0, la familia power divergence da…',['El AIC','El estadístico G²','El χ² de Pearson','La verosimilitud'],1,'λ = 0 → G²; λ = 1 → χ² de Pearson.'],
+['¿Qué programa presentado por Moshagen (2010) estima modelos MPT?',['SPSS','multiTree','Excel','LISREL'],1,'multiTree: estimación, ajuste, identificabilidad, bootstrap y potencia.'],
+['En el algoritmo EM para MPT, ¿qué se trata como "dato perdido"?',['Los parámetros θ','Las frecuencias de cada rama','El tamaño N','Las categorías'],1,'Solo se observan categorías; las frecuencias por rama se estiman en el paso E y con ellas se recalculan los θ en el paso M.'],
+['Var(π̂) en una binomial con π = 0,5 y N = 100 vale…',['0,25','0,0025','0,05','0,5'],1,'π(1 − π)/N = 0,25/100 = 0,0025 (error típico 0,05).'],
+['Un ΔG² compara…',['Dos modelos cualesquiera','Un modelo restringido con el general del que es caso particular','Dos personas','El AIC con el BIC'],1,'Sirve para modelos anidados; gl = nº de restricciones.'],
+['En el modelo de fuente con 7 parámetros y 6 gl…',['Es identificable','No es identificable; se resuelve con restricciones como D1 = D2, d1 = d2, a = g','Es saturado','Tiene gl negativos y no se usa'],1,'Batchelder y Riefer (1990) proponen una familia de submodelos restringidos.'],
+['¿Qué efecto tiene sumar frecuencias de personas con parámetros distintos?',['Ninguno','IC demasiado estrechos y posible sesgo en nodos profundos','Siempre aumenta θ','Hace el modelo no identificable'],1,'Se viola el supuesto de observaciones idénticamente distribuidas (heterogeneidad).']];
+let score=0,answered=0;
+function buildQuiz(){score=0;answered=0;$('quiz').innerHTML='';Q.forEach((q,qi)=>{const d=document.createElement('div');d.className='quiz-q';d.innerHTML=`<p>${qi+1}. ${q[0]}</p>`;q[1].forEach((o,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;answered++;if(oi===q[2]){score++;b.classList.add('right')}else{b.classList.add('wrong');d.querySelectorAll('.opt')[q[2]].classList.add('right')}const f=document.createElement('div');f.className='fb';f.innerHTML=(oi===q[2]?'<span class="good">¡Correcto!</span> ':'<span class="bad">No exactamente.</span> ')+q[3];d.appendChild(f);updScore()};d.appendChild(b)});$('quiz').appendChild(d)});updScore()}
+function updScore(){$('score').textContent=`Puntuación: ${score} / ${answered}`+(answered===Q.length?(score>=17?' · 🏆 ¡Listo para el examen!':score>=12?' · 👍 Bien, repasa los fallos':' · 📚 Vuelve a los pasos 3–5'):'')}
+$('qReset').onclick=buildQuiz;buildQuiz();
+</script>
+</body>
+</html>

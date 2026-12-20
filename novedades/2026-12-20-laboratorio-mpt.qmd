@@ -1,0 +1,10 @@
+---
+title: "Nuevo recurso: Laboratorio MPT interactivo"
+description: "Una web para aprender los modelos en árbol de procesamiento multinomial moviendo deslizadores, simulando y resolviendo retos."
+date: 2026-12-20
+categories: [recurso]
+---
+
+He publicado el **Laboratorio MPT**, una web interactiva para aprender los modelos en árbol de procesamiento multinomial paso a paso: distribuciones binomial y multinomial, árboles, máxima verosimilitud, ajuste con $G^2$, selección de modelos con AIC, aplicaciones psicométricas, retos de cálculo y un quiz final.
+
+[Ver el recurso →](../recursos/laboratorio-mpt/index.html)

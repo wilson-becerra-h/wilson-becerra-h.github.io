@@ -1,0 +1,72 @@
+---
+title: "Laboratorio MPT: modelos en árbol aprendiendo jugando"
+description: "Web interactiva para entender los modelos en árbol de procesamiento multinomial (MPT): binomial y multinomial, árboles, máxima verosimilitud, G², AIC y retos de cálculo."
+date: 2026-12-20
+categories: [MPT, modelos, psicometría]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Árbol de procesamiento con tres parámetros theta, ramas de distinto grosor según su probabilidad y las respuestas C1, C2 y C3"
+resources:
+  - laboratorio.html
+---
+
+Los **modelos en árbol de procesamiento multinomial** (*multinomial processing tree*, MPT) permiten medir procesos mentales que no se ven, como recordar, reconocer o adivinar, a partir de respuestas que sí se ven. He preparado este laboratorio para aprenderlos **tocando**: cada pestaña tiene deslizadores que mover, cálculos que se hacen paso a paso y una idea clave.
+
+```{=html}
+<style>
+.wb-lab-frame{width:100%;height:max(640px,88vh);border:1px solid #26262B;border-radius:16px;background:#000;display:block;margin:1.2rem 0 .6rem}
+.wb-lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.6rem}
+</style>
+<iframe class="wb-lab-frame" src="laboratorio.html" title="Laboratorio MPT interactivo" loading="lazy"></iframe>
+<div class="wb-lab-actions">
+  <a class="wb-colab" href="laboratorio.html" target="_blank" rel="noopener">⤢ Abrir a pantalla completa</a>
+</div>
+```
+
+## Qué vas a encontrar
+
+| Pestaña | Qué practicas |
+|:--|:--|
+| 1 · Binomial | Calcular $P(X = x)$, ver el valor esperado $N\pi$ y simular tests |
+| 2 · Multinomial | Probabilidades con tres categorías que siempre suman 1 |
+| 3 · El árbol | Multiplicar a lo largo de una rama y sumar las ramas que acaban en la misma respuesta |
+| 4 · Estimación | Buscar la cima de la verosimilitud y estimar el modelo de un umbral |
+| 5 · Ajuste | $G^2$, $\chi^2$, grados de libertad e identificabilidad |
+| 6 · Ejemplo resuelto | Un modelo de tres árboles con datos simulados de dos personas, comparado con AIC |
+| 7 · Psicometría | Corrección del azar en ítems de elección múltiple y respuesta aleatorizada |
+| 8 · Retos | Problemas de cálculo generados al azar, con solución paso a paso |
+| 9 · Quiz | Veinte preguntas con explicación inmediata |
+
+## La idea en tres fórmulas
+
+En un árbol MPT cada **rama** es un camino de estados mentales. Su probabilidad es el **producto** de las probabilidades del camino, y la probabilidad de cada **respuesta** es la **suma** de las ramas que terminan en ella:
+
+$$
+P(C_j) = \sum_{i} c_{ij} \prod_{s=1}^{S} \theta_s^{\,a_{ijs}} (1-\theta_s)^{\,b_{ijs}}
+$$
+
+Los parámetros $\theta$ se estiman por **máxima verosimilitud**: se buscan los valores que hacen más probables las frecuencias observadas. Después se comprueba el ajuste comparando frecuencias observadas ($n_j$) y esperadas ($N f_j(\hat\theta)$):
+
+$$
+G^2 = 2 \sum_j n_j \ln\frac{n_j}{N f_j(\hat{\theta})}, \qquad
+\text{AIC} = -2\, l(\mathbf{x}; \hat{\theta}, N) + 2s
+$$
+
+Un modelo solo sirve para medir si es **identificable**: distintos valores de los parámetros tienen que producir probabilidades distintas. Una condición necesaria, aunque no suficiente, es tener al menos tantos datos libres como parámetros: $S \le \sum_i (J_i - 1)$.
+
+## Para seguir
+
+- Si es tu primera vez, sigue las pestañas en orden y deja el quiz para el final.
+- La pestaña de **retos** genera problemas nuevos cada vez: es la mejor forma de practicar los cálculos.
+- Todo funciona en el navegador, sin instalar nada. Los datos del ejemplo son simulados.
+- Si quieres el mismo recorrido con código, ecuaciones y ejemplos resueltos a mano, tienes la [guía paso a paso de modelos MPT en R](../modelos-mpt-r/index.html).
+
+## Referencias
+
+Batchelder, W. H., y Riefer, D. M. (1999). Theoretical and empirical review of multinomial process tree modeling. *Psychonomic Bulletin & Review, 6*(1), 57-86. https://doi.org/10.3758/BF03210812
+
+Erdfelder, E., Auer, T.-S., Hilbig, B. E., Aßfalg, A., Moshagen, M., y Nadarevic, L. (2009). Multinomial processing tree models: A review of the literature. *Zeitschrift für Psychologie / Journal of Psychology, 217*(3), 108-124. https://doi.org/10.1027/0044-3409.217.3.108
+
+Moshagen, M. (2010). multiTree: A computer program for the analysis of multinomial processing tree models. *Behavior Research Methods, 42*(1), 42-54. https://doi.org/10.3758/BRM.42.1.42
+
+Riefer, D. M., y Batchelder, W. H. (1988). Multinomial modeling and the measurement of cognitive processes. *Psychological Review, 95*(3), 318-339. https://doi.org/10.1037/0033-295X.95.3.318
