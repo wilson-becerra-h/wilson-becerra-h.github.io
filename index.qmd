@@ -39,7 +39,7 @@ date-format: "D MMM YYYY"
     <div class="wb-hero-text">
       <p class="wb-eyebrow">Psicometría · Ciencia de datos</p>
       <h1>Medir bien para <em>decidir mejor.</em></h1>
-      <p class="wb-lead">Soy Wilson Becerra, psicólogo y estudiante del [Nombre del máster] en la Universidad Complutense de Madrid. Uno psicometría y ciencia de datos para construir y validar instrumentos de medida, y para convertir datos en conclusiones sólidas con R y Python.</p>
+      <p class="wb-lead">Soy Wilson Becerra, licenciado en Psicología y maestrando en Metodología de las Ciencias del Comportamiento y de la Salud en la Universidad Complutense de Madrid. Uno psicometría, modelado matemático y análisis de datos con IA para construir y validar instrumentos de medida y convertir datos en conclusiones sólidas con R y Python.</p>
       <div class="wb-hero-actions">
         <a class="wb-btn wb-btn-primary" href="recursos/index.html">Explorar recursos</a>
         <a class="wb-btn wb-btn-ghost" href="blog/index.html">Leer el blog</a>
@@ -119,9 +119,14 @@ date-format: "D MMM YYYY"
 <section class="wb-section">
   <div class="wb-wrap wb-about">
     <div class="wb-about-text wb-reveal">
-      <p class="wb-eyebrow">Sobre mí</p>
-      <h2 style="font-size:2.2rem;margin:0 0 1rem">Psicología con método</h2>
-      <p style="font-size:1.1rem">[Dos o tres frases sobre ti: tu formación, qué te apasiona de la medición y en qué estás trabajando ahora.]</p>
+      <div class="wb-about-head">
+        <div class="wb-portrait wb-portrait-sm" style="--size:110px;padding:3px;--zoom:1.65"><div class="wb-ph"><img src="https://avatars.githubusercontent.com/u/9632759?v=4&s=300" alt="Retrato de Wilson Alexis Becerra Herrera" width="110" height="110" loading="lazy"></div></div>
+        <div>
+          <p class="wb-eyebrow" style="margin:0 0 .3rem">Sobre mí</p>
+          <h2 style="font-size:2.2rem;margin:0">Psicología con método</h2>
+        </div>
+      </div>
+      <p style="font-size:1.1rem">Licenciado en Psicología y maestrando en Metodología en la UCM. Me apasiona el lado cuantitativo de la psicología: la psicometría, el modelado matemático y el análisis de datos con inteligencia artificial. Puedes ver mis proyectos en <a href="https://github.com/wilson-becerra-h">GitHub</a>.</p>
       <a class="wb-more" href="sobre-mi.html">Conóceme mejor →</a>
     </div>
     <div class="wb-contact wb-reveal">

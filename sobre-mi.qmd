@@ -1,36 +1,72 @@
 ---
 title: "Sobre mí"
-description: "Psicólogo y estudiante de máster en la UCM. Psicometría y ciencia de datos."
+description: "Licenciado en Psicología y maestrando en Metodología de las Ciencias del Comportamiento y de la Salud (UCM). Psicometría, modelado matemático y análisis de datos con IA."
 ---
 
 ```{=html}
-<div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem">
-  <!-- Para poner tu foto: guarda la imagen como assets/img/foto.jpg y cambia este div por:
-       <img class="wb-avatar" src="/assets/img/foto.jpg" alt="Foto de Wilson Becerra"> -->
-  <div class="wb-monogram" aria-hidden="true">WB</div>
-  <div>
-    <p class="wb-eyebrow" style="margin:0">Psicometría · Ciencia de datos</p>
-    <p style="margin:.2rem 0 0;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;color:#EDEDEF">Wilson Alexis Becerra Herrera</p>
-    <p style="margin:0;color:#A1A1AA">Madrid, España</p>
+<section class="wb-profile">
+  <div class="wb-portrait"><div class="wb-ph"><img src="https://avatars.githubusercontent.com/u/9632759?v=4&s=600"
+         alt="Retrato de Wilson Alexis Becerra Herrera" width="220" height="220" loading="eager"></div></div>
+  <div class="wb-profile-text">
+    <p class="wb-eyebrow" style="margin:0">Psicometría · Metodología cuantitativa · IA</p>
+    <p class="wb-profile-name">Wilson Alexis Becerra Herrera</p>
+    <p class="wb-profile-role">Licenciado en Psicología · Maestrando en Metodología (UCM)</p>
+    <p class="wb-profile-place">Madrid, España</p>
+    <div class="wb-links">
+      <a class="wb-pill" href="https://github.com/wilson-becerra-h">GitHub</a>
+      <a class="wb-pill" href="https://orcid.org/0000-0002-4703-8589">ORCID</a>
+      <a class="wb-pill" href="https://www.linkedin.com/in/wilson-alexis-becerra-herrera-647b39354/">LinkedIn</a>
+      <a class="wb-pill" href="https://www.youtube.com/@WilsonBecerra123">YouTube</a>
+    </div>
   </div>
+</section>
+```
+
+Soy licenciado en Psicología y actualmente curso el **Máster en Metodología de las Ciencias del Comportamiento y de la Salud** en la Universidad Complutense de Madrid. Lo que más me apasiona de la psicología es su lado cuantitativo: cómo medir con rigor aquello que no se ve a simple vista y cómo convertir los datos en conclusiones sólidas.
+
+Me muevo entre la **psicometría** —teoría de respuesta al ítem, análisis factorial, fiabilidad e invarianza de medida— y el **análisis de datos con inteligencia artificial**, que uso para automatizar y acelerar mis flujos de trabajo en R y Python. También disfruto especialmente con el **modelado matemático**: formalizar procesos psicológicos en ecuaciones, simularlos y ajustarlos a datos reales.
+
+En esta web comparto recursos y código reutilizable, y en mi [GitHub](https://github.com/wilson-becerra-h) puedes ver todos mis proyectos.
+
+## Proyectos destacados
+
+```{=html}
+<div class="wb-grid-3" style="margin:1.2rem 0 2.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <a class="wb-card" href="https://github.com/wilson-becerra-h/Modelos-de-procesos-cognitivos">
+    <p class="wb-meta"><span class="wb-tag">Modelado matemático</span></p>
+    <h3>Modelos de procesos cognitivos</h3>
+    <p>Matemática aplicada a la formalización y simulación de procesos psicológicos.</p>
+    <span class="wb-more">Ver en GitHub →</span>
+  </a>
+  <a class="wb-card" href="https://github.com/wilson-becerra-h/Estadistica-con-R">
+    <p class="wb-meta"><span class="wb-tag">R</span></p>
+    <h3>Estadística con R</h3>
+    <p>Análisis estadístico y psicométrico paso a paso con R.</p>
+    <span class="wb-more">Ver en GitHub →</span>
+  </a>
+  <a class="wb-card" href="https://github.com/wilson-becerra-h/Python-Data">
+    <p class="wb-meta"><span class="wb-tag">Python</span></p>
+    <h3>Python Data</h3>
+    <p>Notebooks de ciencia de datos: limpieza, visualización y modelado.</p>
+    <span class="wb-more">Ver en GitHub →</span>
+  </a>
 </div>
 ```
 
-[Dos o tres párrafos sobre ti: de dónde vienes, qué te llevó a la psicometría y a la ciencia de datos, y en qué estás trabajando ahora.]
-
 ## Formación
 
-- **[Nombre del máster]**, Universidad Complutense de Madrid · [años], en curso.
-- **[Grado en Psicología]**, [universidad] · [años].
+- **Máster en Metodología de las Ciencias del Comportamiento y de la Salud**, Universidad Complutense de Madrid · en curso.
+- **Licenciatura en Psicología**.
 
 ## Herramientas
 
-R (tidyverse, lavaan, psych, mirt) · Python (pandas, NumPy, matplotlib, scikit-learn) · Quarto · Git y GitHub.
+R (tidyverse, lavaan, psych, mirt) · Python (pandas, NumPy, matplotlib, scikit-learn) · IA aplicada al análisis de datos · Quarto · Git y GitHub.
 
 ## Intereses
 
-- Teoría de respuesta al ítem y validación de escalas.
+- Psicometría: teoría de respuesta al ítem y validación de escalas.
 - Modelos de ecuaciones estructurales e invarianza de medida.
-- Ciencia de datos e IA aplicadas a la investigación en psicología.
+- Modelado matemático y computacional de procesos psicológicos.
+- Análisis de datos con inteligencia artificial aplicado a la investigación en psicología.
 
 [Descargar CV (PDF)](assets/cv.pdf){.wb-btn .wb-btn-ghost}
