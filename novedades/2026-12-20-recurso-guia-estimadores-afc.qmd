@@ -1,0 +1,10 @@
+---
+title: "Nuevo recurso: qué estimador usar en el AFC"
+description: "Guía por escenarios para elegir entre ML, MLR, WLSMV, ULSMV y WLS en lavaan, con la evidencia de los estudios de simulación."
+date: 2026-12-20
+categories: [recurso]
+---
+
+He publicado una guía para decidir **qué estimador usar en un análisis factorial confirmatorio** según el tipo de ítem (continuo, ordinal o dicotómico), su distribución, el tamaño muestral y los datos perdidos. Incluye una tabla con 20 escenarios, fichas de cada estimador, el debate sobre los ítems de 5 o más categorías y una plantilla de código en `lavaan`.
+
+[Ver el recurso →](../recursos/guia-estimadores-afc/index.html)

@@ -16,7 +16,7 @@ listing:
     template: assets/listing-novedades.ejs
     fields: [title, date, description, categories, destacada]
   - id: lista-recursos
-    contents: "recursos/*/index.*"
+    contents: ["recursos/*/index.qmd", "recursos/*/index.ipynb"]
     sort: "date desc"
     max-items: 3
     template: assets/listing-recursos.ejs
