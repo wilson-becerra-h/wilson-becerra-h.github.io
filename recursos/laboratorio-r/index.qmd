@@ -1,0 +1,61 @@
+---
+title: "Laboratorio de R: aprende R paso a paso"
+description: "Un laboratorio interactivo con teoría breve, 270 ejercicios por niveles corregidos con R real en el navegador, repaso rápido y tarjetas. De los primeros pasos a las funciones y los paquetes."
+date: 2026-12-20
+categories: [aprendizaje, programación]
+lenguaje: R
+image: thumbnail.png
+image-alt: "Captura del laboratorio: un ejercicio de vectores lógicos con el código del alumno, su salida en R y la corrección"
+resources:
+  - app/index.html
+  - app/content.js
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#cap-4">Empezar por los vectores</a>
+</p>
+```
+
+Aprender R tiene una parte que no se consigue leyendo: **escribir código, equivocarse y entender por qué**. He preparado este laboratorio para practicar justo eso, desde los primeros pasos hasta las funciones, con la corrección hecha por **R de verdad**, que se ejecuta en tu propio navegador.
+
+![Un ejercicio del laboratorio: enunciado con sus definiciones esenciales, editor de código y corrección.](thumbnail.png){fig-alt="Captura del laboratorio: un ejercicio de vectores lógicos con el código del alumno y la corrección"}
+
+## Qué hay dentro
+
+Son 18 capítulos y, en cada uno, cinco formas de trabajar:
+
+- **Teoría paso a paso.** Entre 4 y 6 pasos cortos, cada uno con su código y lo que muestra R.
+- **Ejercicios por niveles.** 15 por capítulo, del básico al avanzado. Cada nivel se desbloquea al resolver la mitad del anterior, aunque puedes saltarte el bloqueo. Hay tres tipos: escribir código, predecir la salida de un código y preguntas de teoría. Cada ejercicio trae sus **definiciones esenciales**.
+- **Repaso rápido.** Preguntas de verdadero o falso, tipo test y completar código, con la explicación al responder.
+- **Tarjetas.** Las definiciones del capítulo para memorizarlas.
+- **Consola de R.** Para probar cualquier cosa.
+
+Los capítulos van de **qué es R** y la **primera inmersión** a vectores (numéricos, lógicos y de texto), matrices, factores, listas, *data frames*, valores especiales y fechas, lectura y escritura de archivos, estructuras de control, **funciones**, manipulación de objetos (`order`, `split`, la familia `apply`, `Reduce`…) y **paquetes**.
+
+## Cómo se corrige
+
+- **Ejercicios de código.** Al pulsar *Corregir*, tu código se ejecuta en R ([webR](https://docs.r-wasm.org/webr/latest/), R compilado para el navegador) y su salida se compara con la de la solución. Si coincide, está bien. Si no, te dice en qué línea empieza la diferencia. La primera vez R tarda unos segundos en cargar.
+- **Predecir la salida.** Tu respuesta se compara con la salida real de R.
+- **Teoría.** Comparas tu respuesta con una respuesta modelo y tú mismo decides si la tenías bien.
+
+Si te atascas, hay una **escalera de ayudas** que subes a tu ritmo: *Pista*, *Pista concreta*, *Ver la salida esperada* y *Ver solución*. El **modo examen** las quita todas y sólo te dice si está bien o mal.
+
+**Un consejo:** antes de mirar una pista, dale al ejercicio un buen rato. Y para los de «predecir la salida», escribe la respuesta como la mostraría R: `[1] 2 4 6`, los textos entre comillas y los `NA` sin ellas. Es la mejor preparación para un examen en papel.
+
+Tu progreso (ejercicios resueltos, aciertos del repaso y tus apuntes) se guarda **sólo en tu navegador**: nada sale de tu ordenador.
+
+## Para seguir
+
+El laboratorio sigue el orden de los capítulos del manual de José C. Chacón, disponible en Leanpub y muy recomendable para estudiar R en español. Los textos y los ejercicios del laboratorio son míos.
+
+## Referencias
+
+Chacón, J. C. (2021a). *Fundamentos de R*. Leanpub. <https://leanpub.com/fundamentosder>
+
+Chacón, J. C. (2021b). *Fundamentos de R: Ejercicios resueltos y comentados*. Leanpub. <https://leanpub.com/fundamentosder_ejercicios>
+
+R Core Team. (2025). *R: A language and environment for statistical computing*. R Foundation for Statistical Computing. <https://www.R-project.org/>
+
+Stagg, G. W., & Henry, L. (2025). *webR: The statistical language R compiled to WebAssembly via Emscripten* [Software]. <https://docs.r-wasm.org/webr/latest/>

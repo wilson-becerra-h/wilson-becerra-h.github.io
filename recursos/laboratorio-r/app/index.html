@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de R · Wilson Becerra</title>
+<meta name="description" content="Laboratorio interactivo para aprender R paso a paso: teoría, 270 ejercicios por niveles con R real en el navegador, repaso rápido y tarjetas.">
+<link rel="icon" href="../../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Misma paleta y tipografía que wilson-becerra-h.github.io: negro, dorado, marfil y salvia. */
+:root{color-scheme:dark;--bg:#000;--alt:#070708;--card:#0F0F11;--card2:#141416;--line:#26262B;--line2:#1C1C1F;--ink:#EDEDEF;--soft:#C8C8CE;--mut:#A1A1AA;
+--gold:#E3B95F;--goldhi:#F0D08F;--ivory:#E8E2D4;--sage:#8FB8A8;--ok:#8FB8A8;--okb:rgba(143,184,168,.12);--warn:#E3B95F;--warnb:rgba(227,185,95,.12);--bad:#E58C7C;--badb:rgba(229,140,124,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;font-family:"Space Grotesk",system-ui,sans-serif}
+::selection{background:rgba(227,185,95,.35);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.ui{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--goldhi)}
+code,pre,textarea.ed{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:var(--card2);color:var(--goldhi);padding:1px 6px;border-radius:5px;font-size:.84em;overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:10px 0;background:var(--card);color:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+header.top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}
+.brand a.back{font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.brand a.back:hover{color:var(--gold);border-color:var(--gold)}
+header.top h1{margin:0;font-size:21px;font-weight:600}
+header.top h1 span{color:var(--gold)}
+.prog{flex:1 1 220px;max-width:340px;font-family:"Space Grotesk",sans-serif}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.prog small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.pill{font-family:"Space Grotesk",sans-serif;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut);white-space:nowrap}
+.pill.on{color:var(--sage);border-color:rgba(143,184,168,.5)}.pill.load{color:var(--gold)}
+.tbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font-weight:500;font-size:14.5px}
+.tbtn:hover{border-color:var(--gold)}
+.tbtn[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 62px)}
+nav.caps{border-right:1px solid var(--line2);background:var(--alt);padding:12px 10px;overflow:auto;max-height:calc(100vh - 62px);position:sticky;top:62px}
+nav.caps button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:10px;min-height:44px;color:var(--soft)}
+nav.caps button:hover{background:var(--card)}
+nav.caps button[aria-current=true]{background:var(--card2);box-shadow:inset 3px 0 0 var(--gold);color:var(--ink)}
+nav.caps .num{font-weight:600;font-size:13.5px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut)}
+nav.caps button[aria-current=true] .num{border-color:var(--gold);color:var(--gold)}
+nav.caps .num.full{background:var(--sage);color:#0b0b0c;border-color:var(--sage)}
+nav.caps .t{display:block;font-size:14.5px;line-height:1.25}
+nav.caps .c{display:block;font-size:12px;color:var(--mut)}
+nav.caps .short{display:none}
+main{padding:26px clamp(14px,3vw,40px) 70px;max-width:1120px}
+.kicker{font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--gold);font-weight:500}
+.caphead h2{font-size:clamp(28px,3.4vw,42px);line-height:1.06;margin:4px 0 8px;text-wrap:balance}
+.caphead p{margin:0;color:var(--mut)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:20px 0 18px;border-bottom:1px solid var(--line2)}
+.tabs button{border:0;background:none;padding:10px 14px;border-bottom:2px solid transparent;font-weight:500;color:var(--mut);min-height:44px;font-size:15.5px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:500;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#111}
+.btn.pri:hover{background:var(--goldhi)}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-family:"Space Grotesk",sans-serif;font-size:13.5px;color:var(--mut)}
+.steps{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.steps i{width:28px;height:5px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--gold)}.steps i.done{background:rgba(227,185,95,.4)}
+.lesson h3{font-size:24px;margin:2px 0 10px;line-height:1.2}
+.lesson .txt{max-width:70ch}
+.lesson ul,.lesson ol,.md ul,.md ol{padding-left:1.3em;margin:6px 0}
+.md p,.lesson p{margin:6px 0}
+b{color:var(--ink);font-weight:600}
+.outlbl{font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--mut);margin-top:8px}
+pre.out{background:var(--alt);border-color:var(--line2)}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.levels button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:500;color:var(--soft)}
+.levels button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.levels button.lock{opacity:.5}
+.exlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.exitem{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:44px;display:grid;gap:5px;color:var(--soft);transition:border-color .2s,transform .2s}
+.exitem:hover{border-color:var(--gold);transform:translateY(-1px)}
+.exitem b{font-size:15.5px}
+.exitem .ty{font-size:12.5px;color:var(--mut)}
+.badge{display:inline-block;font-family:"Space Grotesk",sans-serif;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);width:max-content}
+.badge.ok{color:var(--sage);border-color:rgba(143,184,168,.45)}.badge.warn{color:var(--gold);border-color:rgba(227,185,95,.45)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.defs{display:grid;gap:8px;margin:10px 0}
+.def{border-left:3px solid var(--gold);background:var(--card2);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px}
+.def b{display:block;font-family:"Space Grotesk",sans-serif}
+textarea.ed{width:100%;min-height:200px;resize:vertical;background:var(--alt);color:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;tab-size:4}
+textarea.txt{width:100%;min-height:120px;resize:vertical;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)}
+textarea:focus{border-color:var(--gold);outline:none}
+.console pre{min-height:44px;margin:6px 0 0}
+.console .err{color:#F0A497}.console .warnl{color:var(--goldhi)}
+.help{display:grid;gap:8px;margin-top:14px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}
+.tutor{border-radius:12px;border:1px solid var(--line);padding:12px 14px;background:var(--card2);margin-top:12px}
+.tutor .who{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:4px}
+.verd{border-radius:12px;padding:10px 14px;margin-top:10px;font-family:"Space Grotesk",sans-serif;font-size:15px;border:1px solid var(--line)}
+.verd.ok{background:var(--okb);border-color:rgba(143,184,168,.45);color:var(--sage)}.verd.warn{background:var(--warnb);border-color:rgba(227,185,95,.4);color:var(--gold)}.verd.bad{background:var(--badb);border-color:rgba(229,140,124,.45);color:var(--bad)}
+.verd .md,.verd span{color:var(--soft);font-family:"Source Serif 4",serif}
+.quiz{max-width:740px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:10px 14px;margin:6px 0;min-height:44px;color:var(--soft);font-family:"Source Serif 4",serif;font-size:16px}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{border-color:var(--sage);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}
+.blank{width:9em;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--alt);color:var(--goldhi);font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.flip{perspective:1200px;max-width:560px;margin:12px auto}
+.fc{position:relative;height:240px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.on{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px;text-align:center;border:1px solid var(--line)}
+.fc .fr{background:radial-gradient(120% 120% at 20% 0%,#2a2214 0%,var(--card) 60%);color:var(--gold);font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:600;border-color:rgba(227,185,95,.35)}
+.fc .bk{background:var(--card2);transform:rotateY(180deg);font-size:18px;color:var(--ivory)}
+details.rs{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2);margin-top:12px}
+details.rs summary{cursor:pointer;font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--ink)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;padding:16px;z-index:30}
+.dlg.on{display:grid}
+.dlg .card{max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.hide{display:none!important}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer.ft{border-top:1px solid var(--line2);padding:18px max(3vw,14px);color:var(--mut);font-family:"Space Grotesk",sans-serif;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){.fc,.bar>i,.exitem{transition:none}.spin{animation:none}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}
+nav.caps{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;border-right:0;border-bottom:1px solid var(--line2);padding:8px}
+nav.caps button{flex:none;width:auto;grid-template-columns:30px auto;padding:6px 10px}nav.caps .t,nav.caps .c{display:none}nav.caps .short{display:block;font-size:13px}
+.exgrid{grid-template-columns:minmax(0,1fr)}header.top{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="back" href="../index.html" aria-label="Volver a la página del recurso">← Volver</a><h1>Laboratorio de <span>R</span></h1></div>
+  <div class="prog"><div class="bar"><i id="pbar" style="width:0%"></i></div><small id="ptxt">Cargando…</small></div>
+  <div class="row">
+    <span class="pill" id="rstat" title="R se ejecuta en tu navegador con webR">R: se carga al ejecutar</span>
+    <button class="tbtn" id="bExam" aria-pressed="false" title="Sin pistas ni soluciones: sólo te dice si está bien o mal">Modo examen</button>
+    <button class="tbtn" id="bNotes">Mis apuntes</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="caps" id="nav" aria-label="Capítulos"></nav>
+  <main id="main"><p>Cargando el laboratorio…</p></main>
+</div>
+<footer class="ft"><span>Laboratorio de R · <a href="../../../index.html">Wilson Becerra</a></span><span>R se ejecuta en tu navegador con <a href="https://docs.r-wasm.org/webr/latest/" target="_blank" rel="noopener">webR</a>. Tu progreso se guarda sólo en este navegador.</span></footer>
+
+<div class="dlg" id="dlgNotes" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <div class="card">
+    <h3 id="nTitle" style="margin-top:0">Mis apuntes</h3>
+    <p class="note">Tus definiciones y notas. Se guardan en este navegador.</p>
+    <label for="noteG" class="ui" style="font-size:14px"><b>Para todo el curso</b></label>
+    <textarea class="txt" id="noteG" placeholder="Ej.: Vector atómico: secuencia de elementos del mismo tipo…"></textarea>
+    <label for="noteC" class="ui" style="display:block;margin-top:10px;font-size:14px"><b id="noteCl">Para este capítulo</b></label>
+    <textarea class="txt" id="noteC"></textarea>
+    <div class="row" style="margin-top:12px;justify-content:flex-end"><span class="note" id="noteSaved"></span><button class="btn pri" id="noteClose">Guardar y cerrar</button></div>
+  </div>
+</div>
+<div class="dlg" id="dlgSol" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="card">
+    <h3 id="sTitle" style="margin-top:0">¿Ver la solución?</h3>
+    <p>El ejercicio quedará marcado como «visto con solución». Si todavía quieres intentarlo, prueba antes con una pista.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="solNo">Seguir intentándolo</button><button class="btn pri" id="solYes">Ver la solución</button></div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script>
+{
+const CAPS = (window.LAB && window.LAB.caps) || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIPO = {codigo:"Escribe código", predecir:"Predice la salida", teoria:"Pregunta de teoría"};
+
+// ---------- mini markdown ----------
+function md(src){
+  const blocks = []; let s = String(src ?? "").replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, (m, c) => { blocks.push(c.replace(/\n$/, "")); return "\u0000" + (blocks.length - 1) + "\u0000"; });
+  s = esc(s);
+  const inline = t => t.split(/(`[^`]+`)/g).map(seg => /^`[^`]+`$/.test(seg) ? "<code>" + seg.slice(1, -1) + "</code>" : seg.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?!\w)/g, "$1<i>$2</i>")).join("");
+  const out = []; let list = null;
+  for (const raw of s.split("\n")) {
+    const line = raw.trimEnd(); let m;
+    const mb = line.match(/^\u0000(\d+)\u0000$/);
+    if (mb) { if (list) { out.push(`</${list}>`); list = null; } out.push("<pre><code>" + esc(blocks[+mb[1]]) + "</code></pre>"); continue; }
+    if ((m = line.match(/^\s*[-*] (.*)/))) { if (list !== "ul") { if (list) out.push(`</${list}>`); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(m[1]) + "</li>"); continue; }
+    if ((m = line.match(/^\s*\d+\. (.*)/))) { if (list !== "ol") { if (list) out.push(`</${list}>`); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(m[1]) + "</li>"); continue; }
+    if (list) { out.push(`</${list}>`); list = null; }
+    if (line.trim() === "") continue;
+    out.push("<p>" + inline(line).replace(/\u0000(\d+)\u0000/g, (x, i) => "<code>" + esc(blocks[+i]) + "</code>") + "</p>");
+  }
+  if (list) out.push(`</${list}>`);
+  return out.join("");
+}
+
+// ---------- progreso (en este navegador) ----------
+const P = {ej:{}, quiz:{}, cards:{}, notes:{g:"", c:{}}, unlock:{}};
+const S = {cap:1, tab:"teoria", paso:{}, ej:null, nivel:{}, examen:false, qi:{}, ci:{}};
+const LS = "wb.laboratorioR.v1";
+try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j) for (const k in P) if (j[k]) P[k] = j[k]; } catch (e) {}
+function save(){ try { localStorage.setItem(LS, JSON.stringify(P)); } catch (e) {} }
+
+// ---------- R real en el navegador (webR) ----------
+const WEBR_URL = "https://webr.r-wasm.org/v0.6.1/";
+let webR = null, rState = "off", rWait = null;
+function setR(st){ rState = st; const p = $("#rstat"); p.className = "pill" + (st === "ready" ? " on" : st === "loading" ? " load" : "");
+  p.innerHTML = st === "ready" ? "R: listo" : st === "loading" ? '<span class="spin"></span> R: cargando…' : st === "fail" ? "R: no disponible" : "R: se carga al ejecutar"; }
+function startR(){
+  if (!rWait) rWait = (async () => {
+    setR("loading");
+    try { const mod = await import(WEBR_URL + "webr.mjs"); webR = new mod.WebR({baseUrl: WEBR_URL}); await webR.init(); setR("ready"); return true; }
+    catch (e) { console.error("webR:", e); setR("fail"); return false; }
+  })();
+  return rWait;
+}
+const WRAP = fresh => `local({ .env <- ${fresh ? "new.env(parent = globalenv())" : "globalenv()"}
+.ex <- tryCatch(parse(text = .codigo), error = function(e) { message("Error de sintaxis: ", conditionMessage(e)); NULL })
+for (.e in .ex) { .r <- tryCatch(withCallingHandlers(withVisible(eval(.e, .env)),
+  warning = function(w) { message("Warning message:\\n", conditionMessage(w)); invokeRestart("muffleWarning") }),
+  error = function(e) { message("Error: ", conditionMessage(e)); NULL })
+  if (!is.null(.r) && .r$visible) print(.r$value) } })`;
+// Ejecuta código y devuelve {ok, text, html}
+async function runR(code, fresh){
+  if (!await startR()) return {ok: false};
+  try {
+    await webR.objs.globalEnv.bind(".codigo", code);
+    const sh = await new webR.Shelter();
+    const res = await sh.captureR(WRAP(fresh), {withAutoprint: false, captureStreams: true, captureConditions: false, captureGraphics: false});
+    sh.purge();
+    const lines = res.output.map(o => String(o.data));
+    const html = res.output.map(o => { const t = esc(o.data); return o.type === "stdout" ? t : `<span class="${/^Warning/.test(o.data) ? "warnl" : "err"}">${t}</span>`; }).join("\n");
+    return {ok: true, text: lines.join("\n"), html: html || '<span class="note">(sin salida visible)</span>'};
+  } catch (e) { return {ok: true, text: "", html: `<span class="err">No se pudo ejecutar: ${esc(e && e.message || e)}</span>`}; }
+}
+async function showRun(code, box, fresh){
+  box.classList.remove("hide");
+  const lbl = box.querySelector(".outlbl"), pre = box.querySelector("pre");
+  lbl.textContent = rState === "ready" ? "Ejecutando…" : "Cargando R en tu navegador (sólo la primera vez; puede tardar un poco)…";
+  pre.textContent = "…";
+  const r = await runR(code, fresh);
+  if (!r.ok) { lbl.textContent = "R no está disponible en este navegador"; pre.textContent = "Puedes ejecutar el código en RStudio y usar «Comprobar con RStudio»."; return null; }
+  lbl.textContent = "Salida de R"; pre.innerHTML = r.html; return r.text;
+}
+const normOut = t => String(t ?? "").replace(/\r/g, "").split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+function diffMsg(a, b){
+  let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++;
+  if (k === a.length && k === b.length) return null;
+  return k >= b.length ? `Tu salida tiene líneas de más a partir de la línea ${k + 1}.` : k >= a.length ? `A tu salida le faltan líneas a partir de la línea ${k + 1}.` : `La primera diferencia está en la línea ${k + 1}.`;
+}
+
+// ---------- utilidades ----------
+const allEx = CAPS.flatMap(c => c.ejercicios);
+const solved = id => ["resuelto","ayuda"].includes(P.ej[id]?.e);
+const capStats = c => ({n: c.ejercicios.length, s: c.ejercicios.filter(e => solved(e.id)).length});
+function levelOpen(c, lv){
+  if (lv === 1 || P.unlock[c.n + "-" + lv]) return true;
+  const prev = c.ejercicios.filter(e => e.nivel === lv - 1);
+  return !prev.length || prev.filter(e => solved(e.id)).length >= Math.ceil(prev.length / 2);
+}
+function updateTop(){
+  const s = allEx.filter(e => solved(e.id)).length;
+  $("#pbar").style.width = (100 * s / allEx.length).toFixed(1) + "%";
+  const q = Object.values(P.quiz).reduce((a, o) => a + Object.values(o).filter(Boolean).length, 0);
+  $("#ptxt").textContent = `${s} de ${allEx.length} ejercicios resueltos · ${q} preguntas rápidas acertadas`;
+}
+function badgeFor(id){
+  const e = P.ej[id]?.e;
+  return e === "resuelto" ? '<span class="badge ok">Resuelto sin ayuda</span>' : e === "ayuda" ? '<span class="badge ok">Resuelto con pistas</span>'
+    : e === "solucion" ? '<span class="badge warn">Visto con solución</span>' : e === "intentado" ? '<span class="badge">Empezado</span>' : '<span class="badge">Nuevo</span>';
+}
+function setEj(id, patch){ P.ej[id] = Object.assign({e: "intentado", p: 0}, P.ej[id] || {}, patch); save(); updateTop(); renderNav(); }
+function markOk(id, code){ const cur = P.ej[id] || {}; setEj(id, {e: cur.e === "solucion" ? "solucion" : (cur.p ? "ayuda" : "resuelto"), code}); }
+
+// ---------- navegación ----------
+function renderNav(){
+  $("#nav").innerHTML = CAPS.map(c => { const st = capStats(c); return `<button data-cap="${c.n}" aria-current="${c.n === S.cap}"><span class="num ${st.s === st.n ? "full" : ""}">${c.n}</span><span><span class="t">${esc(c.titulo)}</span><span class="c">${st.s}/${st.n} ejercicios</span><span class="short">Cap. ${c.n}</span></span></button>`; }).join("");
+}
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button[data-cap]"); if (b) go(+b.dataset.cap, "teoria"); });
+function go(n, tab){ S.cap = n; S.tab = tab || S.tab; S.ej = null; try { history.replaceState(null, "", "#cap-" + n); } catch (e) {} renderNav(); render(); window.scrollTo({top: 0}); }
+const cap = () => CAPS.find(c => c.n === S.cap) || CAPS[0];
+function render(){
+  const c = cap();
+  const tabs = [["teoria","Teoría paso a paso"],["ejercicios","Ejercicios"],["quiz","Repaso rápido"],["cards","Tarjetas"],["consola","Consola de R"]];
+  $("#main").innerHTML = `<div class="caphead"><div class="kicker">Capítulo ${c.n} · ${c.ejercicios.length} ejercicios</div><h2>${esc(c.titulo)}</h2><p>${esc(c.resumen)}</p></div>
+  <div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${t}</button>`).join("")}</div><div id="view"></div>`;
+  $("#main .tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { S.tab = b.dataset.tab; S.ej = null; render(); } });
+  ({teoria: vTeoria, ejercicios: vEjercicios, quiz: vQuiz, cards: vCards, consola: vConsola})[S.tab](c, $("#view"));
+}
+
+// ---------- teoría ----------
+function vTeoria(c, v){
+  const i = Math.min(S.paso[c.n] || 0, c.pasos.length - 1), p = c.pasos[i];
+  v.innerHTML = `<div class="card lesson">
+   <div class="steps">${c.pasos.map((_, k) => `<i class="${k === i ? "on" : k < i ? "done" : ""}"></i>`).join("")}</div>
+   <div class="note">Paso ${i + 1} de ${c.pasos.length}</div>
+   <h3>${esc(p.titulo)}</h3><div class="txt">${md(p.texto)}</div>
+   ${p.codigo ? `<div class="row" style="justify-content:space-between;margin-top:10px"><b class="ui" style="font-size:14px">Código</b><span class="row"><button class="btn ghost" id="cp">Copiar</button><button class="btn ghost" id="try">Ejecutarlo en la consola</button></span></div><pre><code>${esc(p.codigo)}</code></pre>
+   <div class="outlbl">Lo que muestra R</div><pre class="out"><code>${esc(p.salida || "(sin salida visible)")}</code></pre>` : ""}
+   <div class="row" style="justify-content:space-between;margin-top:16px">
+     <button class="btn" id="prev" ${i === 0 ? "disabled" : ""}>← Anterior</button>
+     ${i < c.pasos.length - 1 ? `<button class="btn pri" id="next">Siguiente paso →</button>` : `<button class="btn pri" id="toEx">Ir a los ejercicios →</button>`}
+   </div></div>`;
+  const step = d => { S.paso[c.n] = i + d; vTeoria(c, v); };
+  $("#prev").onclick = () => step(-1);
+  if ($("#next")) $("#next").onclick = () => step(1);
+  if ($("#toEx")) $("#toEx").onclick = () => { S.tab = "ejercicios"; render(); };
+  if ($("#cp")) $("#cp").onclick = async e => { try { await navigator.clipboard.writeText(p.codigo); e.target.textContent = "Copiado"; } catch (x) { e.target.textContent = "Selecciónalo y copia"; } };
+  if ($("#try")) $("#try").onclick = () => { S.scratch = p.codigo; S.tab = "consola"; render(); };
+}
+
+// ---------- ejercicios ----------
+function vEjercicios(c, v){
+  if (S.ej) return vEjercicio(c, v, c.ejercicios.find(e => e.id === S.ej));
+  const lvs = [...new Set(c.ejercicios.map(e => e.nivel))].sort();
+  const lv = lvs.includes(S.nivel[c.n]) ? S.nivel[c.n] : 1, open = levelOpen(c, lv);
+  const names = {1: "Nivel 1 · Básico", 2: "Nivel 2 · Medio", 3: "Nivel 3 · Avanzado"};
+  const list = c.ejercicios.filter(e => e.nivel === lv);
+  v.innerHTML = `<div class="levels">${lvs.map(l => { const n = c.ejercicios.filter(e => e.nivel === l).length; return `<button data-lv="${l}" aria-pressed="${l === lv}" class="${levelOpen(c, l) ? "" : "lock"}">${names[l]} (${n})${levelOpen(c, l) ? "" : " · bloqueado"}</button>`; }).join("")}</div>
+   ${open ? `<div class="exlist">${list.map(e => `<button class="exitem" data-ex="${e.id}"><span class="ty">${TIPO[e.tipo]}</span><b>${esc(e.titulo)}</b>${badgeFor(e.id)}</button>`).join("")}</div>`
+   : `<div class="card"><p><b>Este nivel se desbloquea</b> cuando resuelvas al menos la mitad de los ejercicios del nivel anterior. Así vas subiendo poco a poco.</p><button class="btn" id="force">Desbloquearlo igualmente</button></div>`}
+   <p class="note" style="margin-top:14px">Consejo: intenta cada ejercicio sin ayuda. Si te atascas, sube la escalera de ayudas de una en una.</p>`;
+  v.querySelector(".levels").onclick = e => { const b = e.target.closest("[data-lv]"); if (b) { S.nivel[c.n] = +b.dataset.lv; vEjercicios(c, v); } };
+  if ($("#force")) $("#force").onclick = () => { P.unlock[c.n + "-" + lv] = true; save(); vEjercicios(c, v); };
+  v.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { S.ej = b.dataset.ex; vEjercicios(c, v); window.scrollTo({top: 0}); });
+}
+
+function vEjercicio(c, v, e){
+  const st = P.ej[e.id] || {}, ex = S.examen, idx = c.ejercicios.indexOf(e);
+  v.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost" id="back">← Ejercicios</button><span class="row">${badgeFor(e.id)}${idx < c.ejercicios.length - 1 ? `<button class="btn ghost" id="nextEx">Siguiente →</button>` : ""}</span></div>
+  <div class="exgrid">
+   <div class="card">
+     <div class="note">${TIPO[e.tipo]} · Nivel ${e.nivel}</div>
+     <h3 style="margin:4px 0 8px;font-size:23px;line-height:1.2">${esc(e.titulo)}</h3>
+     <div class="md">${md(e.enunciado)}</div>
+     ${e.tipo === "predecir" ? `<pre><code>${esc(e.codigo)}</code></pre>` : ""}
+     ${e.defs && e.defs.length ? `<div style="margin-top:14px"><b class="ui" style="font-size:14px">Definiciones esenciales</b><div class="defs">${e.defs.map(([t, d]) => `<div class="def"><b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div></div>` : ""}
+   </div>
+   <div class="card">
+     <label for="ans" class="ui" style="font-size:14px"><b>${e.tipo === "codigo" ? "Tu código" : e.tipo === "predecir" ? "Lo que crees que mostrará R" : "Tu respuesta"}</b></label>
+     <textarea id="ans" class="${e.tipo === "teoria" ? "txt" : "ed"}" spellcheck="false" placeholder="${e.tipo === "codigo" ? "# Escribe aquí tu código (Ctrl+Enter para ejecutar)" : e.tipo === "predecir" ? "[1] …" : "Escribe tu respuesta con tus palabras…"}">${esc(st.code || "")}</textarea>
+     <div class="row" style="margin-top:8px">
+       ${e.tipo === "codigo" ? `<button class="btn" id="run">▶ Ejecutar</button>` : ""}
+       <button class="btn pri" id="chk">${e.tipo === "teoria" ? "Comparar con la respuesta modelo" : "Corregir"}</button>
+     </div>
+     <div class="console hide" id="cons"><div class="outlbl"></div><pre></pre></div>
+     <div id="verd"></div>
+     ${e.tipo === "codigo" && e.salida ? `<details class="rs"><summary>Comprobar con RStudio <span class="note">(si prefieres ejecutarlo allí)</span></summary>
+       <p class="note" style="margin:6px 0">Pega lo que muestra la consola de RStudio (sin las líneas que empiezan por <code>&gt;</code>).</p>
+       <textarea id="rout" class="ed" style="min-height:100px" spellcheck="false" placeholder="[1] ..."></textarea>
+       <div class="row" style="margin-top:6px"><button class="btn" id="rcmp">Comparar con la salida real</button></div><div id="rres"></div></details>` : ""}
+     <div class="help ${ex ? "hide" : ""}">
+       <b class="ui" style="font-size:14px">Escalera de ayudas <span class="note">(tú decides cuánta)</span></b>
+       <div class="ladder">
+         <button class="btn" id="h1">Pista</button>
+         <button class="btn" id="h2">Pista concreta</button>
+         ${e.tipo === "codigo" && e.salida ? `<button class="btn" id="hs">Ver la salida esperada</button>` : ""}
+         <button class="btn" id="h3">Ver solución</button>
+       </div>
+     </div>
+     ${ex ? `<p class="note" style="margin-top:10px">Modo examen activado: sin pistas ni soluciones.</p>` : ""}
+     <div class="tutor hide" id="tt"><div class="who" id="ttw"></div><div class="md" id="tto"></div></div>
+   </div>
+  </div>`;
+  const ans = $("#ans");
+  $("#back").onclick = () => { S.ej = null; vEjercicios(c, v); };
+  if ($("#nextEx")) $("#nextEx").onclick = () => { S.ej = c.ejercicios[idx + 1].id; vEjercicios(c, v); window.scrollTo({top: 0}); };
+  let t0; ans.addEventListener("input", () => { clearTimeout(t0); t0 = setTimeout(() => setEj(e.id, {code: ans.value, e: P.ej[e.id]?.e || "intentado"}), 700); });
+  ans.addEventListener("keydown", k => {
+    if (k.key === "Tab" && ans.classList.contains("ed")) { k.preventDefault(); ans.setRangeText("    ", ans.selectionStart, ans.selectionEnd, "end"); }
+    if (k.key === "Enter" && (k.ctrlKey || k.metaKey)) { k.preventDefault(); ($("#run") || $("#chk")).click(); }
+  });
+  const show = (who, html) => { $("#tt").classList.remove("hide"); $("#ttw").textContent = who; $("#tto").innerHTML = html; };
+  const usedHelp = n => { const cur = P.ej[e.id] || {}; setEj(e.id, {p: Math.max(cur.p || 0, n), code: ans.value, e: cur.e || "intentado"}); };
+  const verd = (cls, head, msg) => { $("#verd").innerHTML = `<div class="verd ${cls}"><b style="color:inherit">${head}</b>${msg ? ` <span>${msg}</span>` : ""}</div>`; };
+
+  if ($("#run")) $("#run").onclick = () => { if (ans.value.trim()) showRun(ans.value, $("#cons"), false); };
+  $("#h1").onclick = () => { usedHelp(1); show("Pista", md(e.pistas?.[0] || "Relee el enunciado y las definiciones esenciales.")); };
+  $("#h2").onclick = () => { usedHelp(2); show("Pista concreta", md(e.pistas?.[1] || e.pistas?.[0] || "")); };
+  if ($("#hs")) $("#hs").onclick = () => { usedHelp(2); show("Salida esperada (la de la solución)", `<pre class="out"><code>${esc(e.salida)}</code></pre>`); };
+  $("#h3").onclick = () => {
+    $("#dlgSol").classList.add("on"); $("#solYes").focus();
+    $("#solNo").onclick = () => $("#dlgSol").classList.remove("on");
+    $("#solYes").onclick = () => {
+      $("#dlgSol").classList.remove("on");
+      const cur = P.ej[e.id] || {}; setEj(e.id, {e: solved(e.id) ? cur.e : "solucion", p: 3, code: ans.value});
+      show("Solución", e.tipo === "teoria" ? md(e.solucion) : e.tipo === "predecir" ? `<pre class="out"><code>${esc(e.solucion)}</code></pre>` :
+        `<pre><code>${esc(e.solucion)}</code></pre>${e.salida ? `<div class="outlbl">Lo que muestra R</div><pre class="out"><code>${esc(e.salida)}</code></pre>` : ""}`);
+    };
+  };
+  if ($("#rcmp")) $("#rcmp").onclick = () => {
+    const a = normOut($("#rout").value), r = $("#rres");
+    if (!a.length) { r.innerHTML = `<div class="verd warn">Pega primero la salida de RStudio.</div>`; return; }
+    const d = diffMsg(a, normOut(e.salida));
+    if (!d) { r.innerHTML = `<div class="verd ok"><b style="color:inherit">Coincide con la salida real de R.</b></div>`; markOk(e.id, ans.value); }
+    else r.innerHTML = `<div class="verd bad"><b style="color:inherit">No coincide.</b> <span>${d}</span></div>`;
+  };
+
+  $("#chk").onclick = async () => {
+    const val = ans.value.trim();
+    if (!val) return verd("warn", "Escribe primero tu respuesta.");
+    if (e.tipo === "predecir") {
+      const d = diffMsg(normOut(val), normOut(e.solucion));
+      if (!d) { markOk(e.id, ans.value); return verd("ok", "¡Correcto!", ex ? "" : "Coincide exactamente con la salida de R."); }
+      setEj(e.id, {code: ans.value});
+      return verd("bad", "Todavía no.", ex ? "" : d + " Fíjate en los espacios entre corchetes, las comillas de los textos y los avisos.");
+    }
+    if (e.tipo === "teoria") {
+      $("#verd").innerHTML = `<div class="verd warn"><b style="color:inherit">Compara tu respuesta con la modelo</b><div class="md" style="margin-top:6px">${md(e.solucion)}</div>
+        <div class="row" style="margin-top:8px"><button class="btn" id="selfOk">La tenía bien</button><button class="btn ghost" id="selfNo">Me faltaba algo</button></div></div>`;
+      $("#selfOk").onclick = () => { markOk(e.id, ans.value); verd("ok", "¡Bien!", "Marcada como resuelta."); };
+      $("#selfNo").onclick = () => { setEj(e.id, {code: ans.value}); verd("warn", "Repásala.", "Vuelve a escribirla con tus palabras dentro de un rato; es la mejor forma de fijarla."); };
+      return;
+    }
+    $("#verd").innerHTML = `<div class="verd"><span class="spin"></span> <span>Ejecutando tu código en R y comparándolo con la solución…</span></div>`;
+    const out = await showRun(val, $("#cons"), true);
+    if (out === null) return verd("warn", "No he podido ejecutar R aquí.", "Ejecuta tu código en RStudio y usa «Comprobar con RStudio».");
+    const d = diffMsg(normOut(out), normOut(e.salida));
+    if (!d) { markOk(e.id, ans.value); return verd("ok", "¡Correcto!", ex ? "" : "Tu código produce exactamente la misma salida que la solución."); }
+    setEj(e.id, {code: ans.value});
+    verd("bad", "La salida no coincide con la de la solución.", ex ? "" : `${d} Si lo has resuelto de otra forma (por ejemplo, mostrando los resultados de otra manera o con otros números aleatorios), compara con la solución: también puede estar bien.`);
+  };
+}
+
+// ---------- repaso rápido ----------
+function vQuiz(c, v){
+  const qs = c.quiz || []; if (!qs.length) { v.innerHTML = "<p>No hay preguntas en este capítulo.</p>"; return; }
+  const i = Math.min(S.qi[c.n] || 0, qs.length - 1), q = qs[i], ok = Object.values(P.quiz[c.n] || {}).filter(Boolean).length;
+  v.innerHTML = `<div class="quiz"><div class="row" style="justify-content:space-between"><span class="note">Pregunta ${i + 1} de ${qs.length} · ${q.tipo === "vf" ? "Verdadero o falso" : q.tipo === "test" ? "Tipo test" : "Completa el código"}</span><span class="badge ok">${ok}/${qs.length} acertadas</span></div>
+  <div class="card" style="margin-top:8px"><div class="md" style="font-size:19px;color:var(--ink)">${md(q.texto)}</div>
+  ${q.tipo === "vf" ? `<button class="opt" data-a="true">Verdadero</button><button class="opt" data-a="false">Falso</button>` : ""}
+  ${q.tipo === "test" ? q.opciones.map((o, k) => `<button class="opt" data-a="${k}">${md(o).replace(/^<p>|<\/p>$/g, "")}</button>`).join("") : ""}
+  ${q.tipo === "completar" ? `<pre><code>${esc(q.codigo).split("___").map((p, k, a) => k < a.length - 1 ? p + `<input class="blank" data-b="${k}" aria-label="Hueco ${k + 1}" spellcheck="false">` : p).join("")}</code></pre><button class="btn pri" id="cchk">Comprobar</button>` : ""}
+  <div id="fb"></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="qp" ${i === 0 ? "disabled" : ""}>← Anterior</button><button class="btn ghost" id="qr">Reiniciar repaso</button><button class="btn pri" id="qn">${i < qs.length - 1 ? "Siguiente →" : "Terminar"}</button></div></div>`;
+  const fb = good => { (P.quiz[c.n] = P.quiz[c.n] || {})[i] = good; save(); updateTop(); $("#fb").innerHTML = `<div class="verd ${good ? "ok" : "bad"}"><b style="color:inherit">${good ? "¡Bien!" : "No es correcto."}</b> <span>${md(q.expl).replace(/^<p>|<\/p>$/g, "")}</span></div>`; };
+  v.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const isC = x => q.tipo === "vf" ? (x.dataset.a === "true") === q.correcta : +x.dataset.a === q.correcta;
+    v.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (isC(x)) x.classList.add("ok"); });
+    if (!isC(b)) b.classList.add("bad"); fb(isC(b));
+  });
+  if ($("#cchk")) $("#cchk").onclick = () => {
+    const norm = s => s.replace(/\s+/g, "").replace(/'/g, '"');
+    const good = [...v.querySelectorAll("input[data-b]")].every((inp, k) => (q.respuestas[k] || q.respuestas[0]).split("|").some(r => norm(r) === norm(inp.value)));
+    fb(good); if (!good) $("#fb").insertAdjacentHTML("beforeend", `<p class="note">Respuesta: <code>${esc(q.respuestas.map(r => r.split("|")[0]).join(" · "))}</code></p>`);
+  };
+  $("#qp").onclick = () => { S.qi[c.n] = i - 1; vQuiz(c, v); };
+  $("#qn").onclick = () => { if (i < qs.length - 1) { S.qi[c.n] = i + 1; vQuiz(c, v); return; }
+    v.innerHTML = `<div class="card quiz"><h3 style="margin-top:0">Repaso terminado</h3><p>Has acertado <b>${Object.values(P.quiz[c.n] || {}).filter(Boolean).length} de ${qs.length}</b>.</p><div class="row"><button class="btn" id="again">Repetir</button><button class="btn pri" id="toEx">Ir a los ejercicios</button></div></div>`;
+    $("#again").onclick = () => { S.qi[c.n] = 0; vQuiz(c, v); }; $("#toEx").onclick = () => { S.tab = "ejercicios"; render(); }; };
+  $("#qr").onclick = () => { P.quiz[c.n] = {}; S.qi[c.n] = 0; save(); updateTop(); vQuiz(c, v); };
+}
+
+// ---------- tarjetas ----------
+function vCards(c, v){
+  const seen = new Set(), cards = [];
+  for (const e of c.ejercicios) for (const [t, d] of (e.defs || [])) if (!seen.has(t)) { seen.add(t); cards.push([t, d]); }
+  if (!cards.length) { v.innerHTML = "<p>No hay tarjetas en este capítulo.</p>"; return; }
+  const i = Math.min(S.ci[c.n] || 0, cards.length - 1), [t, d] = cards[i], nk = Object.values(P.cards[c.n] || {}).filter(Boolean).length;
+  v.innerHTML = `<div class="row" style="justify-content:space-between"><span class="note">Tarjeta ${i + 1} de ${cards.length} · pulsa la tarjeta para darle la vuelta</span><span class="badge ok">${nk}/${cards.length} las sabes</span></div>
+  <div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Dar la vuelta a la tarjeta"><div class="fr">${esc(t)}</div><div class="bk">${esc(d)}</div></div></div>
+  <div class="row" style="justify-content:center"><button class="btn" id="cp" aria-label="Anterior">←</button><button class="btn" id="rep">Repasar otra vez</button><button class="btn pri" id="ok">Me la sé</button><button class="btn" id="cn" aria-label="Siguiente">→</button></div>`;
+  const fc = $("#fc"); fc.onclick = () => fc.classList.toggle("on"); fc.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); fc.classList.toggle("on"); } };
+  const mv = dd => { S.ci[c.n] = (i + dd + cards.length) % cards.length; vCards(c, v); };
+  $("#cp").onclick = () => mv(-1); $("#cn").onclick = () => mv(1);
+  $("#ok").onclick = () => { (P.cards[c.n] = P.cards[c.n] || {})[t] = true; save(); mv(1); };
+  $("#rep").onclick = () => { (P.cards[c.n] = P.cards[c.n] || {})[t] = false; save(); mv(1); };
+}
+
+// ---------- consola ----------
+function vConsola(c, v){
+  v.innerHTML = `<div class="card"><label for="sc" class="ui"><b>Consola de R</b> <span class="note">R de verdad en tu navegador. Ctrl+Enter para ejecutar. Los objetos se mantienen entre ejecuciones.</span></label>
+  <textarea class="ed" id="sc" spellcheck="false" style="margin-top:8px">${esc(S.scratch || "# Prueba aquí lo que quieras\nx <- c(3, 8, 1)\nsort(x)\nmean(x)")}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="go">▶ Ejecutar</button><button class="btn ghost" id="rs">Borrar objetos</button></div>
+  <div class="console hide" id="cons"><div class="outlbl"></div><pre></pre></div></div>`;
+  const sc = $("#sc");
+  sc.oninput = () => { S.scratch = sc.value; };
+  sc.onkeydown = k => { if (k.key === "Tab") { k.preventDefault(); sc.setRangeText("    ", sc.selectionStart, sc.selectionEnd, "end"); } if (k.key === "Enter" && (k.ctrlKey || k.metaKey)) { k.preventDefault(); $("#go").click(); } };
+  $("#go").onclick = () => showRun(sc.value, $("#cons"), false);
+  $("#rs").onclick = async () => { if (rState === "ready") { await webR.evalRVoid("rm(list = ls())"); $("#cons").classList.remove("hide"); $("#cons .outlbl").textContent = "Listo"; $("#cons pre").textContent = "Se han borrado todos los objetos."; } };
+}
+
+// ---------- cabecera ----------
+$("#bExam").onclick = () => { S.examen = !S.examen; $("#bExam").setAttribute("aria-pressed", S.examen); $("#bExam").textContent = S.examen ? "Modo examen: activado" : "Modo examen"; render(); };
+$("#bNotes").onclick = () => { $("#noteG").value = P.notes.g || ""; $("#noteC").value = P.notes.c[S.cap] || ""; $("#noteCl").textContent = `Para el capítulo ${S.cap}: ${cap().titulo}`; $("#noteSaved").textContent = ""; $("#dlgNotes").classList.add("on"); $("#noteG").focus(); };
+const saveNotes = () => { P.notes.g = $("#noteG").value; P.notes.c[S.cap] = $("#noteC").value; save(); $("#noteSaved").textContent = "Guardado"; };
+$("#noteG").oninput = saveNotes; $("#noteC").oninput = saveNotes;
+$("#noteClose").onclick = () => { saveNotes(); $("#dlgNotes").classList.remove("on"); };
+document.addEventListener("keydown", k => { if (k.key === "Escape") document.querySelectorAll(".dlg.on").forEach(d => d.classList.remove("on")); });
+
+// ---------- arranque ----------
+const h = (location.hash.match(/^#cap-(\d+)$/) || [])[1]; if (h && CAPS.some(c => c.n === +h)) S.cap = +h;
+window.addEventListener("hashchange", () => { const m = location.hash.match(/^#cap-(\d+)$/); if (m && +m[1] !== S.cap && CAPS.some(c => c.n === +m[1])) go(+m[1], "teoria"); });
+if (!CAPS.length) $("#main").innerHTML = "<p>No se ha podido cargar el contenido.</p>"; else { renderNav(); render(); updateTop(); }
+}
+</script>
+</body>
+</html>

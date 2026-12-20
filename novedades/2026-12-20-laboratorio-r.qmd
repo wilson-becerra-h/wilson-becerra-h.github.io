@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de R"
+description: "Un laboratorio interactivo para aprender R paso a paso, con 270 ejercicios corregidos con R real en el navegador."
+date: 2026-12-20
+categories: [recurso]
+destacada: false
+---
+
+He publicado un **laboratorio interactivo para aprender R**: 18 capítulos con teoría breve, 270 ejercicios por niveles que se corrigen ejecutando R en tu propio navegador, preguntas de repaso y tarjetas con las definiciones clave. Sin instalar nada.
+
+[Ver el recurso →](../recursos/laboratorio-r/index.html)
