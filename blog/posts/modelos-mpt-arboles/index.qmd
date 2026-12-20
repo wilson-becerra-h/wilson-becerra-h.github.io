@@ -1,0 +1,94 @@
+---
+title: "Medir lo que no se ve: una introducción a los modelos MPT"
+description: "Qué son los modelos en árbol de procesamiento multinomial, cómo se construyen, estiman y evalúan, y dónde aparecen en psicometría."
+date: 2026-12-21
+categories: [MPT, modelos, psicometría]
+image: portada.png
+image-alt: "Infografía sobre los modelos MPT: un árbol con los parámetros D y g, los tres pasos construir, estimar y evaluar, y sus aplicaciones"
+---
+
+Cuando alguien responde «sí, esta palabra ya la había visto», solo vemos la respuesta. Lo que no vemos es *por qué* ha respondido así: ¿la recordaba de verdad o ha acertado adivinando? Los **modelos en árbol de procesamiento multinomial** (*multinomial processing tree*, MPT) son una herramienta para separar esos procesos ocultos a partir de las frecuencias de respuesta.
+
+En esta entrada resumo las ideas clave. Si prefieres aprenderlas moviendo deslizadores y resolviendo retos, tienes el [Laboratorio MPT interactivo](../../../recursos/laboratorio-mpt/index.html), y si quieres el código, la [guía paso a paso en R](../../../recursos/modelos-mpt-r/index.html).
+
+## El problema
+
+Muchos procesos psicológicos (recordar, reconocer, saber la respuesta, adivinar) no se pueden observar directamente. Lo que tenemos son **categorías de respuesta**: acierto, error, omisión, «sí» o «no». El reto es pasar de esas frecuencias a estimaciones de los procesos que las producen.
+
+## De la binomial al árbol
+
+La base es estadística conocida. Si un ítem de verdadero/falso se acierta con probabilidad $\pi$, el número de aciertos en $N$ ítems sigue una **binomial**:
+
+$$
+f(x; N, \pi) = \binom{N}{x}\, \pi^{x} (1-\pi)^{N-x}
+$$
+
+Con más de dos categorías (acierto, distractor, omisión) pasamos a la **multinomial**, en la que las probabilidades siempre suman 1. Un modelo MPT no es más que una multinomial cuyas probabilidades **no son libres**: se construyen a partir de un árbol de procesos.
+
+## La regla de oro: multiplicar y sumar
+
+Pensemos en el modelo más sencillo, el **modelo de un umbral** (1HT) para una tarea de reconocimiento. Ante una palabra ya estudiada, la persona la detecta con probabilidad $D$ y responde «sí». Si no la detecta ($1-D$), adivina «sí» con probabilidad $g$ o «no» con $1-g$.
+
+![](portada.png){fig-alt="Infografía sobre los modelos MPT con el árbol del modelo de un umbral" width="80%" fig-align="center"}
+
+La probabilidad de cada rama es el **producto** de las probabilidades del camino, y la de cada respuesta es la **suma** de las ramas que acaban en ella:
+
+$$
+P(\text{«sí»} \mid \text{estudiada}) = D + (1-D)\,g, \qquad P(\text{«sí»} \mid \text{nueva}) = g
+$$
+
+Fíjate en que el «sí» puede llegar por dos caminos. Viendo solo la respuesta no sabemos cuál siguió la persona; precisamente por eso hace falta un modelo.
+
+En general, para la categoría $j$:
+
+$$
+P(C_j) = \sum_{i} c_{ij} \prod_{s=1}^{S} \theta_s^{\,a_{ijs}} (1-\theta_s)^{\,b_{ijs}}
+$$
+
+## Estimar: buscar la cima de la verosimilitud
+
+Los parámetros se estiman por **máxima verosimilitud**: se buscan los valores de $\theta$ que hacen más probables los datos observados. En la binomial la solución es intuitiva, $\hat\pi = x/N$. En el modelo 1HT, si la tasa de aciertos es $H$ y la de falsas alarmas es $F$:
+
+$$
+\hat g = F, \qquad \hat D = \frac{H - F}{1 - F}
+$$
+
+**Ejemplo.** Con $H = 0{,}80$ y $F = 0{,}20$: $\hat g = 0{,}20$ y $\hat D = 0{,}60 / 0{,}80 = 0{,}75$. Es decir, la persona reconoce de verdad el 75 % de las palabras estudiadas; el resto de sus «sí» son conjeturas.
+
+## Evaluar: ajuste, comparación e identificabilidad
+
+Un modelo estimado no es necesariamente un buen modelo. Tres comprobaciones:
+
+1. **Ajuste.** Comparamos frecuencias observadas ($n_j$) con esperadas ($N f_j(\hat\theta)$) mediante
+   $$G^2 = 2 \sum_j n_j \ln\frac{n_j}{N f_j(\hat{\theta})},$$
+   con $gl = \sum_i (J_i - 1) - S$ grados de libertad.
+2. **Comparación de modelos.** Entre modelos rivales, el **AIC** premia el ajuste y penaliza los parámetros: $\text{AIC} = -2\, l(\mathbf{x}; \hat{\theta}) + 2S$. Gana el más bajo.
+3. **Identificabilidad.** Antes de todo lo anterior: valores distintos de los parámetros tienen que producir probabilidades distintas. Una condición necesaria, pero no suficiente, es $S \le \sum_i (J_i - 1)$. Un modelo puede cumplir esta regla de contar y, aun así, no ser identificable.
+
+## Dónde aparecen en psicometría
+
+Los MPT no son solo cosa de laboratorios de memoria. Dos ejemplos muy cercanos a la evaluación:
+
+- **Corrección del azar en tests de elección múltiple.** Si la persona sabe la respuesta con probabilidad $\theta$ y, si no, adivina entre $K$ alternativas, $P(\text{acierto}) = \theta + (1-\theta)/K$. Con 30 aciertos en 40 ítems de 4 opciones: $\hat\theta = (0{,}75 - 0{,}25)/0{,}75 \approx 0{,}67$.
+- **Respuesta aleatorizada (Warner, 1965).** Para preguntas delicadas, cada persona responde con probabilidad $p$ a «he copiado» y con $1-p$ a «no he copiado», sin que nadie sepa cuál le tocó: $P(\text{sí}) = p\pi + (1-p)(1-\pi)$. Con $p = 0{,}70$ y un 40 % de «sí», $\hat\pi = (0{,}40 - 0{,}30)/(2 \cdot 0{,}70 - 1) = 0{,}25$.
+
+## Conclusión
+
+Un modelo MPT se resume en tres verbos: **construir** el árbol, **estimar** sus parámetros y **evaluar** si el modelo se sostiene. La idea de fondo cabe en una frase: en una rama se multiplica y las ramas que acaban en la misma respuesta se suman.
+
+Para practicarlo:
+
+- [Laboratorio MPT interactivo](../../../recursos/laboratorio-mpt/index.html): nueve pestañas con simulaciones, retos de cálculo infinitos y un quiz.
+- [Guía paso a paso de modelos MPT en R](../../../recursos/modelos-mpt-r/index.html): las mismas ideas con código y ejemplos resueltos.
+
+## Referencias
+
+Batchelder, W. H., y Riefer, D. M. (1999). Theoretical and empirical review of multinomial process tree modeling. *Psychonomic Bulletin & Review, 6*(1), 57-86. https://doi.org/10.3758/BF03210812
+
+Erdfelder, E., Auer, T.-S., Hilbig, B. E., Aßfalg, A., Moshagen, M., y Nadarevic, L. (2009). Multinomial processing tree models: A review of the literature. *Zeitschrift für Psychologie / Journal of Psychology, 217*(3), 108-124. https://doi.org/10.1027/0044-3409.217.3.108
+
+Moshagen, M. (2010). multiTree: A computer program for the analysis of multinomial processing tree models. *Behavior Research Methods, 42*(1), 42-54. https://doi.org/10.3758/BRM.42.1.42
+
+Riefer, D. M., y Batchelder, W. H. (1988). Multinomial modeling and the measurement of cognitive processes. *Psychological Review, 95*(3), 318-339. https://doi.org/10.1037/0033-295X.95.3.318
+
+Warner, S. L. (1965). Randomized response: A survey technique for eliminating evasive answer bias. *Journal of the American Statistical Association, 60*(309), 63-69. https://doi.org/10.1080/01621459.1965.10480775

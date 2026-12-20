@@ -1,0 +1,11 @@
+---
+title: "En el blog: una introducción a los modelos MPT"
+description: "Qué son los modelos en árbol de procesamiento multinomial, cómo se estiman y evalúan, y dónde aparecen en psicometría."
+date: 2026-12-21
+categories: [blog]
+destacada: false
+---
+
+Nueva entrada en el blog: **Medir lo que no se ve**, una introducción a los modelos en árbol de procesamiento multinomial (MPT), con ejemplos resueltos y enlaces al Laboratorio MPT y a la guía en R.
+
+[Leer la entrada →](../blog/posts/modelos-mpt-arboles/index.html)
