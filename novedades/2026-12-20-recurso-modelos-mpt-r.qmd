@@ -1,0 +1,10 @@
+---
+title: "Nuevo recurso: guía paso a paso de modelos MPT en R"
+description: "Modelos de árbol de procesamiento multinomial: del árbol a las ecuaciones, estimación, ajuste y selección de modelos, con ejemplos resueltos."
+date: 2026-12-20
+categories: [recurso]
+---
+
+He publicado una guía completa sobre **modelos de árbol de procesamiento multinomial (MPT)**: cómo traducir un árbol en ecuaciones, estimar los parámetros por máxima verosimilitud, evaluar el ajuste con $G^2$ y $\chi^2$ y elegir entre modelos con el AIC. Cada paso se resuelve a mano y en R, con un caso completo de tres árboles y ejercicios con solución.
+
+[Ver el recurso →](../recursos/modelos-mpt-r/index.html)

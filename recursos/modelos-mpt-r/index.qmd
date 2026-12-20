@@ -1,0 +1,916 @@
+---
+title: "Modelos de árbol de procesamiento multinomial (MPT) en R: guía paso a paso"
+description: "Del árbol a las ecuaciones, estimación por máxima verosimilitud, ajuste con G² y χ², identificabilidad y selección de modelos con AIC, con ejemplos resueltos a mano y en R."
+date: 2026-12-20
+categories: [MPT, modelos, psicometría]
+lenguaje: R
+image: thumbnail.png
+image-alt: "Árbol de procesamiento con tres parámetros latentes que llevan a tres categorías de respuesta"
+toc: true
+toc-title: "En esta guía"
+code-fold: show
+code-summary: "Ver código R"
+---
+
+```{=html}
+<p><a class="wb-colab" href="https://github.com/wilson-becerra-h/wilson-becerra-h.github.io/blob/main/recursos/modelos-mpt-r/index.qmd" target="_blank" rel="noopener">⤓ Ver el código fuente en GitHub</a></p>
+```
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(fig.align = "center", dev = "png", dpi = 120,
+                      dev.args = list(bg = "#0F0F11"))
+options(digits = 4)
+```
+
+Muchas tareas psicológicas no producen una puntuación, sino una **elección entre categorías**: "palabra" o "no palabra", "la he visto" o "es nueva", la opción A, B o C de un ítem. Los **modelos de árbol de procesamiento multinomial** (*Multinomial Processing Tree*, MPT) permiten ir más allá de contar respuestas: proponen qué **procesos cognitivos latentes** (detectar, recordar, adivinar…) las producen y estiman la probabilidad de cada uno.
+
+En esta guía vamos a recorrer todo el flujo de un análisis MPT. Cada idea aparece en tres capas: **la intuición** en palabras, **la fórmula** y **un ejemplo con números**, resuelto a mano y comprobado en R. Todo el código es R base, sin paquetes.
+
+::: {.callout-note appearance="simple"}
+## Qué vas a aprender
+1. Por qué los datos categóricos siguen una distribución binomial o multinomial.
+2. Cómo traducir un árbol en ecuaciones (multiplicar y sumar).
+3. Qué son las restricciones y cuándo un modelo es identificable.
+4. Cómo estimar los parámetros por máxima verosimilitud.
+5. Cómo evaluar el ajuste ($G^2$, $\chi^2$) y elegir entre modelos (AIC).
+6. Un caso completo con tres árboles y tres personas.
+:::
+
+## Punto de partida: datos categóricos
+
+### ¿Qué datos modela un MPT?
+
+| Campo | Tarea | Categorías ($K$) |
+|---|---|---|
+| Percepción | Detección | 2 (Estímulo / Ruido) |
+| Memoria | Reconocimiento | 2 (Estudiada / Nueva); más si hay varias listas |
+| Lenguaje | Decisión léxica | 2 (Palabra / No palabra) |
+| Psicometría | Ítems de elección múltiple | $K$ alternativas |
+
+Las categorías $\{C_1, C_2, \dots, C_K\}$ son **incompatibles** (en cada ensayo solo se da una) y **exhaustivas** (siempre se da alguna). Si la tarea se presenta $N$ veces, en $N$ ensayos independientes, obtenemos **$K$ frecuencias observadas**, una por categoría.
+
+::: {.callout-tip}
+## Idea clave
+Un MPT no modela tiempos ni puntuaciones: modela **cuántas veces** cae la respuesta en cada categoría. Por eso el punto de partida son siempre la binomial y la multinomial.
+:::
+
+### La distribución binomial ($K = 2$)
+
+Con dos categorías, el número de veces $x$ que aparece $C_1$ en $N$ ensayos sigue una binomial:
+
+$$
+f(x; N, \pi) = \binom{N}{x}\, \pi^{x}\, (1-\pi)^{N-x}, \qquad 0 \le \pi \le 1
+$$
+
+donde $\pi$ es la probabilidad de $C_1$ en cada ensayo (la de $C_2$ es $1-\pi$).
+
+**Ejemplo.** En $N = 10$ ensayos de detección, la probabilidad de responder "Estímulo" es $\pi = 0{,}7$. ¿Qué probabilidad hay de responderlo exactamente $x = 7$ veces?
+
+1. Coeficiente binomial: $\binom{10}{7} = \dfrac{10!}{7!\,3!} = 120$ (formas de colocar los 7 "Estímulo" entre 10 ensayos).
+2. Probabilidad de una secuencia concreta: $0{,}7^7 \cdot 0{,}3^3 = 0{,}08235 \cdot 0{,}027 = 0{,}002224$.
+3. Multiplicamos: $120 \cdot 0{,}002224 = 0{,}2668$.
+
+```{r}
+choose(10, 7) * 0.7^7 * 0.3^3    # a mano
+dbinom(7, size = 10, prob = 0.7)  # con la función de R
+```
+
+### La distribución multinomial ($K > 2$)
+
+Con más categorías, el vector de frecuencias $(x_1, \dots, x_K)$ sigue una multinomial:
+
+$$
+f\big((x_1,\dots,x_K); N, (\pi_1,\dots,\pi_K)\big) = \frac{N!}{x_1!\,x_2!\cdots x_K!}\;\pi_1^{x_1}\,\pi_2^{x_2}\cdots\pi_K^{x_K}, \qquad \sum_{i=1}^{K}\pi_i = 1
+$$
+
+La binomial es el caso particular $K = 2$.
+
+**Ejemplo.** Tres categorías con $\pi = (0{,}5;\ 0{,}3;\ 0{,}2)$ y $N = 5$. ¿Probabilidad de observar $x = (2, 2, 1)$?
+
+1. Coeficiente multinomial: $\dfrac{5!}{2!\,2!\,1!} = \dfrac{120}{4} = 30$.
+2. Una secuencia concreta: $0{,}5^2 \cdot 0{,}3^2 \cdot 0{,}2 = 0{,}25 \cdot 0{,}09 \cdot 0{,}2 = 0{,}0045$.
+3. Multiplicamos: $30 \cdot 0{,}0045 = 0{,}135$.
+
+```{r}
+factorial(5) / (factorial(2) * factorial(2) * factorial(1)) * 0.5^2 * 0.3^2 * 0.2
+dmultinom(c(2, 2, 1), prob = c(0.5, 0.3, 0.2))
+```
+
+::: {.callout-important}
+## ¿Qué añade un MPT?
+La multinomial solo dice *cuánto vale* cada $\pi_i$, no *por qué*. Un MPT escribe cada $\pi_i$ como una función de las probabilidades de unos **procesos latentes**. Esa función se dibuja como un árbol.
+:::
+
+## Qué es un MPT
+
+### Supuestos
+
+1. El procesamiento cognitivo implica un **conjunto finito de estados cognitivos**.
+2. Un estímulo desencadena una **secuencia de estados** que termina en una **categoría de respuesta**.
+3. **Secuencias distintas pueden acabar en la misma categoría**: puedo responder "Palabra" porque la reconozco o porque adivino.
+
+El tercer supuesto es la clave: lo que observamos es una **mezcla** de caminos que no vemos.
+
+### Parámetros latentes
+
+Cada estado cognitivo $s$ se describe con un **parámetro latente** $\theta_s$, que es la **probabilidad** de que ese estado participe (por ejemplo, $D$ = probabilidad de detectar). El modelo tiene $S$ parámetros, $\Theta = \{\theta_1, \dots, \theta_S\}$, que cumplen $0 \le \theta_s \le 1$ y son **funcionalmente independientes**.
+
+### La función que une parámetros y categorías
+
+El modelo es una función $f$ que traduce parámetros en probabilidades de respuesta:
+
+$$
+f_i(\Theta) = P(C_i) = \pi_i
+$$
+
+Como las probabilidades suman 1, basta con conocer $K-1$ de ellas: $f_K(\Theta) = 1 - \sum_{i=1}^{K-1} f_i(\Theta)$. Y $f$ se define **a partir de una teoría, dibujada como un árbol**.
+
+## Del árbol a las ecuaciones
+
+```{r}
+#| label: funcion-arbol
+#| code-fold: true
+#| code-summary: "Ver código: función para dibujar árboles"
+# Una pequeña "gramática" para describir árboles
+hoja <- function(cat) list(cat = cat)
+rama <- function(p, hijo) list(p = p, hijo = hijo)
+nodo <- function(...) list(ramas = list(...))
+
+colores_cat <- c(C1 = "#E3B95F", C2 = "#8FB8A8", C3 = "#9AA7C7",
+                 Palabra = "#E3B95F", NoPalabra = "#8FB8A8")
+
+dibujar_arbol <- function(arbol, raiz = "", cex = 1, margen_izq = 0.45) {
+  y_cont <- 0; maxd <- 0
+  colocar <- function(n, d) {
+    maxd <<- max(maxd, d)
+    if (!is.null(n$cat)) { y_cont <<- y_cont + 1; n$x <- d; n$y <- -y_cont; return(n) }
+    for (i in seq_along(n$ramas)) n$ramas[[i]]$hijo <- colocar(n$ramas[[i]]$hijo, d + 1)
+    n$x <- d; n$y <- mean(sapply(n$ramas, function(r) r$hijo$y)); n
+  }
+  arbol <- colocar(arbol, 0)
+  op <- par(mar = c(0.2, 0.2, 0.2, 0.2), bg = "#0F0F11"); on.exit(par(op))
+  plot.new()
+  plot.window(xlim = c(-margen_izq, maxd + 0.8), ylim = c(-y_cont - 0.5, -0.5))
+  pintar <- function(n) {
+    if (!is.null(n$cat)) return(invisible())
+    for (r in n$ramas) {
+      h <- r$hijo
+      xh <- if (!is.null(h$cat)) maxd else h$x
+      arrows(n$x + 0.05, n$y, xh - 0.08, h$y, length = 0.08, lwd = 2.2, col = "#6E6E78")
+      xm <- (n$x + xh) / 2; ym <- (n$y + h$y) / 2
+      text(xm, ym + ifelse(h$y >= n$y, 0.24, -0.24), parse(text = r$p),
+           col = "#E8E2D4", cex = 0.95 * cex)
+      if (!is.null(h$cat)) {
+        col <- if (h$cat %in% names(colores_cat)) colores_cat[[h$cat]] else "#E8E2D4"
+        text(maxd + 0.05, h$y, h$cat, adj = 0, font = 2, col = col, cex = 1.05 * cex)
+      }
+      pintar(h)
+    }
+  }
+  pintar(arbol)
+  text(-0.08, arbol$y, raiz, adj = 1, font = 2, col = "#E8E2D4", cex = 1.05 * cex)
+}
+
+# Estilo oscuro para el resto de gráficos de base R
+par_oscuro <- function(...) par(bg = "#0F0F11", fg = "#C8C8CE", col.axis = "#A1A1AA",
+                                col.lab = "#C8C8CE", col.main = "#C8C8CE", ...)
+```
+
+### La receta en tres pasos
+
+::: {.callout-tip}
+## Receta
+1. **Identifica cada rama completa**: cada camino desde la raíz hasta una categoría.
+2. **Multiplica** las probabilidades a lo largo del camino → probabilidad de la rama, $P(B_j)$.
+3. **Suma** las ramas que acaban en la misma categoría → $P(C_i)$.
+
+Comprobación final: $\sum_i P(C_i) = 1$.
+:::
+
+### Ejemplo: tres parámetros, tres categorías
+
+```{r}
+#| label: fig-arbol-generico
+#| fig-cap: "Árbol con tres parámetros latentes y tres categorías de respuesta."
+#| fig-width: 7
+#| fig-height: 3.4
+#| code-fold: true
+arbol_ej <- nodo(
+  rama("theta[1]",     nodo(rama("theta[2]", hoja("C1")), rama("1 - theta[2]", hoja("C2")))),
+  rama("1 - theta[1]", nodo(rama("theta[3]", hoja("C1")), rama("1 - theta[3]", hoja("C3"))))
+)
+
+# Miniatura de la página (8 x 4,5 pulgadas, 150 ppp)
+png("thumbnail.png", width = 8, height = 4.5, units = "in", res = 150, bg = "#0F0F11")
+dibujar_arbol(arbol_ej, raiz = "Estímulo", cex = 1.7, margen_izq = 0.75)
+invisible(dev.off())
+
+dibujar_arbol(arbol_ej, raiz = "Estímulo")
+```
+
+**Paso 1. Ramas.** Hay cuatro caminos, $B_1$ a $B_4$ (de arriba abajo).
+
+**Paso 2. Multiplicar a lo largo de cada camino:**
+
+$$
+\begin{aligned}
+P(B_1) &= \theta_1\,\theta_2 & &\to C_1\\
+P(B_2) &= \theta_1\,(1-\theta_2) & &\to C_2\\
+P(B_3) &= (1-\theta_1)\,\theta_3 & &\to C_1\\
+P(B_4) &= (1-\theta_1)\,(1-\theta_3) & &\to C_3
+\end{aligned}
+$$
+
+**Paso 3. Sumar las ramas de cada categoría:**
+
+$$
+\begin{aligned}
+P(C_1) &= \theta_1\theta_2 + (1-\theta_1)\theta_3\\
+P(C_2) &= \theta_1(1-\theta_2)\\
+P(C_3) &= (1-\theta_1)(1-\theta_3)
+\end{aligned}
+$$
+
+**Con números:** $\theta_1 = 0{,}6$, $\theta_2 = 0{,}7$, $\theta_3 = 0{,}4$.
+
+| Rama | Cálculo | Probabilidad | Categoría |
+|---|---|---|---|
+| $B_1$ | $0{,}6 \times 0{,}7$ | 0,42 | $C_1$ |
+| $B_2$ | $0{,}6 \times 0{,}3$ | 0,18 | $C_2$ |
+| $B_3$ | $0{,}4 \times 0{,}4$ | 0,16 | $C_1$ |
+| $B_4$ | $0{,}4 \times 0{,}6$ | 0,24 | $C_3$ |
+
+Así, $P(C_1) = 0{,}42 + 0{,}16 = 0{,}58$, $P(C_2) = 0{,}18$ y $P(C_3) = 0{,}24$, que suman 1 ✔.
+
+```{r}
+probs_ej <- function(t1, t2, t3) {
+  c(C1 = t1 * t2 + (1 - t1) * t3,
+    C2 = t1 * (1 - t2),
+    C3 = (1 - t1) * (1 - t3))
+}
+p <- probs_ej(0.6, 0.7, 0.4)
+p
+sum(p)
+```
+
+::: {.callout-note}
+## Fíjate
+$C_1$ se alcanza por **dos caminos**. Viendo solo la respuesta no sabemos cuál ocurrió; el modelo lo "desenreda" porque $C_2$ y $C_3$ sí delatan cada rama.
+:::
+
+### Un ejemplo psicológico: decisión léxica
+
+Se presentan palabras y cadenas de letras que no son palabras, y la pregunta es "¿es una palabra?".
+
+```{r}
+#| label: fig-lexica
+#| fig-cap: "Modelo de umbral alto para la decisión léxica (dos árboles)."
+#| fig-width: 7
+#| fig-height: 5
+#| code-fold: true
+par(mfrow = c(2, 1), bg = "#0F0F11")
+dibujar_arbol(nodo(rama("D[P]", hoja("Palabra")),
+                   rama("1 - D[P]", nodo(rama("g[P]", hoja("Palabra")),
+                                         rama("1 - g[P]", hoja("NoPalabra"))))),
+              raiz = "Palabra")
+dibujar_arbol(nodo(rama("g[NP]", hoja("Palabra")), rama("1 - g[NP]", hoja("NoPalabra"))),
+              raiz = "NoPalabra")
+```
+
+- $D_P$: probabilidad de **reconocer** la palabra. Si ocurre, se responde "Palabra".
+- $g_P$: si no se reconoce, probabilidad de **adivinar** "Palabra".
+- $g_{NP}$: ante una no-palabra, probabilidad de adivinar "Palabra".
+
+$$
+\begin{aligned}
+\textbf{Palabra:}\quad & P(\text{"Palabra"}) = D_P + (1-D_P)\,g_P, & P(\text{"NoPalabra"}) &= (1-D_P)(1-g_P)\\
+\textbf{NoPalabra:}\quad & P(\text{"Palabra"}) = g_{NP}, & P(\text{"NoPalabra"}) &= 1-g_{NP}
+\end{aligned}
+$$
+
+Guárdalo: más abajo veremos que, tal como está, **no se puede estimar**.
+
+## Restricciones en los parámetros
+
+La teoría puede imponer condiciones a los parámetros:
+
+| Tipo | Forma | Ejemplo | Qué significa |
+|---|---|---|---|
+| **Constante** | $\theta_i = c$, con $0 \le c \le 1$ | $g = 0{,}5$ | Adivinar al azar entre dos opciones |
+| **Igualdad** | $\theta_i = \theta_j$ | $g_P = g_{NP}$ | El sesgo de adivinación no depende del estímulo |
+| **Orden** | $\theta_i < \theta_j$ | $D_{\text{fácil}} > D_{\text{difícil}}$ | Una condición facilita más el proceso |
+
+Cada restricción de constante o de igualdad **reduce en uno** los parámetros que hay que estimar. Esto afecta a la identificabilidad, a los grados de libertad y al AIC.
+
+::: {.callout-note collapse="true"}
+## Cómo se implementa una restricción de orden
+Se reparametriza: para imponer $\theta_i \le \theta_j$ se escribe $\theta_i = \theta_j \cdot \alpha$ con $0 \le \alpha \le 1$, y se estiman $\theta_j$ y $\alpha$. Cualquier valor de $\alpha$ respeta el orden automáticamente.
+:::
+
+## Identificabilidad
+
+Un modelo es **identificable** si valores distintos de los parámetros producen predicciones distintas:
+
+$$
+\Theta \neq \Theta^{*} \;\Rightarrow\; f(\Theta) \neq f(\Theta^{*})
+$$
+
+Si no lo es, varios conjuntos de parámetros explican los datos igual de bien y no hay forma de saber cuál es el bueno.
+
+```{r}
+#| label: fig-identificable
+#| fig-cap: "Con P(C) = θ(1 − θ), los valores 0,2 y 0,8 predicen lo mismo (0,16): el modelo no es identificable."
+#| fig-width: 7
+#| fig-height: 3.8
+#| code-fold: true
+theta <- seq(0, 1, by = 0.001)
+par_oscuro(mar = c(4, 4.5, 1, 1))
+plot(theta, theta * (1 - theta), type = "n", las = 1,
+     xlab = expression(theta), ylab = expression(P(C[i])))
+grid(col = "#26262B", lty = 1)
+lines(theta, theta * (1 - theta), lwd = 2.5, col = "#E8E2D4")
+abline(h = 0.16, col = "#E3B95F", lwd = 2)
+segments(c(0.2, 0.8), 0.16, c(0.2, 0.8), 0, col = "#8FB8A8", lwd = 2, lty = 2)
+points(c(0.2, 0.8), c(0.16, 0.16), pch = 19, col = "#8FB8A8", cex = 1.3)
+text(c(0.2, 0.8), 0.01, c("0,2", "0,8"), pos = 4, col = "#8FB8A8")
+```
+
+### La regla práctica
+
+Si el modelo tiene $L$ árboles y el árbol $i$ tiene $J_i$ categorías:
+
+$$
+S \;\le\; \sum_{i=1}^{L} (J_i - 1)
+$$
+
+Cada árbol aporta $J_i - 1$ datos "libres" (el último se deduce porque todo suma 1), y no se pueden estimar más incógnitas que datos libres.
+
+::: {.callout-warning}
+## Necesaria, pero no suficiente
+Cumplir la regla no garantiza la identificabilidad: $\theta(1-\theta)$ tiene 1 parámetro y 1 dato libre, y aun así falla. Pero si **no** se cumple, el modelo seguro que no es identificable.
+:::
+
+**Aplicación a la decisión léxica.** Dos árboles con dos categorías cada uno dan $(2-1)+(2-1) = 2$ datos libres, pero hay 3 parámetros ($D_P$, $g_P$, $g_{NP}$). Como $3 > 2$, **no es identificable**. La solución natural es la restricción $g_P = g_{NP} = g$: el sesgo a decir "Palabra" no depende de lo que se presenta, porque solo se adivina cuando no se ha reconocido nada. Ahora $S = 2 \le 2$ ✔:
+
+$$
+P(\text{"Palabra"} \mid \text{Palabra}) = D + (1-D)\,g, \qquad P(\text{"Palabra"} \mid \text{NoPalabra}) = g
+$$
+
+## Estimación por máxima verosimilitud
+
+> Buscamos los valores de los parámetros que hacen **más probables** los datos observados.
+
+El procedimiento siempre es el mismo:
+
+1. Escribir la **verosimilitud** $L$: la binomial o multinomial con los datos fijos.
+2. Tomar logaritmos → **log-verosimilitud** $l$ (los productos pasan a sumas).
+3. Sustituir cada $\pi_i$ por su expresión del árbol, $f_i(\Theta)$.
+4. **Derivar** respecto a cada $\theta_s$ e **igualar a 0**.
+5. Resolver → $\hat\Theta = \{\hat\theta_1,\dots,\hat\theta_S\}$.
+
+### El caso binomial, a mano
+
+$$
+l(\pi; x, N) = \ln(N!) - \ln\big(x!\,(N-x)!\big) + x\ln(\pi) + (N-x)\ln(1-\pi)
+$$
+
+Los dos primeros términos no dependen de $\pi$ y desaparecen al derivar:
+
+$$
+\frac{\partial l}{\partial \pi} = \frac{x}{\pi} - \frac{N-x}{1-\pi} = 0
+\;\;\Longrightarrow\;\; x(1-\pi) = (N-x)\pi
+\;\;\Longrightarrow\;\; \boxed{\hat\pi = \frac{x}{N}}
+$$
+
+La estimación máximo-verosímil de una probabilidad es **la proporción observada**: con $x = 7$ de $N = 10$, $\hat\pi = 0{,}7$.
+
+```{r}
+#| label: fig-loglik
+#| fig-cap: "Log-verosimilitud binomial para x = 7 y N = 10: el máximo está en la proporción observada."
+#| fig-width: 7
+#| fig-height: 3.8
+#| code-fold: true
+pi_val <- seq(0.01, 0.99, by = 0.005)
+loglik <- dbinom(7, 10, pi_val, log = TRUE)
+par_oscuro(mar = c(4, 4.5, 1, 1))
+plot(pi_val, loglik, type = "n", las = 1, xlab = expression(pi), ylab = expression(l(pi)))
+grid(col = "#26262B", lty = 1)
+lines(pi_val, loglik, lwd = 2.5, col = "#E8E2D4")
+abline(v = 0.7, col = "#E3B95F", lty = 2, lwd = 2)
+text(0.7, min(loglik) + 2, expression(hat(pi) == 0.7), pos = 4, col = "#E3B95F")
+```
+
+### El caso multinomial y varios árboles
+
+$$
+l(\pi; x, N) = \ln(N!) - \sum_{i=1}^{K}\ln(x_i!) + \sum_{i=1}^{K} x_i \ln(\pi_i)
+$$
+
+En un MPT con varios árboles, cada árbol es una multinomial independiente con su propio $N_t$, y la log-verosimilitud total es la **suma** de las de cada árbol:
+
+$$
+l(\Theta) = \sum_{t=1}^{L} \Big[\text{cte}_t + \sum_{j} n_{tj}\,\ln f_{tj}(\Theta)\Big]
+$$
+
+Derivar e igualar a cero a veces se puede hacer a mano, pero casi siempre se resuelve **numéricamente** con un optimizador.
+
+### Ejemplo: decisión léxica con $g_P = g_{NP}$
+
+| Estímulo | "Palabra" | "NoPalabra" | $N$ |
+|---|---|---|---|
+| Palabra | 80 | 20 | 100 |
+| NoPalabra | 20 | 80 | 100 |
+
+**A mano.** Con 2 parámetros y 2 datos libres, el modelo puede reproducir exactamente las proporciones observadas, así que basta con igualar:
+
+1. Árbol NoPalabra: $g = 20/100 = 0{,}20$.
+2. Árbol Palabra: $D + (1-D)\cdot 0{,}20 = 0{,}80$ → $0{,}80\,D = 0{,}60$ → $D = 0{,}75$.
+
+En general, $\hat D = \dfrac{H - FA}{1 - FA}$, con $H$ = aciertos y $FA$ = falsas alarmas: la corrección clásica del modelo de umbral alto.
+
+**En R.** Comprobamos que el optimizador llega a lo mismo:
+
+```{r}
+n_lex <- rbind(Palabra = c(80, 20), NoPalabra = c(20, 80))
+
+# 1) De los parámetros a las probabilidades (las ecuaciones del árbol)
+probs_lex <- function(par) {
+  D <- par[1]; g <- par[2]
+  rbind(c(D + (1 - D) * g, (1 - D) * (1 - g)),
+        c(g, 1 - g))
+}
+
+# 2) Log-verosimilitud: suma de multinomiales, una por árbol
+loglik_lex <- function(par, n) {
+  P <- probs_lex(par)
+  sum(sapply(1:nrow(n), function(t) dmultinom(n[t, ], prob = P[t, ], log = TRUE)))
+}
+
+# 3) Maximizar (optim minimiza, por eso cambiamos el signo)
+ajuste_lex <- optim(c(0.5, 0.5), function(p) -loglik_lex(p, n_lex),
+                    method = "L-BFGS-B", lower = 1e-6, upper = 1 - 1e-6)
+round(setNames(ajuste_lex$par, c("D", "g")), 4)
+```
+
+::: {.callout-tip}
+## Plantilla para cualquier MPT
+Siempre son tres bloques: (1) una función `probs()` con las ecuaciones del árbol, (2) una función `loglik()` que suma las multinomiales y (3) `optim()` con límites entre 0 y 1. Al cambiar de modelo solo cambia el bloque 1.
+:::
+
+## Ajuste del modelo
+
+Con $\hat\Theta$ en la mano comparamos las **frecuencias observadas** $n_j$ con las **esperadas** por el modelo, $E_j = N \cdot f_j(\hat\Theta)$. Si se parecen, el modelo ajusta bien.
+
+### La familia *power divergence*
+
+$$
+PD^{\lambda} = \frac{2}{\lambda(\lambda+1)} \sum_{j=1}^{K} n_j\left[\left(\frac{n_j}{N\, f_j(\hat\Theta)}\right)^{\lambda} - 1\right]
+$$
+
+| $\lambda$ | Estadístico | Fórmula |
+|---|---|---|
+| $\lambda = 1$ | $\chi^2$ de Pearson | $\displaystyle \chi^2 = \sum_j \frac{(n_j - E_j)^2}{E_j}$ |
+| $\lambda \to 0$ | Razón de verosimilitudes $G^2$ | $\displaystyle G^2 = 2\sum_j n_j \ln\frac{n_j}{E_j}$ |
+
+Con $\lambda = 2/3$ se obtiene el estadístico de Cressie y Read, un compromiso entre ambos.
+
+- Valen **0** si observadas y esperadas coinciden; cuanto mayores, peor ajuste.
+- Bajo el modelo siguen aproximadamente una $\chi^2$ con $gl = \sum_t (J_t - 1) - s$, donde $s$ es el número de parámetros **estimados** (descontadas las restricciones).
+- Si $p < 0{,}05$, el modelo **no** ajusta.
+
+::: {.callout-note}
+## Modelos saturados
+Si $s = \sum (J_t - 1)$, entonces $gl = 0$: el modelo tiene tantos parámetros como datos libres y suele reproducirlos exactamente. Su ajuste no se puede contrastar, pero sí se puede comparar con versiones restringidas.
+:::
+
+### Ejemplo a mano
+
+Un árbol con tres categorías y $N = 100$. Observadas $(50, 30, 20)$; esperadas $(45, 35, 20)$.
+
+| $j$ | $n_j$ | $E_j$ | $n_j/E_j$ | $\ln(n_j/E_j)$ | $n_j \ln(n_j/E_j)$ |
+|---|---|---|---|---|---|
+| 1 | 50 | 45 | 1,1111 | 0,1054 | 5,268 |
+| 2 | 30 | 35 | 0,8571 | −0,1542 | −4,625 |
+| 3 | 20 | 20 | 1 | 0 | 0 |
+| | | | | **Suma** | **0,643** |
+
+- $G^2 = 2 \times 0{,}643 = 1{,}29$.
+- $\chi^2 = \dfrac{5^2}{45} + \dfrac{5^2}{35} + 0 = 0{,}556 + 0{,}714 = 1{,}27$.
+
+```{r}
+n <- c(50, 30, 20); E <- c(45, 35, 20)
+power_div <- function(n, E, lambda) 2 / (lambda * (lambda + 1)) * sum(n * ((n / E)^lambda - 1))
+c(G2 = 2 * sum(n * log(n / E)),
+  X2 = sum((n - E)^2 / E),
+  PD_2_3 = power_div(n, E, 2/3))
+```
+
+## Selección de modelos con AIC
+
+Cuando hay varios modelos candidatos (el completo y versiones con restricciones), queremos el que ajuste bien **sin parámetros de más**:
+
+$$
+AIC = -2\, l(\hat\Theta; x, N) + 2\,s
+$$
+
+- $-2\,l(\hat\Theta)$ mide la **falta de ajuste**.
+- $2\,s$ es la **penalización por complejidad**: $s = S$ sin restricciones, y $s = S - \text{n.º de restricciones}$ con ellas.
+
+::: {.callout-tip}
+## Regla de decisión
+Se prefiere el modelo con **menor AIC**. Solo se comparan AIC calculados sobre los mismos datos y con la misma definición de log-verosimilitud.
+:::
+
+**Ejemplo.** Modelo A: $l = -20{,}0$ y $s = 6$ → $AIC = 52$. Modelo B: $l = -21{,}0$ y $s = 5$ → $AIC = 52$. Empate: B ajusta algo peor pero ahorra un parámetro. Si B tuviera $l = -20{,}5$, su AIC sería 51 y lo preferiríamos.
+
+## Caso completo: un modelo con tres árboles
+
+Ahora juntamos todo en un ejemplo más realista: tres tipos de estímulo, tres categorías de respuesta y tres personas evaluadas con datos **simulados**.
+
+### Paso 1. El modelo
+
+```{r}
+#| label: fig-modelo3
+#| fig-cap: "Modelo de ejemplo: tres árboles y seis parámetros latentes."
+#| fig-width: 7
+#| fig-height: 8.5
+#| code-fold: true
+layout(matrix(1:3), heights = c(4, 4, 3))
+par(bg = "#0F0F11")
+dibujar_arbol(nodo(rama("D[1]",     nodo(rama("a", hoja("C1")), rama("1 - a", hoja("C2")))),
+                   rama("1 - D[1]", nodo(rama("b[1]", hoja("C1")), rama("1 - b[1]", hoja("C3"))))),
+              raiz = "A1")
+dibujar_arbol(nodo(rama("D[2]",     nodo(rama("a", hoja("C2")), rama("1 - a", hoja("C1")))),
+                   rama("1 - D[2]", nodo(rama("b[1]", hoja("C2")), rama("1 - b[1]", hoja("C3"))))),
+              raiz = "A2")
+dibujar_arbol(nodo(rama("g", nodo(rama("b[2]", hoja("C1")), rama("1 - b[2]", hoja("C2")))),
+                   rama("1 - g", hoja("C3"))),
+              raiz = "A3")
+```
+
+Parámetros: $\Theta = \{D_1, D_2, a, b_1, b_2, g\}$, es decir, $S = 6$.
+
+Hay dos detalles importantes. Primero, $a$ y $b_1$ **se repiten** en los árboles $A_1$ y $A_2$: eso es lo que conecta los árboles y permite estimarlos. Segundo, en $A_2$ las categorías $C_1$ y $C_2$ están **intercambiadas** respecto a $A_1$: tras $D_2$, el proceso $a$ lleva a $C_2$.
+
+### Paso 2. Las ecuaciones
+
+$$
+\begin{array}{l|l|l|l}
+ & C_1 & C_2 & C_3\\ \hline
+A_1 & D_1\,a + (1-D_1)\,b_1 & D_1(1-a) & (1-D_1)(1-b_1)\\
+A_2 & D_2(1-a) & D_2\,a + (1-D_2)\,b_1 & (1-D_2)(1-b_1)\\
+A_3 & g\,b_2 & g\,(1-b_2) & 1-g
+\end{array}
+$$
+
+Comprobación de la fila $A_1$: $D_1[a + 1 - a] + (1-D_1)[b_1 + 1 - b_1] = D_1 + 1 - D_1 = 1$ ✔.
+
+```{r}
+probs_m3 <- function(par) {
+  D1 <- par[1]; D2 <- par[2]; a <- par[3]; b1 <- par[4]; b2 <- par[5]; g <- par[6]
+  P <- rbind(
+    A1 = c(D1 * a + (1 - D1) * b1, D1 * (1 - a),           (1 - D1) * (1 - b1)),
+    A2 = c(D2 * (1 - a),           D2 * a + (1 - D2) * b1,  (1 - D2) * (1 - b1)),
+    A3 = c(g * b2,                 g * (1 - b2),            1 - g))
+  colnames(P) <- c("C1", "C2", "C3")
+  P
+}
+rowSums(probs_m3(runif(6)))   # cada fila suma 1, sean cuales sean los parámetros
+```
+
+### Paso 3. ¿Es identificable?
+
+Tres árboles con tres categorías: $(3-1) \times 3 = 6$ datos libres, y $S = 6$. Se cumple $6 \le 6$ ✔, justo en el límite: el modelo completo está **saturado** ($gl = 0$).
+
+### Paso 4. Los datos
+
+Simulamos 200 ensayos por árbol para tres personas (en el desplegable puedes ver cómo).
+
+```{r}
+datos <- list(
+  A = rbind(A1 = c(142,  45,  13), A2 = c( 24, 123,  53), A3 = c( 69,  29, 102)),
+  B = rbind(A1 = c(151,  23,  26), A2 = c( 30, 149,  21), A3 = c( 83,  24,  93)),
+  C = rbind(A1 = c(140,  35,  25), A2 = c( 27, 152,  21), A3 = c( 83,  20,  97)))
+for (p in names(datos)) colnames(datos[[p]]) <- c("C1", "C2", "C3")
+datos$A
+```
+
+::: {.callout-note collapse="true"}
+## Cómo se generaron los datos
+Cada fila es una muestra multinomial de 200 ensayos con las probabilidades del modelo para unos valores "verdaderos" de los parámetros:
+
+```{r}
+simular <- function(par, semilla, N = 200) {
+  set.seed(semilla)
+  P <- probs_m3(par)
+  t(sapply(1:3, function(t) rmultinom(1, N, P[t, ])))
+}
+verdad_A <- c(D1 = .80, D2 = .45, a = .70, b1 = .60, b2 = .65, g = .50)
+verdad_B <- c(D1 = .60, D2 = .60, a = .75, b1 = .70, b2 = .70, g = .55)  # D1 = D2 y b1 = b2
+all(simular(verdad_A, 4) == datos$A, simular(verdad_B, 109) == datos$B,
+    simular(verdad_B, 108) == datos$C)
+```
+
+Guarda el detalle de la persona B: sus datos se generaron con $D_1 = D_2$ y $b_1 = b_2$. Veremos si la selección de modelos lo descubre.
+:::
+
+### Paso 5. Estimación a mano (persona A)
+
+Como el modelo está saturado, intentamos que las predicciones **igualen** las proporciones observadas. Algunas ecuaciones tienen solo uno o dos parámetros, así que se despejan en cadena.
+
+**Árbol $A_3$** (independiente del resto):
+
+1. $1 - g = 102/200 = 0{,}51$ → $\hat g = 0{,}49$.
+2. $g\,b_2 = 69/200$ → $\hat b_2 = 0{,}345 / 0{,}49 = 0{,}7041$.
+
+**Árboles $A_1$ y $A_2$**, conectados por $a$ y $b_1$. Usamos las cuatro casillas con productos sencillos:
+
+$$
+\begin{aligned}
+D_1(1-a) &= 45/200 & &(A_1, C_2)\\
+D_2(1-a) &= 24/200 & &(A_2, C_1)\\
+(1-D_1)(1-b_1) &= 13/200 & &(A_1, C_3)\\
+(1-D_2)(1-b_1) &= 53/200 & &(A_2, C_3)
+\end{aligned}
+$$
+
+3. Dividimos las dos primeras y $(1-a)$ se cancela: $D_1 / D_2 = 45/24 = 1{,}875$.
+4. Dividimos las dos últimas y $(1-b_1)$ se cancela: $(1-D_2)/(1-D_1) = 53/13 = 4{,}0769$.
+5. Sustituimos 3 en 4: $1 - D_2 = 4{,}0769\,(1 - 1{,}875\,D_2) = 4{,}0769 - 7{,}6442\,D_2$ → $6{,}6442\,D_2 = 3{,}0769$ → $\hat D_2 = 0{,}4631$.
+6. Entonces $\hat D_1 = 1{,}875 \times 0{,}4631 = 0{,}8683$.
+7. De $D_1(1-a) = 0{,}225$: $1 - a = 0{,}225 / 0{,}8683 = 0{,}2591$ → $\hat a = 0{,}7409$.
+8. De $(1-D_1)(1-b_1) = 0{,}065$: $1 - b_1 = 0{,}065 / 0{,}1317 = 0{,}4936$ → $\hat b_1 = 0{,}5064$.
+
+Las casillas restantes ($A_1C_1$ y $A_2C_2$) se cumplen solas porque cada fila suma 1.
+
+```{r}
+resolver_a_mano <- function(n, N = 200) {
+  r  <- n["A1", "C2"] / n["A2", "C1"]          # D1 / D2
+  q  <- n["A2", "C3"] / n["A1", "C3"]          # (1 - D2) / (1 - D1)
+  D2 <- (q - 1) / (q * r - 1)
+  D1 <- r * D2
+  g  <- 1 - n["A3", "C3"] / N
+  c(D1 = D1, D2 = D2,
+    a  = 1 - (n["A1", "C2"] / N) / D1,
+    b1 = 1 - (n["A1", "C3"] / N) / (1 - D1),
+    b2 = (n["A3", "C1"] / N) / g,
+    g  = g)
+}
+round(resolver_a_mano(datos$A), 4)
+```
+
+### Paso 6. Estimación numérica
+
+Usamos la plantilla: `probs_m3()` + log-verosimilitud + `optim()`. Para no quedarnos en un máximo local, lanzamos el optimizador desde **varios puntos de partida** y nos quedamos con el mejor.
+
+```{r}
+loglik_mpt <- function(par, n, probs) {
+  P <- probs(par)
+  sum(sapply(1:nrow(n), function(t) dmultinom(n[t, ], prob = P[t, ], log = TRUE)))
+}
+
+estimar <- function(n, probs, nombres, n_inicios = 50, semilla = 123) {
+  set.seed(semilla)
+  mejor <- NULL
+  for (k in 1:n_inicios) {
+    fit <- optim(runif(length(nombres), 0.05, 0.95),
+                 function(p) -loglik_mpt(p, n, probs),
+                 method = "L-BFGS-B", lower = 1e-9, upper = 1 - 1e-9)
+    if (is.null(mejor) || fit$value < mejor$value) mejor <- fit
+  }
+  list(par = setNames(mejor$par, nombres), loglik = -mejor$value)
+}
+
+nombres <- c("D1", "D2", "a", "b1", "b2", "g")
+est <- lapply(datos, estimar, probs = probs_m3, nombres = nombres)
+round(do.call(rbind, lapply(est, `[[`, "par")), 4)
+```
+
+La fila de la persona A coincide con la solución a mano ✔.
+
+### ¿Qué le pasa a la persona C?
+
+Su estimación de $a$ es **0**: el parámetro ha quedado **en el límite** de su rango. Probemos la solución a mano:
+
+```{r}
+round(resolver_a_mano(datos$C), 4)
+```
+
+¡$D_1$ y $D_2$ salen **negativos** y $a$ mayor que 1! Las proporciones de la persona C imponen relaciones entre casillas ($D_1/D_2 = 35/27 > 1$, pero $(1-D_2)/(1-D_1) = 21/25 < 1$, lo que exigiría $D_1 < D_2$) que ninguna combinación de probabilidades válidas puede cumplir a la vez. El optimizador busca entonces el mejor compromiso dentro de $[0, 1]$, que cae en el borde ($a = 0$), y el modelo ya no reproduce exactamente los datos.
+
+::: {.callout-important}
+## Lección
+"Saturado" significa que el modelo *tiene tantos parámetros como datos libres*, no que siempre vaya a ajustar a la perfección. La estructura del árbol impone relaciones entre casillas que los datos pueden incumplir, y los límites $0 \le \theta \le 1$ pueden impedir el ajuste exacto. Cuando una estimación cae en 0 o en 1, conviene mirarla con lupa.
+:::
+
+### Paso 7. Frecuencias esperadas y ajuste
+
+```{r}
+esperadas <- function(par, n, probs) probs(par) * rowSums(n)
+
+ajuste <- function(n, E, s) {
+  G2 <- 2 * sum(ifelse(n > 0, n * log(n / E), 0))
+  X2 <- sum((n - E)^2 / E)
+  gl <- sum(ncol(n) - 1) * nrow(n) - s          # sum(J_t - 1) - s
+  p  <- if (gl > 0) pchisq(G2, gl, lower.tail = FALSE) else NA
+  c(G2 = G2, X2 = X2, gl = gl, p = p)
+}
+
+E_A <- esperadas(est$A$par, datos$A, probs_m3)
+E_C <- esperadas(est$C$par, datos$C, probs_m3)
+round(E_C, 2)
+round(rbind(A = ajuste(datos$A, E_A, 6), C = ajuste(datos$C, E_C, 6)), 3)
+```
+
+- **Persona A:** esperadas = observadas, $G^2 = 0$: ajuste perfecto, como corresponde a un modelo saturado con solución interior.
+- **Persona C:** pequeñas discrepancias en $A_1$ y $A_2$ ($G^2 \approx 0{,}65$). Con $gl = 0$ no hay valor $p$, pero la discrepancia es pequeña.
+
+### Paso 8. Modelos con restricciones
+
+Ponemos a prueba tres hipótesis teóricas:
+
+- **$D_1 = D_2$**: los dos tipos de estímulo se detectan igual ($s = 5$).
+- **$b_1 = b_2$**: el proceso $b$ es el mismo en todos los árboles ($s = 5$).
+- **Ambas a la vez** ($s = 4$).
+
+En la plantilla basta con cambiar cómo se "expande" el vector de parámetros:
+
+```{r}
+modelos <- list(
+  "Completo"  = list(probs = probs_m3, nombres = nombres),
+  "D1 = D2"   = list(probs = function(q) probs_m3(c(q[1], q[1], q[2], q[3], q[4], q[5])),
+                     nombres = c("D", "a", "b1", "b2", "g")),
+  "b1 = b2"   = list(probs = function(q) probs_m3(c(q[1], q[2], q[3], q[4], q[4], q[5])),
+                     nombres = c("D1", "D2", "a", "b", "g")),
+  "Ambas"     = list(probs = function(q) probs_m3(c(q[1], q[1], q[2], q[3], q[3], q[4])),
+                     nombres = c("D", "a", "b", "g")))
+
+resultados <- do.call(rbind, lapply(names(datos), function(p) {
+  do.call(rbind, lapply(names(modelos), function(m) {
+    mod <- modelos[[m]]
+    s   <- length(mod$nombres)
+    fit <- estimar(datos[[p]], mod$probs, mod$nombres)
+    aj  <- ajuste(datos[[p]], esperadas(fit$par, datos[[p]], mod$probs), s)
+    data.frame(Persona = p, Modelo = m, s = s, logLik = round(fit$loglik, 2),
+               G2 = round(aj[["G2"]], 2), gl = aj[["gl"]], p = round(aj[["p"]], 3),
+               AIC = round(-2 * fit$loglik + 2 * s, 2))
+  }))
+}))
+resultados
+```
+
+```{r}
+#| label: fig-aic
+#| fig-cap: "AIC de cada modelo por persona (menor es mejor). El modelo elegido aparece resaltado."
+#| fig-width: 8
+#| fig-height: 4
+#| code-fold: true
+m <- xtabs(AIC ~ Modelo + Persona, data = resultados)[names(modelos), ]
+mejor <- apply(m, 2, which.min)
+cols <- matrix("#3A3A42", nrow(m), ncol(m))
+for (j in seq_len(ncol(m))) cols[mejor[j], j] <- "#E3B95F"
+par_oscuro(mar = c(4, 4.5, 1, 1))
+bp <- barplot(m, beside = TRUE, col = cols, border = NA, las = 1,
+              ylim = c(0, max(m) * 1.15), ylab = "AIC",
+              names.arg = paste("Persona", colnames(m)))
+text(bp, m, round(m, 1), pos = 3, cex = 0.8, col = "#C8C8CE")
+text(bp, 2, rep(c("Comp.", "D1=D2", "b1=b2", "Ambas"), ncol(m)),
+     srt = 90, adj = 0, cex = 0.75, font = 2,
+     col = ifelse(cols == "#E3B95F", "#0F0F11", "#C8C8CE"))
+```
+
+### Paso 9. Interpretación
+
+**Persona A.** Imponer $D_1 = D_2$ hunde el ajuste ($G^2 \approx 33{,}9$ con 1 gl, $p < 0{,}001$): sus estimaciones, $\hat D_1 = 0{,}87$ y $\hat D_2 = 0{,}46$, son muy distintas. Imponer $b_1 = b_2$ también empeora el ajuste de forma significativa ($G^2 \approx 4{,}04$, $p \approx 0{,}044$). **Gana el modelo completo** (AIC = 42,68).
+
+**Persona B.** Ninguna restricción empeora el ajuste de forma significativa (todas las $p > 0{,}2$), y cada parámetro que se ahorra baja el AIC. **Gana el modelo con ambas restricciones** (AIC = 39,63). Es justo el modelo con el que se simularon sus datos: la selección de modelos ha recuperado la estructura verdadera.
+
+**Persona C.** Las restricciones tampoco empeoran el ajuste, y también gana el modelo más simple (AIC = 40,12). Fíjate en que, al restringir, el parámetro $a$ deja de estar pegado a 0: las restricciones estabilizan la estimación.
+
+::: {.callout-tip}
+## Lo que nos enseña este caso
+1. El mismo modelo puede funcionar distinto en cada persona: **el análisis se hace persona a persona** (o con un modelo jerárquico).
+2. Una restricción se juzga con dos herramientas complementarias: el **contraste $G^2$** (¿empeora el ajuste de forma significativa?) y el **AIC** (¿compensa la simplicidad la pérdida de ajuste?).
+3. Las restricciones con sentido teórico, como "el mismo proceso actúa en todos los árboles", son las que dan valor al modelo.
+:::
+
+## Resumen
+
+| Concepto | Fórmula o regla | Para qué sirve |
+|---|---|---|
+| Probabilidad de una rama | Producto de las probabilidades del camino | Paso intermedio |
+| Probabilidad de una categoría | Suma de sus ramas | Ecuaciones del modelo |
+| Identificabilidad | $S \le \sum_t (J_t-1)$ (necesaria) | ¿Se puede estimar? |
+| Log-verosimilitud | $\sum_t \sum_j n_{tj}\ln f_{tj}(\Theta) + \text{cte}$ | Estimación |
+| Frecuencias esperadas | $N_t\, f_{tj}(\hat\Theta)$ | Ajuste |
+| $G^2$ | $2\sum n_j \ln(n_j/E_j)$ | Ajuste |
+| $\chi^2$ | $\sum (n_j - E_j)^2/E_j$ | Ajuste |
+| Grados de libertad | $\sum_t (J_t - 1) - s$ | Contraste |
+| AIC | $-2\,l(\hat\Theta) + 2s$ | Elegir modelo |
+
+## Ejercicios
+
+::: {.callout-caution}
+## Ejercicio 1 · Del árbol a las ecuaciones
+En el árbol de la @fig-arbol-generico, calcula $P(C_1)$, $P(C_2)$ y $P(C_3)$ para $\theta_1 = 0{,}5$, $\theta_2 = 0{,}8$ y $\theta_3 = 0{,}3$.
+:::
+
+::: {.callout-note collapse="true"}
+## Solución 1
+$P(C_1) = 0{,}5 \cdot 0{,}8 + 0{,}5 \cdot 0{,}3 = 0{,}55$; $P(C_2) = 0{,}5 \cdot 0{,}2 = 0{,}10$; $P(C_3) = 0{,}5 \cdot 0{,}7 = 0{,}35$. Suman 1 ✔.
+
+```{r}
+probs_ej(0.5, 0.8, 0.3)
+```
+:::
+
+::: {.callout-caution}
+## Ejercicio 2 · Identificabilidad
+Un modelo tiene cuatro árboles: dos con 2 categorías y dos con 3. ¿Cuántos parámetros puede tener como máximo? Si la teoría propone 7, ¿qué harías?
+:::
+
+::: {.callout-note collapse="true"}
+## Solución 2
+$\sum (J_i - 1) = 1 + 1 + 2 + 2 = 6$, así que como máximo 6 parámetros. Con 7 no es identificable: hay que añadir **al menos una restricción** justificada teóricamente (igualar dos parámetros o fijar uno a una constante).
+:::
+
+::: {.callout-caution}
+## Ejercicio 3 · Decisión léxica
+Una persona responde "Palabra" a 72 de 90 palabras y a 18 de 90 no-palabras. Con el modelo $g_P = g_{NP} = g$, estima $g$ y $D$.
+:::
+
+::: {.callout-note collapse="true"}
+## Solución 3
+$\hat g = 18/90 = 0{,}20$ y $H = 72/90 = 0{,}80$, así que $\hat D = (0{,}80 - 0{,}20)/(1 - 0{,}20) = 0{,}75$.
+
+```{r}
+optim(c(0.5, 0.5), function(p) -loglik_lex(p, rbind(c(72, 18), c(18, 72))),
+      method = "L-BFGS-B", lower = 1e-6, upper = 1 - 1e-6)$par
+```
+:::
+
+::: {.callout-caution}
+## Ejercicio 4 · Ajuste
+Observadas $(30, 50, 20)$ y esperadas $(25, 55, 20)$. Calcula $G^2$ y $\chi^2$.
+:::
+
+::: {.callout-note collapse="true"}
+## Solución 4
+$G^2 = 2[30\ln(30/25) + 50\ln(50/55)] = 2[5{,}470 - 4{,}766] = 1{,}408$.
+$\chi^2 = 25/25 + 25/55 = 1{,}455$.
+
+```{r}
+n <- c(30, 50, 20); E <- c(25, 55, 20)
+c(G2 = 2 * sum(n * log(n / E)), X2 = sum((n - E)^2 / E))
+```
+:::
+
+::: {.callout-caution}
+## Ejercicio 5 · AIC
+Modelo completo: $l = -15{,}08$ con $s = 6$. Modelo restringido: $l = -15{,}82$ con $s = 4$. ¿Cuál eliges?
+:::
+
+::: {.callout-note collapse="true"}
+## Solución 5
+Completo: $AIC = 30{,}16 + 12 = 42{,}16$. Restringido: $AIC = 31{,}64 + 8 = 39{,}64$. Se elige el **restringido**. Son los valores de la persona B.
+:::
+
+::: {.callout-caution}
+## Ejercicio 6 · Reto
+Simula datos de una nueva persona con `simular()` usando los valores que quieras (por ejemplo, $D_1 = 0{,}9$ y $D_2 = 0{,}3$) y repite la comparación de modelos. ¿Recupera el AIC el modelo con el que simulaste? Prueba también con $N = 50$ ensayos por árbol: ¿qué cambia?
+:::
+
+::: {.callout-note collapse="true"}
+## Pista
+```{r}
+#| eval: false
+nueva <- simular(c(D1 = .9, D2 = .3, a = .7, b1 = .6, b2 = .6, g = .5), semilla = 1)
+colnames(nueva) <- c("C1", "C2", "C3"); rownames(nueva) <- c("A1", "A2", "A3")
+sapply(modelos, function(mod) {
+  fit <- estimar(nueva, mod$probs, mod$nombres)
+  -2 * fit$loglik + 2 * length(mod$nombres)
+})
+```
+Con menos ensayos, las estimaciones son más inestables y el AIC tiende a preferir modelos más simples.
+:::
+
+## Para seguir
+
+- Lo que has programado a mano es lo que hacen por dentro paquetes como **MPTinR** (máxima verosimilitud, identificabilidad y selección de modelos) o **TreeBUGS** (MPT jerárquicos bayesianos, que estiman a todas las personas a la vez).
+- Con varias personas, el siguiente paso natural son los **modelos jerárquicos**, que permiten que los parámetros varíen entre personas sin analizarlas por separado.
+
+## Referencias
+
+Akaike, H. (1974). A new look at the statistical model identification. *IEEE Transactions on Automatic Control, 19*(6), 716–723. https://doi.org/10.1109/TAC.1974.1100705
+
+Batchelder, W. H., y Riefer, D. M. (1999). Theoretical and empirical review of multinomial process tree modeling. *Psychonomic Bulletin & Review, 6*(1), 57–86. https://doi.org/10.3758/BF03210812
+
+Erdfelder, E., Auer, T.-S., Hilbig, B. E., Aßfalg, A., Moshagen, M., y Nadarevic, L. (2009). Multinomial processing tree models: A review of the literature. *Zeitschrift für Psychologie / Journal of Psychology, 217*(3), 108–124. https://doi.org/10.1027/0044-3409.217.3.108
+
+Heck, D. W., Arnold, N. R., y Arnold, D. (2018). TreeBUGS: An R package for hierarchical multinomial-processing-tree modeling. *Behavior Research Methods, 50*(1), 264–284. https://doi.org/10.3758/s13428-017-0869-7
+
+Read, T. R. C., y Cressie, N. A. C. (1988). *Goodness-of-fit statistics for discrete multivariate data*. Springer.
+
+Singmann, H., y Kellen, D. (2013). MPTinR: Analysis of multinomial processing tree models in R. *Behavior Research Methods, 45*(2), 560–575. https://doi.org/10.3758/s13428-012-0259-0
