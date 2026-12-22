@@ -1,6 +1,6 @@
 ---
 title: "Sobre mí"
-description: "Licenciado en Psicología y maestrando en Metodología de las Ciencias del Comportamiento y de la Salud (UCM). Psicometría, modelado matemático y análisis de datos con IA."
+description: "Licenciado en Psicología. Estudio análisis y ciencia de datos, métodos cuantitativos y psicometría en la UCM. Modelado matemático e IA con R y Python."
 ---
 
 ```{=html}
@@ -8,9 +8,9 @@ description: "Licenciado en Psicología y maestrando en Metodología de las Cien
   <div class="wb-portrait"><div class="wb-ph"><img src="https://avatars.githubusercontent.com/u/9632759?v=4&s=600"
          alt="Retrato de Wilson Alexis Becerra Herrera" width="220" height="220" loading="eager"></div></div>
   <div class="wb-profile-text">
-    <p class="wb-eyebrow" style="margin:0">Psicometría · Metodología cuantitativa · IA</p>
+    <p class="wb-eyebrow" style="margin:0">Ciencia de datos · Métodos cuantitativos · Psicometría</p>
     <p class="wb-profile-name">Wilson Alexis Becerra Herrera</p>
-    <p class="wb-profile-role">Licenciado en Psicología · Maestrando en Metodología (UCM)</p>
+    <p class="wb-profile-role">Licenciado en Psicología · Estudiante de máster (UCM)</p>
     <p class="wb-profile-place">Madrid, España</p>
     <div class="wb-links">
       <a class="wb-pill" href="https://github.com/wilson-becerra-h">GitHub</a>
@@ -22,7 +22,7 @@ description: "Licenciado en Psicología y maestrando en Metodología de las Cien
 </section>
 ```
 
-Soy licenciado en Psicología y actualmente curso el **Máster en Metodología de las Ciencias del Comportamiento y de la Salud** en la Universidad Complutense de Madrid. Lo que más me apasiona de la psicología es su lado cuantitativo: cómo medir con rigor aquello que no se ve a simple vista y cómo convertir los datos en conclusiones sólidas.
+Soy licenciado en Psicología y actualmente estudio **análisis y ciencia de datos, métodos cuantitativos y psicometría** en un máster de la Universidad Complutense de Madrid. Lo que más me apasiona de la psicología es su lado cuantitativo: cómo medir con rigor aquello que no se ve a simple vista y cómo convertir los datos en conclusiones sólidas.
 
 Me muevo entre la **psicometría** —teoría de respuesta al ítem, análisis factorial, fiabilidad e invarianza de medida— y el **análisis de datos con inteligencia artificial**, que uso para automatizar y acelerar mis flujos de trabajo en R y Python. También disfruto especialmente con el **modelado matemático**: formalizar procesos psicológicos en ecuaciones, simularlos y ajustarlos a datos reales.
 
