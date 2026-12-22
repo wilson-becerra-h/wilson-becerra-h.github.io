@@ -1,0 +1,64 @@
+---
+title: "Catálogo visual de EDA: qué gráfico usar y cómo leerlo"
+description: "32 gráficos y 37 indicadores para el análisis exploratorio de datos, con la pregunta que responde cada uno, cómo se lee, en qué falla y su código en Python. En PDF."
+author: "Wilson Alexis Becerra Herrera"
+date: 2026-12-22
+categories: [EDA, visualización, ciencia de datos]
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Tres páginas del catálogo con histogramas, cajas, violines, barras y otros gráficos"
+resources:
+  - catalogo-visual-eda.pdf
+---
+
+```{=html}
+<style>
+.wb-pdf { width: 100%; height: 80vh; border: 1px solid #26262B; border-radius: 10px; }
+@media (max-width: 991px) { .wb-pdf-caja { display: none; } }
+</style>
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="catalogo-visual-eda.pdf" target="_blank" rel="noopener">Abrir el PDF →</a>
+  <a class="wb-btn wb-btn-ghost" href="catalogo-visual-eda.pdf" download>Descargar (16 páginas)</a>
+</p>
+```
+
+Al empezar un **análisis exploratorio de datos (EDA)**, la duda suele ser siempre la misma: qué gráfico hago y qué debo mirar en él. Este catálogo parte de la pregunta que quieres responder y te lleva al gráfico o al indicador que la contesta.
+
+[![Tres páginas del catálogo.](thumbnail.png){fig-alt="Tres páginas del catálogo con distintos gráficos"}](catalogo-visual-eda.pdf)
+
+## Qué hay dentro
+
+- **32 gráficos**, cada uno dibujado, con la pregunta que responde, cómo se lee, con qué hay que tener cuidado y su código en Python.
+- **37 indicadores**, con su fórmula, qué dicen, el código y un ejemplo ya calculado.
+
+Los gráficos están agrupados por lo que quieres averiguar: los más usados, distribución, relación entre variables, categorías y comparación, tiempo, y calidad y retención.
+
+## Cómo usarlo
+
+1. Busca tu pregunta en la tabla de la página 2.
+2. Ve al gráfico, lee **Lectura** y **Cuidado**, y copia el código.
+3. Llama `df` a tu tabla y cambia los nombres de las columnas por los tuyos.
+
+El código usa pandas, NumPy, Matplotlib, seaborn y SciPy, y en algunos gráficos también statsmodels o scikit-learn.
+
+**Una regla práctica:** con datos asimétricos, mediana, IQR y Spearman. Con datos simétricos y sin valores extremos, media, desviación típica y Pearson.
+
+::: {.wb-pdf-caja}
+## Léelo aquí
+
+```{=html}
+<iframe class="wb-pdf" src="catalogo-visual-eda.pdf" title="Catálogo visual de EDA en PDF" loading="lazy"></iframe>
+```
+:::
+
+## Datos de los ejemplos
+
+Son datos abiertos, salvo los de autocorrelación, cajas por periodo, control y cohortes, que son simulados.
+
+Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus *Pygoscelis*). *PLOS ONE, 9*(3), e90081. <https://doi.org/10.1371/journal.pone.0090081>
+
+Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Conjunto de datos]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5K306>
+
+Wickham, H. (2016). *ggplot2: Elegant graphics for data analysis* (2.ª ed.). Springer. <https://doi.org/10.1007/978-3-319-24277-4>
+
+La calidad del aire procede del conjunto `airquality` de R (Nueva York, 1973).

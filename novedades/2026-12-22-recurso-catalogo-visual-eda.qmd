@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Catálogo visual de EDA"
+description: "Un PDF con 32 gráficos y 37 indicadores para explorar datos, con su lectura, sus trampas y el código en Python."
+date: 2026-12-22
+categories: [recurso]
+destacada: false
+---
+
+He publicado un **catálogo visual de análisis exploratorio de datos**: 32 gráficos y 37 indicadores en 16 páginas. De cada gráfico tienes la pregunta que responde, cómo se lee, con qué tener cuidado y su código en Python.
+
+[Ver el recurso →](../recursos/catalogo-visual-eda/index.html)
