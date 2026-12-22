@@ -1,0 +1,1259 @@
+---
+title: "Plotly avanzado en Python: guía interactiva"
+description: "19 gráficas acabadas que se tocan, se filtran y se animan dentro de la página, con su código en Python, qué se ve en cada una y qué decisión permite tomar."
+author: "Wilson Alexis Becerra Herrera"
+date: 2026-12-22
+categories: [Plotly, visualización, ciencia de datos]
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Tres gráficas de la guía: burbujas de países, viajes por día y hora, y una superficie en tres dimensiones"
+toc: true
+toc-depth: 2
+toc-title: "En esta guía"
+resources:
+  - guia-plotly-avanzado.pdf
+  - plotly.min.js
+  - figuras/*
+---
+
+```{=html}
+<style>
+.wb-fig{margin:1.6rem 0 .6rem;padding:18px 16px 10px;background:#0F0F11;border:1px solid #26262B;border-radius:14px;overflow-x:auto}
+.wb-fig-t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.2rem;line-height:1.3;color:#EDEDEF;margin:0}
+.wb-fig-s,.wb-fig figcaption,.wb-carga{font-family:'Space Grotesk',sans-serif;font-size:.86rem;color:#A1A1AA;margin:.25rem 0 .4rem}
+.wb-codigo{margin:0 0 1.6rem}.wb-codigo summary{cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:500;color:#E3B95F;padding:.5rem 0}
+.wb-salida{border-left:2px solid #5C4A20;padding-left:.8rem}
+.wb-plot .updatemenu-item-rect,.wb-plot .updatemenu-header>rect{fill:#1B1B1F!important}
+.wb-plot .updatemenu-button:hover .updatemenu-item-rect,.wb-plot .updatemenu-header:hover>rect{fill:#3A3A42!important}
+@media (max-width:767px){main table{display:block;max-width:100%;overflow-x:auto}main td code,main th code{white-space:normal;overflow-wrap:anywhere}main p code,main li code{overflow-wrap:anywhere}}
+</style>
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-ghost" href="guia-plotly-avanzado.pdf" download>Descargar en PDF, sin movimiento (28 páginas)</a>
+</p>
+```
+
+Un gráfico de Plotly se mueve: se filtra, se amplía y responde al ratón o al dedo. En esta guía **todas las gráficas funcionan dentro de la página**. Tócalas mientras lees:
+
+- Pasa el ratón o el dedo por encima para ver los valores.
+- Pulsa en la leyenda para ocultar una serie y haz doble clic en la gráfica para volver al inicio.
+- Usa los botones, los menús y los deslizadores donde los haya.
+- Despliega **Ver el código** para copiar el Python completo de cada una.
+
+Casi todas llevan tres apartados: **Se ve** (lectura correcta), **Analiza** (preguntas para ti) y **Decide** (qué haría una empresa con ello).
+
+| Datos | Origen |
+|:--------------------|:-------------------------------------------------------------------|
+| `gapminder`, `stocks` | Países de 1952 a 2007 y cotizaciones de 2018 y 2019. Vienen con Plotly |
+| [`taxis.csv`](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv) | 6433 viajes reales en Nueva York, marzo de 2019 |
+| [`penguins.csv`](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv) | Medidas reales de 344 pingüinos |
+| Ventas, fraude, embudo, cascada y superficie | **Inventados** para el ejemplo; se indica siempre |
+
+El código se ha ejecutado con Plotly 7.2. Los bloques son acumulativos: cópialos en orden y guarda los dos archivos CSV en la misma carpeta.
+
+## Los cimientos
+
+### Dos puertas a la misma casa
+
+**Plotly Express** (`px`) crea una gráfica completa en una línea a partir de un DataFrame. **Graph Objects** (`go`) la construye pieza a pieza. No compiten: `px` devuelve una figura de `go`, así que lo habitual es **empezar con `px` y rematar con los métodos `update_`**.
+
+Toda figura es un árbol con tres ramas:
+
+| Rama | Contiene | Se modifica con |
+|:-----------------|:---------------------------------------------------|:--------------------------------|
+| `fig.data` | Las **trazas**: puntos, barras, líneas | `fig.update_traces(...)` |
+| `fig.layout` | Títulos, ejes, leyenda, botones, anotaciones | `fig.update_layout(...)`, `update_xaxes` |
+| `fig.frames` | Los fotogramas de una animación | `fig.frames = [...]` |
+
+Los guiones bajos ahorran diccionarios. Por ejemplo, `title_font_size=20` sustituye a un `font` dentro de un `title`. Si no sabes qué admite una pieza, `print(fig)` muestra el árbol y `help(go.Scatter)`, las opciones.
+
+### Una plantilla propia
+
+La diferencia entre una gráfica por defecto y una acabada es casi siempre la misma: menos color, menos rejilla y un título que afirma algo. Con una **plantilla** lo decides una vez.
+
+
+```python
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import plotly.io as pio
+from plotly.subplots import make_subplots
+
+AZUL, DORADO, GRIS, VERDE = "#9AA7C7", "#E3B95F", "#7C7C86", "#8FB8A8"
+MARFIL, TENUE, FONDO = "#E8E2D4", "#3A3A42", "#0F0F11"
+
+pio.templates["guia"] = go.layout.Template(layout=dict(
+    font=dict(family="Space Grotesk, Arial, sans-serif", size=14, color="#C8C8CE"),
+    title=dict(font_size=19, x=0, xref="paper", xanchor="left", y=1, yanchor="top", pad_t=18),
+    separators=",.",                                 # coma decimal y punto de miles
+    colorway=[AZUL, DORADO, VERDE, MARFIL, "#C08A3E", GRIS],
+    paper_bgcolor=FONDO, plot_bgcolor=FONDO,
+    xaxis=dict(showgrid=False, linecolor=GRIS, ticks="outside", zeroline=False,
+               automargin=True),
+    yaxis=dict(gridcolor="#26262B", zeroline=False, automargin=True),
+    legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0),
+    margin=dict(l=70, r=30, t=110, b=75),
+    hoverlabel=dict(bgcolor="#1B1B1F", bordercolor=GRIS, font_size=13),
+))
+pio.templates.default = "guia"
+
+def titular(fig, titulo, detalle="", alto=460):
+    """Título que afirma algo y, debajo, qué se mide."""
+    fig.update_layout(height=alto, legend_title_text="",
+                      title_text=f"<b>{titulo}</b><br><sup>{detalle}</sup>")
+    return fig
+```
+
+
+
+### Textos emergentes que informan
+
+Lo que aparece al pasar el ratón es media gráfica. `hovertemplate` lo controla del todo:
+
+| Pieza | Resultado |
+|:-----------------------------|:--------------------------------------------------------|
+| `%{x}`, `%{y}`, `%{text}` | Valores de la traza |
+| `%{y:.1f}`, `%{y:,.0f}`, `%{y:.0%}` | Formato: decimales, miles, porcentaje |
+| `%{customdata[0]}` | Cualquier dato extra que hayas añadido |
+| `<b>...</b>`, `<br>` | Negrita y salto de línea |
+| `<extra></extra>` | Elimina el recuadro con el nombre de la traza |
+
+Las fechas se formatean con una barra vertical: `%{x|%d/%m/%Y}`.
+
+## Comparar y relacionar
+
+### Burbujas con cuatro variables
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Más riqueza, más años de vida, pero con excepciones</p><p class="wb-fig-s">142 países, 2007</p>
+<div class="wb-plot" data-src="figuras/g0.json" role="img" aria-label="Más riqueza, más años de vida, pero con excepciones. Cada burbuja es un país; el tamaño indica la población. Año 2007." style="height:500px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Cada burbuja es un país; el tamaño indica la población. Año 2007.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+gap = px.data.gapminder()
+g07 = gap.query("year == 2007")
+fig = px.scatter(
+    g07, x="gdpPercap", y="lifeExp", size="pop", color="continent", size_max=55, log_x=True,
+    hover_name="country", custom_data=["country", "pop"])
+fig.update_traces(
+    marker=dict(line=dict(width=.6, color=FONDO), opacity=.8),
+    hovertemplate="<b>%{customdata[0]}</b><br>PIB por persona: %{x:$,.0f}"
+                  "<br>Esperanza de vida: %{y:.1f} años"
+                  "<br>Población: %{customdata[1]:,.0f}<extra></extra>")
+for pais, dx, dy in [("South Africa", 30, 40), ("China", -10, -50), ("United States", 0, -45)]:
+    f = g07[g07["country"] == pais].iloc[0]
+    fig.add_annotation(x=np.log10(f["gdpPercap"]), y=f["lifeExp"], text=pais, ax=dx, ay=dy,
+                       arrowcolor=GRIS, bgcolor="rgba(15,15,17,.8)")
+fig.update_xaxes(title="PIB por persona (dólares, escala logarítmica)", tickprefix="$",
+                 tickvals=[500, 1000, 5000, 10000, 50000])
+fig.update_yaxes(title="Esperanza de vida (años)")
+titular(fig, "Más riqueza, más años de vida, pero con excepciones", "142 países, 2007", 500)
+```
+
+```{=html}
+</details>
+```
+
+
+**Detalle técnico.** En un eje logarítmico, las anotaciones se colocan con el **logaritmo** del valor: de ahí `np.log10`.
+
+**Se ve.** En escala logarítmica la nube es casi recta: cada vez que se **multiplica** la riqueza se **suman** años parecidos. Sudáfrica vive mucho menos de lo que cabría esperar por su PIB.
+
+**Analiza.** (1) Cambia a escala lineal: ¿qué relación aparece? (2) ¿Qué país europeo queda más lejos del resto? (3) ¿Por qué las burbujas grandes atraen la vista y pueden engañar?
+
+**Decide.** Una fundación debería fijarse en los países **por debajo** de la nube: allí el problema no es solo de dinero.
+
+### Una línea entre muchas, con desplegable
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">África: una media esconde historias opuestas</p><p class="wb-fig-s">52 países, 1952-2007</p>
+<div class="wb-plot" data-src="figuras/g1.json" role="img" aria-label="África: una media esconde historias opuestas. El desplegable cambia el país resaltado sin recargar la figura." style="height:460px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>El desplegable cambia el país resaltado sin recargar la figura.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+afr = gap[gap["continent"] == "Africa"]
+paises = ["Rwanda", "Botswana", "Zimbabwe", "Tunisia", "Reunion"]
+fig = go.Figure()
+for _, d in afr.groupby("country"):
+    fig.add_scatter(x=d["year"], y=d["lifeExp"], mode="lines", hoverinfo="skip",
+                    line=dict(color=TENUE, width=1), showlegend=False)
+fondo = len(fig.data)
+for i, p in enumerate(paises):
+    d = afr[afr["country"] == p]
+    fig.add_scatter(x=d["year"], y=d["lifeExp"], mode="lines+markers", name=p, visible=i == 0,
+                    line=dict(color=DORADO, width=3), showlegend=False,
+                    hovertemplate=p + ", %{x}: <b>%{y:.1f} años</b><extra></extra>")
+
+def visibles(i):
+    return [True] * fondo + [j == i for j in range(len(paises))]
+
+fig.update_layout(updatemenus=[dict(
+    x=1, xanchor="right", y=1.14, bgcolor="#1B1B1F", bordercolor=TENUE,
+    buttons=[dict(label=p, method="update", args=[{"visible": visibles(i)}])
+             for i, p in enumerate(paises)])])
+fig.update_yaxes(title="Esperanza de vida (años)")
+titular(fig, "África: una media esconde historias opuestas", "52 países, 1952-2007")
+```
+
+```{=html}
+</details>
+```
+
+
+**Patrón que debes aprender.** Todas las trazas existen desde el principio y el botón solo cambia la lista `visible`. Debe tener **un valor por traza**: si falta uno, aparecerán líneas fantasma.
+
+**Se ve.** Ruanda se desploma a 23,6 años en 1992 y después se recupera. En Botsuana y Zimbabue la mejora se invierte a partir de los noventa.
+
+**Analiza.** (1) ¿Qué ocurrió en Ruanda y por qué el dato de 1992 debe comprobarse con otras fuentes? (2) ¿Cuántos años tardó en superar su máximo anterior? (3) ¿Qué pierde esta gráfica frente a una con 52 colores? ¿Y qué gana?
+
+**Decide.** No diseñes un programa continental a partir de la media: agrupa primero por trayectorias.
+
+### Antes y después
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Quien partía de más abajo ha ganado más... casi siempre</p><p class="wb-fig-s">Doce países elegidos</p>
+<div class="wb-plot" data-src="figuras/g2.json" role="img" aria-label="Quien partía de más abajo ha ganado más... casi siempre. Cada segmento une el valor de 1952 con el de 2007." style="height:500px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Cada segmento une el valor de 1952 con el de 2007.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+sel = ["China", "India", "Indonesia", "Egypt", "Brazil", "Mexico", "Turkey", "Spain", "Japan",
+       "United States", "Nigeria", "Zimbabwe"]
+db = gap[gap["country"].isin(sel)].pivot(index="country", columns="year", values="lifeExp")
+db["cambio"] = db[2007] - db[1952]
+db = db.sort_values("cambio")
+fig = go.Figure()
+for p, f in db.iterrows():
+    fig.add_shape(type="line", x0=f[1952], x1=f[2007], y0=p, y1=p, layer="below",
+                  line=dict(color=TENUE, width=5))
+for anio, color in [(1952, GRIS), (2007, AZUL)]:
+    fig.add_scatter(x=db[anio], y=db.index, mode="markers", name=str(anio),
+                    customdata=db["cambio"],
+                    marker=dict(color=color, size=13),
+                    hovertemplate="%{y}: <b>%{x:.1f}</b> años<br>cambio: %{customdata:+.1f}")
+for p, f in db.iterrows():
+    fig.add_annotation(x=f[2007], y=p, text=f"{f['cambio']:+.0f}", showarrow=False, xshift=26)
+fig.update_xaxes(title="Esperanza de vida (años)", range=[34, 88])
+titular(fig, "Quien partía de más abajo ha ganado más... casi siempre",
+        "Doce países elegidos", 500)
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Indonesia y China ganan alrededor de 30 años. Zimbabue es la excepción: retrocede.
+
+**Analiza.** (1) ¿Por qué ordenar por el cambio y no por orden alfabético? (2) ¿Ganar 10 años desde 68 es comparable a ganarlos desde 40? (3) Los países están elegidos a mano: ¿cómo comprobarías que el titular vale para todos?
+
+**Decide.** Usa este gráfico, y no dos grupos de barras, cuando la pregunta sea «¿cuánto ha cambiado cada uno?».
+
+## Animar el tiempo
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">El mundo se desplaza hacia arriba y a la derecha</p><p class="wb-fig-s">Pulsa el botón de inicio</p>
+<div class="wb-plot" data-src="figuras/g3.json" role="img" aria-label="El mundo se desplaza hacia arriba y a la derecha. " style="height:620px"><p class="wb-carga">Cargando la gráfica…</p></div>
+</figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+fig = px.scatter(
+    gap, x="gdpPercap", y="lifeExp", size="pop", color="continent", size_max=50, log_x=True,
+    hover_name="country", animation_frame="year", animation_group="country",
+    range_x=[200, 100000], range_y=[22, 88])
+fig.update_traces(marker=dict(line=dict(width=.5, color=FONDO)))
+fig.layout.updatemenus[0].buttons[0].args[1]["frame"]["duration"] = 900
+fig.layout.updatemenus[0].buttons[0].args[1]["transition"]["duration"] = 600
+fig.layout.sliders[0].currentvalue = dict(prefix="Año: ", font_size=20)
+fig.update_xaxes(title="PIB por persona (dólares, escala logarítmica)")
+fig.update_yaxes(title="Esperanza de vida (años)")
+titular(fig, "El mundo se desplaza hacia arriba y a la derecha", "Pulsa el botón de inicio", 620)
+```
+
+```{=html}
+</details>
+```
+
+
+
+
+
+**Tres reglas para animar bien:**
+
+1. **Fija los ejes** con `range_x` y `range_y`. Si no, se moverán los ejes y no los datos.
+2. **`animation_group`** indica quién es quién entre fotogramas. Sin él, las burbujas saltan.
+3. Si un grupo no aparece en el primer fotograma, puede faltar en los demás. Completa antes los datos.
+
+**Analiza.** (1) Busca una burbuja que se hunda y vuelva a subir. (2) ¿Qué continente se dispersa más con el tiempo? (3) Detente en 1977 y en 2007: ¿qué ves así que la animación no deja ver?
+
+**Decide.** La animación **cautiva**, pero obliga a recordar. Úsala para presentar; para analizar, añade siempre una versión fija con dos o tres momentos.
+
+## Series temporales
+
+### Zoom, periodos y dos escalas
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">La que más ganó no es la que más cayó</p><p class="wb-fig-s">Cotización semanal, 2018-2019</p>
+<div class="wb-plot" data-src="figuras/g4.json" role="img" aria-label="La que más ganó no es la que más cayó. Selector de rango, minigráfico inferior y botones para cambiar de medida." style="height:540px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Selector de rango, minigráfico inferior y botones para cambiar de medida.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+acc = px.data.stocks(indexed=False)
+acc["date"] = pd.to_datetime(acc["date"])
+nombres = ["GOOG", "AAPL", "AMZN", "NFLX"]
+fig = go.Figure()
+for c in nombres:
+    fig.add_scatter(x=acc["date"], y=(acc[c] - 1) * 100, name=c, mode="lines",
+                    hovertemplate="%{y:+.0f} %")
+caida = [(acc[c] / acc[c].cummax() - 1) * 100 for c in nombres]
+fig.update_layout(
+    hovermode="x unified", legend_y=1.0,
+    updatemenus=[dict(type="buttons", bgcolor="#1B1B1F", bordercolor=TENUE, direction="right", x=1, xanchor="right", y=1.2, buttons=[
+        dict(label="Ganancia", method="update",
+             args=[{"y": [(acc[c] - 1) * 100 for c in nombres]},
+                   {"yaxis.title.text": "Cambio desde enero de 2018 (%)"}]),
+        dict(label="Caída desde máximos", method="update",
+             args=[{"y": caida}, {"yaxis.title.text": "Distancia al máximo previo (%)"}])])])
+fig.update_xaxes(rangeslider_visible=True, rangeselector=dict(
+    y=1.04, x=.5, bgcolor="#1B1B1F", activecolor=TENUE, buttons=[
+    dict(count=6, label="6 meses", step="month", stepmode="backward"),
+    dict(count=1, label="1 año", step="year", stepmode="backward"),
+    dict(label="todo", step="all")]))
+fig.update_xaxes(tickformat="%m/%Y", hoverformat="%d/%m/%Y")
+fig.update_yaxes(title="Cambio desde enero de 2018 (%)", ticksuffix=" %")
+titular(fig, "La que más ganó no es la que más cayó", "Cotización semanal, 2018-2019", 540)
+```
+
+```{=html}
+</details>
+```
+
+
+
+```python
+tabla = pd.DataFrame({"ganancia": [(acc[c].iloc[-1] - 1) * 100 for c in nombres],
+                      "peor caída": [s.min() for s in caida]}, index=nombres)
+print(tabla.round(0).astype(int))
+```
+
+```{.default .wb-salida}
+      ganancia  peor caída
+GOOG        21         -21
+AAPL        68         -35
+AMZN        50         -32
+NFLX        54         -40
+```
+
+
+
+**Se ve.** El botón **Caída desde máximos** cambia la pregunta: ya no es cuánto se ganó, sino cuánto habría perdido quien entró en el peor momento. `hovermode="x unified"` reúne todos los valores de una fecha.
+
+**Analiza.** (1) Ordena las cuatro por ganancia y por peor caída: ¿coincide el orden? (2) Amplía el segundo semestre de 2018: ¿cayeron todas a la vez? (3) Si el punto de partida fuera enero de 2019, ¿cambiaría la clasificación?
+
+**Decide.** Es un ejemplo de lectura de riesgo, no un consejo de inversión: dos años pasados no predicen nada.
+
+### Previsión con incertidumbre
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">La previsión sencilla acierta la forma</p><p class="wb-fig-s">Datos inventados, 48 meses</p>
+<div class="wb-plot" data-src="figuras/g5.json" role="img" aria-label="La previsión sencilla acierta la forma. Ventas inventadas. Las bandas muestran los intervalos del 50 y del 90 por ciento." style="height:460px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Ventas inventadas. Las bandas muestran los intervalos del 50 y del 90 por ciento.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+rng = np.random.default_rng(3)
+mes = pd.date_range("2022-01-01", periods=48, freq="MS")
+m = np.arange(48)
+venta = 100 + .9 * m + 14 * np.sin(2 * np.pi * (m - 2) / 12) + rng.normal(0, 4, 48)
+hist, real = venta[:36], venta[36:]
+base = hist[-12:] + (hist[-12:].mean() - hist[-24:-12].mean())      # estacional con tendencia
+error = np.std(hist[12:] - hist[:-12] - (hist[12:] - hist[:-12]).mean())
+fut = mes[36:]
+fig = go.Figure()
+for z, op, txt in [(1.645, .16, "90 %"), (.674, .3, "50 %")]:
+    fig.add_scatter(x=[*fut, *fut[::-1]], y=[*(base + z * error), *(base - z * error)[::-1]],
+                    fill="toself", fillcolor=f"rgba(227,185,95,{op})", line_width=0,
+                    name=f"Intervalo {txt}", hoverinfo="skip")
+fig.add_scatter(x=mes[:36], y=hist, name="Histórico", line_color=AZUL)
+fig.add_scatter(x=fut, y=base, name="Previsión", line=dict(color=DORADO, dash="dash"))
+fig.add_scatter(x=fut, y=real, name="Real", mode="markers", marker=dict(color=AZUL, size=7))
+fig.add_vline(x=fut[0], line_dash="dot", line_color=GRIS)
+fig.update_xaxes(tickformat="%m/%Y")
+fig.update_yaxes(title="Ventas (miles de euros)")
+titular(fig, "La previsión sencilla acierta la forma", "Datos inventados, 48 meses")
+dentro = (np.abs(real - base) <= 1.645 * error).sum()
+print(f"meses reales dentro del intervalo del 90 %: {dentro} de 12")
+```
+
+```{.default .wb-salida}
+meses reales dentro del intervalo del 90 %: 10 de 12
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** La banda es más útil que la línea: dice cuánto puede equivocarse. Los puntos reales permiten juzgar el método con datos que no se usaron.
+
+**Analiza.** (1) ¿Las desviaciones van siempre hacia el mismo lado? (2) La anchura es constante: ¿debería serlo a doce meses vista? (3) ¿Qué referencia más simple usarías para comparar?
+
+**Decide.** Compra existencias según el extremo **alto** del intervalo si quedarte sin producto es caro, y según el bajo si lo caro es que sobre.
+
+## Distribuciones
+
+### Violines con caja
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Fuera de Manhattan, muchos no dejan propina</p><p class="wb-fig-s">Pagos con tarjeta, marzo de 2019</p>
+<div class="wb-plot" data-src="figuras/g6.json" role="img" aria-label="Fuera de Manhattan, muchos no dejan propina. Porcentaje de propina con tarjeta, según el origen del viaje." style="height:460px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Porcentaje de propina con tarjeta, según el origen del viaje.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+taxis = pd.read_csv("taxis.csv", parse_dates=["pickup", "dropoff"])
+taxis["minutos"] = (taxis["dropoff"] - taxis["pickup"]).dt.total_seconds() / 60
+taxis["pct"] = taxis["tip"] / taxis["fare"] * 100
+tarj = taxis[(taxis["payment"] == "credit card") & taxis["pickup_borough"].notna()]
+orden = tarj.groupby("pickup_borough")["pct"].median().sort_values(ascending=False).index
+fig = go.Figure()
+for b in orden:
+    d = tarj.loc[tarj["pickup_borough"] == b, "pct"]
+    fig.add_violin(y=d, name=f"{b}<br><sup>n = {len(d)}</sup>", box_visible=True, points=False,
+                   meanline_visible=True, spanmode="hard", line_color=AZUL,
+                   fillcolor="rgba(154,167,199,.25)", showlegend=False)
+fig.update_yaxes(title="Propina (% de la tarifa)", range=[-2, 60])
+titular(fig, "Fuera de Manhattan, muchos no dejan propina", "Pagos con tarjeta, marzo de 2019")
+```
+
+```{=html}
+</details>
+```
+
+
+
+```python
+print(tarj.groupby("pickup_borough")["pct"].agg(
+    n="size", mediana="median", sin_propina=lambda s: (s == 0).mean() * 100).round(1))
+```
+
+```{.default .wb-salida}
+                   n  mediana  sin_propina
+pickup_borough                            
+Bronx             74      0.0         93.2
+Brooklyn         261      0.0         51.0
+Manhattan       3839     26.5          4.4
+Queens           383     21.1         21.4
+```
+
+
+
+**Se ve.** Hay **dos grupos** mezclados: quienes no dejan nada y quienes dejan entre el 20 y el 30 %. Una caja sola lo ocultaría. `spanmode="hard"` impide que el violín invente propinas negativas.
+
+**Analiza.** (1) ¿Qué distrito tiene la mediana en cero y qué significa? (2) ¿Bastan los casos del Bronx? (3) ¿Por qué los pagos en efectivo no aparecen?
+
+**Decide.** Separa la pregunta en dos: ¿quién deja propina? y, entre ellos, ¿cuánta?
+
+### Densidad con márgenes
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Milla y media puede costar 5 minutos o 18</p><p class="wb-fig-s">6067 viajes</p>
+<div class="wb-plot" data-src="figuras/g7.json" role="img" aria-label="Milla y media puede costar 5 minutos o 18. Distancia y duración de los viajes, con la distribución de cada variable en los márgenes." style="height:540px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Distancia y duración de los viajes, con la distribución de cada variable en los márgenes.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+v = taxis[(taxis["distance"].between(.1, 12)) & (taxis["minutos"].between(1, 60))]
+fig = make_subplots(2, 2, column_widths=[.82, .18], row_heights=[.2, .8],
+                    shared_xaxes=True, shared_yaxes=True,
+                    horizontal_spacing=.02, vertical_spacing=.03)
+fig.add_histogram2dcontour(x=v["distance"], y=v["minutos"], ncontours=18, row=2, col=1,
+                           colorscale=[[0, FONDO], [.2, TENUE], [1, AZUL]], showscale=False,
+                           line_width=.4, hovertemplate="%{z} viajes<extra></extra>")
+raros = v[v["minutos"] / v["distance"] > 14]
+fig.add_scatter(x=raros["distance"], y=raros["minutos"], mode="markers", row=2, col=1,
+                marker=dict(color=DORADO, size=5), name="más de 14 min por milla",
+                hovertemplate="%{x:.1f} millas en %{y:.0f} min<extra></extra>")
+fig.add_histogram(x=v["distance"], nbinsx=60, marker_color=GRIS, row=1, col=1, showlegend=False)
+fig.add_histogram(y=v["minutos"], nbinsy=60, marker_color=GRIS, row=2, col=2, showlegend=False)
+fig.update_xaxes(range=[0, 12], title="Distancia (millas)", row=2, col=1)
+fig.update_yaxes(range=[0, 60], title="Duración (minutos)", row=2, col=1)
+titular(fig, "Milla y media puede costar 5 minutos o 18", f"{len(v)} viajes", 540)
+mm = v.loc[v["distance"].between(1.4, 1.6), "minutos"]
+print("viajes de 1,4 a 1,6 millas, percentiles 5, 50 y 95:",
+      mm.quantile([.05, .5, .95]).round(1).tolist())
+```
+
+```{.default .wb-salida}
+viajes de 1,4 a 1,6 millas, percentiles 5, 50 y 95: [5.2, 9.5, 18.3]
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Con miles de puntos, una dispersión se convierte en una mancha; las curvas de nivel muestran dónde se acumulan. Los puntos dorados son los viajes más lentos.
+
+**Analiza.** (1) ¿Dónde está el pico? (2) ¿La nube se abre al aumentar la distancia? ¿Qué implica para predecir la duración? (3) ¿Por qué hay tantos lentos entre los viajes muy cortos?
+
+**Decide.** Promete al cliente un **rango**, no un minuto exacto, y hazlo más ancho en los viajes largos.
+
+## Calendario y ciclos
+
+### Mapa de calor
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">La madrugada es del fin de semana; la mañana, de los laborables</p><p class="wb-fig-s">Media por día, marzo de 2019</p>
+<div class="wb-plot" data-src="figuras/g8.json" role="img" aria-label="La madrugada es del fin de semana; la mañana, de los laborables. Viajes por día de la semana y hora, corregidos por el número de días." style="height:400px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Viajes por día de la semana y hora, corregidos por el número de días.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+taxis["dia"], taxis["hora"] = taxis["pickup"].dt.dayofweek, taxis["pickup"].dt.hour
+marzo = taxis[taxis["pickup"] >= "2019-03-01"]
+fechas = marzo.groupby("dia")["pickup"].agg(lambda s: s.dt.date.nunique())
+z = marzo.pivot_table(index="dia", columns="hora", values="fare", aggfunc="size", fill_value=0)
+z = z.div(fechas, axis=0)
+fig = go.Figure(go.Heatmap(
+    z=z, x=z.columns, y=DIAS, xgap=2, ygap=2,
+    colorscale=[[0, "#17171B"], [.5, "#7A6434"], [1, DORADO]],
+    colorbar=dict(title="viajes<br>por día", thickness=12, outlinewidth=0),
+    hovertemplate="%{y}, %{x} h: <b>%{z:.1f}</b> viajes por día<extra></extra>"))
+fig.update_yaxes(autorange="reversed", showgrid=False)
+fig.update_xaxes(title="Hora", dtick=2)
+titular(fig, "La madrugada es del fin de semana; la mañana, de los laborables",
+        "Media por día, marzo de 2019", 400)
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** La madrugada del fin de semana tiene actividad y la de los laborables está casi vacía. Dividir por el número de fechas es esencial: marzo tuvo cinco viernes y solo cuatro lunes.
+
+**Analiza.** (1) Encuentra las tres casillas más intensas. (2) ¿Qué diferencia al viernes del resto de laborables? (3) ¿Cuántos viajes hay en una casilla típica? ¿Te fiarías de comparar dos contiguas?
+
+**Decide.** Dibuja turnos por **bloques** de varias horas, no por casillas sueltas.
+
+### Reloj de actividad
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Cuando más taxis hacen falta, más despacio van</p><p class="wb-fig-s">Viajes y velocidad por hora</p>
+<div class="wb-plot" data-src="figuras/g9.json" role="img" aria-label="Cuando más taxis hacen falta, más despacio van. Cada sector es una hora; el radio indica los viajes y el color, la velocidad mediana." style="height:520px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Cada sector es una hora; el radio indica los viajes y el color, la velocidad mediana.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+taxis["mph"] = taxis["distance"] / taxis["minutos"].where(taxis["minutos"] > 1) * 60
+h = taxis.groupby("hora").agg(n=("fare", "size"), mph=("mph", "median")).reset_index()
+fig = go.Figure(go.Barpolar(
+    r=h["n"], theta=h["hora"] * 15, width=14, customdata=h[["hora", "mph"]],
+    marker=dict(color=h["mph"], colorscale=[[0, DORADO], [.5, TENUE], [1, AZUL]],
+                colorbar=dict(title="millas<br>por hora", thickness=12, outlinewidth=0)),
+    hovertemplate="%{customdata[0]} h: <b>%{r}</b> viajes"
+                  "<br>%{customdata[1]:.1f} mph<extra></extra>"))
+fig.update_layout(polar=dict(
+    bgcolor=FONDO, radialaxis=dict(showticklabels=False, gridcolor="#26262B", ticks=""),
+    angularaxis=dict(direction="clockwise", rotation=90, tickvals=list(range(0, 360, 45)),
+                     ticktext=[f"{x} h" for x in range(0, 24, 3)])))
+titular(fig, "Cuando más taxis hacen falta, más despacio van", "Viajes y velocidad por hora", 520)
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Los sectores largos son dorados y los cortos, azules: demanda y velocidad van en sentidos opuestos.
+
+**Analiza.** (1) ¿Qué hora rompe la regla? (2) El área de un sector crece con el **cuadrado** del radio: ¿exagera las diferencias? (3) Redibújalo con barras: ¿qué versión se lee con más precisión?
+
+**Decide.** El reloj transmite el **ciclo**; para decidir cifras, acompáñalo de barras.
+
+## Partes de un todo
+
+### Mapa de rectángulos
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Dos países reúnen a más de un tercio de la población</p><p class="wb-fig-s">142 países, 2007</p>
+<div class="wb-plot" data-src="figuras/g10.json" role="img" aria-label="Dos países reúnen a más de un tercio de la población. El tamaño es la población; el color, la esperanza de vida. Pulsa un continente para entrar en él." style="height:520px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>El tamaño es la población; el color, la esperanza de vida. Pulsa un continente para entrar en él.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+fig = px.treemap(
+    g07, path=[px.Constant("Mundo"), "continent", "country"], values="pop", color="lifeExp",
+    color_continuous_scale=[DORADO, TENUE, AZUL],
+    color_continuous_midpoint=np.average(g07["lifeExp"], weights=g07["pop"]))
+fig.update_traces(marker_cornerradius=4, texttemplate="%{label}<br>%{percentRoot:.0%}",
+                  hovertemplate="<b>%{label}</b><br>%{value:,.0f} personas"
+                                "<br>%{color:.1f} años<extra></extra>")
+fig.update_layout(margin=dict(l=5, r=5, b=5), coloraxis_colorbar=dict(title="años", thickness=12))
+titular(fig, "Dos países reúnen a más de un tercio de la población", "142 países, 2007", 520)
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** El color parte de la media mundial **ponderada** por población: dorado por debajo, azul por encima. En el nivel de los continentes, Plotly calcula también la media ponderada.
+
+**Analiza.** (1) ¿India está por encima o por debajo de la media? (2) ¿Qué país africano destaca por tamaño? (3) ¿Por qué no sirve este gráfico para comparar dos países de tamaño parecido?
+
+**Decide.** Úsalo para mostrar **jerarquía y concentración**: ventas por categoría y producto, gasto por departamento, espacio en disco.
+
+### Flujos entre lugares
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Casi todo pasa por Manhattan</p><p class="wb-fig-s">De izquierda a derecha. Solo el 13% de los viajes cambia de distrito</p>
+<div class="wb-plot" data-src="figuras/g11.json" role="img" aria-label="Casi todo pasa por Manhattan. Viajes entre distritos distintos. El grosor es el número de viajes." style="height:460px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Viajes entre distritos distintos. El grosor es el número de viajes.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+r = taxis.dropna(subset=["pickup_borough", "dropoff_borough"])
+r = r[r["pickup_borough"] != r["dropoff_borough"]]
+flujo = r.groupby(["pickup_borough", "dropoff_borough"]).agg(
+    n=("fare", "size"), tarifa=("fare", "median")).reset_index()
+flujo = flujo[flujo["n"] >= 5]
+ori, des = sorted(flujo["pickup_borough"].unique()), sorted(flujo["dropoff_borough"].unique())
+COL = {"Manhattan": "154,167,199", "Queens": "227,185,95", "Brooklyn": "143,184,168",
+       "Bronx": "232,226,212"}
+fig = go.Figure(go.Sankey(
+    node=dict(label=[*ori, *des], pad=22, thickness=16, line_width=0,
+              color=[f"rgb({COL.get(x, '124,124,134')})" for x in [*ori, *des]]),
+    link=dict(source=[ori.index(x) for x in flujo["pickup_borough"]],
+              target=[len(ori) + des.index(x) for x in flujo["dropoff_borough"]],
+              value=flujo["n"], customdata=flujo["tarifa"],
+              color=[f"rgba({COL[x]},.35)" for x in flujo["pickup_borough"]],
+              hovertemplate="%{source.label} a %{target.label}: <b>%{value}</b> viajes"
+                            "<br>tarifa mediana: %{customdata:$.2f}<extra></extra>")))
+cambia = len(r) / taxis[["pickup_borough", "dropoff_borough"]].dropna().shape[0]
+titular(fig, "Casi todo pasa por Manhattan",
+        f"De izquierda a derecha. Solo el {cambia:.0%} de los viajes cambia de distrito", 460)
+print(flujo.nlargest(4, "n").to_string(index=False))
+```
+
+```{.default .wb-salida}
+pickup_borough dropoff_borough   n  tarifa
+        Queens       Manhattan 224   34.25
+     Manhattan          Queens 163   35.00
+     Manhattan        Brooklyn 153   22.50
+      Brooklyn       Manhattan  67   20.00
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** El color del **origen** permite seguir cada corriente. Se han quitado los viajes dentro de un mismo distrito, que lo aplastarían todo: por eso el texto debe decir cuántos son.
+
+**Analiza.** (1) ¿Es simétrico el flujo entre Manhattan y Brooklyn? (2) ¿Por qué será tan alta la tarifa entre Manhattan y Queens? (3) ¿Qué conclusión falsa sacaría quien no leyera la nota sobre los viajes excluidos?
+
+**Decide.** Si entran más coches de los que salen, hay que recolocarlos. Ese desequilibrio es el dato útil.
+
+## Gráficos de negocio
+
+Los datos de este capítulo son **inventados**.
+
+### Cascada: de dónde sale el cambio
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Las bajas y los costes se comen lo que aporta crecer</p><p class="wb-fig-s">Datos inventados</p>
+<div class="wb-plot" data-src="figuras/g12.json" role="img" aria-label="Las bajas y los costes se comen lo que aporta crecer. Del beneficio de un año al del siguiente, paso a paso." style="height:460px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Del beneficio de un año al del siguiente, paso a paso.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+pasos = ["Beneficio 2024", "Nuevos clientes", "Subida de precios", "Clientes perdidos",
+         "Materias primas", "Personal", "Beneficio 2025"]
+valor = [420, 135, 60, -92, -78, -31, 0]
+fig = go.Figure(go.Waterfall(
+    x=pasos, y=valor, measure=["absolute"] + ["relative"] * 5 + ["total"],
+    text=[f"{v:+d}" if 0 < i < 6 else "" for i, v in enumerate(valor)], textposition="outside",
+    connector_line=dict(color=GRIS, width=1), totals_marker_color=AZUL,
+    increasing_marker_color=VERDE, decreasing_marker_color=DORADO,
+    hovertemplate="%{x}<br><b>%{delta:+}</b> mil euros; acumulado: %{y}<extra></extra>"))
+for x, y in [(pasos[0], 420), (pasos[-1], sum(valor))]:
+    fig.add_annotation(x=x, y=y, text=f"<b>{y}</b>", showarrow=False, yshift=12)
+fig.update_yaxes(title="Miles de euros", range=[0, 690])
+titular(fig, "Las bajas y los costes se comen lo que aporta crecer", "Datos inventados")
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** El beneficio casi no cambia, de 420 a 414, pero detrás hay 195 ganados y 201 perdidos.
+
+**Analiza.** (1) ¿Cambiaría la impresión si el eje empezara en 350? (2) La subida de precios aporta 60 y las bajas restan 92: ¿pueden estar relacionadas? (3) ¿Qué dato pedirías para saberlo?
+
+**Decide.** Antes de gastar más en captar, comprueba **cuándo** se fueron los clientes: si fue tras la subida, el efecto neto es negativo.
+
+### Embudo: dónde se pierden
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">En el móvil se llega al pago, pero no se termina</p><p class="wb-fig-s">Datos inventados</p>
+<div class="wb-plot" data-src="figuras/g13.json" role="img" aria-label="En el móvil se llega al pago, pero no se termina. Embudo de compra por dispositivo, en porcentaje de las visitas iniciales." style="height:520px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Embudo de compra por dispositivo, en porcentaje de las visitas iniciales.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+etapas = ["Visita", "Ve un producto", "Añade al carrito", "Empieza el pago", "Compra"]
+movil, pc = [48000, 29800, 6900, 4100, 1150], [21000, 13600, 3700, 2700, 1480]
+fig = go.Figure(layout_funnelmode="group")
+for nom, val, col in [("Móvil", movil, DORADO), ("Ordenador", pc, AZUL)]:
+    fig.add_funnel(name=nom, y=etapas, x=[v / val[0] * 100 for v in val], marker_color=col,
+                   customdata=val, texttemplate="%{x:.1f} %", connector_visible=False,
+                   hovertemplate="%{y}<br><b>%{customdata:,}</b> personas"
+                                 "<br>%{percentPrevious:.0%} de la etapa anterior<extra></extra>")
+titular(fig, "En el móvil se llega al pago, pero no se termina", "Datos inventados", 520)
+```
+
+```{=html}
+</details>
+```
+
+
+
+```python
+paso = pd.DataFrame({"móvil": movil, "ordenador": pc}, index=etapas)
+print((paso / paso.shift() * 100).round(1).dropna())
+```
+
+```{.default .wb-salida}
+                  móvil  ordenador
+Ve un producto     62.1       64.8
+Añade al carrito   23.2       27.2
+Empieza el pago    59.4       73.0
+Compra             28.0       54.8
+```
+
+
+
+**Se ve.** La conversión final es 2,4 % frente a 7,0 %. La mayor diferencia está en el **último paso**: solo el 28 % termina el pago en el móvil, frente al 55 %.
+
+**Analiza.** (1) Si el móvil terminara el pago como el ordenador, ¿cuántas compras más habría? (2) ¿El paso con mayor pérdida es el mismo que el paso con mayor oportunidad? (3) ¿Pueden ser las mismas personas en dos dispositivos?
+
+**Decide.** Revisa el formulario de pago del móvil y mide el cambio con una prueba A/B.
+
+### Umbral con deslizador
+
+El gráfico más útil para **decidir**: un modelo da a cada operación una puntuación de fraude. ¿A partir de cuál se bloquea? El deslizador recalcula el coste.
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Mueve el umbral y mira cuánto cuesta</p><p class="wb-fig-s">Datos inventados</p>
+<div class="wb-plot" data-src="figuras/g14.json" role="img" aria-label="Mueve el umbral y mira cuánto cuesta. El deslizador mueve el umbral; el título muestra el coste. Aquí, en el umbral de menor coste." style="height:520px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>El deslizador mueve el umbral; el título muestra el coste. Aquí, en el umbral de menor coste.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+rng = np.random.default_rng(11)
+legal, fraude = rng.beta(2, 7, 4700), rng.beta(6, 3, 300)
+C_ESCAPA, C_MOLESTA = 180, 12                   # euros por fraude no detectado y por falsa alarma
+umbrales = np.round(np.arange(.2, .86, .05), 2)
+
+def coste(u):
+    return int((fraude < u).sum() * C_ESCAPA + (legal >= u).sum() * C_MOLESTA)
+
+def texto(u):
+    cabeza = f"Umbral {u:.2f}: coste de {coste(u):_} euros".replace(".", ",").replace("_", ".")
+    return (f"<b>{cabeza}</b><br>"
+            f"<sup>Detecta el {(fraude >= u).mean():.0%} del fraude "
+            f"y bloquea {(legal >= u).sum()} operaciones legales</sup>")
+
+def linea(u):
+    return [dict(type="line", x0=u, x1=u, y0=0, y1=1, yref="paper",
+                 line=dict(width=3, color="#E8E2D4"))]
+
+fig = go.Figure()
+for d, nom, col in [(legal, "Legales", GRIS), (fraude, "Fraude", DORADO)]:
+    fig.add_histogram(x=d, name=nom, marker_color=col, opacity=.75, histnorm="percent",
+                      xbins=dict(start=0, end=1, size=.025))
+mejor = int(np.argmin([coste(u) for u in umbrales]))
+fig.update_layout(barmode="overlay", sliders=[dict(
+    active=mejor, pad_t=45, currentvalue=dict(prefix="Umbral: "),
+    steps=[dict(label=f"{u:.2f}".replace(".", ","), method="relayout",
+                args=[{"shapes": linea(u), "title.text": texto(u)}]) for u in umbrales])])
+fig.update_xaxes(title="Puntuación del modelo", range=[0, 1])
+fig.update_yaxes(title="% de cada grupo")
+fig.update_layout(height=520, title_text=texto(umbrales[mejor]), shapes=linea(umbrales[mejor]))
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Moverse a la izquierda atrapa más fraude, pero molesta a más clientes. El mínimo depende de los **costes**, no solo del modelo.
+
+**Analiza.** (1) Las barras están en porcentaje de cada grupo: ¿qué impresión daría el recuento real? (2) Si molestar costara 40 euros, ¿hacia dónde se movería el umbral? (3) ¿Son fiables esos costes?
+
+**Decide.** Lleva este gráfico a la reunión y pregunta a Finanzas por los dos costes. La conversación será mucho mejor que con una curva ROC.
+
+## Muchas dimensiones
+
+### Coordenadas paralelas
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Dos medidas del pico bastan casi para separar las especies</p><p class="wb-fig-s">342 pingüinos</p>
+<div class="wb-plot" data-src="figuras/g15.json" role="img" aria-label="Dos medidas del pico bastan casi para separar las especies. Cada línea es un pingüino; cada eje, una medida. Filtra arrastrando sobre los ejes." style="height:470px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Cada línea es un pingüino; cada eje, una medida. Filtra arrastrando sobre los ejes.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+pin = pd.read_csv("penguins.csv").dropna(subset=["body_mass_g"])
+cod = {"Adelie": 0, "Chinstrap": 1, "Gentoo": 2}
+cols = {"bill_length_mm": "Largo del pico", "bill_depth_mm": "Alto del pico",
+        "flipper_length_mm": "Aleta (mm)", "body_mass_g": "Masa (g)"}
+fig = go.Figure(go.Parcoords(
+    line=dict(color=pin["species"].map(cod), cmin=0, cmax=2,
+              colorscale=[[0, AZUL], [.5, DORADO], [1, VERDE]]),
+    dimensions=[dict(label="Especie", values=pin["species"].map(cod),
+                     tickvals=[0, 1, 2], ticktext=list(cod))]
+             + [dict(label=t, values=pin[c]) for c, t in cols.items()]))
+fig.update_layout(margin=dict(l=90, r=50, t=130))
+titular(fig, "Dos medidas del pico bastan casi para separar las especies", "342 pingüinos", 470)
+```
+
+```{=html}
+</details>
+```
+
+
+**Cómo se usa.** Arrastra en vertical sobre un eje para seleccionar un rango; arrastra el nombre de un eje para cambiarlo de sitio. Solo se comparan bien los ejes **vecinos**.
+
+**Analiza.** (1) Selecciona masas mayores de 5000 g: ¿qué especies quedan? (2) Coloca juntos el largo y el alto del pico: ¿las líneas se cruzan o van en paralelo? ¿Y dentro de cada especie? (3) ¿Qué especie es imposible aislar con una sola medida?
+
+**Decide.** Ideal para elegir entre muchos modelos o productos: filtra por precio, luego por calidad, y mira qué queda.
+
+### Superficie en 3D
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Una meseta: varias combinaciones ganan casi lo mismo</p><p class="wb-fig-s">Función inventada</p>
+<div class="wb-plot" data-src="figuras/g16.json" role="img" aria-label="Una meseta: varias combinaciones ganan casi lo mismo. Beneficio según precio y publicidad (función inventada). Arrastra para girarla." style="height:520px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Beneficio según precio y publicidad (función inventada). Arrastra para girarla.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+precio, publi = np.linspace(10, 50, 41), np.linspace(0, 40, 41)
+PP, UU = np.meshgrid(precio, publi)
+demanda = 1000 * np.exp(-PP / 18) * (1 + .9 * np.sqrt(UU) / 3)
+benef = (PP - 8) * demanda / 1000 - UU * .12
+i, j = np.unravel_index(benef.argmax(), benef.shape)
+fig = go.Figure(go.Surface(
+    x=precio, y=publi, z=benef, colorscale=[[0, TENUE], [.6, "#7A6434"], [1, DORADO]],
+    colorbar=dict(thickness=12, title="miles €"),
+    contours_z=dict(show=True, usecolormap=True, project_z=True),
+    hovertemplate="precio %{x:.0f} €<br>publicidad %{y:.0f}"
+                  "<br>beneficio %{z:.1f}<extra></extra>"))
+fig.add_scatter3d(x=[precio[j]], y=[publi[i]], z=[benef[i, j]], mode="markers+text",
+                  marker=dict(color=MARFIL, size=6), text=["máximo"], showlegend=False)
+fig.update_layout(scene=dict(xaxis_title="precio (€)", yaxis_title="publicidad",
+                             zaxis_title="beneficio",
+                             bgcolor=FONDO, camera=dict(eye=dict(x=-1.9, y=-1.8, z=.9), center_z=-.15)),
+                  margin=dict(l=0, r=0, b=0))
+titular(fig, "Una meseta: varias combinaciones ganan casi lo mismo", "Función inventada", 520)
+cerca = benef >= .97 * benef.max()
+print(f"máximo: precio {precio[j]:.0f}, publicidad {publi[i]:.0f}, beneficio {benef[i, j]:.1f}")
+print("publicidad mínima con al menos el 97 % del máximo:", UU[cerca].min())
+```
+
+```{.default .wb-salida}
+máximo: precio 26, publicidad 28, beneficio 7.6
+publicidad mínima con al menos el 97 % del máximo: 16.0
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Lo importante no es el pico, sino lo **plana** que es la zona alta. Se puede gastar bastante menos y conservar casi todo el beneficio.
+
+**Analiza.** (1) ¿Qué error es más caro: un precio demasiado bajo o demasiado alto? (2) Dibuja la misma tabla con `go.Contour`: ¿qué se lee mejor? (3) ¿Qué supuestos esconde la función?
+
+**Decide.** El 3D solo se justifica si la superficie es continua y el lector puede **girarla**. En papel, usa curvas de nivel.
+
+## Mapas
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">De dorado a azul en medio siglo, salvo en el sur de África</p><p class="wb-fig-s">1952-2007</p>
+<div class="wb-plot" data-src="figuras/g17.json" role="img" aria-label="De dorado a azul en medio siglo, salvo en el sur de África. " style="height:560px"><p class="wb-carga">Cargando la gráfica…</p></div>
+</figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+fig = px.choropleth(
+    gap, locations="iso_alpha", color="lifeExp", hover_name="country", animation_frame="year",
+    range_color=[30, 82], color_continuous_scale=[DORADO, TENUE, AZUL])
+fig.update_geos(projection_type="natural earth", showframe=False, bgcolor=FONDO, coastlinecolor=GRIS,
+                showland=True, landcolor="#1C1C20", showcountries=True, countrycolor=FONDO)
+fig.layout.sliders[0].currentvalue = dict(prefix="Año: ", font_size=20)
+fig.update_layout(coloraxis_colorbar=dict(title="años", thickness=12), margin=dict(l=0, r=0))
+titular(fig, "De dorado a azul en medio siglo, salvo en el sur de África", "1952-2007", 560)
+```
+
+```{=html}
+</details>
+```
+
+
+
+
+
+Los países se identifican con el código ISO de tres letras. Los que no coinciden **desaparecen sin avisar**: comprueba siempre cuántos tienes. Fija `range_color`; de lo contrario, cada año tendría su propia escala.
+
+**Analiza.** (1) ¿Qué zonas mejoran más entre 1952 y 1977? ¿Y después? (2) ¿Qué países no tienen datos? ¿Se ve claramente? (3) Rusia ocupa mucho mapa: ¿cómo influye la superficie en tu impresión?
+
+**Decide.** Colorea siempre **tasas**, no totales: un mapa de totales suele ser un mapa de población. Para puntos con coordenadas existen `px.scatter_map` y `px.density_map`.
+
+## Un panel completo
+
+
+```{=html}
+<figure class="wb-fig"><p class="wb-fig-t">Taxis: situación de la cuarta semana</p><p class="wb-fig-s">Variación frente a la semana anterior</p>
+<div class="wb-plot" data-src="figuras/g18.json" role="img" aria-label="Taxis: situación de la cuarta semana. Panel de situación con los datos de taxis." style="height:720px"><p class="wb-carga">Cargando la gráfica…</p></div>
+<figcaption>Panel de situación con los datos de taxis.</figcaption></figure>
+<details class="wb-codigo"><summary>Ver el código</summary>
+```
+
+```python
+sem = marzo.assign(sem=(marzo["pickup"].dt.day - 1) // 7).query("sem < 4")
+k = sem.groupby("sem").agg(n=("fare", "size"), ing=("total", "sum"), t=("minutos", "median"))
+fig = make_subplots(
+    3, 3, row_heights=[.2, .4, .4], vertical_spacing=.13, horizontal_spacing=.14,
+    specs=[[dict(type="indicator")] * 3, [dict(colspan=3), None, None],
+           [dict(colspan=2), None, dict()]],
+    subplot_titles=["", "", "",
+                    "Ingresos por día (dólares)", "Viajes por hora", "Forma de pago (%)"])
+claves = [("n", "Viajes", ",.0f", True), ("ing", "Ingresos ($)", ",.0f", True),
+          ("t", "Minutos por viaje", ".1f", False)]          # ¿es bueno que suba?
+for c, (col, nom, fmt, sube) in enumerate(claves, 1):
+    fig.add_indicator(mode="number+delta", value=k[col].iloc[3], title_text=nom,
+                      title_font_size=14, number=dict(valueformat=fmt, font_size=32), row=1, col=c,
+                      delta=dict(reference=k[col].iloc[2], relative=True, valueformat=".1%",
+                                 font_size=14,
+                                 increasing_color=VERDE if sube else DORADO,
+                                 decreasing_color=DORADO if sube else VERDE))
+dia = marzo.set_index("pickup")["total"].resample("D").sum()
+fig.add_scatter(x=dia.index, y=dia, line=dict(color=GRIS, width=1.5), row=2, col=1)
+fig.add_scatter(x=dia.index, y=dia.rolling(7).mean(), line=dict(color=AZUL, width=3),
+                row=2, col=1)
+fig.add_bar(x=h["hora"], y=h["n"], marker_color=AZUL, row=3, col=1)
+pago = taxis["payment"].fillna("sin dato").value_counts(normalize=True)[::-1] * 100
+fig.add_bar(x=pago, y=["sin dato", "efectivo", "tarjeta"], orientation="h", marker_color=GRIS,
+            text=pago.round(0), texttemplate="%{text} %", textposition="outside",
+            cliponaxis=False, row=3, col=3)
+fig.update_xaxes(tickformat="%d/%m", row=2, col=1)
+fig.update_xaxes(visible=False, row=3, col=3)
+fig.update_layout(showlegend=False)
+titular(fig, "Taxis: situación de la cuarta semana", "Variación frente a la semana anterior", 720)
+print(k.round(1))
+```
+
+```{.default .wb-salida}
+        n      ing     t
+sem                     
+0    1482  26995.9  11.1
+1    1555  29016.4  11.1
+2    1427  27437.1  11.0
+3    1357  24765.5  10.6
+```
+
+```{=html}
+</details>
+```
+
+
+**Se ve.** Cuatro niveles de lectura: cifras clave, tendencia, patrón diario y composición. El color del cambio depende del **significado**: que el viaje dure más es peor, aunque el número suba.
+
+**Analiza.** (1) ¿Un cambio de una semana a otra es señal o ruido? ¿Con qué lo compararías? (2) ¿Qué gráfico quitarías si solo cupieran tres? (3) ¿Qué filtro añadirías primero?
+
+**Decide.** Un panel no es una colección de gráficos: cada pieza debe responder a una pregunta que alguien hace **todas las semanas**.
+
+## Publicar y rendir
+
+### Compartir
+
+
+```python
+fig.write_html("panel.html", include_plotlyjs="cdn", config=dict(
+    displaylogo=False, responsive=True, scrollZoom=False,
+    modeBarButtonsToRemove=["lasso2d", "select2d"],
+    toImageButtonOptions=dict(format="svg", filename="panel")))
+trozo = fig.to_html(full_html=False, include_plotlyjs=False)      # para insertar en otra página
+print(trozo[:5], len(trozo) > 1000)
+```
+
+```{.default .wb-salida}
+<div  True
+```
+
+
+
+| Opción | Tamaño | Cuándo |
+|:-------------------|:-------------------|:----------------------------------------------|
+| `True` | Varios megas | Debe abrirse sin conexión |
+| `"cdn"` | Pocos kilobytes, más los datos | Correo o web, con conexión |
+| `False` | Solo la gráfica | La página ya carga Plotly |
+
+Para una imagen fija: `fig.write_image("panel.pdf", width=900, height=700)`. Necesita `pip install kaleido` y un navegador Chrome instalado. PDF y SVG son vectoriales; PNG necesita `scale=2` para verse nítido.
+
+**Privacidad.** Un HTML de Plotly lleva **todos los datos dentro**, también los que no se ven. No envíes nombres ni importes individuales solo porque no aparezcan en pantalla.
+
+### Muchos puntos
+
+| Puntos | Estrategia |
+|:--------------------|:--------------------------------------------------------------|
+| Hasta unos 10 000 | `go.Scatter` normal |
+| Cientos de miles | `go.Scattergl`, que dibuja con la tarjeta gráfica |
+| Millones | **Agrega antes**: `Histogram2d`, cuantiles o Datashader |
+
+Son órdenes de magnitud: dependen del equipo. Reduce también el texto emergente, porque `customdata` se copia en el archivo.
+
+### Dash: cuando un botón no basta
+
+Los botones de una figura solo eligen entre estados **ya calculados**. Si hay que recalcular con Python, hace falta un servidor. Dash lo hace con funciones:
+
+
+```python
+from dash import Dash, dcc, html, Input, Output
+
+app = Dash(__name__)
+app.layout = html.Div([
+    html.H2("Taxis por distrito"),
+    dcc.Dropdown(sorted(tarj["pickup_borough"].unique()), "Manhattan", id="distrito"),
+    dcc.RangeSlider(0, 23, 1, value=[0, 23], id="horas"),
+    dcc.Graph(id="grafica"),
+])
+
+@app.callback(Output("grafica", "figure"), Input("distrito", "value"), Input("horas", "value"))
+def actualizar(distrito, horas):
+    d = tarj[(tarj["pickup_borough"] == distrito) & tarj["pickup"].dt.hour.between(*horas)]
+    fig = px.histogram(d, x="pct", nbins=60, range_x=[0, 60])
+    return titular(fig, f"{distrito}: {len(d)} viajes", "Propina, % de la tarifa")
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+
+Cada vez que cambia un `Input`, Dash llama a la función y sustituye el `Output`. No uses `debug=True` en un servidor público.
+
+## Qué gráfica elegir
+
+| Pregunta | Gráfica | Interacción útil |
+|:------------------------------|:-----------------------------|:-----------------------------|
+| ¿Qué relación hay? | Burbujas, contornos | Texto emergente |
+| ¿Cómo evoluciona? | Líneas | `rangeslider`, `x unified` |
+| ¿Quién ha cambiado más? | Antes y después | Ordenar |
+| ¿Cómo se reparte? | Violín, histograma | Elegir grupo |
+| ¿Cuándo ocurre? | Mapa de calor, reloj | Valor exacto |
+| ¿De qué se compone? | Rectángulos | Entrar en un nivel |
+| ¿Adónde va? | Sankey | Resaltar un flujo |
+| ¿Qué explica el cambio? | Cascada | Acumulado |
+| ¿Dónde se pierde? | Embudo | Porcentaje anterior |
+| ¿Dónde pongo el límite? | Histogramas y deslizador | Coste en el título |
+| ¿Cuál elijo entre muchos? | Coordenadas paralelas | Filtros en los ejes |
+
+### Lista de control antes de publicar
+
+1. El título **afirma** algo y el subtítulo dice qué se mide, de cuándo y con cuántos casos.
+2. Los ejes tienen unidades. Si una escala es logarítmica o no empieza en cero, se dice.
+3. Hay un color protagonista y el resto acompaña. No depende solo del rojo y el verde.
+4. El texto emergente está en el idioma del lector y sin nombres de columnas.
+5. Se entiende **sin tocar nada**: la interacción amplía, no esconde lo esencial.
+6. Funciona en un móvil. Pruébalo de verdad.
+7. El archivo no lleva dentro datos personales.
+
+### Errores frecuentes
+
+| Síntoma | Causa y solución |
+|:---------------------------------------|:-------------------------------------------------------------|
+| La anotación aparece lejísimos | Eje logarítmico: usa `np.log10(valor)` |
+| El botón deja trazas visibles | `visible` necesita un valor por cada traza |
+| La animación salta | Falta `animation_group` o cambian los rangos |
+| El eje numérico sale como texto | `fig.update_xaxes(type="linear")` |
+| Un año aparece con decimales | `fig.update_xaxes(tickformat="d")` |
+| El archivo pesa demasiado | `include_plotlyjs="cdn"` y agrega los datos |
+| Faltan países en el mapa | Códigos ISO que no coinciden |
+| `add_annotation` cae en otro panel | Indica `row` y `col` |
+
+## Doce retos para practicar
+
+No llevan solución: cada uno parte de una gráfica de la guía.
+
+
+### 1. Corrige el eje {.unlisted}
+
+*10 minutos*
+
+
+Quita `log_x=True` de las burbujas y ajusta las anotaciones para que sigan en su sitio. Explica qué mensaje cambia.
+
+### 2. Tu plantilla {.unlisted}
+
+*15 minutos*
+
+
+Crea una plantilla clara llamada `papel` y aplícala a tres gráficas sin tocar su código. Comprueba que los textos se leen bien.
+
+### 3. Dos desplegables {.unlisted}
+
+*20 minutos*
+
+
+Añade a la gráfica de África un segundo menú para elegir entre esperanza de vida y PIB. ¿Por qué dos menús sobre la lista `visible` se estorban? Propón una solución.
+
+### 4. El antes y después completo {.unlisted}
+
+*15 minutos*
+
+
+Construye el gráfico con los **142 países** y un botón por continente. ¿Se mantiene el titular?
+
+### 5. Anima con sentido {.unlisted}
+
+*20 minutos*
+
+
+Haz una animación de barras con los diez países más poblados de cada año. ¿Qué problema aparece cuando un país entra o sale de la lista?
+
+### 6. Mapa de calor honesto {.unlisted}
+
+*20 minutos*
+
+
+Añade a cada casilla el número de viajes y deja en blanco las que tengan menos de cinco. ¿Cuántas desaparecen y qué cambia en la conclusión?
+
+### 7. El umbral de Finanzas {.unlisted}
+
+*25 minutos*
+
+
+Añade al gráfico de fraude una segunda figura con la curva de coste para tres precios distintos de la falsa alarma. Señala los tres mínimos.
+
+### 8. Cascada de un mes real {.unlisted}
+
+*20 minutos*
+
+
+Con los taxis, descompón la diferencia de ingresos entre la tercera y la cuarta semana en dos efectos: número de viajes e importe medio. ¿Cómo repartes el efecto conjunto?
+
+### 9. Embudo con intervalos {.unlisted}
+
+*20 minutos*
+
+
+Calcula un intervalo de confianza para la última etapa de cada dispositivo y añádelo como barra de error en otro gráfico. ¿Se solapan?
+
+### 10. Critica este gráfico {.unlisted}
+
+*15 minutos*
+
+
+Una empresa publica un gráfico circular en 3D con nueve categorías, colores del arcoíris y el título «Ventas». Escribe seis defectos, propón otra gráfica y prográmala con datos inventados.
+
+### 11. Doscientos mil puntos {.unlisted}
+
+*25 minutos*
+
+
+Genera 200 000 puntos y dibújalos con `Scatter`, `Scattergl` e `Histogram2dContour`. Compara el tamaño de los tres HTML y la fluidez al ampliar.
+
+### 12. Panel con Dash {.unlisted}
+
+*60 minutos*
+
+
+Convierte el panel de taxis en una aplicación con filtros de distrito, pago y fechas. Todas las piezas deben actualizarse a la vez y avisar cuando queden menos de 30 viajes.
+
+## Datos y referencias
+
+Gapminder y las cotizaciones vienen incluidos en Plotly. Los viajes en taxi y los pingüinos proceden del repositorio [seaborn-data](https://github.com/mwaskom/seaborn-data).
+
+Gapminder. (s. f.). *Gapminder data*. <https://www.gapminder.org/data/>
+
+Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus *Pygoscelis*). *PLOS ONE, 9*(3), e90081. <https://doi.org/10.1371/journal.pone.0090081>
+
+Plotly Technologies Inc. (s. f.). *Plotly Python graphing library*. <https://plotly.com/python/>
+
+¿Dudas sobre qué gráfico elegir? Mira el [catálogo visual de EDA](../catalogo-visual-eda/index.html).
+
+```{=html}
+<script src="plotly.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+ const cajas=[...document.querySelectorAll('.wb-plot')],movil=innerWidth<600;
+ const falla=c=>{c.innerHTML='<p class="wb-carga">No se ha podido cargar la gráfica. Recarga la página.</p>'};
+ const lee=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+ if(!window.Plotly){cajas.forEach(falla);return}
+ let plantilla;try{plantilla=await lee('figuras/plantilla.json')}catch(e){cajas.forEach(falla);return}
+ let mundo;
+ async function pinta(c){
+  try{
+   const f=await lee(c.dataset.src),L=f.layout;L.template=structuredClone(plantilla);
+   if(f.data.some(t=>t.type==='choropleth')){mundo=mundo||lee('figuras/mundo.json');window.PlotlyGeoAssets={topojson:{world_110m:await mundo}}}
+   if(c.clientWidth<900&&L.xaxis?.rangeselector){delete L.xaxis.rangeselector;Object.assign(L.updatemenus[0],{x:0,xanchor:'left',y:1.02,yanchor:'bottom'});L.legend={orientation:'h',y:-.4,x:0};L.margin={...L.margin,b:90}}
+   if(movil){
+    L.font={...(L.font||{}),size:11};const m=L.margin||{};L.margin={...m,l:Math.min(m.l??45,45),r:Math.min(m.r??10,10)};
+    if(L.title?.text)L.title={...L.title,font:{size:13},x:0,xref:'container'};
+    if(f.data.some(t=>t.type==='indicator'))c.style.width='680px';
+   }
+   c.textContent='';
+   await Plotly.newPlot(c,f.data,L,{responsive:true,displaylogo:false,displayModeBar:movil?false:'hover'});
+   if(f.frames)await Plotly.addFrames(c,f.frames);
+  }catch(e){console.error(e);falla(c)}
+ }
+ const o=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);pinta(x.target)}}),{rootMargin:'700px'});
+ cajas.forEach(c=>o.observe(c));
+});
+</script>
+```

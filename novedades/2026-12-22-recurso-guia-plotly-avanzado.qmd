@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Plotly avanzado, guía interactiva"
+description: "19 gráficas que se tocan, se filtran y se animan dentro de la página, con su código en Python."
+date: 2026-12-22T03:30:00
+categories: [recurso]
+destacada: false
+---
+
+He publicado una **guía interactiva de Plotly**: 19 gráficas que funcionan dentro de la propia página, con animaciones, menús, deslizadores, un mapa y una superficie en 3D. Casi todas incluyen qué se ve, preguntas para analizar y qué decisión permiten tomar, y todas llevan su código en Python.
+
+[Ver el recurso →](../recursos/guia-plotly-avanzado/index.html)
