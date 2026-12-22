@@ -6,6 +6,7 @@ project:
     - "recursos/*/index.ipynb"
   resources:
     - assets/img/
+    - assets/js/
     - assets/cv.pdf
     - .nojekyll
 
