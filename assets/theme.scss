@@ -294,3 +294,15 @@ body.wb-datos {
 
 // Código dentro de los avisos: fondo oscuro, no blanco
 .callout code { background: $wb-card-2 !important; color: $wb-gold-hi !important; }
+
+// Tabla de Novedades en el móvil: cada novedad en una ficha, sin desbordar
+@media (max-width: 767px) {
+  .quarto-listing-table {
+    &, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }   // el orden sigue disponible en «Ordenar por»
+    tbody tr { padding: 1rem 0; border-bottom: 1px solid #26262B; }
+    tbody td { padding: .15rem 0; border: 0; overflow-wrap: anywhere; }
+    .listing-date { font-size: .85rem; }
+    .listing-title { font-size: 1.1rem; }
+  }
+}
