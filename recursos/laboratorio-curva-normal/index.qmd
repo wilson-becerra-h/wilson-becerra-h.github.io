@@ -1,0 +1,69 @@
+---
+title: "Laboratorio de la curva normal: de la media a las puntuaciones z"
+description: "Laboratorio interactivo para entender la media, la desviación típica, las puntuaciones z, las escalas T y CI y las áreas bajo la curva normal, con retos de cálculo y quiz."
+date: 2026-12-26T10:00:00
+categories: [puntuaciones típicas, estadística, psicometría]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Curva normal con media 100 y desviación 15, con el área entre 90 y 110 sombreada y dos líneas que se pueden arrastrar"
+resources:
+  - laboratorio.html
+---
+
+Un 34 en un test, ¿es mucho o poco? Este laboratorio, elaborado por Wilson Becerra, va paso a paso desde una puntuación suelta hasta su lugar en el grupo. En cada pestaña hay algo que **mover**, un **cálculo** que se rehace al momento y una **idea clave**.
+
+```{=html}
+<style>
+.wb-lab-frame{width:100%;height:max(640px,88vh);border:1px solid #26262B;border-radius:16px;background:#000;display:block;margin:1.2rem 0 .6rem}
+.wb-lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.6rem}
+</style>
+<iframe class="wb-lab-frame" src="laboratorio.html" title="Laboratorio interactivo de la curva normal" loading="lazy"></iframe>
+<div class="wb-lab-actions">
+  <a class="wb-colab" href="laboratorio.html" target="_blank" rel="noopener">⤢ Abrir a pantalla completa</a>
+</div>
+```
+
+## Qué vas a encontrar
+
+| Pestaña | Qué practicas |
+|:--|:--|
+| 1 · Media | Arrastrar puntuaciones y ver la media como punto de equilibrio |
+| 2 · Desviación | La varianza como área media, dividir entre $n$ o $n-1$ y transformar las puntuaciones |
+| 3 · Puntuación z | Situar a una persona en su grupo y comparar dos pruebas distintas |
+| 4 · Tipificar | Centrar y escalar una distribución asimétrica, que sigue siendo asimétrica |
+| 5 · Escalas | Pasar de $z$ a T, CI, CEEB, eneatipo y percentil |
+| 6 · Curva normal | Calcular áreas arrastrando los límites, con los cinco pasos escritos |
+| 7 · Percentiles | Hallar un punto de corte y leer la tabla de $\Phi(z)$ |
+| 8 · Retos | Ocho tipos de problemas con números nuevos y solución paso a paso |
+| 9 · Quiz | Doce preguntas con explicación inmediata |
+
+## Las fórmulas clave
+
+$$
+\bar{x} = \frac{\sum x_i}{n}, \qquad S_n = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n}}
+$$
+
+$$
+z = \frac{x - \bar{x}}{S}, \qquad T = 50 + 10z
+$$
+
+$$
+CI = 100 + 15z, \qquad z_a = \frac{a-\mu}{\sigma}
+$$
+
+$$
+P(a \le X \le b) = \Phi(z_b) - \Phi(z_a)
+$$
+
+## Para seguir
+
+- Si es tu primera vez, sigue las pestañas en orden y deja los retos para el final.
+- ¿Prefieres leerlo antes? Lo tienes explicado en el blog: [¿Es alta esta puntuación?](../../blog/posts/puntuacion-tipica-curva-normal/index.html)
+- El siguiente paso es la [chuleta interactiva de TCT y TRI](../chuleta-tct-tri/index.html), donde el error de medida entra en juego.
+- Los datos son simulados y todo funciona en el navegador, sin instalar nada.
+
+## Referencias
+
+Botella, J., Suero, M., y Ximénez, C. (2012). *Análisis de datos en psicología I*. Pirámide.
+
+Muñiz, J. (2018). *Introducción a la psicometría: teoría clásica y TRI*. Pirámide.

@@ -1,0 +1,15 @@
+---
+title: "Nuevo recurso: Laboratorio de la curva normal"
+description: "De una puntuación suelta a z, T, CI y percentil, arrastrando puntos y áreas. Con retos, quiz y una entrada en el blog."
+date: 2026-12-26T10:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para entender la media, la desviación típica, las puntuaciones z y la curva normal, con retos de cálculo y quiz.
+
+[Ver el recurso →](../recursos/laboratorio-curva-normal/index.html)
+
+También hay una entrada en el blog que lo explica paso a paso, con una calculadora para probar tus números.
+
+[Leer la entrada →](../blog/posts/puntuacion-tipica-curva-normal/index.html)

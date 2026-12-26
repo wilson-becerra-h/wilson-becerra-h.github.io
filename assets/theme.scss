@@ -291,3 +291,6 @@ body.wb-datos {
   .wb-subnav-in { column-gap: 1rem; }
   .wb-subnav a[href$="#ruta"] { display: none; }
 }
+
+// Código dentro de los avisos: fondo oscuro, no blanco
+.callout code { background: $wb-card-2 !important; color: $wb-gold-hi !important; }

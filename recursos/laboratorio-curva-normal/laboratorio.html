@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de la curva normal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --navy:#E3B95F; --blue:#E3B95F; --orange:#8FB8A8; --aqua:#9AA7C7; --red:#E07A6B;
+  --bg:#000000; --card:#0F0F11; --card2:#141416; --ink:#EDEDEF; --text:#C8C8CE; --muted:#A1A1AA; --line:#26262B; --soft:#17171A;
+  --gold:#E3B95F; --goldhi:#F0D08F; --ivory:#E8E2D4; --sage:#8FB8A8;
+  --radius:16px; --ui:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(1200px 380px at 50% -40%,rgba(227,185,95,.22),transparent 70%),#000;border-bottom:1px solid var(--line);padding:40px 24px 84px;text-align:center}
+header h1{margin:0 0 8px;font-family:var(--ui);font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+header h1 .acc{color:var(--gold)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:rgba(15,15,17,.9);backdrop-filter:blur(10px);border:1px solid var(--line);margin-top:-48px;border-radius:14px;max-width:1100px;margin-left:auto;margin-right:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+nav button{flex:0 0 auto;border:0;background:transparent;padding:9px 14px;border-radius:999px;font-family:var(--ui);font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--gold);color:#0F0F11;font-weight:600}
+nav button .ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3A3A40;margin-right:6px;vertical-align:middle}
+nav button.done .ok{background:var(--sage)}
+main{max-width:1100px;margin:22px auto 60px;padding:0 16px}
+section{display:none;animation:fade .35s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
+h2{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+h3{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .5rem;font-size:1.1rem;font-weight:600}
+b,strong{color:var(--ink)}
+.step{display:inline-block;background:transparent;border:1px solid #5C4A20;color:var(--gold);border-radius:999px;padding:2px 11px;font-family:var(--ui);font-size:.75rem;font-weight:600;margin-right:10px;vertical-align:3px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.ctrl{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;margin:8px 0}
+.ctrl label{font-family:var(--ui);font-weight:500;font-size:.9rem;color:var(--ink)}
+.ctrl output{font-family:var(--ui);font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold);text-align:right}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number],input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:var(--card2)!important;color:var(--ink)}
+.btn{border:1px solid transparent;background:var(--gold);color:#0F0F11;padding:10px 16px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:.92rem;cursor:pointer;margin:6px 6px 0 0;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--goldhi)}
+.btn.alt{background:transparent;border-color:#3A3A40;color:var(--ink)}
+.btn.alt:hover{border-color:var(--gold);background:transparent}
+.btn.orange{background:var(--sage);color:#0F0F11}
+.btn.orange:hover{background:#A6CABC}
+.formula{background:var(--card2);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-family:"Cambria Math",Cambria,"Source Serif 4",Georgia,serif;font-size:1.08rem;margin:10px 0;overflow-x:auto;color:var(--ivory)}
+.calc{background:var(--card2);border:1px dashed #3A3A40;border-radius:10px;padding:12px 14px;font-variant-numeric:tabular-nums;font-size:.95rem}
+.calc b{color:var(--gold)}
+.big{font-family:var(--ui);font-size:2rem;font-weight:700;color:var(--gold)}
+.tip{background:rgba(143,184,168,.08);border-left:3px solid var(--sage);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.good{color:var(--sage);font-weight:700}.bad{color:var(--red);font-weight:700}
+svg text{font-family:"Space Grotesk",system-ui,sans-serif}
+.legend{display:flex;gap:16px;font-family:var(--ui);font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-family:var(--ui);font-weight:600;color:var(--gold);background:var(--card2)}
+tr.best td{background:rgba(227,185,95,.12);color:var(--ink);font-weight:700}
+.tooltip{position:fixed;pointer-events:none;background:#1C1C1F;border:1px solid #3A3A40;color:var(--ink);padding:6px 9px;border-radius:8px;font-family:var(--ui);font-size:.82rem;opacity:0;transition:opacity .12s;z-index:50}
+.quiz-q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card2)}
+.quiz-q p{margin:0 0 8px;font-weight:600;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:9px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:rgba(143,184,168,.14);border-color:var(--sage);color:var(--ink)}
+.opt.wrong{background:rgba(224,122,107,.12);border-color:var(--red)}
+.fb{font-size:.92rem;margin-top:6px;color:var(--muted)}
+.score{position:sticky;bottom:12px;background:var(--gold);color:#0F0F11;border-radius:999px;padding:10px 18px;display:inline-block;font-family:var(--ui);font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--gold);font-family:var(--ui);font-size:.8rem;font-weight:500;margin:2px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hero-grid .card{cursor:pointer;transition:transform .15s,border-color .2s;background:var(--card2)}
+.hero-grid .card:hover{transform:translateY(-3px);border-color:#5C4A20}
+.emoji{font-size:1.8rem}
+footer{text-align:center;color:var(--muted);font-family:var(--ui);font-size:.8rem;padding:20px}
+a{color:var(--gold)}
+
+header{padding:32px 24px 78px}
+.grid2>*{min-width:0}
+svg.g{width:100%;display:block;background:var(--card2);border-radius:12px}
+.arr{cursor:grab;touch-action:none}.arr:active{cursor:grabbing}.arr:focus-visible,button:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+.nums{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0}
+.nums div{font-family:var(--ui);font-size:.85rem;color:var(--muted)}.nums b{display:block;font-size:1.5rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}
+.in label{font-family:var(--ui);font-size:.85rem;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.btns .btn{margin:0}.btn.sel{background:var(--gold);color:#0F0F11;border-color:var(--gold)}
+ol.pasos{padding-left:1.3em;margin:.5em 0}ol.pasos li{margin:.35em 0}ol.pasos b{color:var(--gold)}
+.sc{overflow-x:auto}#zt{font-size:.8rem}#zt th,#zt td{padding:4px 6px}#zt td.c{background:rgba(227,185,95,.14)}#zt td.h{background:var(--gold);color:#0F0F11;font-weight:700}
+.esc td:last-child{font-family:var(--ui);font-weight:600;color:var(--gold);font-size:1.1rem}.esc td{text-align:left}
+.score{position:static}td input[type=number]{min-width:66px;padding:8px 6px}
+.sig{display:flex;justify-content:space-between;margin-top:6px}
+@media(max-width:600px){#zt~*,.sc th,.sc td{padding-left:3px;padding-right:3px}td input[type=number]{min-width:50px;padding:8px 4px}.card{padding:18px 16px}.ctrl{grid-template-columns:96px 1fr 56px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio de la <span class="acc">curva normal</span></h1>
+  <p>De una puntuación suelta a su lugar en el grupo: media, desviación típica, puntuación z y áreas bajo la curva.</p>
+</header>
+<nav id="nav" aria-label="Pasos"></nav>
+<main>
+
+<section data-t="1 · Media"><div class="card">
+<h2>La media es el punto de equilibrio</h2>
+<p>Seis personas hacen un test de 0 a 20 puntos. <b>Arrastra los puntos</b> y mira cómo se mueve el apoyo de la balanza.</p>
+<svg class="g" id="g1"></svg>
+<div class="nums" id="n1"></div>
+<div class="btns"><button class="btn alt" id="b1r">Volver a los datos iniciales</button><button class="btn alt" id="b1o">Llevar un punto al extremo</button></div>
+<div class="formula">x̄ = Σx<sub>i</sub> / n</div>
+<div class="calc" id="c1"></div>
+<div class="tip"><b>Idea clave:</b> las desviaciones de un lado compensan exactamente las del otro, y por eso siempre suman 0. Basta un valor extremo para arrastrar la media.</div>
+</div></section>
+
+<section data-t="2 · Desviación"><div class="card">
+<h2>Cuánto se separan los datos</h2>
+<p>Son los mismos puntos del paso anterior. Cada cuadrado tiene por lado la distancia a la media. La <b>varianza</b> es el área media de esos cuadrados, y la <b>desviación típica</b>, el lado de ese cuadrado medio.</p>
+<svg class="g" id="g2"></svg>
+<div class="btns" role="group" aria-label="Divisor"><button class="btn alt" id="dn">Dividir entre n</button><button class="btn alt" id="dn1">Dividir entre n − 1</button></div>
+<div class="nums" id="n2"></div>
+<div class="sc"><table id="t2"></table></div>
+<div class="tip" id="i2"></div>
+<h3>¿Y si transformo las puntuaciones?</h3>
+<p>Aplica Y = a + b·X a todos los datos.</p>
+<div class="ctrl"><label for="ta">a (sumar)</label><input type="range" id="ta" min="-10" max="10" value="5"><output id="tao"></output></div>
+<div class="ctrl"><label for="tb">b (multiplicar)</label><input type="range" id="tb" min="-3" max="3" step="0.5" value="2"><output id="tbo"></output></div>
+<div class="calc" id="c2"></div>
+</div></section>
+
+<section data-t="3 · Puntuación z"><div class="card">
+<h2>¿Es alta esta puntuación?</h2>
+<p>Depende del grupo. La puntuación z cuenta a <b>cuántas desviaciones típicas</b> de la media está una persona.</p>
+<div class="grid2"><div>
+<div class="ctrl"><label for="zx">Puntuación x</label><input type="range" id="zx" min="0" max="100" value="34"><output id="zxo"></output></div>
+<div class="ctrl"><label for="zm">Media</label><input type="range" id="zm" min="0" max="100" value="28"><output id="zmo"></output></div>
+<div class="ctrl"><label for="zs">Desviación S</label><input type="range" id="zs" min="1" max="20" value="4"><output id="zso"></output></div>
+<div class="formula" id="f3"></div></div>
+<div><svg class="g" id="g3"></svg><p id="i3"></p></div></div>
+<h3>Comparar dos pruebas distintas</h3>
+<p>Nora hace dos pruebas con escalas diferentes. ¿En cuál destaca más respecto a su grupo?</p>
+<div class="sc"><table><tr><th>Prueba</th><th>Puntuación</th><th>Media</th><th>S</th><th>z</th></tr>
+<tr><td>Memoria</td><td><input type="number" id="ax" value="41" aria-label="Puntuación en memoria"></td><td><input type="number" id="am" value="35" aria-label="Media en memoria"></td><td><input type="number" id="as" value="5" min="0.1" aria-label="Desviación en memoria"></td><td id="az"></td></tr>
+<tr><td>Atención</td><td><input type="number" id="bx" value="112" aria-label="Puntuación en atención"></td><td><input type="number" id="bm" value="100" aria-label="Media en atención"></td><td><input type="number" id="bs" value="16" min="0.1" aria-label="Desviación en atención"></td><td id="bz"></td></tr></table></div>
+<div class="tip" id="i3b"></div>
+</div></section>
+
+<section data-t="4 · Tipificar"><div class="card">
+<h2>Tipificar no cambia la forma</h2>
+<p>Tiempos de respuesta (en segundos) de 53 personas, con una cola hacia la derecha. Pulsa los pasos en orden.</p>
+<div class="btns" role="group" aria-label="Paso"><button class="btn alt" data-e="0">Datos originales</button><button class="btn alt" data-e="1">1. Centrar: restar la media</button><button class="btn alt" data-e="2">2. Escalar: dividir entre S</button></div>
+<svg class="g" id="g4"></svg>
+<div class="nums" id="n4"></div>
+<table><tr><th>Cambia</th><th>Se conserva</th></tr><tr><td>La media pasa a 0</td><td>El orden de las personas</td></tr><tr><td>La desviación típica pasa a 1</td><td>La forma y la asimetría</td></tr><tr><td>Se pierden las unidades</td><td>La correlación con otras variables</td></tr></table>
+<div class="tip"><b>Cuidado:</b> tipificar no convierte los datos en normales. La cola de la derecha sigue ahí. Solo si la variable ya era normal, sus puntuaciones z siguen la curva N(0, 1).</div>
+</div></section>
+
+<section data-t="5 · Escalas"><div class="card">
+<h2>Una misma posición, muchos números</h2>
+<p>Las escalas de los tests son puntuaciones z con otra media y otra desviación. Mueve z o <b>arrastra la línea</b>.</p>
+<svg class="g" id="g5"></svg>
+<div class="ctrl"><label for="ez">z</label><input type="range" id="ez" min="-3" max="3" step="0.05" value="1"><output id="ezo"></output></div>
+<table class="esc" id="t5"></table>
+<div class="tip" id="i5"></div>
+</div></section>
+
+<section data-t="6 · Curva normal"><div class="card">
+<h2>El área es la probabilidad</h2>
+<p>Elige qué zona buscas y <b>arrastra las líneas</b>, o escribe los valores.</p>
+<div class="btns" id="md" role="group" aria-label="Zona"></div>
+<svg class="g" id="g6"></svg>
+<div class="in"><label>Media μ<input type="number" id="nm" value="100"></label><label>Desviación σ<input type="number" id="ns" value="15" min="0.1" step="any"></label><label id="la">Desde a<input type="number" id="na" value="90" step="any"></label><label id="lb">Hasta b<input type="number" id="nb" value="110" step="any"></label></div>
+<div class="btns"><button class="btn alt" data-k="1">μ ± 1σ</button><button class="btn alt" data-k="2">μ ± 2σ</button><button class="btn alt" data-k="3">μ ± 3σ</button></div>
+<div class="big" id="p6"></div>
+<h3>Cómo se calcula</h3><ol class="pasos" id="s6"></ol>
+<div class="tip"><b>Idea clave:</b> en cualquier curva normal, el 68,27 % de los casos está a menos de 1σ de la media, el 95,45 % a menos de 2σ y el 99,73 % a menos de 3σ.</div>
+</div></section>
+
+<section data-t="7 · Percentiles"><div class="card">
+<h2>Al revés: del porcentaje a la puntuación</h2>
+<p>¿Qué puntuación deja por debajo a cierto porcentaje de personas? Sirve para fijar puntos de corte.</p>
+<div class="ctrl"><label for="qp">% por debajo</label><input type="range" id="qp" min="0.5" max="99.5" step="0.5" value="85"><output id="qpo"></output></div>
+<div class="in"><label>Media μ<input type="number" id="qm" value="50"></label><label>Desviación σ<input type="number" id="qs" value="10" min="0.1" step="any"></label></div>
+<svg class="g" id="g7"></svg><div class="formula" id="f7"></div><p id="i7"></p>
+<h3>Leer la tabla de Φ(z)</h3>
+<p>La fila da el entero y el primer decimal de z, y la columna, el segundo. Dentro está el área a la izquierda.</p>
+<div class="ctrl"><label for="tz">Buscar z</label><input type="range" id="tz" min="0" max="3.09" step="0.01" value="1.04"><output id="tzo"></output></div>
+<p id="i7b"></p><div class="sc"><table id="zt"></table></div>
+</div></section>
+
+<section data-t="8 · Retos"><div class="card">
+<h2>Retos de cálculo</h2>
+<p>Cada reto sale con números nuevos. Escribe el resultado con dos decimales; las probabilidades, con cuatro.</p>
+<div class="btns" id="rt" role="group" aria-label="Tipo de reto"></div>
+<div class="quiz-q"><p id="rq" aria-live="polite"></p><label for="ra" class="fb">Tu respuesta</label><input type="text" id="ra" inputmode="text" autocomplete="off"><button class="btn" id="rc">Comprobar</button><button class="btn alt" id="rv">Ver solución</button><button class="btn alt" id="rn">Otro reto</button><div class="fb" id="rf" aria-live="polite"></div></div>
+<p id="rs"></p>
+</div></section>
+
+<section data-t="9 · Quiz"><div class="card"><h2>Quiz: ¿lo tienes claro?</h2><p>Doce preguntas con explicación inmediata.</p><div id="qz"></div><div class="score" id="qs2" aria-live="polite"></div> <button class="btn alt" id="qr">Empezar de nuevo</button></div></section>
+
+</main>
+<footer>Elaborado por Wilson Becerra · Datos simulados</footer>
+<script>
+(function(){"use strict";
+const $=i=>document.getElementById(i),G='#E3B95F',S='#8FB8A8',I='#E8E2D4',M='#A1A1AA',L='#2E2E34',B='#9AA7C7';
+const f=(x,d=2)=>{if(!isFinite(x))return '—';let s=x.toFixed(d);if(+s===0)s=s.replace('-','');return s.replace('.',',').replace('-','−')};
+const n0=x=>f(x,Math.abs(x-Math.round(x))<1e-9?0:2),par=x=>x<0?'('+n0(x)+')':n0(x);
+const phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+function Phi(x){const t=1/(1+.2316419*Math.abs(x)),p=phi(x)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p}
+function inv(p){let a=-6,b=6;for(let i=0;i<60;i++){const m=(a+b)/2;Phi(m)<p?a=m:b=m}return(a+b)/2}
+const num=id=>parseFloat($(id).value);
+const W=()=>Math.max(300,Math.min(1000,document.querySelector('section.on .card').clientWidth-40));
+const T=(x,y,s,c,o='')=>`<text x="${x}" y="${y}" fill="${c||M}" font-size="13" text-anchor="middle" ${o}>${s}</text>`;
+const ln=(a,b,c,d,s,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" ${o}/>`;
+function set(id,w,h,s,l){const e=$(id);e.setAttribute('viewBox',`0 0 ${w} ${h}`);e.setAttribute('role','group');e.setAttribute('aria-label',l);const k=document.activeElement&&e.contains(document.activeElement)?document.activeElement.dataset.i:null;e.innerHTML=s;if(k!=null){const t=e.querySelector(`[data-i="${k}"]`);if(t)t.focus()}}
+/* arrastre con ratón, dedo o flechas */
+function drag(id,to,mv,step){const e=$(id);let k=null;
+ const px=ev=>{const r=e.getBoundingClientRect();return (ev.clientX-r.left)/r.width*e.viewBox.baseVal.width};
+ e.addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-i]');if(!t)return;k=+t.dataset.i;e.setPointerCapture(ev.pointerId);ev.preventDefault()});
+ e.addEventListener('pointermove',ev=>{if(k!==null)mv(k,to(px(ev)))});
+ ['pointerup','pointercancel'].forEach(n=>e.addEventListener(n,()=>k=null));
+ e.addEventListener('keydown',ev=>{const t=ev.target.closest('[data-i]'),d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[ev.key];if(!t||!d)return;ev.preventDefault();mv(+t.dataset.i,null,d*step())})}
+const D0=[6,8,12,14,14,18];let X=D0.slice(),div=0;
+const st=a=>{const n=a.length,m=a.reduce((s,x)=>s+x,0)/n,q=a.reduce((s,x)=>s+(x-m)**2,0);return{n,m,q,v:q/n,s:Math.sqrt(q/n),v1:q/(n-1),s1:Math.sqrt(q/(n-1))}};
+/* 1 */
+let w1=600;const x1=v=>30+v/20*(w1-60);
+function r1(){w1=W();const a=st(X),y=150,c={};let s=ln(30,y,w1-30,y,I,'stroke-width="3"');for(let i=0;i<=20;i+=w1<500?5:2)s+=ln(x1(i),y,x1(i),y+6,M)+T(x1(i),y+22,i);
+ X.forEach((v,i)=>{c[v]=(c[v]||0)+1;s+=`<circle class="arr" tabindex="0" data-i="${i}" role="slider" aria-label="Persona ${i+1}" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${v}" cx="${x1(v)}" cy="${y-14-(c[v]-1)*25}" r="12" fill="${G}" stroke="#141416" stroke-width="2"/>`});
+ s+=`<path d="M${x1(a.m)} ${y+30}l-15 26h30z" fill="${S}"/>`+T(Math.max(60,Math.min(w1-60,x1(a.m))),y+76,'media = '+f(a.m),S,'font-weight="600"');
+ set('g1',w1,240,s,'Balanza con seis puntuaciones que se pueden arrastrar');
+ const up=X.reduce((q,x)=>q+Math.max(0,x-a.m),0),dn=X.reduce((q,x)=>q+Math.min(0,x-a.m),0);
+ $('n1').innerHTML=`<div>Media<b>${f(a.m)}</b></div><div>Desviaciones por encima<b>+${f(up)}</b></div><div>Desviaciones por debajo<b>${f(dn)}</b></div><div>Suma<b>${f(up+dn)}</b></div>`;
+ $('c1').innerHTML=`x̄ = (${X.join(' + ')}) / ${a.n} = ${X.reduce((q,x)=>q+x,0)} / ${a.n} = <b>${f(a.m)}</b>`}
+drag('g1',p=>(p-30)/(w1-60)*20,(i,v,d)=>{X[i]=Math.max(0,Math.min(20,Math.round(v===null?X[i]+d:v)));r1()},()=>1);
+$('b1r').onclick=()=>{X=D0.slice();r1()};$('b1o').onclick=()=>{X[0]=20;r1()};
+/* 2 */
+function r2(){const w=W(),a=st(X),mx=Math.max(1,...X.map(x=>Math.abs(x-a.m))),u=(w-60)/20,h=Math.max(150,mx*u+66),y=h-30,x=v=>30+v*u;let s='';
+ X.forEach(v=>{const d=Math.abs(v-a.m)*u;s+=`<rect x="${Math.min(x(v),x(a.m))}" y="${y-d}" width="${d}" height="${d}" fill="${v<a.m?B:G}" fill-opacity=".16" stroke="${v<a.m?B:G}"/>`});
+ s+=ln(30,y,w-30,y,I)+ln(x(a.m),14,x(a.m),y,S,'stroke-width="2"')+T(Math.max(60,Math.min(w-60,x(a.m))),y+20,'media '+f(a.m),S);X.forEach(v=>s+=`<circle cx="${x(v)}" cy="${y}" r="6" fill="${G}"/>`);
+ set('g2',w,h,s,'Cuadrados de las desviaciones respecto a la media');
+ $('dn').classList.toggle('sel',!div);$('dn1').classList.toggle('sel',!!div);$('dn').setAttribute('aria-pressed',!div);$('dn1').setAttribute('aria-pressed',!!div);
+ const dv=a.n-div,v=a.q/dv,sd=Math.sqrt(v);
+ $('n2').innerHTML=`<div>Suma de cuadrados<b>${f(a.q)}</b></div><div>${div?'Cuasivarianza':'Varianza'} = ${f(a.q)} / ${dv}<b>${f(v)}</b></div><div>${div?'Cuasidesviación':'Desviación'} típica<b>${f(sd)}</b></div>`;
+ $('t2').innerHTML='<tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr>'+X.map(v=>`<tr><td>${v}</td><td>${f(v-a.m)}</td><td>${f((v-a.m)**2)}</td></tr>`).join('')+`<tr class="best"><td>Σ = ${X.reduce((q,z)=>q+z,0)}</td><td>${f(0)}</td><td>${f(a.q)}</td></tr>`;
+ $('i2').innerHTML=div?'<b>Entre n − 1:</b> cuando los datos son una muestra y quieres estimar la varianza de la población. Es lo que hace <code>sd()</code> en R.':'<b>Entre n:</b> cuando solo quieres describir a estas personas. Si estimas la varianza de una población a partir de una muestra, se queda corta en promedio.';
+ const p=num('ta'),b=num('tb');$('tao').textContent=n0(p);$('tbo').textContent=n0(b);
+ $('c2').innerHTML=`Media: ${n0(p)} + ${par(b)} · ${f(a.m)} = <b>${f(p+b*a.m)}</b><br>Desviación típica: |${n0(b)}| · ${f(sd)} = <b>${f(Math.abs(b)*sd)}</b><br>Sumar una constante mueve la media, pero <b>no cambia</b> la dispersión.`}
+$('dn').onclick=()=>{div=0;r2()};$('dn1').onclick=()=>{div=1;r2()};['ta','tb'].forEach(i=>$(i).oninput=r2);
+/* 3 */
+function r3(){const x=num('zx'),m=num('zm'),s=num('zs'),z=(x-m)/s,w=Math.min(W(),$('g3').parentNode.clientWidth||W()),y=74,R=Math.max(4,Math.ceil(Math.abs(z))),X3=v=>24+(v+R)/(2*R)*(w-48),sp=Math.ceil(2*R/8);
+ $('zxo').textContent=x;$('zmo').textContent=m;$('zso').textContent=s;
+ $('f3').innerHTML=`z = (x − x̄) / S = (${x} − ${m}) / ${s} = <b>${f(z)}</b>`;
+ let g=ln(24,y,w-24,y,I);for(let k=-R;k<=R;k+=sp)g+=ln(X3(k),y-5,X3(k),y+5,M)+T(X3(k),y+24,n0(k),M)+T(X3(k),y+42,n0(m+k*s),'#7C7C85');
+ g+=ln(X3(0),y,X3(z),y,G,'stroke-width="6"')+`<circle cx="${X3(z)}" cy="${y}" r="9" fill="${G}"/>`+T(Math.max(40,Math.min(w-40,X3(z))),y-20,'z = '+f(z),G,'font-weight="600"');
+ set('g3',w,136,g,'Posición de la puntuación en unidades de desviación típica');
+ const q=Math.abs(z);$('i3').innerHTML=z===0?'Está <b>exactamente en la media</b>.':`Está <b>${f(q)} desviaciones típicas por ${z>0?'encima':'debajo'}</b> de la media: ${q<1?'cerca del grupo.':q<2?'moderadamente alejada.':q<3?'lejos, algo poco frecuente.':'muy extrema; conviene comprobar que no haya un error en el dato.'}`;
+ const A=(num('ax')-num('am'))/num('as'),C=(num('bx')-num('bm'))/num('bs');$('az').innerHTML='<b>'+f(A)+'</b>';$('bz').innerHTML='<b>'+f(C)+'</b>';
+ $('i3b').innerHTML=!isFinite(A)||!isFinite(C)?'Escribe valores válidos: S tiene que ser mayor que 0.':Math.abs(A-C)<.005?'Destaca lo mismo en las dos pruebas.':`Destaca más en <b>${A>C?'memoria':'atención'}</b> (${f(Math.max(A,C))} frente a ${f(Math.min(A,C))}), aunque las puntuaciones directas no se puedan comparar.`}
+['zx','zm','zs','ax','am','as','bx','bm','bs'].forEach(i=>$(i).oninput=r3);
+/* 4 */
+const F=[9,14,11,7,5,3,2,1,1],E4=[];F.forEach((k,i)=>{for(let j=0;j<k;j++)E4.push(i+1)});const s4=st(E4);let t4=0,go=0,raf;
+function r4(){const w=W(),x=v=>30+(v+4)/14*(w-60),y=210,c=Math.min(t4,1),e=Math.max(0,t4-1),k=1/Math.pow(s4.s,e),tr=v=>(v-s4.m*c)*k,bw=(w-60)/14*.8*k;let g='';
+ F.forEach((q,i)=>g+=`<rect x="${x(tr(i+1))-bw/2}" y="${y-q*12}" width="${bw}" height="${q*12}" rx="2" fill="${G}" fill-opacity=".75"/>`);
+ g+=ln(30,y,w-30,y,I);for(let v=-4;v<=10;v+=2)g+=ln(x(v),y,x(v),y+5,M)+T(x(v),y+22,n0(v));
+ const m=tr(s4.m);g+=ln(x(m),22,x(m),y,S,'stroke-width="2" stroke-dasharray="5 4"')+T(x(m),16,'media '+f(m),S);
+ set('g4',w,240,g,'Distribución asimétrica antes y después de tipificar');
+ $('n4').innerHTML=`<div>Media<b>${f(m)}</b></div><div>Desviación típica<b>${f(s4.s*k)}</b></div>`;
+ document.querySelectorAll('[data-e]').forEach(b=>{b.classList.toggle('sel',+b.dataset.e===go);b.setAttribute('aria-pressed',+b.dataset.e===go)})}
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{go=+b.dataset.e;cancelAnimationFrame(raf);const a=t4,t0=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;const an=n=>{const u=Math.min(1,(n-t0)/d);t4=a+(go-a)*(1-(1-u)**3);r4();if(u<1)raf=requestAnimationFrame(an)};raf=requestAnimationFrame(an)});
+/* curva */
+function curve(w,h,fill,ticks,lines){const x=z=>24+(z+4)/8*(w-48),y=z=>h-46-phi(z)/.4*(h-80),P=(a,b)=>{let s='';for(let i=0;i<=120;i++){const z=a+(b-a)*i/120;s+=(i?'L':'M')+x(z).toFixed(1)+','+y(z).toFixed(1)}return s};
+ let g='';fill.forEach(([a,b])=>{a=Math.max(-4,Math.min(4,a));b=Math.max(-4,Math.min(4,b));if(b>a)g+=`<path d="${P(a,b)}L${x(b)},${h-46}L${x(a)},${h-46}Z" fill="${G}" fill-opacity=".4"/>`});
+ g+=`<path d="${P(-4,4)}" fill="none" stroke="${I}" stroke-width="2.5"/>`+ln(24,h-46,w-24,h-46,M);
+ for(let z=-3;z<=3;z++)if(w>440||z%2===0)g+=ln(x(z),h-46,x(z),h-41,M)+T(x(z),h-27,n0(ticks(z)),I)+T(x(z),h-10,'z = '+n0(z),'#7C7C85');
+ const two=lines.length>1;lines.forEach(([z,l,i],q)=>{const lf=two&&z<=lines[1-q][0]&&!(z===lines[1-q][0]&&q),an=two?(lf?'end':'start'):'middle';const c=Math.max(-4,Math.min(4,z));g+=ln(x(c),26,x(c),h-46,G,'stroke-width="2"')+(i==null?'':`<g class="arr" tabindex="0" data-i="${i}" role="slider" aria-label="${l}" aria-valuemin="-4" aria-valuemax="4" aria-valuenow="${z.toFixed(2)}" aria-valuetext="${l}"><rect x="${x(c)-22}" y="16" width="44" height="${h-62}" fill="transparent"/><circle cx="${x(c)}" cy="${h-46}" r="10" fill="${G}" stroke="#141416" stroke-width="2"/></g>`)+T(two?Math.max(lf?74:0,Math.min(lf?w:w-74,x(c)+(lf?6:-6))):Math.max(46,Math.min(w-46,x(c))),16,l,G,'font-weight="600" style="text-anchor:'+an+'"')});return g}
+/* 5 */
+let w5=600;function r5(){const z=num('ez'),p=Phi(z),e=Math.max(1,Math.min(9,Math.round(5+2*z+1e-9)));w5=W();$('ezo').textContent=f(z);
+ set('g5',w5,230,curve(w5,230,[[-4,z]],v=>50+10*v,[[z,'T = '+n0(50+10*z),0]]),'Curva normal con la posición elegida');
+ $('t5').innerHTML='<tr><th>Escala</th><th>Cálculo</th><th>Valor</th></tr>'+[['T','50 + 10z',n0(50+10*z)],['CI (Wechsler)','100 + 15z',n0(100+15*z)],['CEEB','500 + 100z',n0(500+100*z)],['Eneatipo (estanino)','5 + 2z, de 1 a 9',e],['Percentil, si es normal','100 · Φ(z)',f(100*p,1)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ $('i5').innerHTML=`Supera aproximadamente al <b>${f(100*p,1)} %</b> del grupo. Fíjate en que los percentiles no avanzan al mismo ritmo: pasar de z = 0 a z = 1 suma 34 puntos percentiles, y de z = 2 a z = 3, solo 2.`}
+$('ez').oninput=r5;drag('g5',p=>(p-24)/(w5-48)*8-4,(i,v,d)=>{$('ez').value=v===null?num('ez')+d:v;r5()},()=>.05);
+/* 6 */
+const MD=[['Menos de b','b'],['Más de a','a'],['Entre a y b','ab']];let md=2,w6=600;
+$('md').innerHTML=MD.map((m,i)=>`<button class="btn alt" data-m="${i}">${m[0]}</button>`).join('');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{md=+b.dataset.m;r6()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{md=2;const k=+b.dataset.k;$('na').value=+(num('nm')-k*num('ns')).toFixed(4);$('nb').value=+(num('nm')+k*num('ns')).toFixed(4);r6()});
+function r6(){const m=num('nm'),s=num('ns');w6=W();document.querySelectorAll('[data-m]').forEach(b=>{b.classList.toggle('sel',+b.dataset.m===md);b.setAttribute('aria-pressed',+b.dataset.m===md)});
+ $('la').hidden=md===0;$('lb').hidden=md===1;$('la').style.display=md===0?'none':'';$('lb').style.display=md===1?'none':'';
+ let a=num('na'),b=num('nb');if(!(s>0)||!isFinite(m)||(md&&!isFinite(a))||(md!==1&&!isFinite(b))){$('p6').textContent='Revisa los valores: σ tiene que ser mayor que 0.';$('s6').innerHTML='';return}
+ if(md===2&&a>b)[a,b]=[b,a];const A=(a-m)/s,C=(b-m)/s,p=md===0?Phi(C):md===1?1-Phi(A):Phi(C)-Phi(A);
+ set('g6',w6,270,curve(w6,270,[md===0?[-4,C]:md===1?[A,4]:[A,C]],z=>m+z*s,[...(md?[[(num('na')-m)/s,'a = '+n0(num('na')),0]]:[]),...(md!==1?[[(num('nb')-m)/s,'b = '+n0(num('nb')),1]]:[])]),'Curva normal con la zona elegida sombreada');
+ const ev=md===0?`X ≤ ${n0(b)}`:md===1?`X ≥ ${n0(a)}`:`${n0(a)} ≤ X ≤ ${n0(b)}`;
+ $('p6').textContent=`P(${ev}) = ${f(p,4)}`;
+ const z=(v,q)=>`(${n0(v)} − ${par(m)}) / ${n0(s)} = <b>${f(q)}</b>`;
+ $('s6').innerHTML=[`<b>Dibuja</b> la zona: ${MD[md][0].toLowerCase().replace(/\bb\b/,n0(b)).replace(/\ba\b/,n0(a))}.`,`<b>Tipifica</b>: ${md?'z<sub>a</sub> = '+z(a,A):''}${md===2?'; ':''}${md!==1?'z<sub>b</sub> = '+z(b,C):''}.`,`<b>Busca</b> el área a la izquierda: ${md?`Φ(${f(A)}) = ${f(Phi(A),4)}`:''}${md===2?'; ':''}${md!==1?`Φ(${f(C)}) = ${f(Phi(C),4)}`:''}.`,`<b>Combina</b>: ${md===0?'ya es el área que buscas':md===1?`1 − ${f(Phi(A),4)}`:`${f(Phi(C),4)} − ${f(Phi(A),4)}`} → <b>${f(p,4)}</b>.`,`<b>Interpreta</b>: de cada 1000 personas, unas <b>${Math.round(p*1000)}</b> estarían en esa zona.`].map(x=>`<li>${x}</li>`).join('')}
+['nm','ns','na','nb'].forEach(i=>$(i).oninput=r6);
+drag('g6',p=>(p-24)/(w6-48)*8-4,(i,z,d)=>{const e=$(i?'nb':'na'),s=num('ns'),st=s>=5?1:s>=.5?.1:.01,v=z===null?+e.value+d:num('nm')+Math.max(-4,Math.min(4,z))*s;e.value=+(Math.round(v/st)*st).toFixed(4);r6()},()=>{const s=num('ns');return s>=5?1:s>=.5?.1:.01});
+/* 7 */
+$('zt').innerHTML='<tr><th>z</th>'+[...Array(10)].map((_,j)=>`<th>,0${j}</th>`).join('')+'</tr>'+[...Array(31)].map((_,i)=>`<tr><th>${f(i/10,1)}</th>`+[...Array(10)].map((_,j)=>`<td id="z${i}_${j}">${f(Phi(i/10+j/100),4)}</td>`).join('')+'</tr>').join('');
+function r7(){const p=num('qp')/100,m=num('qm'),s=num('qs'),z=inv(p),w=W();$('qpo').textContent=f(p*100,1)+' %';
+ if(!(s>0)||!isFinite(m)){$('f7').textContent='σ tiene que ser mayor que 0.';return}
+ const x=m+z*s;set('g7',w,230,curve(w,230,[[-4,z]],v=>m+v*s,[[z,'x = '+f(x)]]),'Curva normal con el percentil elegido');
+ $('f7').innerHTML=`x = μ + z · σ = ${n0(m)} + ${z<0?'('+f(z)+')':f(z)} · ${n0(s)} = <b>${f(m+Math.round(z*100)/100*s)}</b>`;
+ $('i7').innerHTML=`Si quisieras seleccionar al <b>${f(100-p*100,1)} %</b> con puntuación más alta, el corte estaría en torno a <b>${f(x,1)}</b>.`;
+ const k=Math.round(num('tz')*100),i=Math.floor(k/10),j=k%10;$('tzo').textContent=f(k/100);document.querySelectorAll('#zt td').forEach(t=>t.className='');for(let q=0;q<10;q++)$(`z${i}_${q}`).className='c';for(let q=0;q<31;q++)$(`z${q}_${j}`).className='c';$(`z${i}_${j}`).className='h';
+ $('i7b').innerHTML=`Fila ${f(i/10,1)}, columna ,0${j}: <b>Φ(${f(k/100)}) = ${f(Phi(k/100),4)}</b>. Por simetría, Φ(−${f(k/100)}) = 1 − ${f(Phi(k/100),4)} = <b>${f(1-Phi(k/100),4)}</b>.`}
+['qp','qm','qs','tz'].forEach(i=>$(i).oninput=r7);
+/* 8 */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],pz=()=>pk([-1,1])*ri(2,10)*.2;
+const ctx=()=>{const s=pk([5,10,15,20]);return{m:pk([50,60,80,100]),s}};
+const R=[['Media',()=>{const a=[...Array(5)].map(()=>ri(2,20)),q=st(a);return[`Cinco puntuaciones: ${a.join(', ')}. ¿Cuál es la media?`,q.m,.011,`(${a.join(' + ')}) / 5 = ${a.reduce((x,y)=>x+y)} / 5 = ${f(q.m)}`]}],
+['Desviación típica',()=>{const a=[...Array(4)].map(()=>ri(2,16));a[3]=a[0]+ri(1,5);const q=st(a);return[`Datos: ${a.join(', ')}. Calcula la desviación típica dividiendo entre n.`,q.s,.011,`Media = ${f(q.m)}. Suma de cuadrados = ${f(q.q)}. Varianza = ${f(q.q)} / 4 = ${f(q.v)}. Raíz cuadrada = ${f(q.s)}`]}],
+['Puntuación z',()=>{const c=ctx(),z=pz(),x=c.m+z*c.s;return[`Un test tiene media ${c.m} y desviación típica ${c.s}. ¿Qué z le corresponde a ${n0(x)} puntos?`,z,.011,`z = (${n0(x)} − ${c.m}) / ${c.s} = ${f(z)}`]}],
+['De z a puntos',()=>{const c=ctx(),z=pz();return[`Media ${c.m}, desviación típica ${c.s}. ¿Qué puntuación directa tiene alguien con z = ${f(z)}?`,c.m+z*c.s,.011,`x = ${c.m} + ${par(+z.toFixed(2))} · ${c.s} = ${n0(c.m+z*c.s)}`]}],
+['Escalas',()=>{const z=ri(-4,4)*.5,k=pk([['T',50,10],['CI',100,15]]),o=k[0]==='T'?['CI',100,15]:['T',50,10];return[`Una persona tiene ${k[0]} = ${n0(k[1]+k[2]*z)}. ¿Cuál es su ${o[0]}? (T: media 50 y S 10; CI: media 100 y S 15)`,o[1]+o[2]*z,.011,`z = (${n0(k[1]+k[2]*z)} − ${k[1]}) / ${k[2]} = ${f(z)}. Entonces ${o[0]} = ${o[1]} + ${o[2]} · ${par(z)} = ${n0(o[1]+o[2]*z)}`]}],
+['Área',()=>{const c=ctx(),z=pz(),x=c.m+z*c.s,up=Math.random()<.5,p=up?1-Phi(z):Phi(z);return[`X sigue una normal con μ = ${c.m} y σ = ${c.s}. ¿Qué proporción puntúa ${up?'más':'menos'} de ${n0(x)}?`,p,.0006,`z = ${f(z)}. Φ(${f(z)}) = ${f(Phi(z),4)}.${up?` A la derecha queda 1 − ${f(Phi(z),4)} =`:' La proporción es'} ${f(p,4)}`]}],
+['Entre dos valores',()=>{const c=ctx(),a=-ri(1,9)*.2,b=ri(1,9)*.2,p=Phi(b)-Phi(a);return[`X sigue una normal con μ = ${c.m} y σ = ${c.s}. ¿Qué proporción está entre ${n0(c.m+a*c.s)} y ${n0(c.m+b*c.s)}?`,p,.0006,`z entre ${f(a)} y ${f(b)}. Φ(${f(b)}) − Φ(${f(a)}) = ${f(Phi(b),4)} − ${f(Phi(a),4)} = ${f(p,4)}`]}],
+['Punto de corte',()=>{const c=ctx(),q=pk([5,10,15,20,25,30]),z=inv(1-q/100),x=c.m+z*c.s;return[`Las puntuaciones siguen una normal con μ = ${c.m} y σ = ${c.s}. Se selecciona al ${q} % más alto. ¿Cuál es la puntuación mínima? (vale con un decimal)`,x,.11,`Φ(z) = ${f(1-q/100)}, así que z ≈ ${f(z)}. x = ${c.m} + ${f(z)} · ${c.s} ≈ ${f(x,1)}`]}]];
+let rk=0,cur,done,ok=0,tot=0;
+$('rt').innerHTML=R.map((r,i)=>`<button class="btn alt" data-r="${i}">${r[0]}</button>`).join('');
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rk=+b.dataset.r;nuevo()});
+function nuevo(){cur=R[rk][1]();done=false;$('rq').textContent=cur[0];$('ra').value='';$('rf').innerHTML='';$('rs').textContent=tot?`Llevas ${ok} de ${tot} retos resueltos sin ver la solución.`:'';document.querySelectorAll('[data-r]').forEach(b=>{b.classList.toggle('sel',+b.dataset.r===rk);b.setAttribute('aria-pressed',+b.dataset.r===rk)})}
+function fin(g){if(!done){done=true;tot++;if(g)ok++;$('rs').textContent=`Llevas ${ok} de ${tot} retos resueltos sin ver la solución.`}}
+$('rc').onclick=()=>{const v=parseFloat($('ra').value.trim().replace(/[−–]/g,'-').replace(',','.'));if(isNaN(v)){$('rf').textContent='Escribe un número.';return}
+ if(Math.abs(v-cur[1])<=cur[2]){fin(true);$('rf').innerHTML='<span class="good">Correcto.</span> '+cur[3]}else $('rf').innerHTML='<span class="bad">Todavía no.</span> '+(Math.abs(v+cur[1])<=cur[2]?'Revisa el signo.':cur[2]<.01&&Math.abs(1-v-cur[1])<=cur[2]?'Has calculado el área del otro lado.':cur[2]<.01&&Math.abs(v/100-cur[1])<=cur[2]?'Escríbelo como proporción, entre 0 y 1.':'Repasa los pasos e inténtalo otra vez.')};
+$('ra').onkeydown=e=>{if(e.key==='Enter')$('rc').click()};$('rv').onclick=()=>{fin(false);$('rf').textContent=cur[3]};$('rn').onclick=nuevo;
+/* 9 */
+const Q=[['¿Qué ocurre con la media si una persona pasa de 14 a 20 puntos y las demás no cambian?',['Sube','Se queda igual','Baja'],0,'La media usa todos los valores, así que un cambio en uno solo la desplaza.'],
+['La suma de las desviaciones respecto a la media es…',['La varianza','Siempre 0','Depende de los datos'],1,'Las positivas y las negativas se compensan. Por eso se elevan al cuadrado.'],
+['Sumas 5 puntos a todo el grupo. La desviación típica…',['Aumenta 5 puntos','Se multiplica por 5','No cambia'],2,'Todos se mueven a la vez y las distancias entre ellos son las mismas.'],
+['Multiplicas todas las puntuaciones por 3. La varianza se multiplica por…',['3','9','6'],1,'La desviación típica se multiplica por 3, y la varianza, por 3² = 9.'],
+['Una puntuación con z = 2 está…',['2 puntos por encima de la media','2 desviaciones típicas por encima de la media','En el percentil 2'],1,'z se mide en desviaciones típicas, no en puntos.'],
+['Tipificas unos datos muy asimétricos. El resultado…',['Sigue siendo asimétrico','Pasa a ser normal','Pasa a ser simétrico'],0,'Tipificar solo cambia el origen y la unidad, no la forma.'],
+['T = 60 equivale a un CI de…',['110','115','120'],1,'T = 60 es z = 1, y 100 + 15 · 1 = 115.'],
+['En una curva normal, ¿qué porcentaje está entre μ − σ y μ + σ?',['Alrededor del 50 %','Alrededor del 68 %','Alrededor del 95 %'],1,'Es el primer tramo de la regla 68-95-99,7.'],
+['Si Φ(0,8) = 0,7881, ¿cuánto vale Φ(−0,8)?',['−0,7881','0,2881','0,2119'],2,'Por simetría, 1 − 0,7881 = 0,2119. Un área nunca es negativa.'],
+['En una variable continua, P(X = 100) vale…',['0','0,5','Depende de σ'],0,'Un solo punto no tiene área. Lo que vale 0,5 es P(X ≤ μ).'],
+['Si aumenta σ y μ no cambia, la curva…',['Se desplaza a la derecha','Se hace más baja y ancha','Se hace más alta y estrecha'],1,'El área total sigue siendo 1: si se ensancha, tiene que bajar.'],
+['Quieres seleccionar al 10 % con mayor puntuación. ¿Qué área buscas dentro de la tabla de Φ(z)?',['0,10','0,45','0,90'],2,'La tabla da el área a la izquierda. Si queda un 10 % por encima, hay un 90 % por debajo.']];
+let qa=0,qc=0;function quiz(){qa=qc=0;$('qz').innerHTML=Q.map((q,i)=>`<div class="quiz-q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('');sc();
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];document.querySelectorAll(`[data-q="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('right')});if(o!==q[2])b.classList.add('wrong');else qc++;qa++;$('fb'+i).innerHTML=(o===q[2]?'<span class="good">Correcto.</span> ':'<span class="bad">No es esa.</span> ')+q[3];sc()})}
+function sc(){$('qs2').textContent=qa<Q.length?`${qc} aciertos · ${qa} de ${Q.length} respondidas`:`Resultado: ${qc} de ${Q.length}`}
+$('qr').onclick=quiz;
+/* navegación */
+const secs=[...document.querySelectorAll('section')],dr=[r1,r2,r3,r4,r5,r6,r7,()=>{if(!cur)nuevo()},()=>{if(!$('qz').innerHTML)quiz()}];let act=0;
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>ir(i);$('nav').appendChild(b);const d=document.createElement('div');d.className='sig';d.innerHTML=(i?'<button class="btn alt" data-g="'+(i-1)+'">← Anterior</button>':'<span></span>')+(i<secs.length-1?'<button class="btn" data-g="'+(i+1)+'">Siguiente →</button>':'');s.appendChild(d)});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ir(+b.dataset.g);window.scrollTo(0,0)});
+function ir(i){act=i;secs.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('nav').children].forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});const n=$('nav'),b=n.children[i];n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.clientWidth/2;dr[i]()}
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(act<7)dr[act]()}});
+const h=parseInt(location.hash.slice(1),10);ir(h>=1&&h<=9?h-1:0);
+window.__lab={Phi,inv,R};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+---
+title: "¿Es alta esta puntuación? De la media a la curva normal"
+description: "Cómo pasar de una puntuación directa a z, T, CI y percentil, qué significa cada número y qué errores conviene evitar. Con calculadora interactiva."
+date: 2026-12-26T10:00:00
+categories: [puntuaciones típicas, estadística, psicometría]
+image: portada.png
+image-alt: "Curva normal con una misma posición, z = 1,5, expresada como T de 65, CI de 122,5 y percentil 93"
+---
+
+Nora ha sacado un **34** en una prueba de memoria. ¿Es una buena puntuación? Con ese dato solo, no se puede saber. Falta conocer qué hace el resto del grupo y cuánto se diferencian unas personas de otras.
+
+En esta entrada verás cómo se responde a esa pregunta en cuatro pasos. Si prefieres aprenderlo moviendo cosas, abre el [Laboratorio de la curva normal](../../../recursos/laboratorio-curva-normal/index.html).
+
+## 1. ¿Dónde está el grupo? La media
+
+La **media** resume dónde se sitúan los datos. Es su punto de equilibrio: si sumas las distancias de cada persona a la media, con su signo, el resultado siempre es 0.
+
+En el grupo de Nora, la media es 28. Ya sabemos que está 6 puntos por encima. ¿Son muchos?
+
+## 2. ¿Cuánto se separan? La desviación típica
+
+Seis puntos son muchos si casi todo el grupo está entre 26 y 30, y pocos si las puntuaciones van de 5 a 50. Esa separación la mide la **desviación típica**:
+
+$$
+S_n = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n}}
+$$
+
+**Un ejemplo a mano.** Con las puntuaciones 6, 8, 12, 14, 14 y 18, la media es 12. Las desviaciones al cuadrado son 36, 16, 0, 4, 4 y 36, que suman 96. La varianza es $96/6 = 16$ y la desviación típica, $\sqrt{16} = 4$.
+
+::: {.callout-note}
+## ¿Entre n o entre n − 1?
+Entre $n$, si solo describes a ese grupo. Entre $n-1$, si es una muestra y quieres estimar la varianza de la población. La función `sd()` de R usa $n-1$: con estos datos da 4,38 en lugar de 4.
+:::
+
+## 3. ¿Dónde está Nora? La puntuación z
+
+La **puntuación z** expresa la distancia a la media en desviaciones típicas. Si en el grupo de Nora $S = 4$:
+
+$$
+z = \frac{x - \bar{x}}{S} = \frac{34 - 28}{4} = 1{,}5
+$$
+
+Nora está una desviación típica y media por encima de su grupo. Con la misma media y $S = 12$, su z sería solo 0,5. **La misma puntuación puede ser destacada o corriente según el grupo.**
+
+Pruébalo con tus números:
+
+```{=html}
+<style>
+.wb-z{background:#0F0F11;border:1px solid #26262B;border-radius:16px;padding:1.2rem;margin:1.2rem 0;font-family:'Space Grotesk',system-ui,sans-serif}
+.wb-z label{display:grid;grid-template-columns:8.5rem 1fr 3rem;gap:.7rem;align-items:center;font-size:.9rem;margin:.3rem 0;color:#EDEDEF}
+.wb-z input{width:100%;height:32px;accent-color:#E3B95F}.wb-z output{color:#E3B95F;font-weight:600;text-align:right}
+.wb-z svg{display:block;width:100%;margin-top:.6rem}
+.wb-z-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.6rem;margin-top:.6rem;color:#A1A1AA;font-size:.85rem}.wb-z-n b{display:block;color:#E3B95F;font-size:1.4rem}
+.wb-z p{font-size:.95rem;margin:.8rem 0 0;color:#C8C8CE}
+@media(max-width:500px){.wb-z label{grid-template-columns:6.6rem 1fr 2.4rem}}
+</style>
+<div class="wb-z" id="wbz">
+<label>Puntuación <input type="range" data-k="x" min="0" max="60" value="34"><output></output></label>
+<label>Media <input type="range" data-k="m" min="0" max="60" value="28"><output></output></label>
+<label>Desviación típica <input type="range" data-k="s" min="1" max="20" value="4"><output></output></label>
+<svg viewBox="0 0 600 190" role="img" aria-label="Curva normal con la posición de la puntuación"></svg>
+<div class="wb-z-n"></div><p aria-live="polite"></p>
+</div>
+<script>
+(function(){var r=document.getElementById('wbz'),q=r.querySelectorAll('input'),f=function(x,d){return x.toFixed(d).replace(/^-(0(\.0+)?)$/,'$1').replace('.',',').replace('-','−')};
+function P(x){var t=1/(1+.2316419*Math.abs(x)),p=Math.exp(-x*x/2)/2.5066283*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p}
+function X(z){return 20+(z+4)/8*560}function Y(z){return 158-Math.exp(-z*z/2)*125}
+function path(a,b){var s='';for(var i=0;i<=100;i++){var z=a+(b-a)*i/100;s+=(i?'L':'M')+X(z).toFixed(1)+','+Y(z).toFixed(1)}return s}
+function go(){var v={};q.forEach(function(e){v[e.dataset.k]=+e.value;e.parentNode.querySelector('output').textContent=e.value});
+var z=(v.x-v.m)/v.s,c=Math.max(-4,Math.min(4,z)),p=100*P(z),g='<path d="'+path(-4,c)+'L'+X(c)+',158L20,158Z" fill="#E3B95F" fill-opacity=".4"/><path d="'+path(-4,4)+'" fill="none" stroke="#E8E2D4" stroke-width="2.5"/><path d="M20 158H580" stroke="#A1A1AA"/>';
+for(var k=-3;k<=3;k++)g+='<text x="'+X(k)+'" y="182" fill="#C8C8CE" font-size="17" text-anchor="middle">'+f(v.m+k*v.s,0)+'</text>';
+g+='<path d="M'+X(c)+' 28V158" stroke="#E3B95F" stroke-width="3"/><text x="'+Math.max(50,Math.min(550,X(c)))+'" y="20" fill="#E3B95F" font-size="18" font-weight="600" text-anchor="middle">z = '+f(z,2)+'</text>';
+r.querySelector('svg').innerHTML=g;var pt=p<.1?'< 0,1':p>99.9?'> 99,9':f(p,1);
+r.querySelector('.wb-z-n').innerHTML=[['z',f(z,2)],['T',f(50+10*z,1)],['CI',f(100+15*z,1)],['Percentil',pt]].map(function(a){return '<div>'+a[0]+'<b>'+a[1]+'</b></div>'}).join('');
+var a=Math.abs(z);r.querySelector('p').textContent=(z===0?'Justo en la media. ':'Está '+f(a,2)+' desviaciones típicas por '+(z>0?'encima':'debajo')+' de la media. ')+'Si la variable es normal, supera al '+(p<.1?'menos del 0,1':p>99.9?'más del 99,9':f(p,1))+' % del grupo.'}
+q.forEach(function(e){e.addEventListener('input',go)});go()})();
+</script>
+```
+
+La z sirve también para **comparar pruebas distintas**. Nora saca 41 en una prueba con media 35 y $S = 5$, y 112 en otra con media 100 y $S = 16$. Sus z son 1,20 y 0,75: destaca más en la primera, aunque el segundo número sea mucho mayor.
+
+## 4. ¿A cuántas personas supera? La curva normal
+
+Si las puntuaciones siguen una **distribución normal**, la z se convierte en un porcentaje. El área de la curva a la izquierda de z es la proporción de personas que quedan por debajo. Para Nora, $\Phi(1{,}5) = 0{,}9332$: supera aproximadamente al **93 %** del grupo.
+
+En cualquier curva normal:
+
+| Intervalo | Personas dentro |
+|:--|:--|
+| Media ± 1 desviación típica | 68,27 % |
+| Media ± 2 desviaciones típicas | 95,45 % |
+| Media ± 3 desviaciones típicas | 99,73 % |
+
+## Un mismo lugar, varios números
+
+Los informes no suelen usar z, porque tiene decimales y signos negativos. Usan escalas que dicen lo mismo con otra media y otra desviación típica:
+
+![Una misma posición en cuatro escalas.](portada.png){fig-alt="Curva normal con una línea en z = 1,5, que equivale a T de 65, CI de 122,5 y percentil 93"}
+
+Una T de 65 y un CI de 122,5 no son resultados distintos: los dos sitúan a la persona en $z = 1{,}5$.
+
+## Tres errores frecuentes
+
+1. **«Al tipificar, los datos se vuelven normales».** No. Cambian la media y la desviación típica, pero la forma se conserva. Si había una cola larga, sigue ahí.
+2. **«z = 2 significa 2 puntos por encima».** Son 2 desviaciones típicas. Con $S = 4$, serían 8 puntos.
+3. **«Todo percentil sale de la tabla normal».** Solo si la variable es aproximadamente normal. Si no lo es, conviene calcular los percentiles directamente con los datos del grupo de referencia.
+
+## Conclusión
+
+Una puntuación directa dice poco por sí sola. La media indica dónde está el grupo, la desviación típica cuánto varía, la z sitúa a la persona y la curva normal traduce esa posición a un porcentaje.
+
+Aún queda una pregunta: ¿cuánto error tiene esa puntuación? De eso trata [TCT y TRI: dos formas de leer el mismo test](../tct-tri-relacion/index.html).
+
+Para practicar, en el [laboratorio](../../../recursos/laboratorio-curva-normal/index.html) tienes retos con números nuevos cada vez.
+
+## Referencias
+
+Botella, J., Suero, M., y Ximénez, C. (2012). *Análisis de datos en psicología I*. Pirámide.
+
+Muñiz, J. (2018). *Introducción a la psicometría: teoría clásica y TRI*. Pirámide.
