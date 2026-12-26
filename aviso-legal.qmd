@@ -1,0 +1,32 @@
+---
+title: "Aviso legal"
+description: "Titular de la web, uso de los contenidos y responsabilidad."
+---
+
+Última actualización: 26 de diciembre de 2026.
+
+## Titular
+
+Wilson Alexis Becerra Herrera, Madrid (España). Correo: [wilsonbe@ucm.es](mailto:wilsonbe@ucm.es).
+
+## Objeto
+
+Web personal y divulgativa sobre psicometría y ciencia de datos. El acceso es gratuito y ahora mismo no se vende ningún producto ni servicio.
+
+## Uso de los contenidos
+
+Puedes usar y adaptar el código de los ejemplos en tus estudios y trabajos. Los textos, gráficos, plantillas y laboratorios propios tienen todos los derechos reservados: puedes usarlos y enlazarlos, pero no volver a publicarlos ni venderlos sin mi permiso.
+
+Los programas, tipografías, datos y materiales de otras personas conservan sus propias licencias.
+
+## Responsabilidad
+
+Los recursos son formativos y no sustituyen el criterio de un profesional ni la normativa de tu universidad. Procuro que sean correctos, pero comprueba los resultados antes de usarlos en una investigación o en una decisión.
+
+No controlo el contenido de las webs externas que enlazo.
+
+## Ley aplicable
+
+Se aplica la legislación española.
+
+Consulta también la [política de privacidad](privacidad.qmd) y la [política de cookies](cookies.qmd).

@@ -57,6 +57,7 @@ website:
         href: contacto.qmd
   page-footer:
     left: "© 2026 Wilson Alexis Becerra Herrera · Madrid · Hecho con [Quarto](https://quarto.org)"
+    center: "[Aviso legal](/aviso-legal.qmd) · [Privacidad](/privacidad.qmd) · [Cookies](/cookies.qmd)"
     right:
       - icon: github
         href: https://github.com/wilson-becerra-h

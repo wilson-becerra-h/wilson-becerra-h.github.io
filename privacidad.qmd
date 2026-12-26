@@ -1,0 +1,44 @@
+---
+title: "Política de privacidad"
+description: "Qué datos trata esta web, para qué y cómo ejercer tus derechos."
+---
+
+Última actualización: 26 de diciembre de 2026.
+
+## Quién es el responsable
+
+Wilson Alexis Becerra Herrera, Madrid (España). Correo: [wilsonbe@ucm.es](mailto:wilsonbe@ucm.es).
+
+## Qué datos se tratan y para qué
+
+**Si me escribes por correo o WhatsApp.** Trato tu nombre, tu dirección o teléfono y lo que me cuentes, para responderte. La base legal es tu consentimiento al escribirme.
+
+**Si aceptas las cookies de análisis.** Google Analytics recoge las páginas que visitas, los clics en contacto y descargas, el tipo de dispositivo y tu ubicación aproximada. Sirve para saber qué recursos se usan. La base legal es tu consentimiento.
+
+**Al visitar la web.** El servidor recibe tu dirección IP y datos técnicos de la conexión, necesarios para mostrarte las páginas y mantenerlas seguras. La base legal es el interés legítimo.
+
+No vendo tus datos ni tomo decisiones automatizadas con ellos.
+
+## Lo que se queda en tu navegador
+
+Algunas funciones guardan información en tu propio dispositivo: las preferencias de accesibilidad, los avisos que has cerrado y tu progreso en los laboratorios. Los archivos que cargas en los laboratorios se procesan en tu navegador y no me llegan. Puedes borrar todo desde los ajustes del navegador.
+
+## Quién más interviene
+
+- **GitHub** aloja la web y sirve la foto de perfil.
+- **Google** ofrece las estadísticas, solo si las aceptas.
+- **jsDelivr, Cloudflare y r-wasm** entregan programas que necesitan algunas páginas, como las que muestran fórmulas o ejecutan R.
+- **WhatsApp** interviene solo si decides escribirme por ahí.
+
+Estos servicios pueden recibir tu dirección IP y tratar datos fuera del Espacio Económico Europeo, con las garantías que cada uno explica en su política de privacidad.
+
+## Cuánto tiempo se conservan
+
+- **Mensajes:** el tiempo necesario para atenderte y, como máximo, 12 meses desde el último contacto.
+- **Estadísticas:** los datos de cada visitante, 14 meses como máximo. Los informes con totales pueden conservarse más tiempo.
+
+## Tus derechos
+
+Puedes pedirme acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte o llevártelos a otro servicio. También puedes retirar tu consentimiento cuando quieras. Escríbeme a [wilsonbe@ucm.es](mailto:wilsonbe@ucm.es).
+
+Si crees que no he respetado tus derechos, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es).

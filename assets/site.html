@@ -99,8 +99,13 @@
     setTimeout(function () {
       var t = document.querySelector(".cc-nb-text"), h = document.querySelector(".cc-nb-title");
       if (h) h.textContent = "¿Me dejas contar las visitas?";
-      if (t) t.textContent = "Uso Google Analytics para saber qué recursos se leen. Solo se activa si aceptas. No hay anuncios.";
+      if (t) t.textContent = "Uso Google Analytics para saber qué recursos se leen. Solo se activa si aceptas. No hay anuncios. ";
+      if (t) { var p = document.createElement("a"); p.href = "/cookies.html"; p.textContent = "Más información"; p.style.cssText = "color:#E3B95F;text-decoration:underline"; t.appendChild(p); }
     }, 0);
+  });
+
+  document.querySelectorAll(".wb-abrir-cookies").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); var x = document.getElementById("open_preferences_center"); if (x) x.click(); });
   });
 
   // 7. Conversiones: clics en correo, WhatsApp y descargas. gtag solo existe si se aceptan las cookies.

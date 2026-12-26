@@ -1,0 +1,31 @@
+---
+title: "Política de cookies"
+description: "Qué cookies usa esta web, para qué sirven y cómo cambiar tu elección."
+---
+
+Última actualización: 26 de diciembre de 2026.
+
+Una cookie es un archivo pequeño que una web guarda en tu navegador. Aquí hay de dos tipos, y las de análisis **solo se activan si las aceptas**. No hay cookies de publicidad.
+
+## Cookies necesarias
+
+| Cookie | Para qué sirve | Duración |
+|:--|:--|:--|
+| `cookie_consent_user_accepted` | Recuerda que ya has respondido al aviso | 2 meses |
+| `cookie_consent_level` | Recuerda qué tipos de cookies aceptaste | 2 meses |
+| `cookie_consent_user_consent_token` | Identifica esa respuesta | Más de un año |
+
+Son propias de esta web y no necesitan permiso, porque guardan tu elección.
+
+## Cookies de análisis
+
+| Cookie | De quién | Para qué sirve | Duración |
+|:--|:--|:--|:--|
+| `_ga` | Google Analytics | Distinguir a un visitante de otro | Hasta 2 años |
+| `_ga_5XN3YSV84F` | Google Analytics | Mantener el estado de la visita | Hasta 2 años |
+
+## Cómo cambiar tu elección
+
+Pulsa [Preferencias de cookies](#){.wb-abrir-cookies} aquí mismo o al pie de cualquier página. También puedes borrar las cookies desde los ajustes de tu navegador.
+
+Tienes más información sobre tus datos en la [política de privacidad](privacidad.qmd).
