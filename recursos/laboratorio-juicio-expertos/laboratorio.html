@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de juicio de expertos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --navy:#E3B95F; --blue:#E3B95F; --orange:#8FB8A8; --aqua:#9AA7C7; --red:#E07A6B;
+  --bg:#000000; --card:#0F0F11; --card2:#141416; --ink:#EDEDEF; --text:#C8C8CE; --muted:#A1A1AA; --line:#26262B; --soft:#17171A;
+  --gold:#E3B95F; --goldhi:#F0D08F; --ivory:#E8E2D4; --sage:#8FB8A8;
+  --radius:16px; --ui:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(1200px 380px at 50% -40%,rgba(227,185,95,.22),transparent 70%),#000;border-bottom:1px solid var(--line);padding:40px 24px 84px;text-align:center}
+header h1{margin:0 0 8px;font-family:var(--ui);font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+header h1 .acc{color:var(--gold)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:rgba(15,15,17,.9);backdrop-filter:blur(10px);border:1px solid var(--line);margin-top:-48px;border-radius:14px;max-width:1100px;margin-left:auto;margin-right:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+nav button{flex:0 0 auto;border:0;background:transparent;padding:9px 14px;border-radius:999px;font-family:var(--ui);font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--gold);color:#0F0F11;font-weight:600}
+nav button .ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3A3A40;margin-right:6px;vertical-align:middle}
+nav button.done .ok{background:var(--sage)}
+main{max-width:1100px;margin:22px auto 60px;padding:0 16px}
+section{display:none;animation:fade .35s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
+h2{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+h3{font-family:var(--ui);color:var(--ink);margin:.2rem 0 .5rem;font-size:1.1rem;font-weight:600}
+b,strong{color:var(--ink)}
+.step{display:inline-block;background:transparent;border:1px solid #5C4A20;color:var(--gold);border-radius:999px;padding:2px 11px;font-family:var(--ui);font-size:.75rem;font-weight:600;margin-right:10px;vertical-align:3px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.ctrl{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;margin:8px 0}
+.ctrl label{font-family:var(--ui);font-weight:500;font-size:.9rem;color:var(--ink)}
+.ctrl output{font-family:var(--ui);font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold);text-align:right}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number],input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:var(--card2)!important;color:var(--ink)}
+.btn{border:1px solid transparent;background:var(--gold);color:#0F0F11;padding:10px 16px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:.92rem;cursor:pointer;margin:6px 6px 0 0;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--goldhi)}
+.btn.alt{background:transparent;border-color:#3A3A40;color:var(--ink)}
+.btn.alt:hover{border-color:var(--gold);background:transparent}
+.btn.orange{background:var(--sage);color:#0F0F11}
+.btn.orange:hover{background:#A6CABC}
+.formula{background:var(--card2);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-family:"Cambria Math",Cambria,"Source Serif 4",Georgia,serif;font-size:1.08rem;margin:10px 0;overflow-x:auto;color:var(--ivory)}
+.calc{background:var(--card2);border:1px dashed #3A3A40;border-radius:10px;padding:12px 14px;font-variant-numeric:tabular-nums;font-size:.95rem}
+.calc b{color:var(--gold)}
+.big{font-family:var(--ui);font-size:2rem;font-weight:700;color:var(--gold)}
+.tip{background:rgba(143,184,168,.08);border-left:3px solid var(--sage);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.good{color:var(--sage);font-weight:700}.bad{color:var(--red);font-weight:700}
+svg text{font-family:"Space Grotesk",system-ui,sans-serif}
+.legend{display:flex;gap:16px;font-family:var(--ui);font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{font-family:var(--ui);font-weight:600;color:var(--gold);background:var(--card2)}
+tr.best td{background:rgba(227,185,95,.12);color:var(--ink);font-weight:700}
+.tooltip{position:fixed;pointer-events:none;background:#1C1C1F;border:1px solid #3A3A40;color:var(--ink);padding:6px 9px;border-radius:8px;font-family:var(--ui);font-size:.82rem;opacity:0;transition:opacity .12s;z-index:50}
+.quiz-q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card2)}
+.quiz-q p{margin:0 0 8px;font-weight:600;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:9px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:rgba(143,184,168,.14);border-color:var(--sage);color:var(--ink)}
+.opt.wrong{background:rgba(224,122,107,.12);border-color:var(--red)}
+.fb{font-size:.92rem;margin-top:6px;color:var(--muted)}
+.score{position:sticky;bottom:12px;background:var(--gold);color:#0F0F11;border-radius:999px;padding:10px 18px;display:inline-block;font-family:var(--ui);font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--gold);font-family:var(--ui);font-size:.8rem;font-weight:500;margin:2px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hero-grid .card{cursor:pointer;transition:transform .15s,border-color .2s;background:var(--card2)}
+.hero-grid .card:hover{transform:translateY(-3px);border-color:#5C4A20}
+.emoji{font-size:1.8rem}
+footer{text-align:center;color:var(--muted);font-family:var(--ui);font-size:.8rem;padding:20px}
+a{color:var(--gold)}
+
+header{padding:32px 24px 78px}
+.grid2>*{min-width:0}
+svg.g{width:100%;display:block;background:var(--card2);border-radius:12px}
+.arr{cursor:grab;touch-action:none}.arr:active{cursor:grabbing}.arr:focus-visible,button:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+.nums{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0}
+.nums div{font-family:var(--ui);font-size:.85rem;color:var(--muted)}.nums b{display:block;font-size:1.5rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}
+.in label{font-family:var(--ui);font-size:.85rem;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.btns .btn{margin:0}.btn.sel{background:var(--gold);color:#0F0F11;border-color:var(--gold)}
+ol.pasos{padding-left:1.3em;margin:.5em 0}ol.pasos li{margin:.35em 0}ol.pasos b{color:var(--gold)}
+.sc{overflow-x:auto}#zt{font-size:.8rem}#zt th,#zt td{padding:4px 6px}#zt td.c{background:rgba(227,185,95,.14)}#zt td.h{background:var(--gold);color:#0F0F11;font-weight:700}
+.esc td:last-child{font-family:var(--ui);font-weight:600;color:var(--gold);font-size:1.1rem}.esc td{text-align:left}
+.score{position:static}td input[type=number]{min-width:66px;padding:8px 6px}
+.sig{display:flex;justify-content:space-between;margin-top:6px}
+@media(max-width:600px){#zt~*,.sc th,.sc td{padding-left:3px;padding-right:3px}td input[type=number]{min-width:50px;padding:8px 4px}.card{padding:18px 16px}.ctrl{grid-template-columns:96px 1fr 56px}}
+
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--gold);cursor:pointer;text-decoration:underline}
+.oc{position:absolute;width:1px;height:1px;opacity:0}.oc:focus-visible+.btn,label.btn:focus-within{outline:2px solid var(--goldhi)}
+.pas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.pas button{display:flex;align-items:center;gap:9px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font-family:var(--ui);font-size:.92rem;cursor:pointer}
+.pas i{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid #5C4A20;color:var(--gold);font-style:normal;display:grid;place-items:center;font-size:.8rem}
+.pas .on{border-color:var(--gold)}.pas .on i{background:var(--gold);color:#0F0F11}
+.ck{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}.ck input{accent-color:var(--gold);width:17px;height:17px;flex:0 0 17px;transform:translateY(3px)}
+.jr{display:grid;grid-template-columns:76px repeat(4,minmax(44px,64px));gap:8px;align-items:center;margin:7px 0;font-family:var(--ui);font-size:.9rem}
+.jr button{height:44px;border-radius:10px;border:1px solid #3A3A40;background:var(--card2);color:var(--text);font:600 1rem var(--ui);cursor:pointer}.jr button.on{background:var(--gold);color:#0F0F11;border-color:var(--gold)}
+.lb{display:block;font-family:var(--ui);font-size:.85rem;color:var(--ink);margin:8px 0}.lb[hidden]{display:none}
+.in{align-items:end}.in select,.in input,.lb input{margin-top:4px}
+.grid{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:10px}.grid th{position:sticky;top:0;z-index:2}
+.grid td{padding:3px}.grid input{width:100%;min-width:46px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:7px;color:var(--ink);font:500 16px var(--ui);padding:7px 3px}.grid input.it{min-width:84px;text-align:left;padding-left:8px;color:var(--muted)}.grid input.no{border-color:var(--red);color:var(--red)}
+.mid{color:var(--gold);font-weight:700}.izq td{text-align:left;vertical-align:top;min-width:130px}.izq th{text-align:left}
+.nums>p{width:100%;margin:0}.nums div{max-width:230px}#rg{margin-bottom:14px}.legend{flex-wrap:wrap;gap:6px 16px}
+#hm td.lo{background:rgba(224,122,107,.2);color:#F3B5AB;font-weight:700}#hm .bl{text-align:left;color:var(--ivory)}
+.dl{text-decoration:none;color:var(--text);margin:0}.ref p{padding-left:1.6em;text-indent:-1.6em;font-size:.92rem;overflow-wrap:anywhere}
+.ctrl label+input{min-width:0}.btn.orange:disabled{opacity:1}.btn:disabled{cursor:default}.good{color:var(--sage)}#apa{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio de <span class="acc">juicio de expertos</span></h1>
+  <p>Del borrador de tu cuestionario a la validez de contenido: elige jueces, calcula el CVC y la V de Aiken, decide qué ítems cambiar y escríbelo en APA.</p>
+</header>
+<nav id="nav" aria-label="Pasos del laboratorio"></nav>
+<main>
+<section data-t="1 · Ruta"><div class="card"><h2><span class="step">Paso 1</span>¿Qué demuestra un juicio de expertos?</h2>
+<p>Un grupo de especialistas revisa si tus ítems <b>representan bien</b> lo que quieres medir. Eso es evidencia de <b>validez basada en el contenido</b>. No dice si las personas responderán de forma consistente (fiabilidad) ni si los ítems se agrupan como esperas (estructura interna): para eso hace falta aplicar el cuestionario.</p>
+<div class="tip"><b>Idea clave.</b> El juicio de expertos tiene dos mitades: los <b>números</b> señalan qué ítems mirar y los <b>comentarios</b> dicen qué cambiar. Si solo informas del número, te falta la mitad.</div></div>
+<div class="card"><h3>La ruta completa</h3><p>Pulsa cada paso para ver qué hacer y qué guardar como prueba.</p><div id="ruta"></div></div></section>
+
+<section data-t="2 · Jueces"><div class="card"><h2><span class="step">Paso 2</span>¿A quién y a cuántos?</h2>
+<p>Busca experiencia demostrable en el tema o en medición, disponibilidad e imparcialidad: que no participen en tu estudio ni dependan de quien lo dirige. Mezcla perfiles. En el <button class="lnk" data-ir="5">caso hotelero</button> hubo cuatro académicos y cuatro profesionales del sector.</p>
+<div class="ctrl"><label for="nj">Jueces</label><input type="range" id="nj" min="2" max="15" value="3"><output id="njo"></output></div>
+<div class="nums" id="njn"></div><div id="njg"></div><div class="tip" id="njt" aria-live="polite"></div></div>
+<div class="card"><h3>¿Sirve esta persona como juez?</h3><p>Marca lo que cumple. Es una guía para documentar tu elección, no una puntuación validada.</p><div id="perfil"></div><p id="perfr" aria-live="polite"></p></div></section>
+
+<section data-t="3 · Índices"><div class="card"><h2><span class="step">Paso 3</span>Un ítem, cinco jueces, tres índices</h2>
+<p>Cambia lo que puntúa cada juez en la escala de 1 a 4 y mira cómo responde cada índice.</p>
+<div class="btns" id="pre"></div><div id="jz"></div><div class="nums" id="ixn"></div><div id="ixc"></div><div class="tip" id="ixt" aria-live="polite"></div></div>
+<div class="card"><h3>¿Cuál uso?</h3><div class="sc"><table class="izq"><thead><tr><th>Índice</th><th>Responde a</th><th>Úsalo si</th><th>Cuidado con</th></tr></thead><tbody>
+<tr><td><b>CVC</b><br>Hernández-Nieto</td><td>¿Qué parte de la nota máxima dan los jueces, descontando el azar?</td><td>Tienes de 3 a 5 jueces y una escala de varios puntos</td><td>La nota mínima no vale 0: con todo en 1 sobre 4, la parte sin corregir ya es 0,25</td></tr>
+<tr><td><b>V de Aiken</b></td><td>¿Dónde cae la media entre el mínimo y el máximo de la escala?</td><td>Quieres dar un intervalo de confianza por ítem y criterio</td><td>Con pocos jueces, el intervalo es muy ancho</td></tr>
+<tr><td><b>I-CVI</b></td><td>¿Qué proporción de jueces lo ve favorable (3 o 4)?</td><td>Trabajas en salud, donde es habitual</td><td>Trata igual un 3 que un 4. Acompáñalo del kappa modificado</td></tr>
+<tr><td><b>CVR</b><br>Lawshe</td><td>¿Más de la mitad lo considera esencial?</td><td>Preguntaste «esencial / útil / no necesario»</td><td>No se calcula con una escala de 1 a 4. Va de −1 a 1</td></tr>
+</tbody></table></div><div class="tip">Elige el índice y su punto de corte <b>antes</b> de ver los datos. Calcular cuatro y quedarte con el que sale mejor no es un análisis.</div></div></section>
+
+<section data-t="4 · Calculadora"><div class="card"><h2><span class="step">Paso 4</span>Calcula con tus datos</h2>
+<p>Escribe, pega desde Excel o abre un archivo. Reconoce la <a href="plantilla-juicio-expertos.xlsx" download>plantilla de este laboratorio</a> y también el Excel con macros de Maldonado-Suárez y Santoyo-Telles. <b>Nada sale de tu navegador.</b></p>
+<div class="btns"><label class="btn" for="fi">Abrir Excel o CSV</label><input type="file" id="fi" class="oc" accept=".xlsx,.xlsm,.csv,.txt"><button class="btn alt" data-ej="sim">Ejemplo de 4 criterios</button><button class="btn alt" data-ej="mac">Los 30 ítems de la macro</button><button class="btn alt" id="vac">Vaciar</button></div>
+<p id="msg" aria-live="polite" class="fb"></p>
+<div class="in"><label>Qué has recogido<select id="modo"><option value="c">Nota por criterio</option><option value="t">Suma total de cada juez</option></select></label><label>Ítems<input type="number" id="ni" min="1" max="200"></label><label>Jueces<input type="number" id="nju" min="2" max="30"></label><label>Nota mínima<input type="number" id="lo"></label><label>Nota máxima<input type="number" id="hi"></label></div>
+<label class="lb" id="crl">Criterios, separados por comas<input type="text" id="cri"></label>
+<div class="btns" id="tabs" role="group" aria-label="Criterio que estás rellenando"></div>
+<div class="sc grid"><table id="gr"></table></div><p class="fb">Para pegar un bloque de Excel, haz clic en la primera casilla y pega.</p></div>
+<div class="card"><h2>Resultados</h2><div class="in"><label>Ver<select id="ver"></select></label><label>V mínima aceptable<select id="vm"><option value=".7">0,70</option><option value=".8" selected>0,80</option></select></label></div>
+<div class="nums" id="rn"></div><div id="rg"></div><div class="sc"><table id="rt"></table></div><div class="btns" style="margin-top:14px"><button class="btn" id="cpt">Copiar tabla para Word</button><button class="btn alt" id="csv">Descargar CSV</button></div></div>
+<div class="card"><h3>Borrador en APA</h3><div class="calc" id="apa"></div><div class="btns"><button class="btn alt" id="cpa">Copiar texto</button></div><p class="fb">Completa lo que va entre corchetes. El texto describe tus números: la decisión sobre cada ítem la justificas tú con los comentarios.</p></div></section>
+
+<section data-t="5 · La macro"><div class="card"><h2><span class="step">Caso A</span>El Excel de Maldonado-Suárez y Santoyo-Telles (2024)</h2>
+<p>Es una herramienta abierta que calcula el CVC de cada ítem. Trae un ejemplo con <b>30 ítems y 3 jueces</b>, y cada celda es la <b>suma</b> de cuatro criterios puntuados de 1 a 4, así que el máximo es 16.</p>
+<p><a href="https://doi.org/10.5281/zenodo.12535410" target="_blank" rel="noopener">Descargar la macro en Zenodo</a> · <a href="https://doi.org/10.1344/reire.46238" target="_blank" rel="noopener">Leer el artículo que la explica</a></p>
+<h3>Rehaz un ítem paso a paso</h3><div class="in"><label>Ítem<select id="mi"></select></label></div><div id="mp"></div></div>
+<div class="card"><h3>Cómo se usa</h3><ol class="pasos"><li>Descárgala, ábrela en Excel de escritorio y habilita las macros solo si la bajaste de Zenodo.</li><li>En <b>D8</b> escribe cuántos jueces participaron y en <b>D9</b> la puntuación máxima por ítem.</li><li>Añade las columnas que falten con <b>Agregar nuevo juez</b> y escribe la suma de cada juez.</li><li>Pulsa <b>Calcular CVC para cada ítem</b>. Los resultados pasan a la segunda hoja.</li><li>Allí, pulsa <b>Calcular CVC total</b>.</li></ol></div>
+<div class="card"><h3>Seis cosas que conviene vigilar</h3><p>Salen de revisar sus fórmulas y su código.</p><ol class="pasos">
+<li><b>El número de jueces se escribe a mano.</b> Si cambias las columnas y no D8, la corrección por azar sale mal.</li>
+<li><b>«Eliminar juez» solo oculta la columna.</b> Si tenía notas, siguen entrando en la media. Bórralas antes.</li>
+<li><b>La segunda hoja no se actualiza sola.</b> En el archivo publicado, el ítem 1 aparece con una media de 15,10, cuando las notas de la primera hoja dan 15,33. Vuelve a pulsar «Calcular» tras cada cambio.</li>
+<li><b>Un CVC de exactamente 0,60 devuelve FALSO</b> en lugar de una categoría, porque la fórmula no contempla ese valor.</li>
+<li><b>Sumar esconde el problema.</b> Un 13 puede ser 4-4-4-1: tres criterios perfectos y una redacción que nadie entiende. Guarda también la nota de cada criterio.</li>
+<li><b>Con dos jueces, el CVC no pasa de 0,75</b> aunque los dos den la nota máxima. Necesitas tres como mínimo.</li></ol>
+<div class="btns"><button class="btn" data-ej="mac" data-va="3">Abrir estos 30 ítems en la calculadora</button></div></div></section>
+
+<section data-t="6 · Caso hotelero"><div class="card"><h2><span class="step">Caso B</span>Flores Aguilar y Terán Cazares (2022)</h2>
+<p>Ocho expertos valoraron un cuestionario sobre factores psicosociales y estrés organizacional en hoteles de Nuevo León (México). Puntuaron <b>suficiencia, claridad, coherencia y relevancia</b> de 1 a 4. El artículo informa del resultado como V de Aiken. <a href="https://doi.org/10.46677/compendium.v9i3.1130" target="_blank" rel="noopener">Ver el artículo</a></p>
+<div class="ctrl"><label for="cu">Punto de corte</label><input type="range" id="cu" min="50" max="100" value="80"><output id="cuo"></output></div>
+<div class="btns" id="cv"><button class="btn sel" data-cv="0">Valores publicados</button><button class="btn alt" data-cv="1">Recalculados como V de Aiken</button></div>
+<p id="cut" aria-live="polite"></p><div class="sc"><table id="hm"></table></div><p class="fb">Con «Sí», el ítem que los autores decidieron adecuar. Los ítems de cada bloque comparten variable.</p></div>
+<div class="card"><h3>Lectura crítica: ¿cuadran los números?</h3>
+<p>Con ocho jueces y una escala de 1 a 4, la V de Aiken solo puede tomar 25 valores: 0, 1/24, 2/24… hasta 1. Por eso <b>0,94 no puede salir</b>: los más cercanos son 0,92 y 0,96.</p>
+<div class="nums"><div><b>55 de 168</b>valores posibles como V de Aiken</div><div><b>168 de 168</b>coinciden con la media dividida entre 4</div></div>
+<p>Lo más probable es que la tabla muestre <b>media ÷ nota máxima</b>, que es el CVC sin corregir, y no la V. No tenemos los datos originales, así que es una deducción a partir de la aritmética. Pero cambia la lectura: el 0,50 de coherencia del ítem 5 equivaldría a una V de <b>0,33</b>.</p>
+<div class="tip">Tampoco coinciden los recuentos: el texto habla de 53 ítems y 13 adecuados, y la tabla publicada muestra 42 ítems y 12 marcados con «Sí». Al citar un estudio, indica de dónde sacas cada cifra.</div>
+<h3>Qué sí puedes aprender de este estudio</h3><ul><li>Combina expertos académicos y profesionales del sector.</li><li>Informa del resultado de cada ítem en cada criterio, no solo del total.</li><li>Cambia ítems con valores altos, como el 27, que tiene 1,00 en todo, porque los <b>comentarios</b> lo aconsejaban.</li><li>Elimina el ítem 5, que tenía los índices más bajos.</li></ul></div></section>
+
+<section data-t="7 · Decide"><div class="card"><h2><span class="step">Paso 5</span>¿Conservar, ajustar o eliminar?</h2><p>Ocho ítems ficticios de un cuestionario de <b>ansiedad ante la tesis</b>, valorados por cinco jueces. Lee los números <b>y</b> los comentarios antes de decidir.</p><div id="dc"></div><p class="score" id="ds" aria-live="polite"></p></div></section>
+
+<section data-t="8 · Informe"><div class="card"><h2><span class="step">Paso 6</span>Todo lo que te llevas</h2><div class="hero-grid">
+<a class="card dl" href="plantilla-juicio-expertos.xlsx" download><h3>Plantilla de Excel</h3>Sin macros. Hasta 10 jueces y 50 ítems, con CVC, V de Aiken e intervalos.</a>
+<a class="card dl" href="ejemplo-juicio-expertos.xlsx" download><h3>Ejemplo resuelto</h3>La misma plantilla con 10 ítems simulados y 5 jueces.</a>
+<a class="card dl" href="kit-juicio-expertos.docx" download><h3>Kit en Word</h3>Carta, ficha del juez, rúbrica, formato, registro de cambios, constancia y texto en APA.</a></div></div>
+<div class="card"><h3>¿Tu informe está completo?</h3><div id="chk"></div><p id="chr" aria-live="polite"></p></div>
+<div class="card"><h3>Antes y después</h3><p class="bad">Insuficiente</p><div class="calc">El instrumento fue validado por tres expertos, quienes lo consideraron aplicable.</div><p class="good" style="margin-top:14px">Completo (datos ficticios)</p><div class="calc">Cinco jueces, tres especialistas en ansiedad y dos en psicometría, con una media de 11 años de experiencia, valoraron de forma independiente la suficiencia, claridad, coherencia y relevancia de 24 ítems en una escala de 1 a 4. Se calculó la V de Aiken con intervalos de confianza al 95 % y se fijó de antemano un valor mínimo de 0,80. Veintiún ítems lo alcanzaron en todos los criterios. Se reformularon dos por problemas de claridad y se eliminó uno por falta de coherencia con su dimensión. La versión resultante, de 23 ítems, pasó a la prueba piloto.</div></div></section>
+
+<section data-t="9 · Quiz"><div class="card"><h2><span class="step">Repaso</span>Doce preguntas</h2><div id="qz"></div><p class="score" id="qs"></p><button class="btn alt" id="qr">Empezar de nuevo</button></div>
+<div class="card"><h3>Fuentes</h3><div class="ref">
+<p>Aiken, L. R. (1980). Content validity and reliability of single items or questionnaires. <i>Educational and Psychological Measurement</i>, <i>40</i>(4), 955–959. <a href="https://doi.org/10.1177/001316448004000419">https://doi.org/10.1177/001316448004000419</a></p>
+<p>Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. <i>Educational and Psychological Measurement</i>, <i>45</i>(1), 131–142. <a href="https://doi.org/10.1177/0013164485451012">https://doi.org/10.1177/0013164485451012</a></p>
+<p>Escobar-Pérez, J., y Cuervo-Martínez, Á. (2008). Validez de contenido y juicio de expertos: una aproximación a su utilización. <i>Avances en Medición</i>, <i>6</i>, 27–36.</p>
+<p>Flores Aguilar, J. C., y Terán Cazares, M. M. (2022). Validez de contenido de juicio por expertos en instrumento para medir la influencia de factores psicosociales en el estrés organizacional en empresas del giro hotelero. <i>Compendium: Cuadernos de Economía y Administración</i>, <i>9</i>(3), 219–231. <a href="https://doi.org/10.46677/compendium.v9i3.1130">https://doi.org/10.46677/compendium.v9i3.1130</a></p>
+<p>Hernández-Nieto, R. (2002). <i>Contributions to statistical analysis</i>. Universidad de Los Andes.</p>
+<p>Lawshe, C. H. (1975). A quantitative approach to content validity. <i>Personnel Psychology</i>, <i>28</i>(4), 563–575. <a href="https://doi.org/10.1111/j.1744-6570.1975.tb01393.x">https://doi.org/10.1111/j.1744-6570.1975.tb01393.x</a></p>
+<p>Lynn, M. R. (1986). Determination and quantification of content validity. <i>Nursing Research</i>, <i>35</i>(6), 382–385. <a href="https://doi.org/10.1097/00006199-198611000-00017">https://doi.org/10.1097/00006199-198611000-00017</a></p>
+<p>Maldonado-Suárez, N., y Santoyo-Telles, F. (2024a). <i>Macro para calcular el Coeficiente de Validez de Contenido</i> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.12535410">https://doi.org/10.5281/zenodo.12535410</a> (CC BY)</p>
+<p>Maldonado-Suárez, N., y Santoyo-Telles, F. (2024b). Validez de contenido por juicio de expertos: integración cuantitativa y cualitativa en la construcción de instrumentos de medición. <i>REIRE Revista d’Innovació i Recerca en Educació</i>, <i>17</i>(2), 1–19. <a href="https://doi.org/10.1344/reire.46238">https://doi.org/10.1344/reire.46238</a></p>
+<p>Penfield, R. D., y Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken’s item content-relevance index. <i>Measurement in Physical Education and Exercise Science</i>, <i>8</i>(4), 213–225. <a href="https://doi.org/10.1207/s15327841mpee0804_3">https://doi.org/10.1207/s15327841mpee0804_3</a></p>
+<p>Polit, D. F., Beck, C. T., y Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. <i>Research in Nursing & Health</i>, <i>30</i>(4), 459–467. <a href="https://doi.org/10.1002/nur.20199">https://doi.org/10.1002/nur.20199</a></p></div></div></section>
+</main>
+<footer>Elaborado por Wilson Becerra · Los 30 ítems de la macro proceden de Maldonado-Suárez y Santoyo-Telles (2024), CC BY</footer>
+<div class="tooltip" id="tt" role="status"></div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),f=(x,d=2)=>x==null||isNaN(x)?'–':(Math.abs(x)<5e-10?0:x).toFixed(d).replace('.',','),es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),media=a=>a.reduce((x,y)=>x+y,0)/a.length;
+/* ---------- fórmulas ---------- */
+const E=1e-9,ancho=i=>Math.max(280,Math.min(720,$(i).clientWidth||720));
+const pe=j=>Math.pow(1/j,j);
+const cvc=(m,max,j)=>m/max-pe(j);
+const aiken=(m,lo,hi)=>(m-lo)/(hi-lo);
+// intervalo de puntuación (Penfield y Giacobbi, 2004)
+function ic(V,n,k,z=1.959964){const a=2*n*k*V+z*z,b=z*Math.sqrt(4*n*k*V*(1-V)+z*z),c=2*(n*k+z*z);return[Math.max(0,(a-b)/c),Math.min(1,(a+b)/c)]}
+const comb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+function kap(A,N){const i=A/N,p=comb(N,A)*Math.pow(.5,N);return(i-p)/(1-p)}
+// V mínima significativa (p <= ,05) si los jueces puntuaran al azar: distribución exacta
+function vcrit(n,c){let d=[1];for(let q=0;q<n;q++){const e=Array(d.length+c-1).fill(0);d.forEach((p,s)=>{for(let j=0;j<c;j++)e[s+j]+=p/c});d=e}let t=0,b=null;for(let s=d.length-1;s>=0;s--){t+=d[s];if(t<=.05)b=s/(n*(c-1));else break}return b}
+const cat=x=>x>=.9-E?'Excelente':x>.8+E?'Buena':x>.7+E?'Aceptable':x>=.6-E?'Deficiente':'Inaceptable';
+const col=x=>x>.8+E?'#8FB8A8':x>.7+E?'#E3B95F':'#E07A6B';
+/* ---------- lectura de archivos (en el navegador) ---------- */
+const S={sorted:a=>[...a].sort((x,y)=>x-y)};
+  const fallo = m => Object.assign(new Error(m), { claro: true });
+
+  // ---- Excel (.xlsx): un zip con XML dentro ----
+  async function abrirZip(buf) {
+    const d = new DataView(buf), u = new Uint8Array(buf), td = new TextDecoder(); let p = u.length - 22;
+    while (p >= 0 && d.getUint32(p, true) !== 0x06054b50) p--;
+    if (p < 0) throw fallo('El archivo está dañado o incompleto. Vuelve a descargarlo o guárdalo de nuevo.');
+    const dir = new Map(); let q = d.getUint32(p + 16, true);
+    for (let i = d.getUint16(p + 10, true); i > 0; i--) { const n = d.getUint16(q + 28, true); dir.set(td.decode(u.subarray(q + 46, q + 46 + n)), { m: d.getUint16(q + 10, true), t: d.getUint32(q + 20, true), o: d.getUint32(q + 42, true) }); q += 46 + n + d.getUint16(q + 30, true) + d.getUint16(q + 32, true); }
+    return async nombre => {
+      const e = dir.get(nombre); if (!e) return null; const i = e.o + 30 + d.getUint16(e.o + 26, true) + d.getUint16(e.o + 28, true), b = u.subarray(i, i + e.t);
+      const txt = e.m === 0 ? td.decode(b) : await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      return new DOMParser().parseFromString(txt, 'application/xml');
+    };
+  }
+  const tag = (x, n) => x ? [...x.getElementsByTagNameNS('*', n)] : [];
+  // texto de una celda sin las guías fonéticas (rPh)
+  const texto = x => tag(x, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  const numCol = r => { let n = 0; for (const c of r) { const k = c.charCodeAt(0) - 64; if (k < 1 || k > 26) break; n = n * 26 + k; } return n - 1; };
+  const letra = j => { let s = ''; for (j++; j > 0; j = Math.floor((j - 1) / 26)) s = String.fromCharCode(65 + (j - 1) % 26) + s; return s; };
+  async function leerXlsx(buf) {
+    if (typeof DecompressionStream === 'undefined') throw fallo('Este navegador es antiguo y no puede abrir Excel. Actualízalo o guarda la hoja como CSV.');
+    const z = await abrirZip(buf), libro = await z('xl/workbook.xml'); if (!libro) throw fallo('Ese archivo no es un libro de Excel. Guárdalo como .xlsx o .csv.');
+    const rel = new Map(tag(await z('xl/_rels/workbook.xml.rels'), 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target')]));
+    const com = tag(await z('xl/sharedStrings.xml'), 'si').map(texto), est = await z('xl/styles.xml');
+    const fmt = new Map(tag(est, 'numFmt').map(n => [n.getAttribute('numFmtId'), n.getAttribute('formatCode') || '']));
+    const fecha = tag(tag(est, 'cellXfs')[0], 'xf').map(x => { const id = x.getAttribute('numFmtId'), c = fmt.get(id); return c !== undefined ? !/general|est[aá]ndar/i.test(c) && /[dmyhs]/i.test(c.replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')) : (id >= 14 && id <= 22) || (id >= 27 && id <= 36) || (id >= 45 && id <= 47) || (id >= 50 && id <= 58); });
+    const base = tag(libro, 'workbookPr')[0]?.getAttribute('date1904') === '1' ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, 30), hojas = [];
+    for (const s of tag(libro, 'sheet')) {
+      const id = s.getAttribute('r:id') || [...s.attributes].find(a => a.localName === 'id')?.value, t = rel.get(id); if (!t || !/worksheets\//.test(t)) continue;
+      const x = await z(t[0] === '/' ? t.slice(1) : 'xl/' + t), filas = [];
+      for (const r of tag(x, 'row')) {
+        const F = []; let j = -1;
+        for (const c of r.children) {
+          if (c.localName !== 'c') continue; const ref = c.getAttribute('r'); j = ref ? numCol(ref) : j + 1; const tp = c.getAttribute('t'), v = [...c.children].find(k => k.localName === 'v')?.textContent ?? '';
+          F[j] = tp === 's' ? com[+v] ?? '' : tp === 'inlineStr' ? texto(c) : tp === 'str' || tp === 'd' ? v : tp === 'b' ? (v === '1' ? 'Verdadero' : 'Falso') : tp === 'e' || v === '' ? '' : fecha[+c.getAttribute('s') || 0] && c.hasAttribute('s') ? new Date(base + v * 864e5).toISOString().slice(0, 10) : +v;
+        }
+        filas.push(Array.from(F, v => v ?? ''));
+      }
+      if (filas.some(F => F.some(v => v !== ''))) hojas.push({ n: s.getAttribute('name'), filas });
+    }
+    return hojas;
+  }
+
+  // ---- CSV y texto ----
+  function decodifica(buf) {
+    const u = new Uint8Array(buf); if (u[0] === 255 && u[1] === 254) return new TextDecoder('utf-16le').decode(buf); if (u[0] === 254 && u[1] === 255) return new TextDecoder('utf-16be').decode(buf);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { return new TextDecoder('windows-1252').decode(buf); }
+  }
+  function partir(t, sep) {
+    const R = []; let F = [], c = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const k = t[i];
+      if (q) { if (k === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += k; }
+      else if (k === '"' && !c.trim()) { q = true; c = ''; } else if (k === sep) { F.push(c); c = ''; } else if (k === '\n' || k === '\r') { if (k === '\r' && t[i + 1] === '\n') i++; F.push(c); R.push(F); F = []; c = ''; } else c += k;
+    }
+    if (c || F.length) { F.push(c); R.push(F); } return R;
+  }
+  function leerCsv(buf) {
+    let t = decodifica(buf); if (t.includes('\0')) throw fallo('Ese archivo no es un CSV ni un Excel. Guarda tus datos como .xlsx o .csv.');
+    const m = /^sep=(.)\r?\n/i.exec(t); let sep = m && m[1]; if (m) t = t.slice(m[0].length);
+    if (!sep) { let mejor = -1; const ini = t.slice(0, 60000); for (const s of ['\t', ';', ',', '|']) { const n = partir(ini, s).slice(0, 40).map(r => r.length).filter(k => k > 1), k = S.sorted(n)[n.length >> 1] || 0, p = n.filter(v => v === k).length * (k > 1 ? 1 + k / 1000 : 0); if (p > mejor) { mejor = p; sep = s; } } }
+    return [{ n: '', filas: partir(t, sep), sep }];
+  }
+
+
+/* ---------- 1 ruta ---------- */
+const RUTA=[['Define','Escribe qué mides y sus dimensiones','Nadie puede juzgar si un ítem representa algo que no has definido. Redacta la definición de cada dimensión con sus fuentes.','Tabla de constructo, dimensión, definición e ítems'],
+['Elige jueces','Criterios de selección antes de invitar','Fija qué experiencia exiges y cuántos necesitas. Tres es el mínimo razonable. Invita a alguno más, porque no todos responden.','Tabla con perfil, años de experiencia y motivo de selección'],
+['Prepara la rúbrica','Criterios, niveles y espacio para comentar','Lo habitual en español es la rúbrica de Escobar-Pérez y Cuervo-Martínez: suficiencia, claridad, coherencia y relevancia, de 1 a 4. Explica qué significa cada nivel.','El formato que envías, como anexo'],
+['Envía','Objetivo, población y definiciones','Cada juez valora por su cuenta. Explica para qué servirá el cuestionario, a quién va dirigido y qué mide cada dimensión.','Carta de invitación y respuestas originales'],
+['Calcula','CVC o V de Aiken por ítem y criterio','Analiza primero cada criterio y después el conjunto. Un buen total puede esconder un ítem que no se entiende.','Tabla de resultados por ítem'],
+['Decide','Números y comentarios a la vez','Conserva, ajusta o elimina. Si cambias mucho un ítem, vuelve a consultarlo. Antes de eliminar, comprueba que la dimensión sigue bien cubierta.','Registro de cambios: versión anterior, comentario y versión nueva'],
+['Prueba piloto','Con personas de tu población','Los jueces saben del tema, pero no son quienes responden. Pregunta a unas pocas personas qué entienden en cada ítem.','Notas de las entrevistas y versión final'],
+['Informa','Con detalle para poder repetirlo','Jueces, criterios, índice, punto de corte y qué pasó con cada ítem.','Párrafo en APA, tabla y anexos']];
+let ra=0;function ruta(){$('ruta').innerHTML='<div class="pas">'+RUTA.map((r,i)=>`<button data-r="${i}" class="${i===ra?'on':''}" aria-pressed="${i===ra}"><i>${i+1}</i>${r[0]}</button>`).join('')+`</div><div class="calc" aria-live="polite"><h3>${ra+1}. ${RUTA[ra][1]}</h3><p>${RUTA[ra][2]}</p><p><b>Guarda:</b> ${RUTA[ra][3]}.</p></div>`;$('ruta').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ra=+b.dataset.r;ruta();$('ruta').querySelector('.on').focus()})}
+/* ---------- 2 jueces ---------- */
+const PERF=[['Tiene formación o publicaciones sobre el tema',1],['Conoce a la población a la que va dirigido',0],['Sabe de construcción de cuestionarios',0],['Tiene varios años de experiencia que puedes documentar',1],['No participa en tu estudio ni lo dirige',1],['Puede responder en el plazo y comentar cada ítem',1]];
+function jueces(){const j=+$('nj').value,V1=ic(1,j,3),vc=vcrit(j,4),mx=1-pe(j);$('njo').textContent=j;
+ $('njn').innerHTML=`<div><b>${f(mx)}</b>CVC máximo posible</div><div><b>${vc==null?'ninguna':f(vc)}</b>V mínima que no se explica por azar (p ≤ ,05)</div><div><b>[${f(V1[0])}; ${f(V1[1])}]</b>IC 95 % aunque todos den un 4</div><div><b>${j<=5?'1,00':'0,78'}</b>I-CVI que se suele pedir</div>`;
+ const W=ancho('njg'),H=210,x=v=>50+(v-2)*(W-75)/13,y=v=>H-34-v*(H-58);let p='',q='';for(let i=2;i<=15;i++){p+=(p?'L':'M')+x(i)+' '+y(1-pe(i));q+=(q?'L':'M')+x(i)+' '+y(ic(1,i,3)[0])}
+ $('njg').innerHTML=`<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="CVC máximo y límite inferior de la V de Aiken según el número de jueces">${[0,.25,.5,.75,1].map(v=>`<line x1="50" x2="${W-25}" y1="${y(v)}" y2="${y(v)}" stroke="#26262B"/><text x="42" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#A1A1AA">${f(v)}</text>`).join('')}${[2,3,5,8,10,15].map(v=>`<text x="${x(v)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#A1A1AA">${v}</text>`).join('')}<line x1="${x(j)}" x2="${x(j)}" y1="${y(1)}" y2="${y(0)}" stroke="#5C4A20"/><path d="${p}" fill="none" stroke="#E3B95F" stroke-width="2.5"/><path d="${q}" fill="none" stroke="#8FB8A8" stroke-width="2.5"/><circle cx="${x(j)}" cy="${y(mx)}" r="6" fill="#E3B95F"/><circle cx="${x(j)}" cy="${y(V1[0])}" r="6" fill="#8FB8A8"/></svg><div class="legend"><span><i style="background:#E3B95F"></i>CVC máximo</span><span><i style="background:#8FB8A8"></i>Límite inferior de V con acuerdo perfecto</span></div>`;
+ $('njt').innerHTML=j===2?'<b>Con dos jueces no llegas.</b> Aunque los dos den la nota máxima, el CVC se queda en 0,75, por debajo del 0,80 que se pide para conservar un ítem.':j<=5?`<b>Dentro de lo que propone Hernández-Nieto para el CVC (de 3 a 5).</b> ${j===3?'Con tres, un solo juez exigente mueve mucho el resultado.':'Una sola discrepancia todavía pesa bastante.'} Informa siempre del intervalo.`:'<b>Más jueces, más precisión.</b> El CVC ya casi no cambia por el azar, pero el intervalo de la V sigue estrechándose. Compensa solo si son realmente expertos.'}
+$('nj').oninput=jueces;
+function perfil(){$('perfil').innerHTML=PERF.map((p,i)=>`<label class="ck"><input type="checkbox" data-p="${i}"> ${p[0]}${p[1]?' <span class="pill">básico</span>':''}</label>`).join('');const r=()=>{const c=[...$('perfil').querySelectorAll('input')].map(x=>x.checked),b=PERF.filter((p,i)=>p[1]&&!c[i]).length;$('perfr').innerHTML=!c.some(Boolean)?'Marca al menos un punto.':b?`<span class="bad">Todavía no.</span> Faltan ${b} de los 4 puntos básicos.`:c.every(Boolean)?'<span class="good">Perfil muy completo.</span> Anota estos datos para tu informe.':'<span class="good">Cumple lo básico.</span> Compensa lo que le falta con otro juez del grupo.'};$('perfil').onchange=r;r()}
+/* ---------- 3 índices ---------- */
+let J5=[4,4,3,4,4];const PRE=[['Casi acuerdo',[4,4,3,4,4]],['Todos dan un 3',[3,3,3,3,3]],['Todos dan un 2',[2,2,2,2,2]],['Uno discrepa mucho',[4,4,4,4,1]],['Divididos',[4,4,4,2,1]]];
+function indices(){$('pre').innerHTML=PRE.map((p,i)=>`<button class="btn ${p[1].join()===J5.join()?'sel':'alt'}" data-k="${i}">${p[0]}</button>`).join('');$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{J5=[...PRE[b.dataset.k][1]];indices()});
+ $('jz').innerHTML=J5.map((v,i)=>`<div class="jr"><span>Juez ${i+1}</span>${[1,2,3,4].map(k=>`<button class="${k===v?'on':''}" data-j="${i}" data-v="${k}" aria-pressed="${k===v}" aria-label="Juez ${i+1}: ${k}">${k}</button>`).join('')}</div>`).join('');$('jz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=b.dataset;J5[q.j]=+q.v;indices();$('jz').querySelector(`[data-j="${q.j}"][data-v="${q.v}"]`).focus()});
+ const m=media(J5),V=aiken(m,1,4),I=ic(V,5,3),C=cvc(m,4,5),A=J5.filter(v=>v>=3).length,k=kap(A,5);
+ $('ixn').innerHTML=`<div><b style="color:${col(C)}">${f(C)}</b>CVC · ${cat(C).toLowerCase()}</div><div><b>${f(V)}</b>V de Aiken<br>IC 95 % [${f(I[0])}; ${f(I[1])}]</div><div><b>${f(A/5)}</b>I-CVI · kappa ${f(k)}</div>`;
+ $('ixc').innerHTML=`<div class="formula">Media = (${J5.join(' + ')}) / 5 = ${f(m)}</div><div class="formula">CVC = ${f(m)} / 4 − (1/5)<sup>5</sup> = ${f(m/4,4)} − ${f(pe(5),4)} = ${f(C,4)}</div><div class="formula">V = (${f(m)} − 1) / (4 − 1) = ${f(V,4)}</div><div class="formula">I-CVI = ${A} de 5 jueces con 3 o 4 = ${f(A/5)}</div>`;
+ const mn=Math.min(...J5),mxv=Math.max(...J5);$('ixt').innerHTML=J5.every(v=>v===3)?'<b>El mismo dato, tres lecturas.</b> Los jueces dicen «nivel moderado»: el I-CVI es perfecto, el CVC lo llama aceptable y la V se queda en 0,67. Por eso no puedes comparar 0,75 de CVC con 0,75 de V.':J5.every(v=>v===2)?'<b>Ojo con el CVC.</b> Todos dicen «nivel bajo» y aun así se queda cerca de 0,50, porque la escala empieza en 1. La V, que sí parte de 0, baja a 0,33.':mxv-mn>=3?'<b>Hay desacuerdo de fondo.</b> Antes de mirar la media, lee por qué puntuó bajo ese juez. Puede haber visto algo que el resto pasó por alto.':m>=3.6?'Los tres índices apoyan el ítem. Fíjate en el límite inferior del intervalo: con cinco jueces, la precisión es limitada.':'Compara los índices: el CVC suele salir más alto que la V con los mismos datos, salvo cerca del máximo.'}
+/* ---------- 4 calculadora ---------- */
+const SIM={"Suficiencia":[[4,4,4,3,4],[4,4,4,4,4],[4,3,4,4,4],[4,4,3,4,4],[3,4,4,4,3],[4,4,4,4,4],[3,3,2,3,3],[4,4,4,3,4],[4,4,4,4,4],[2,2,3,2,1]],"Claridad":[[4,4,3,4,4],[4,3,4,4,4],[2,3,2,3,2],[4,4,4,4,4],[4,4,3,4,4],[4,4,4,4,3],[3,3,3,2,3],[4,4,4,4,4],[1,4,4,4,4],[3,3,4,3,3]],"Coherencia":[[4,4,4,4,4],[4,4,4,4,4],[4,4,4,3,4],[4,3,4,4,4],[4,4,4,4,4],[4,4,4,4,4],[3,3,3,3,4],[4,4,4,4,3],[4,4,4,4,4],[1,2,2,2,1]],"Relevancia":[[4,4,4,4,4],[4,4,4,4,4],[4,4,4,4,4],[4,4,4,3,4],[4,4,4,4,4],[4,3,4,4,4],[3,4,3,3,3],[4,4,4,4,4],[4,4,4,4,4],[2,1,2,2,2]]},MAC=[[16,15,15],[16,16,15],[16,15,16],[16,15,15],[15,15,15],[16,16,15],[16,16,15],[16,16,16],[16,16,15],[16,16,16],[16,16,16],[10,16,16],[10,16,16],[16,15,16],[16,16,16],[16,16,16],[16,16,16],[16,16,15],[16,16,16],[16,16,16],[16,14,16],[16,16,16],[16,16,16],[16,16,16],[16,16,15],[16,16,15],[16,16,16],[16,15,15],[16,16,16],[16,15,16]];
+let D,cur4=0,R4=null;
+function nuevo(m,ni,nj,lo,hi,cr){D={m,lo,hi,cr,it:Array.from({length:ni},(_,i)=>String(i+1)),nj,x:cr.map(()=>Array.from({length:ni},()=>Array(nj).fill('')))};cur4=0}
+function carga(k){if(k==='mac'){nuevo('t',30,3,4,16,['Total']);D.x[0]=MAC.map(r=>[...r]);aviso('Cargados los 30 ítems de ejemplo de la macro (3 jueces, máximo 16).')}else{const c=Object.keys(SIM);nuevo('c',10,5,1,4,c);D.x=c.map(q=>SIM[q].map(r=>[...r]));aviso('Datos simulados: 10 ítems, 5 jueces y 4 criterios.')}pinta()}
+const aviso=(t,mal)=>{$('msg').innerHTML=(mal?'<span class="bad">Revisa esto.</span> ':'')+t};
+const num=v=>{if(v===''||v==null)return null;const n=+String(v).trim().replace(',','.');return isNaN(n)?NaN:n},ok=v=>{const n=num(v);return n!=null&&!isNaN(n)&&n>=D.lo&&n<=D.hi},mal=v=>num(v)!=null&&!ok(v);
+function pinta(){$('modo').value=D.m;$('ni').value=D.it.length;$('nju').value=D.nj;$('lo').value=D.lo;$('hi').value=D.hi;$('cri').value=D.cr.join(', ');$('crl').hidden=D.m==='t';
+ $('tabs').innerHTML=D.cr.length>1?D.cr.map((c,i)=>`<button class="btn ${i===cur4?'sel':'alt'}" data-t4="${i}" aria-pressed="${i===cur4}">${es(c)}</button>`).join(''):'';$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur4=+b.dataset.t4;pinta()});
+ $('gr').innerHTML='<thead><tr><th>Ítem</th>'+Array.from({length:D.nj},(_,j)=>`<th>J${j+1}</th>`).join('')+'</tr></thead><tbody>'+D.it.map((t,i)=>`<tr><td><input class="it" data-i="${i}" value="${es(t)}" aria-label="Nombre del ítem ${i+1}"></td>`+D.x[cur4][i].map((v,j)=>`<td><input inputmode="decimal" data-i="${i}" data-j="${j}" value="${es(v)}" class="${mal(v)?'no':''}" aria-label="Ítem ${i+1}, juez ${j+1}"></td>`).join('')+'</tr>').join('')+'</tbody>';
+ const v0=$('ver').value;$('ver').innerHTML='<option value="g">Conjunto</option>'+(D.cr.length>1?D.cr.map((c,i)=>`<option value="${i}">${es(c)}</option>`).join(''):'');$('ver').value=[...$('ver').options].some(o=>o.value===v0)?v0:'g';calc()}
+$('gr').oninput=e=>{const q=e.target.dataset;if(q.j==null)D.it[q.i]=e.target.value;else{D.x[cur4][q.i][q.j]=e.target.value.trim();e.target.className=mal(e.target.value.trim())?'no':''}calc()};
+$('gr').onpaste=e=>{const t=(e.clipboardData||window.clipboardData).getData('text'),q=e.target.dataset;if(!/[\t\n]/.test(t.trim())||q.j==null)return;e.preventDefault();const F=t.replace(/\r/g,'').replace(/\n+$/,'').split('\n').map(l=>l.split('\t')),i0=+q.i,j0=+q.j,ni=Math.min(200,Math.max(D.it.length,i0+F.length)),nj=Math.min(30,Math.max(D.nj,j0+Math.max(...F.map(r=>r.length))));talla(ni,nj);F.forEach((r,a)=>r.forEach((v,b)=>{if(i0+a<ni&&j0+b<nj)D.x[cur4][i0+a][j0+b]=v.trim()}));aviso(`Pegadas ${F.length} filas.`);pinta()};
+$('gr').onkeydown=e=>{const q=e.target.dataset,d={ArrowDown:1,Enter:1,ArrowUp:-1}[e.key];if(!d||q.j==null)return;e.preventDefault();$('gr').querySelector(`[data-i="${+q.i+d}"][data-j="${q.j}"]`)?.focus()};
+function talla(ni,nj){while(D.it.length<ni)D.it.push(String(D.it.length+1));D.it.length=ni;D.x.forEach(X=>{while(X.length<ni)X.push([]);X.length=ni;X.forEach(r=>{while(r.length<nj)r.push('');r.length=nj})});D.nj=nj}
+const ent=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
+$('ni').onchange=$('nju').onchange=()=>{talla(ent($('ni').value,1,200,D.it.length),ent($('nju').value,2,30,D.nj));pinta()};
+$('lo').onchange=$('hi').onchange=()=>{const a=+$('lo').value,b=+$('hi').value;if(b>a&&b>0){D.lo=a;D.hi=b;aviso('')}else aviso('La nota máxima debe ser mayor que la mínima.',1);pinta()};
+$('cri').onchange=()=>{const c=[...new Set($('cri').value.split(',').map(s=>s.trim()).filter(Boolean))].slice(0,8);if(c.length){const o=D.cr,x=D.x;D.cr=c;D.x=c.map((n,i)=>{const k=o.indexOf(n);return k>=0?x[k]:c.length===o.length?x[i]:D.it.map(()=>Array(D.nj).fill(''))});cur4=0}pinta()};
+$('modo').onchange=()=>{const a=$('modo').value;a==='t'?nuevo('t',D.it.length,D.nj,4,16,['Total']):nuevo('c',D.it.length,D.nj,1,4,Object.keys(SIM));aviso('Cuadrícula vacía. '+(a==='t'?'Máximo 16 si sumas cuatro criterios de 1 a 4. Cámbialo si tu rúbrica es otra.':'Elige cada criterio y rellena sus notas.'));pinta()};
+$('vac').onclick=()=>{D.x=D.cr.map(()=>D.it.map(()=>Array(D.nj).fill('')));aviso('Cuadrícula vacía.');pinta()};
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{carga(b.dataset.ej);if(b.dataset.va)ir(+b.dataset.va)});
+// de una hoja a {it,x,max}; busca la fila con «Juez 1», «Juez 2»…
+function hoja(F){let h=F.findIndex(r=>r.filter(v=>/^\s*(juez|jueza|experto|experta|evaluador|evaluadora|j|e)\s*[-_.]?\s*\d+\s*$/i.test(v)).length>1),js;if(h>=0)js=F[h].map((v,j)=>/^\s*(juez|jueza|experto|experta|evaluador|evaluadora|j|e)\s*[-_.]?\s*\d+\s*$/i.test(v)?j:-1).filter(j=>j>=0);else{const w=Math.max(...F.map(r=>r.length));h=F.findIndex(r=>r.filter(v=>num(v)!=null&&!isNaN(num(v))).length>1)-1;if(h<-1)return null;js=Array.from({length:w},(_,j)=>j).filter(j=>F.slice(h+1).some(r=>num(r[j])!=null&&!isNaN(num(r[j]))));const c0=F.slice(h+1).map(r=>num(r[js[0]]));if(js.length>2&&c0.length>2&&c0.every((v,i)=>i===0||v===c0[i-1]+1))js.shift()}
+ const it=[],x=[];for(const r of F.slice(h+1)){const v=js.map(j=>r[j]??'');if(v.every(z=>z===''))continue;const n=js[0]>0?r.slice(0,js[0]).find(z=>z!==''&&z!=null):null;it.push(String(n??it.length+1));x.push(v.map(String))}
+ if(!it.length)return null;let u=0;x.forEach(r=>r.forEach((v,j)=>{if(v!=='')u=Math.max(u,j+1)}));x.forEach(r=>r.length=u);let max=null;F.slice(0,Math.max(0,h)).forEach(r=>r.forEach((v,j)=>{if(/puntuaci[oó]n m[aá]xima/i.test(v))max=r.slice(j+1).map(num).find(n=>n>0)||null}));return u>1?{it,x,nj:u,max}:null}
+$('fi').onchange=async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;try{if(a.size>15e6)throw fallo('El archivo pesa demasiado.');if(/\.xls$/i.test(a.name))throw fallo('Guarda el archivo como .xlsx y vuelve a abrirlo.');const b=await a.arrayBuffer(),u=new Uint8Array(b),L=u[0]===80&&u[1]===75?await leerXlsx(b):leerCsv(b);
+ const nom=Object.keys(SIM),H=L.map(h=>({n:h.n,d:hoja(h.filas)})),C=nom.map(n=>H.find(h=>h.n.toLowerCase()===n.toLowerCase()&&h.d));
+ if(C.filter(Boolean).length>1){const B=C.map((c,i)=>c&&{n:nom[i],d:c.d}).filter(Boolean),ids=[];B.forEach(c=>c.d.it.forEach(t=>ids.includes(t)||ids.push(t)));const nj=Math.max(...B.map(c=>c.d.nj));nuevo('c',ids.length,nj,1,4,B.map(c=>c.n));D.it=ids;B.forEach((c,k)=>c.d.it.forEach((t,i)=>c.d.x[i].forEach((v,j)=>D.x[k][ids.indexOf(t)][j]=v)));aviso(`Abierto «${es(a.name)}»: ${ids.length} ítems, ${nj} jueces y ${B.length} criterios.`)}
+ else{const d=H.find(h=>h.d)?.d;if(!d)throw fallo('No encuentro las notas. Pon una fila por ítem y una columna por juez, con títulos como «Juez 1», «Juez 2».');const T=d.x.flat().map(num).filter(n=>n!=null&&!isNaN(n)),top=Math.max(...T);if(d.it.length>200||d.nj>30)throw fallo('El límite son 200 ítems y 30 jueces.');const hi=d.max||(top<=4?4:top<=5?5:top<=16?16:top),t=hi>=8;nuevo(t?'t':'c',d.it.length,d.nj,t?(hi%4?0:hi/4):Math.min(1,...T),hi,[t?'Total':'Nota']);D.it=d.it;D.x[0]=d.x;aviso(`Abierto «${es(a.name)}»: ${d.it.length} ítems y ${d.nj} jueces. He supuesto una escala de ${D.lo} a ${D.hi}. <b>Compruébala</b> antes de usar los resultados.`)}pinta()}catch(x){aviso(x.claro?x.message:'No he podido leer ese archivo. Prueba a guardarlo como .xlsx o CSV.',1)}};
+// un ítem cuenta con los jueces que lo valoraron en todos los criterios
+function analiza(){const nc=D.cr.length;return D.it.map((t,i)=>{const js=[];for(let j=0;j<D.nj;j++)if(D.x.every(X=>ok(X[i][j])))js.push(j);const n=js.length;if(n<2)return{t,n};
+ const c=D.x.map(X=>{const v=js.map(j=>num(X[i][j])),m=media(v),V=aiken(m,D.lo,D.hi),A=v.filter(z=>z>=3).length;return{m,V,ra:Math.max(...v)-Math.min(...v),ic:ic(V,n,D.hi-D.lo),cvi:A/n,k:kap(A,n),cvc:cvc(m,D.hi,n)}});
+ const C=cvc(media(c.map(z=>z.m)),D.hi,n),w=c.reduce((a,z,k)=>z.V<c[a].V-E?k:a,0);return{t,n,c,C,w}})}
+const escala14=()=>D.m==='c'&&D.lo===1&&D.hi===4;
+function dec(r){const u=+$('vm').value;if(r.C<=.8+E)return['Ajustar o eliminar','bad'];if(r.c[r.w].V<u-E)return[D.cr.length>1?'Revisar '+D.cr[r.w].toLowerCase():'Revisar','mid'];if(r.c.some(z=>z.ra>=.99*(D.hi-D.lo)))return['Leer desacuerdo','mid'];return['Conservar','good']}
+function calc(){R4=analiza();const g=$('ver').value==='g',k=g?0:+$('ver').value,T=R4.filter(r=>r.c),nm=D.x.flat(2).filter(mal).length,inc=R4.filter(r=>r.n<D.nj).length,u=+$('vm').value;
+ const nota=(nm?`<span class="bad">Hay ${nm} ${nm===1?'valor':'valores'} fuera de la escala.</span> `:'')+(inc?`En ${inc} ${inc===1?'ítem':'ítems'} falta la nota de algún juez: uso solo los jueces completos.`:'')+(T.some(r=>r.n===2)?' <b>Con dos jueces el CVC no pasa de 0,75</b>, así que ese ítem nunca podrá superar el 0,80.':'');
+ if(!T.length){$('rn').innerHTML='<p>Rellena al menos dos jueces en un ítem para ver resultados.</p>';$('rg').innerHTML=$('rt').innerHTML='';$('apa').textContent='';return}
+ const CT=media(T.map(r=>r.C)),ds=T.map(dec),nd=q=>ds.filter(d=>d[1]===q).length;
+ if(g){$('rn').innerHTML=`<div><b style="color:${col(CT)}">${f(CT,3)}</b>CVC total · ${cat(CT).toLowerCase()}</div><div><b>${f(media(T.map(r=>media(r.c.map(z=>z.V)))))}</b>V de Aiken media</div><div><b>${nd('good')}</b>conservar</div><div><b>${nd('mid')}</b>revisar</div><div><b>${nd('bad')}</b>ajustar o eliminar</div>`+(nota?`<p>${nota}</p>`:'');
+ $('rt').innerHTML=`<thead><tr><th>Ítem</th><th>Jueces</th><th>CVC</th><th>Categoría</th>${D.cr.map(c=>`<th>V ${D.cr.length>1?es(c.toLowerCase()):'de Aiken'}</th>`).join('')}<th>Primera lectura</th></tr></thead><tbody>`+R4.map(r=>!r.c?`<tr><td>${es(r.t)}</td><td>${r.n}</td><td colspan="${D.cr.length+3}">Faltan notas</td></tr>`:`<tr><td>${es(r.t)}</td><td>${r.n}</td><td><b style="color:${col(r.C)}">${f(r.C)}</b></td><td>${cat(r.C)}</td>${r.c.map(z=>`<td class="${z.V<u-E?'bad':''}">${f(z.V)}</td>`).join('')}<td class="${dec(r)[1]}">${es(dec(r)[0])}</td></tr>`).join('')+'</tbody>'}
+ else{const e=escala14(),V=T.map(r=>r.c[k]);$('rn').innerHTML=`<div><b>${f(media(V.map(z=>z.V)))}</b>V media en ${es(D.cr[k].toLowerCase())}</div><div><b>${V.filter(z=>z.V>=u-E).length} de ${V.length}</b>ítems con V ≥ ${f(u)}</div>`+(e?`<div><b>${f(media(V.map(z=>z.cvi)))}</b>S-CVI/Ave</div>`:'')+(nota?`<p>${nota}</p>`:'');
+ $('rt').innerHTML=`<thead><tr><th>Ítem</th><th>Media</th><th>V</th><th>IC 95 %</th><th>CVC</th>${e?'<th>I-CVI</th><th>Kappa mod.</th>':''}</tr></thead><tbody>`+T.map(r=>{const z=r.c[k];return`<tr><td>${es(r.t)}</td><td>${f(z.m)}</td><td class="${z.V<u-E?'bad':'good'}">${f(z.V)}</td><td>[${f(z.ic[0])}; ${f(z.ic[1])}]</td><td>${f(z.cvc)}</td>${e?`<td>${f(z.cvi)}</td><td>${f(z.k)}</td>`:''}</tr>`}).join('')+'</tbody>'}
+ graf(T,g,k,u);apa(T,CT,ds,u)}
+function graf(T,g,k,u){const W=ancho('rg'),h=22,H=T.length*h+46,L=W<500?56:88,x=v=>L+Math.max(0,v)*(W-L-24),one=g&&D.cr.length>1;
+ const cp=['#E3B95F','#9AA7C7','#8FB8A8','#E8E2D4','#C08A3E','#E07A6B','#B5D6C9','#A1A1AA'];
+ let s=`<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${g?'V de Aiken de cada ítem por criterio':'V de Aiken con intervalo de confianza por ítem'}">`+[0,.25,.5,.75,1].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="${H-32}" stroke="#26262B"/><text x="${x(v)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#A1A1AA">${f(v)}</text>`).join('')+`<line x1="${x(u)}" x2="${x(u)}" y1="10" y2="${H-32}" stroke="#E07A6B" stroke-dasharray="5 4"/>`;
+ T.forEach((r,i)=>{const y=22+i*h;s+=`<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="12" fill="#C8C8CE">${es(r.t.length>(W<500?6:10)?r.t.slice(0,W<500?5:9)+'…':r.t)}</text>`;if(one){const v=r.c.map(z=>z.V);s+=`<line x1="${x(Math.min(...v))}" x2="${x(Math.max(...v))}" y1="${y}" y2="${y}" stroke="#3A3A40" stroke-width="3"/>`;const m=new Map();v.forEach((z,q)=>{const n=m.get(z.toFixed(4))||0;m.set(z.toFixed(4),n+1);s+=`<circle cx="${x(z)-n*7}" cy="${y}" r="5" fill="${cp[q]}"><title>${es(D.cr[q])}: ${f(z)}</title></circle>`})}else{const z=r.c[k],c=z.V<u-E?'#E07A6B':'#E3B95F';s+=`<line x1="${x(z.ic[0])}" x2="${x(z.ic[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2.5" opacity=".6"/><circle cx="${x(z.V)}" cy="${y}" r="5.5" fill="${c}"><title>V = ${f(z.V)} [${f(z.ic[0])}; ${f(z.ic[1])}]</title></circle>`}});
+ $('rg').innerHTML=s+'</svg><div class="legend">'+(one?D.cr.map((c,q)=>`<span><i style="background:${cp[q]}"></i>${es(c)}</span>`).join(''):'<span><i style="background:#E3B95F"></i>V de Aiken e IC 95 %</span>')+`<span><i style="background:#E07A6B"></i>Mínimo ${f(u)}</span></div>`+(one?'<p class="fb">Los puntos con el mismo valor se dibujan juntos, uno al lado del otro.</p>':'')}
+function apa(T,CT,ds,u){const l=(q)=>T.filter((r,i)=>ds[i][1]===q).map(r=>r.t),li=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):a[0],W=T.flatMap(r=>r.c.map(z=>z.V)),mi=T.filter((r,i)=>ds[i][1]==='mid'&&ds[i][0]!=='Leer desacuerdo').map(r=>r.t),dd=T.filter((r,i)=>ds[i][0]==='Leer desacuerdo').map(r=>r.t),ba=l('bad'),mc=T.map(r=>r.C),ns=[...new Set(T.map(r=>r.n))],nj=ns.length>1?`Entre ${Math.min(...ns)} y ${Math.max(...ns)} jueces`:`${['','','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez'][ns[0]]||ns[0]} jueces`;
+ const pl=(a,s,p)=>a.length===1?s:p;
+ $('apa').textContent=`La validez de contenido se evaluó mediante juicio de expertos. ${nj} [perfil, años de experiencia y criterios de selección] valoraron de forma independiente ${T.length} ítems ${D.m==='t'?`mediante una puntuación total de ${D.lo} a ${D.hi}`:`${D.cr[0]==='Nota'?'en [criterio]':'en '+D.cr.map(c=>c.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}, con una escala de ${D.lo} a ${D.hi}`}. Se calcularon el coeficiente de validez de contenido (CVC; Hernández-Nieto, 2002) y la V de Aiken con intervalos de confianza al 95 % (Penfield y Giacobbi, 2004). El CVC total fue de ${f(CT)}, con valores por ítem entre ${f(Math.min(...mc))} y ${f(Math.max(...mc))}. La V de Aiken osciló entre ${f(Math.min(...W))} y ${f(Math.max(...W))}. ${ba.length?`${pl(ba,'El ítem','Los ítems')} ${li(ba)} no ${pl(ba,'superó','superaron')} un CVC de 0,80 y [se ${pl(ba,'reformuló / eliminó','reformularon / eliminaron')} porque…]. `:'Todos los ítems superaron un CVC de 0,80. '}${mi.length?`${pl(mi,'El ítem','Los ítems')} ${li(mi)} ${pl(mi,'quedó','quedaron')} por debajo de V = ${f(u)} ${D.cr.length>1?'en al menos un criterio ':''}y [se ${pl(mi,'ajustó','ajustaron')} según los comentarios de los jueces…]. `:''}${dd.length?`En ${pl(dd,'el ítem','los ítems')} ${li(dd)} hubo un desacuerdo marcado entre jueces, que se resolvió [explica cómo]. `:''}La versión resultante quedó formada por [n] ítems.`}
+$('ver').onchange=$('vm').onchange=calc;
+async function copia(b,t,h){const o=b.textContent;try{if(h&&window.ClipboardItem)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);else await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent=o,1800)}
+const filasT=()=>[...$('rt').rows].map(r=>[...r.cells].map(c=>c.textContent));
+$('cpt').onclick=e=>{const F=filasT(),st='font-family:Times New Roman;font-size:11pt;padding:3pt 6pt;';copia(e.target,F.map(r=>r.join('\t')).join('\n'),'<table style="border-collapse:collapse;border-top:1pt solid #000;border-bottom:1pt solid #000">'+F.map((r,i)=>'<tr>'+r.map(c=>`<td style="${st}${i?'':'border-bottom:1pt solid #000;'}">${es(c)}</td>`).join('')+'</tr>').join('')+'</table>')};
+$('cpa').onclick=e=>copia(e.target,$('apa').textContent);
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+filasT().map(r=>r.map(c=>`"${c.replace(/"/g,'""')}"`).join(';')).join('\r\n')],{type:'text/csv'}));a.download='juicio-expertos-resultados.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+/* ---------- 5 macro ---------- */
+function macro(){if(!$('mi').options.length){$('mi').innerHTML=MAC.map((r,i)=>`<option value="${i}">Ítem ${i+1}</option>`).join('');$('mi').value=11;$('mi').onchange=macro}
+ const i=+$('mi').value,r=MAC[i],m=media(r),C=cvc(m,16,3);$('mp').innerHTML=`<ol class="pasos"><li>Notas de los tres jueces: <b>${r.join(', ')}</b> (sobre 16).</li><li>Media: (${r.join(' + ')}) / 3 = <b>${f(m)}</b></li><li>CVC sin corregir: ${f(m)} / 16 = <b>${f(m/16,4)}</b></li><li>Error por azar: (1/3)³ = <b>${f(pe(3),4)}</b></li><li>CVC: ${f(m/16,4)} − ${f(pe(3),4)} = <b>${f(C,4)}</b> → <b>${cat(C).toLowerCase()}</b></li></ol>`+(Math.max(...r)-Math.min(...r)>=5?`<div class="tip"><b>Mira más allá de la etiqueta.</b> Dos jueces dieron un 16 y otro un ${Math.min(...r)}. El CVC dice «buena», pero un experto vio un problema serio. Aquí mandan sus comentarios.</div>`:'')+`<p>El CVC total es la media de los 30 ítems: <b>${f(media(MAC.map(q=>cvc(media(q),16,3))),4)}</b>.</p>`}
+/* ---------- 6 hotel ---------- */
+const HOT=[[0.84,0.94,0.94,0.94,"No"],[0.94,0.91,0.91,0.91,"No"],[0.94,0.91,0.94,0.94,"Sí (claridad)"],[0.88,0.88,0.91,0.91,"No"],[0.84,0.78,0.5,0.84,"Sí (coherencia)"],[0.72,0.84,0.75,0.88,"Sí (suficiencia)"],[0.91,0.91,0.88,0.94,"No"],[0.75,0.72,0.72,0.88,"Sí (claridad)"],[0.91,0.78,0.91,0.91,"Sí (coherencia)"],[1.0,1.0,1.0,1.0,"No"],[0.94,0.97,1.0,0.97,"No"],[0.97,0.94,0.97,0.94,"No"],[0.97,0.94,0.94,0.97,"No"],[0.97,0.94,0.97,0.97,"No"],[1.0,0.97,1.0,1.0,"No"],[0.91,0.88,0.94,1.0,"Sí (claridad)"],[0.94,0.97,0.97,0.94,"No"],[0.94,0.97,0.97,0.94,"No"],[1.0,0.94,0.97,1.0,"No"],[0.84,0.72,0.78,0.88,"Sí (suficiencia)"],[1.0,0.97,1.0,1.0,"No"],[0.84,0.94,0.88,0.91,"Sí (suficiencia)"],[0.91,0.97,0.94,0.94,"No"],[0.94,0.91,0.94,0.97,"No"],[1.0,0.97,1.0,1.0,"Sí (suficiencia)"],[0.97,0.94,0.97,1.0,"No"],[1.0,1.0,1.0,1.0,"Sí (claridad)"],[0.94,0.97,0.94,0.97,"No"],[0.94,0.94,0.97,0.94,"No"],[0.97,0.97,0.97,0.97,"No"],[0.97,0.97,0.97,1.0,"No"],[1.0,0.97,1.0,0.97,"No"],[1.0,1.0,0.97,0.97,"No"],[0.97,1.0,0.97,0.97,"No"],[0.97,0.97,0.97,0.97,"Sí (claridad)"],[0.97,0.97,0.97,0.97,"No"],[1.0,1.0,1.0,1.0,"No"],[1.0,1.0,1.0,1.0,"No"],[1.0,0.97,1.0,1.0,"No"],[0.97,1.0,1.0,1.0,"No"],[0.97,0.94,1.0,1.0,"No"],[0.91,0.94,0.94,0.97,"Sí (claridad)"]],BL=[['Estrés laboral',0,9],['Cargas de trabajo',9,16],['Estrés de rol',16,27],['Entorno organizacional',27,36],['Condiciones de trabajo',36,42]];
+let cv=0;const conv=x=>{let b=0;for(let k=0;k<=32;k++)if(Math.abs(k/32-x)<Math.abs(b/32-x))b=k;return(b/8-1)/3};
+function hotel(){const c=+$('cu').value/100;$('cuo').textContent=f(c);let n=0;const its=new Set();const h=HOT.map((r,i)=>{const v=r.slice(0,4).map(x=>cv?conv(x):x),w=v.map(x=>x<c-E);n+=w.filter(Boolean).length;if(w.some(Boolean))its.add(i);const b=BL.find(q=>q[1]===i);return(b?`<tr><th colspan="6" class="bl">${b[0]}</th></tr>`:'')+`<tr><td>${i+1}</td>${v.map((x,k)=>`<td class="${w[k]?'lo':''}">${f(x)}</td>`).join('')}<td>${r[4]}</td></tr>`}).join('');
+ $('hm').innerHTML='<thead><tr><th>Ítem</th><th>Suficiencia</th><th>Claridad</th><th>Coherencia</th><th>Relevancia</th><th>¿Se adecua?</th></tr></thead><tbody>'+h+'</tbody>';const no=[...its].filter(i=>HOT[i][4]==='No').map(i=>i+1);
+ $('cut').innerHTML=`Con este corte, <b>${n} de 168</b> valores quedan por debajo, repartidos en <b>${its.size} ${its.size===1?'ítem':'ítems'}</b>.`+(no.length?` Entre ellos, ${no.length===1?'el ítem '+no[0]+' no se adecuó':'los ítems '+no.slice(0,-1).join(', ')+' y '+no.at(-1)+' no se adecuaron'}.`:'');
+ $('cv').querySelectorAll('button').forEach(b=>{b.className='btn '+(+b.dataset.cv===cv?'sel':'alt');b.setAttribute('aria-pressed',+b.dataset.cv===cv);b.onclick=()=>{cv=+b.dataset.cv;hotel()}})}
+$('cu').oninput=hotel;
+/* ---------- 7 decide ---------- */
+const DC=[['Me pongo nervioso/a cuando pienso en mi tesis.',[4,4,4,4,4],[4,4,4,4,3],'«Claro y central para la dimensión».',0,'Notas altas y comentarios favorables. Lo conservas sin cambios.'],
+['No me preocupa no terminar a tiempo la tesis.',[2,2,3,2,2],[4,4,4,4,4],'«Doble negación: no sé si puntuar alto es estar tranquilo».',1,'La relevancia es perfecta: la idea sirve. El problema es la redacción. Propuesta: «Me preocupa no terminar a tiempo la tesis».'],
+['Mi tutor/a de tesis responde pronto a los correos.',[4,4,4,4,4],[1,2,1,2,1],'«Mide la supervisión, no la ansiedad».',2,'Se entiende muy bien, pero no mide tu constructo. Ninguna redacción lo arregla. Si te interesa la supervisión, es otra variable.'],
+['Siento ansiedad y tristeza al escribir.',[3,2,3,3,2],[4,3,4,3,4],'«¿Y si siento una cosa y no la otra?».',1,'Pregunta dos cosas a la vez. Sepáralo en dos ítems o quédate con la ansiedad, que es lo que mides.'],
+['Se me acelera el corazón antes de una reunión de tesis.',[4,4,4,4,4],[4,4,4,4,1],'Juez 5: «Es una señal física. Falta definir si mides solo lo cognitivo».',1,'No lo borres por una nota baja, pero tampoco la ignores. El juez señala un hueco en tu definición: aclara las dimensiones y vuelve a consultarle.'],
+['Experimento activación autonómica ante las demandas académicas.',[1,2,2,1,2],[4,4,3,4,4],'«Los estudiantes no van a entenderlo».',1,'La idea vale y la palabra no. Tradúcelo a lenguaje cotidiano, por ejemplo: «Noto tensión en el cuerpo cuando trabajo en la tesis».'],
+['Me siento inquieto/a cuando pienso en mi tesis.',[4,4,4,4,4],[4,4,4,4,4],'«Dice lo mismo que el ítem 1».',2,'Las notas son perfectas, pero sobra: repite el ítem 1 sin aportar nada nuevo. Este problema no lo detecta ningún índice. También sería defendible mantener los dos hasta la prueba piloto si lo justificas.'],
+['Evito abrir el documento de la tesis porque me angustia.',[4,4,3,4,4],[4,4,4,3,4],'«Es el único ítem sobre evitación. Harían falta uno o dos más».',0,'El ítem se queda. El comentario habla de la suficiencia de la dimensión: añade ítems de evitación y somételos también a juicio.']];
+let dh=0,db=0;function decide(){dh=db=0;const op=['Conservar','Ajustar','Eliminar'];$('dc').innerHTML=DC.map((d,i)=>{const a=aiken(media(d[1]),1,4),b=aiken(media(d[2]),1,4);return`<div class="quiz-q"><p>${i+1}. ${d[0]}</p><div class="nums"><div><b style="color:${a<.8-E?'#E07A6B':'#8FB8A8'}">${f(a)}</b>V claridad (${d[1].join(' ')})</div><div><b style="color:${b<.8-E?'#E07A6B':'#8FB8A8'}">${f(b)}</b>V relevancia (${d[2].join(' ')})</div></div><div class="calc">${d[3]}</div><div class="btns">${op.map((o,k)=>`<button class="btn alt" data-d="${i}" data-o="${k}">${o}</button>`).join('')}</div><div class="fb" id="df${i}" aria-live="polite"></div></div>`}).join('');
+ const m=()=>$('ds').textContent=dh<DC.length?`${db} aciertos · ${dh} de ${DC.length} decididos`:`Resultado: ${db} de ${DC.length}`;m();$('dc').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d,o=+b.dataset.o,d=DC[i];$('dc').querySelectorAll(`[data-d="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===d[4])x.classList.add('orange')});dh++;if(o===d[4])db++;$('df'+i).innerHTML=(o===d[4]?'<span class="good">De acuerdo.</span> ':`<span class="bad">Yo elegiría «${op[d[4]].toLowerCase()}».</span> `)+d[5];m()})}
+/* ---------- 8 informe ---------- */
+const CH=['Cuántos jueces invité y cuántos respondieron','Perfil, experiencia y criterios de selección','Qué información recibieron y si valoraron por separado','Criterios, escala y significado de cada nivel','Índice elegido, su referencia y el punto de corte','Resultado por ítem y criterio, no solo el total','Intervalos de confianza si uso la V de Aiken','Qué comentarios hubo y qué cambié por ellos','Cuántos ítems conservé, ajusté y eliminé','Formato de los jueces y registro de cambios en anexos'];
+function informe(){if($('chk').innerHTML)return;$('chk').innerHTML=CH.map(c=>`<label class="ck"><input type="checkbox"> ${c}</label>`).join('');const r=()=>{const n=$('chk').querySelectorAll(':checked').length;$('chr').innerHTML=n===CH.length?'<span class="good">Completo.</span> Otra persona podría repetir tu procedimiento.':`${n} de ${CH.length} puntos.`};$('chk').onchange=r;r()}
+/* ---------- 9 quiz ---------- */
+const Q=[['El juicio de expertos aporta evidencia sobre…',['La fiabilidad','La validez de contenido','La estructura factorial'],1,'Valora si los ítems representan lo que quieres medir. Lo demás requiere aplicar el cuestionario.'],
+['Dos jueces dan la nota máxima a un ítem. Su CVC es…',['1,00','0,96','0,75'],2,'1 − (1/2)² = 0,75. Con dos jueces no se supera el 0,80.'],
+['Todos los jueces puntúan 3 en una escala de 1 a 4. ¿Cuánto vale la V de Aiken?',['0,67','0,75','1,00'],0,'(3 − 1) / (4 − 1) = 0,67. El 0,75 sale de dividir 3 entre 4, que no es la V.'],
+['¿Qué resta el CVC?',['La desviación típica','Un término de acuerdo por azar','La nota del juez más estricto'],1,'Resta (1/J) elevado a J, donde J es el número de jueces.'],
+['Un ítem tiene un CVC de 0,92, pero una V de 0,45 en claridad. ¿Qué haces?',['Lo conservas: el total es excelente','Revisas la redacción','Lo eliminas'],1,'El total esconde un problema concreto. La idea funciona y la redacción no.'],
+['Con cinco jueces y una escala de 1 a 4, ¿qué I-CVI se suele exigir?',['0,50','0,78','1,00'],2,'Lynn (1986) pide acuerdo total con cinco jueces o menos. El 0,78 se usa a partir de seis.'],
+['La V de Aiken es 0,87 con IC 95 % [0,62; 0,96]. ¿Qué indica el intervalo?',['Que la estimación es poco precisa','Que hay un error de cálculo','Que el 95 % de los jueces está de acuerdo'],0,'Con pocos jueces el intervalo es ancho. Informa de él y no presentes 0,87 como un valor exacto.'],
+['¿Qué valora la suficiencia?',['Si el ítem se entiende','Si los ítems de una dimensión bastan para medirla','Si hay jueces suficientes'],1,'Mira el conjunto de la dimensión. La claridad es la que se ocupa de la redacción.'],
+['Un juez puntúa 1 y el resto 4. Lo primero es…',['Quitar a ese juez','Leer su comentario','Eliminar el ítem'],1,'Puede haber visto algo importante. Quitar jueces porque discrepan falsea el resultado.'],
+['Lees «V de Aiken = 0,94» con ocho jueces y escala de 1 a 4. ¿Es posible?',['Sí, cualquier valor lo es','No: solo salen múltiplos de 1/24','Solo si hay unanimidad'],1,'22/24 = 0,92 y 23/24 = 0,96. No existe ningún valor intermedio.'],
+['¿Quién no debería ser juez de tu cuestionario?',['Una profesional que atiende a tu población','Tu director/a de tesis','Un especialista en psicometría'],1,'Ha participado en el estudio, así que le falta independencia. Su revisión es útil, pero aparte.'],
+['Terminas el juicio de expertos con un CVC total de 0,93. ¿Qué sigue?',['Aplicarlo ya a toda la muestra','Una prueba piloto con tu población','Dar el cuestionario por validado'],1,'Los jueces no son quienes responden. Falta comprobar que tu población entiende los ítems y estudiar la fiabilidad y la estructura.']];
+let qa=0,qc=0;function quiz(){qa=qc=0;$('qz').innerHTML=Q.map((q,i)=>`<div class="quiz-q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('');sc();
+ $('qz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];$('qz').querySelectorAll(`[data-q="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('right')});if(o!==q[2])b.classList.add('wrong');else qc++;qa++;$('fb'+i).innerHTML=(o===q[2]?'<span class="good">Correcto.</span> ':'<span class="bad">No es esa.</span> ')+q[3];sc()})}
+function sc(){$('qs').textContent=qa<Q.length?`${qc} aciertos · ${qa} de ${Q.length} respondidas`:`Resultado: ${qc} de ${Q.length}`}
+$('qr').onclick=()=>{quiz();scrollTo(0,0)};
+/* ---------- navegación ---------- */
+const secs=[...document.querySelectorAll('section')],dr=[ruta,()=>{jueces();if(!$('perfil').innerHTML)perfil()},indices,()=>{if(!D)carga('sim')},macro,hotel,()=>{if(!$('dc').innerHTML)decide()},informe,()=>{if(!$('qz').innerHTML)quiz()}];
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>ir(i);$('nav').appendChild(b);const d=document.createElement('div');d.className='sig';d.innerHTML=(i?`<button class="btn alt" data-ir="${i-1}">← Anterior</button>`:'<span></span>')+(i<secs.length-1?`<button class="btn" data-ir="${i+1}">Siguiente →</button>`:'');s.appendChild(d)});
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(+b.dataset.ir));
+let ini=true;function ir(i){secs.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('nav').children].forEach((b,j)=>{b.classList.toggle('on',j===i);j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});const n=$('nav'),b=n.children[i];n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.clientWidth/2;dr[i]();if(!ini)scrollTo(0,Math.min(scrollY,n.offsetTop));ini=false}
+const H0={calculadora:4,macro:5,caso:6,quiz:9},hs=location.hash.slice(1),h=H0[hs]||parseInt(hs,10);ir(h>=1&&h<=9?h-1:0);
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if($('njg').innerHTML)jueces();if(D)calc()}});
+window.__lab={ic,cvc,aiken,vcrit,kap,cat,conv,analiza:()=>R4,D:()=>D,MAC,HOT,hoja,leerXlsx};
+})();
+</script>
+</body>
+</html>

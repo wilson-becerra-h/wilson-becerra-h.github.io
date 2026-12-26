@@ -1,0 +1,177 @@
+---
+title: "Laboratorio de juicio de expertos: CVC y V de Aiken paso a paso"
+description: "Valida el contenido de tu cuestionario: calculadora de CVC y V de Aiken, dos casos publicados, plantilla de Excel sin macros, kit en Word para jueces y código en R."
+date: 2026-12-26T19:00:00
+categories: [validez de contenido, psicometría, tesis]
+lenguaje: Interactivo + R
+image: thumbnail.png
+image-alt: "Dos rectas que comparan la media dividida entre el máximo y la V de Aiken según la nota media de los jueces"
+resources:
+  - laboratorio.html
+  - plantilla-juicio-expertos.xlsx
+  - ejemplo-juicio-expertos.xlsx
+  - kit-juicio-expertos.docx
+---
+
+```{=html}
+<style>a.uri{overflow-wrap:anywhere}</style>
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#calculadora">Calcular con mis datos</a>
+  <a class="wb-btn wb-btn-ghost" href="kit-juicio-expertos.docx" download>Kit en Word para jueces</a>
+</p>
+```
+
+«El instrumento fue validado por tres expertos». Muchas tesis se quedan en esa frase, y no basta: falta saber quiénes eran, qué valoraron, con qué índice y qué cambió después. Este laboratorio te acompaña en todo el proceso del **juicio de expertos**, también llamado criterio de jueces.
+
+Parte de la [macro de Excel de Maldonado-Suárez y Santoyo-Telles (2024)](https://doi.org/10.5281/zenodo.12535410) para calcular el coeficiente de validez de contenido, y la completa con la V de Aiken, los comentarios de los jueces y un caso publicado.
+
+## Qué vas a encontrar
+
+| Pestaña | Qué haces |
+|:--|:--|
+| 1 · Ruta | Seguir los ocho pasos y saber qué guardar como prueba en cada uno |
+| 2 · Jueces | Elegir a quién invitar y ver qué cambia con 3, 5 o 10 jueces |
+| 3 · Índices | Mover las notas de cinco jueces y comparar CVC, V de Aiken e I-CVI |
+| 4 · Calculadora | Abrir tu Excel o CSV y obtener resultados, gráfico, tabla y texto en APA |
+| 5 · La macro | Usar el Excel original, rehacer sus cálculos y evitar seis fallos |
+| 6 · Caso hotelero | Leer con ojo crítico un estudio con ocho jueces |
+| 7 · Decide | Conservar, ajustar o eliminar ocho ítems según notas y comentarios |
+| 8 · Informe | Descargar plantillas y revisar si tu informe está completo |
+| 9 · Quiz | Doce preguntas con explicación |
+
+## Las dos fórmulas
+
+El **CVC** de Hernández-Nieto (2002) divide la media de los $J$ jueces entre la nota máxima y resta el acuerdo esperable por azar:
+
+$$
+CVC_i = \frac{\bar{x}_i}{x_{\text{máx}}} - \left(\frac{1}{J}\right)^{J}
+$$
+
+La **V de Aiken** (1980, 1985) sitúa esa misma media entre el mínimo $l$ y el máximo $c$ de la escala:
+
+$$
+V_i = \frac{\bar{x}_i - l}{c - l}
+$$
+
+Parecen casi iguales, pero no se leen igual. Si todos los jueces puntúan 3 en una escala de 1 a 4, dividir entre el máximo da 0,75 y la V de Aiken da 0,67.
+
+## Hazlo en R
+
+No necesitas ningún paquete para calcularlos:
+
+```{r}
+cvc <- function(x, maximo) {
+  j <- length(x)
+  mean(x) / maximo - (1 / j)^j
+}
+
+v_aiken <- function(x, minimo, maximo, conf = 0.95) {
+  n <- length(x)
+  k <- maximo - minimo
+  z <- qnorm(1 - (1 - conf) / 2)
+  V <- (mean(x) - minimo) / k
+  raiz <- z * sqrt(4 * n * k * V * (1 - V) + z^2)
+  c(V  = V,
+    LI = (2 * n * k * V + z^2 - raiz) / (2 * (n * k + z^2)),
+    LS = (2 * n * k * V + z^2 + raiz) / (2 * (n * k + z^2)))
+}
+```
+
+El intervalo es el de Penfield y Giacobbi (2004). Probamos con la claridad de un ítem según cinco jueces (datos simulados):
+
+```{r}
+claridad <- c(4, 4, 3, 4, 3)
+round(v_aiken(claridad, minimo = 1, maximo = 4), 2)
+```
+
+La V es buena, pero el límite inferior queda lejos de 0,80. Con cinco jueces la precisión es limitada, y conviene decirlo.
+
+Ahora, tres ítems del ejemplo de la macro. Cada nota es la suma de cuatro criterios, así que el máximo es 16:
+
+```{r}
+macro <- rbind(item_1 = c(16, 15, 15), item_8 = c(16, 16, 16), item_12 = c(10, 16, 16))
+round(apply(macro, 1, cvc, maximo = 16), 4)
+```
+
+Son los mismos valores que da el Excel. Fíjate en el ítem 12: su CVC es «bueno», pero un juez le puso un 10. Ese comentario hay que leerlo.
+
+## El mismo dato, dos lecturas
+
+```{r}
+#| label: fig-indices
+#| fig-cap: "Con la misma nota media, dividir entre el máximo da un valor más alto que la V de Aiken, salvo en la nota máxima."
+#| fig-alt: "Dos rectas según la nota media de 1 a 4. La media entre el máximo va de 0,25 a 1 y la V de Aiken va de 0 a 1."
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+library(ggplot2)
+
+media <- seq(1, 4, by = 0.01)
+d <- rbind(
+  data.frame(media, valor = media / 4,       indice = "Media ÷ máximo (CVC sin corregir)"),
+  data.frame(media, valor = (media - 1) / 3, indice = "V de Aiken")
+)
+coma <- function(x) format(x, decimal.mark = ",", nsmall = 2)
+
+g <- ggplot(d, aes(media, valor, colour = indice)) +
+  geom_hline(yintercept = 0.8, colour = "#9AA7C7", linetype = "dashed") +
+  geom_line(linewidth = 1.3) +
+  geom_point(data = data.frame(media = 3, valor = c(3 / 4, 2 / 3), indice = unique(d$indice)), size = 4) +
+  annotate("text", x = 2.94, y = 0.81, label = "0,75", colour = "#E3B95F", hjust = 1, vjust = 1.3, size = 4.5) +
+  annotate("text", x = 3.06, y = 0.63, label = "0,67", colour = "#8FB8A8", hjust = 0, size = 4.5) +
+  annotate("text", x = 1, y = 0.84, label = "Mínimo habitual: 0,80", colour = "#9AA7C7", hjust = 0, size = 4) +
+  scale_colour_manual(values = c("#E3B95F", "#8FB8A8")) +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = coma) +
+  labs(x = "Nota media de los jueces (escala de 1 a 4)", y = "Valor del índice", colour = NULL,
+       title = "La misma nota, dos índices") +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.background  = element_rect(fill = "#0F0F11", colour = NA),
+    panel.background = element_rect(fill = "#0F0F11", colour = NA),
+    panel.grid.major = element_line(colour = "#26262B"),
+    panel.grid.minor = element_blank(),
+    text = element_text(colour = "#C8C8CE"), axis.text = element_text(colour = "#C8C8CE"),
+    plot.title = element_text(colour = "#EDEDEF", face = "bold"),
+    legend.position = "top", plot.margin = margin(14, 18, 12, 12)
+  )
+g
+```
+
+```{r}
+#| include: false
+ggsave("thumbnail.png", g, width = 8, height = 4.5, dpi = 150, bg = "#0F0F11")
+```
+
+Por eso, en tu tesis indica siempre **qué índice usaste, con qué escala y cuántos jueces**. Un 0,80 suelto no se puede interpretar.
+
+## Para llevar
+
+- [Plantilla de Excel sin macros](plantilla-juicio-expertos.xlsx): hasta 10 jueces, 50 ítems y cuatro criterios.
+- [Ejemplo resuelto](ejemplo-juicio-expertos.xlsx) con datos simulados.
+- [Kit en Word](kit-juicio-expertos.docx): carta de invitación, ficha del juez, rúbrica, formato de valoración, registro de cambios, constancia y modelo de redacción.
+
+Lo que escribas o cargues en el laboratorio **se queda en tu navegador**. Esta guía no sustituye la normativa de tu universidad ni el criterio de quien dirige tu tesis.
+
+## Para seguir
+
+- Después de los jueces viene la prueba piloto y el análisis de la estructura. Continúa con la [guía de estimadores para el AFC](../guia-estimadores-afc/index.qmd).
+- ¿Necesitas ayuda con la muestra o con la prueba estadística? Usa el [laboratorio de tesis](../laboratorio-tesis/index.qmd).
+
+## Referencias
+
+Aiken, L. R. (1980). Content validity and reliability of single items or questionnaires. *Educational and Psychological Measurement*, *40*(4), 955–959. <https://doi.org/10.1177/001316448004000419>
+
+Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. *Educational and Psychological Measurement*, *45*(1), 131–142. <https://doi.org/10.1177/0013164485451012>
+
+Escobar-Pérez, J., y Cuervo-Martínez, Á. (2008). Validez de contenido y juicio de expertos: una aproximación a su utilización. *Avances en Medición*, *6*, 27–36.
+
+Flores Aguilar, J. C., y Terán Cazares, M. M. (2022). Validez de contenido de juicio por expertos en instrumento para medir la influencia de factores psicosociales en el estrés organizacional en empresas del giro hotelero. *Compendium: Cuadernos de Economía y Administración*, *9*(3), 219–231. <https://doi.org/10.46677/compendium.v9i3.1130>
+
+Hernández-Nieto, R. (2002). *Contributions to statistical analysis*. Universidad de Los Andes.
+
+Maldonado-Suárez, N., y Santoyo-Telles, F. (2024a). *Macro para calcular el Coeficiente de Validez de Contenido* [Software]. Zenodo. <https://doi.org/10.5281/zenodo.12535410>
+
+Maldonado-Suárez, N., y Santoyo-Telles, F. (2024b). Validez de contenido por juicio de expertos: integración cuantitativa y cualitativa en la construcción de instrumentos de medición. *REIRE Revista d'Innovació i Recerca en Educació*, *17*(2), 1–19. <https://doi.org/10.1344/reire.46238>
+
+Penfield, R. D., y Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken's item content-relevance index. *Measurement in Physical Education and Exercise Science*, *8*(4), 213–225. <https://doi.org/10.1207/s15327841mpee0804_3>

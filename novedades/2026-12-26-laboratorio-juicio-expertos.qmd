@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de juicio de expertos"
+description: "Valida el contenido de tu cuestionario con CVC y V de Aiken: calculadora, casos publicados, plantilla de Excel y kit en Word."
+date: 2026-12-26T19:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio para validar el contenido de un cuestionario mediante juicio de expertos: calculadora de CVC y V de Aiken que abre tu Excel, dos casos publicados, ejercicios para decidir qué ítems cambiar, plantilla de Excel sin macros y un kit en Word para enviar a los jueces.
+
+[Ver el recurso →](../recursos/laboratorio-juicio-expertos/index.html)
