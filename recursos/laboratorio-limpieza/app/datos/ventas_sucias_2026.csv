@@ -1,0 +1,133 @@
+﻿id_pedido;fecha;cliente;correo;ciudad;canal;monto;estado
+P-1001;2026-07-01;Laura Díaz;laura.diaz@mail.com;Medellín ;Web;82500;entregado
+P-1002;2026-07-02;  Ana Gómez;ANA.GOMEZ@MAIL.COM;medellin;Tienda;91.000;CANCELADO
+P-1003;03/07/2026;  Raúl Gil;-;cali;whatsapp;278000;entregado
+P-1004;2026-07-04;luis vega ;luis.vega@mail.com;Barranquilla;Web;337.000;entregado
+P-1005;06/07/2026;luis vega ;LUIS.VEGA@MAIL.COM;Bogotá;tienda;322.500;Entreg.
+P-1006;07/07/2026;Valentina Ríos;VALENTINA.RIOS@MAIL.COM;MEDELLIN;whatsapp;$66.500;Entreg.
+P-1007;08/07/2026;julia peña ;julia.pena@mail.com ;Cali;Web;95.000 COP;Pendiente
+P-1008;09/07/2026;Ana Gómez;ana.gomez@mail.com;Cali;Tienda;236.500;Entreg.
+P-1009;2026-07-11;Ana Gómez;ana.gomez@mail.com;Cali;WhatsApp;182000;entregado
+P-1010;2026-07-12;raúl gil ;RAUL.GIL@MAIL.COM;Bogotá;Web;$ 273.500;CANCELADO
+P-1011;13/07/2026;LUIS VEGA;sin dato;Bogotá D.C.;Tienda;183000;entregado
+P-1012;14/07/2026;Ana Gómez;;medellin;WhatsApp;68.500;Pendiente
+P-1013;16/07/2026;  Carlos Ruiz;carlos.ruiz@mail.com;barranquilla;Web;$ 44.500;Pendiente
+P-1014;2026-07-17;ANA GÓMEZ;ANA.GOMEZ@MAIL.COM;BOGOTA;tienda;285.500 COP;Entreg.
+P-1015;18/07/2026;Luis Vega;LUIS.VEGA@MAIL.COM;Cali;WhatsApp;46.500 COP;ENTREGADO
+P-1016;2026-07-20;MATEO CRUZ;mateo.cruz@mail.com;Cali;Web;181.000;Entregado
+P-1017;21/07/2026;Marta Cano;marta.cano@mail.com ;Bogotá D.C.;tienda;$ 60.000;Entreg.
+P-1018;2026-07-22;Elena Paz;ELENA.PAZ@MAIL.COM;barranquilla;WhatsApp;$69.000;entregado
+P-1019;23/07/2026;  Diego Mora;diego.mora@mail.com; Bogotá;web;307.000;Entreg.
+P-1020;2026-07-25;Óscar Lara;oscar.lara@mail.com;Bogotá;tienda;245.000;entregado
+P-1021;26/07/2026;Laura Díaz;LAURA.DIAZ@MAIL.COM;CALI;whatsapp;143000;Entreg.
+;;;;;;;
+P-1022;27/07/2026;laura díaz ;laura.diaz@mail.com ;BOGOTA;web;337.000;Entreg.
+P-1023;2026-07-28;luis vega ;LUIS.VEGA@MAIL.COM;B/quilla;tienda;338.500 COP;Entregado
+P-1022 ;27/07/2026;laura díaz ;laura.diaz@mail.com ;Bogotá D.C.;web;337.000;entregado
+P-1024;30/07/2026;CAMILA SOTO;camila.soto@mail.com;B/quilla;whatsapp;$31.000;entregado
+P-1025;2026-07-31;sofía rojas ;sofia.rojas@mail.com;medellin;Web;$ 317.500;pendiente
+P-1026;30/02/2026;  Óscar Lara;sin dato;BOGOTA;Tienda;$291.000;Entreg.
+P-1027;02/08/2026;Raúl Gil;N/A;medellin;WhatsApp;$122.000;Entregado
+P-1028;04/08/2026;  Andrés León;andres.leon@mail.com ;MEDELLIN;web;100000;ENTREGADO
+P-1029;05/08/2026;  Mateo Cruz;MATEO.CRUZ@MAIL.COM;cali;tienda;$164.000;pendiente
+P-1030;06/08/2026;Luis Vega;luis.vega@mail.com;barranquilla;WhatsApp;313.000;Entregado
+P-1031;08/08/2026;  Andrés León;ANDRES.LEON@MAIL.COM;Barranquilla;web;116500;Pendiente
+P-1032;09/08/2026;LUIS VEGA;N/A;BOGOTA;tienda;296000;pendiente
+P-1033;10/08/2026;  Luis Vega;luis.vega@mail.com;barranquilla;WhatsApp;185.000 COP;ENTREGADO
+P-1034;11/08/2026;  Diego Mora;DIEGO.MORA@MAIL.COM;BOGOTA;web;$ 202.000;pendiente
+P-1035;13/08/2026;ELENA PAZ;elena.paz@mail.com;Barranquilla;Tienda;335500;entregado
+P-1036;14/08/2026;óscar lara ;oscar.lara@mail.com;cali;whatsapp;55500;Entregado
+P-1037;15/08/2026;Raúl Gil;-;Cali;Web;64.000 COP;CANCELADO
+P-1030;06/08/2026;Luis Vega;luis.vega@mail.com;Barranquilla;WhatsApp;313000;Entreg.
+P-1038;16/08/2026;camila soto ;CAMILA.SOTO@MAIL.COM;CALI;tienda;126.000 COP;entregado
+P-1039;18/08/2026;Laura Díaz;sin dato;Medellín;WhatsApp;111000;ENTREGADO
+P-1040;2026-08-19;carlos ruiz ;-;bogota;web;166.500 COP;cancelado
+P-1041;20/08/2026;Ana Gómez;ana.gomez@mail.com;BOGOTA;tienda;239.000 COP;ENTREGADO
+P-1042;21/08/2026;PEDRO NIÑO;pedro.nino@mail.com ;medellin;WhatsApp;42.500 COP;entregado
+P-1043;23/08/2026;elena paz ;elena.paz@mail.com ;Cali;web;$ 61.500;entregado
+P-1044;24/08/2026;Camila Soto;camila.soto@mail.com ;barranquilla;Tienda;261.000;Cancelado
+P-1045;25/08/2026;julia peña ;JULIA.PENA@MAIL.COM;Bogotá;whatsapp;$115.500;entregado
+P-1046;2026-08-27;CAMILA SOTO;camila.soto@mail.com; Bogotá;web;111500;ENTREGADO
+P-1047;2026-08-28;Óscar Lara;OSCAR.LARA@MAIL.COM;BOGOTA;tienda;$ 283.500;Entregado
+P-1048;29/08/2026;  Ana Gómez;ana.gomez@mail.com;cali;WhatsApp;$84.500;Entregado
+P-1049;2026-08-30;  Laura Díaz;laura.diaz@mail.com;Bogotá D.C.;web;42500;ENTREGADO
+P-1050;01/09/2026;  Óscar Lara;oscar.lara@mail.com; Bogotá;Tienda;243500;Pendiente
+P-1047 ;2026-08-28;Óscar Lara;OSCAR.LARA@MAIL.COM;Bogotá D.C.;tienda;$283.500;Entreg.
+P-1051;02/09/2026;  Laura Díaz;laura.diaz@mail.com ;CALI;whatsapp;$78.500;Entreg.
+P-1045 ;25/08/2026;julia peña ;JULIA.PENA@MAIL.COM; Bogotá;whatsapp;115.500 COP;Entreg.
+P-1052;03/09/2026;Pedro Niño;pedro.nino@mail.com;Barranquilla;web;287.500;CANCELADO
+P-1048 ;29/08/2026;  Ana Gómez;ana.gomez@mail.com;Cali;WhatsApp;$84.500;ENTREGADO
+P-1053;2026-09-04;VALENTINA RÍOS;VALENTINA.RIOS@MAIL.COM; Bogotá;tienda;88.000;ENTREGADO
+;;;;;;;
+P-1054;2026-09-06;Diego Mora;diego.mora@mail.com ;bogota;WhatsApp;256.000 COP;ENTREGADO
+P-1055;2026-09-07;  Sofía Rojas;SOFIA.ROJAS@MAIL.COM;Medellín;Web;212.000 COP;pendiente
+P-1056;08/09/2026;SOFÍA ROJAS;sofia.rojas@mail.com;BOGOTA;tienda;326.000;Entregado
+P-1057;09/09/2026;  Julia Peña;JULIA.PENA@MAIL.COM;Medellín ;whatsapp;$166.500;Entregado
+P-1058;2026-09-11;MATEO CRUZ;mateo.cruz@mail.com ;MEDELLIN;web;196000;Entreg.
+P-1059;12/09/2026;  Laura Díaz;laura.diaz@mail.com;Medellín ;tienda;284000;cancelado
+P-1058 ;2026-09-11;MATEO CRUZ;mateo.cruz@mail.com ;Medellín;web;$196.000;Entregado
+P-1060;2026-09-13;raúl gil ;raul.gil@mail.com;Cali;WhatsApp;$214.000;entregado
+P-1061;15/09/2026;  Julia Peña;julia.pena@mail.com ;CALI;Web;333000;ENTREGADO
+P-1062;16/09/2026;Camila Soto;camila.soto@mail.com; Bogotá;tienda;322.000 COP;Entregado
+P-1063;2026-09-17;Valentina Ríos;valentina.rios@mail.com ;Medellín;WhatsApp;79000;ENTREGADO
+P-1064;18/09/2026;  Julia Peña;-;Cali;web;208000;entregado
+P-1065;20/09/2026;luis vega ;LUIS.VEGA@MAIL.COM;cali;Tienda;$ 299.000;pendiente
+P-1066;21/09/2026;Luis Vega;sin dato;medellin;WhatsApp;297.500;entregado
+P-1067;22/09/2026;  Laura Díaz;laura.diaz@mail.com;medellin;Web;$ 278.000;entregado
+P-1068;23/09/2026;Sofía Rojas;sofia.rojas@mail.com;BOGOTA;tienda;83000;entregado
+P-1069;25/09/2026;SOFÍA ROJAS;sofia.rojas@mail.com;Barranquilla;WhatsApp;$ 342.000;cancelado
+P-1070;2026-09-26;JULIA PEÑA;julia.pena@mail.com ;Medellín ;Web;80000;Entreg.
+P-1064 ;18/09/2026;  Julia Peña;-;cali;web;208.000;entregado
+P-1071;2026-09-27;Pedro Niño;; Bogotá;tienda;324.500 COP;ENTREGADO
+P-1072;28/09/2026;carlos ruiz ;carlos.ruiz@mail.com;Cali;whatsapp;$302.000;Entregado
+P-1073;30/09/2026;ana gómez ;ANA.GOMEZ@MAIL.COM;Medellín;Web;342000;Entregado
+P-1074;01/10/2026;Óscar Lara;oscar.lara@mail.com ;Medellín;Tienda;191000;Entreg.
+P-1075;2026-10-02;  Sofía Rojas;SOFIA.ROJAS@MAIL.COM;Medellín ;WhatsApp;254000;pendiente
+P-1076;04/10/2026;pedro niño ;pedro.nino@mail.com;Medellín ;Web;336.000 COP;entregado
+P-1077;05/10/2026;Elena Paz;elena.paz@mail.com ;Medellín ;Tienda;$ 299.000;entregado
+P-1078;06/10/2026;CAMILA SOTO;CAMILA.SOTO@MAIL.COM;Bogotá D.C.;WhatsApp;57.500 COP;Entregado
+P-1079;07/10/2026;Sofía Rojas;sofia.rojas@mail.com;CALI;web;231000;pendiente
+P-1080;09/10/2026;óscar lara ;oscar.lara@mail.com;barranquilla;tienda;162.500;entregado
+P-1081;10/10/2026;julia peña ;;Bogotá D.C.;whatsapp;311.500;ENTREGADO
+P-1082;11/10/2026;  Camila Soto;camila.soto@mail.com;CALI;web;$ 153.500;Cancelado
+P-1083;2026-10-12;Sofía Rojas;sofia.rojas@mail.com;MEDELLIN;tienda;328.500;Entreg.
+P-1084;2026-10-14;Raúl Gil;N/A;bogota;WhatsApp;180000;ENTREGADO
+P-1085;15/10/2026;ELENA PAZ;elena.paz@mail.com;cali;Web;240.000 COP;Entregado
+P-1086;16/10/2026;Sofía Rojas;sofia.rojas@mail.com ;BOGOTA;tienda;$317.500;Entreg.
+P-1087;17/10/2026;Elena Paz;elena.paz@mail.com;Medellín ;whatsapp;262.000;Entreg.
+P-1088;19/10/2026;luis vega ;luis.vega@mail.com;medellin;web;225.500;entregado
+P-1089;20/10/2026;Ana Gómez;ana.gomez@mail.com;Medellín ;Tienda;149.500;CANCELADO
+P-1090;21/10/2026;  Carlos Ruiz;sin dato;bogota;WhatsApp;310.000;entregado
+;;;;;;;
+P-1091;23/10/2026;  Camila Soto;-;medellin;Web;$ 109.000;entregado
+P-1092;24/10/2026;Mateo Cruz;mateo.cruz@mail.com;Medellín;tienda;234.500 COP;Entreg.
+P-1093;25/10/2026;LUIS VEGA;;Bogotá D.C.;whatsapp;109500;CANCELADO
+P-1094;26/10/2026;ELENA PAZ;elena.paz@mail.com;B/quilla;Web;$168.500;ENTREGADO
+P-1095;28/10/2026;Raúl Gil;raul.gil@mail.com; Bogotá;Tienda;$ 324.000;CANCELADO
+P-1096;31/11/2026;  Valentina Ríos;sin dato;Bogotá D.C.;WhatsApp;$ 159.500;entregado
+P-1097;30/10/2026;andrés león ;andres.leon@mail.com; Bogotá;Web;148000;Pendiente
+P-1098;31/10/2026;Andrés León;andres.leon@mail.com;B/quilla;tienda;165.000;Entreg.
+P-1099;02/11/2026;Luis Vega;luis.vega@mail.com ;Bogotá;WhatsApp;318.000 COP;Entregado
+P-1100;03/11/2026;LAURA DÍAZ;LAURA.DIAZ@MAIL.COM;bogota;web;$ 310.500;entregado
+P-1101;04/11/2026;Raúl Gil;sin dato;bogota;Tienda;314000;entregado
+P-1102;05/11/2026;valentina ríos ;valentina.rios@mail.com;Medellín ;WhatsApp;$127.000;Entregado
+P-1103;07/11/2026;  Valentina Ríos;sin dato;bogota;web;142.500 COP;Entreg.
+P-1104;08/11/2026;Camila Soto;camila.soto@mail.com ;medellin;Tienda;297.500;ENTREGADO
+P-1105;09/11/2026;andrés león ;andres.leon@mail.com ;CALI;WhatsApp;262.000 COP;pendiente
+P-1106;11/11/2026;Pedro Niño;pedro.nino@mail.com;MEDELLIN;Web;288.000;ENTREGADO
+P-1107;12/11/2026;  Valentina Ríos;valentina.rios@mail.com ; Bogotá;tienda;$ 214.000;entregado
+P-1108;13/11/2026;Sofía Rojas;SOFIA.ROJAS@MAIL.COM;Bogotá D.C.;WhatsApp;290500;entregado
+P-1108;13/11/2026;Sofía Rojas;SOFIA.ROJAS@MAIL.COM;BOGOTA;WhatsApp;$ 290.500;entregado
+P-1109;14/11/2026;camila soto ;camila.soto@mail.com;Cali;Web;$ 147.500;CANCELADO
+P-1110;16/11/2026;Carlos Ruiz;carlos.ruiz@mail.com;MEDELLIN;tienda;110.500 COP;ENTREGADO
+P-1111;2026-11-17;  Camila Soto;camila.soto@mail.com;Bogotá D.C.;whatsapp;289500;ENTREGADO
+P-1112;2026-11-18;PEDRO NIÑO;pedro.nino@mail.com;cali;Web;279.000;ENTREGADO
+P-1113;19/11/2026;  Laura Díaz;laura.diaz@mail.com ;bogota;Tienda;54.500 COP;ENTREGADO
+P-1114;2026-11-21;Laura Díaz;laura.diaz@mail.com;Bogotá;WhatsApp;$119.000;Entreg.
+P-1115;22/11/2026;CAMILA SOTO;sin dato;CALI;web;$99.000;CANCELADO
+P-1116;2026-11-23;JULIA PEÑA;julia.pena@mail.com;Barranquilla;Tienda;$ 93.000;Entregado
+P-1117;31/09/2026;ANDRÉS LEÓN;andres.leon@mail.com;barranquilla;whatsapp;205.000 COP;ENTREGADO
+P-1118;2026-11-26;mateo cruz ;mateo.cruz@mail.com;Bogotá;web;$ 179.500;entregado
+P-1119;27/11/2026;Carlos Ruiz;N/A; Bogotá;tienda;252.000 COP;Entreg.
+P-1117 ;31/09/2026;ANDRÉS LEÓN;andres.leon@mail.com;Barranquilla;whatsapp;205.000;Entregado
+P-1120;28/11/2026;laura díaz ;laura.diaz@mail.com;MEDELLIN;WhatsApp;326000;ENTREGADO

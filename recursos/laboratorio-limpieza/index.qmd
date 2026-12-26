@@ -1,0 +1,55 @@
+---
+title: "Laboratorio de limpieza de datos: SQL, Python y R"
+description: "12 lecciones y 120 ejercicios corregidos en el navegador para aprender a limpiar datos con SQL, Python y R, más un reto de 9 indicadores para Power BI o Excel."
+date: 2026-12-26T15:00:00
+categories: [limpieza de datos, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: SQL, Python y R
+image: thumbnail.png
+image-alt: "Captura del laboratorio: una tabla de clientes con los errores marcados en rojo y la lista de problemas que se pueden limpiar"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#ejercicios">Ir a los ejercicios</a>
+</p>
+```
+
+Espacios de más, una ciudad escrita de cuatro formas, fechas en distinto orden, números que en realidad son texto… Casi todas las tablas reales llegan así. En este laboratorio aprendes a **limpiarlas con código**, y ves el mismo problema resuelto en SQL, en Python y en R.
+
+[![Toca un problema y mira cómo cambia la tabla.](thumbnail.png){fig-alt="Captura del laboratorio: una tabla con los errores marcados en rojo y los problemas que se pueden limpiar"}](app/index.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| Lecciones | 12 problemas de limpieza, de contar huecos al reto final, en SQL, Python, R y Power Query |
+| Ejercicios | 120 ejercicios cortos (40 por lenguaje), en diez temas y dos niveles, con solución |
+| Power BI y Excel | Un archivo con 132 filas para limpiar en tu propio programa y 9 indicadores para comprobar tus resultados |
+| Chuleta | La misma tarea en SQL, Python, R, Power Query y Excel |
+| Tus datos | Pega una tabla o abre un CSV, mira qué está sucio y límpialo. El archivo no sale de tu navegador |
+
+Si empiezas de cero, prueba la **lección 1 en SQL**, que es la que carga más rápido.
+
+## Qué se ejecuta y qué no
+
+- **SQL, Python (con pandas) y R** se ejecutan de verdad dentro de tu navegador. Python y R se descargan la primera vez, así que conviene tener wifi y un poco de paciencia.
+- **Power BI y Excel** se usan en tu ordenador: la página te da el archivo y los pasos, y corrige tus resultados. Algún menú puede variar según tu versión.
+
+Los datos son **inventados**, con errores puestos a propósito. Tu código y tu avance se guardan **solo en tu navegador**.
+
+## El archivo del reto
+
+- [Descargar en Excel](app/datos/ventas_sucias_2026.xlsx){download="ventas_sucias_2026.xlsx"}
+- [Descargar en CSV](app/datos/ventas_sucias_2026.csv){download="ventas_sucias_2026.csv"}
+
+## Para seguir
+
+- Con la tabla ya limpia, explórala en el [laboratorio de EDA](../laboratorio-eda/index.qmd).
+- Si R es nuevo para ti, empieza por el [laboratorio de R](../laboratorio-r/index.qmd).
+
+El laboratorio incluye software libre: [SQLite](https://www.sqlite.org/) con [sql.js](https://sql.js.org/), [Pyodide](https://pyodide.org/), [pandas](https://pandas.pydata.org/) y [webR](https://docs.r-wasm.org/webr/latest/).

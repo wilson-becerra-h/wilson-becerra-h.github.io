@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Laboratorio de limpieza de datos · Wilson Becerra</title>
+<meta name="description" content="Laboratorio interactivo en español para aprender a limpiar datos con SQL, Python y R: 12 lecciones, 120 ejercicios corregidos en el navegador y un reto para Power BI y Excel.">
+<link rel="icon" href="../../../assets/img/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><nav class="scroll" id="menu" aria-label="Secciones">
+<a href="#inicio">Inicio</a><a href="#lecciones">Lecciones</a><a href="#ejercicios">Ejercicios</a><a href="#power-bi">Power BI y Excel</a><a href="#chuleta">Chuleta</a><a href="#libre">Tus datos</a>
+</nav></header>
+
+<main>
+<section id="v-inicio">
+  <div class="panel">
+    <div class="lectura">
+      <h1>Laboratorio de limpieza de datos</h1>
+      <p class="cifra"><b id="sucias"></b> <span id="sucias-t"></span></p>
+      <p>Toca un problema y mira cómo cambia la tabla. Después lo haces tú con código.</p>
+      <a class="boton" id="seguir" href="#leccion-1">Empezar</a>
+    </div>
+    <div class="tiras" id="tiras" role="group" aria-label="Problemas de la tabla"></div>
+  </div>
+  <div class="hoja"><div class="scroll" id="demo"></div><p class="mini" id="demo-cod" aria-live="polite">Datos de ejemplo inventados.</p></div>
+  <div class="mas"><h2>120 ejercicios para practicar</h2><p>Hay 40 de SQL, 40 de Python y 40 de R, en diez temas y dos niveles. <span id="mas-n"></span></p><a class="boton" href="#ejercicios">Ver ejercicios</a></div>
+  <div class="ruta"><h2>Tu ruta</h2><div id="ruta"></div><p class="cred">El código se ejecuta en tu navegador con <a href="https://www.sqlite.org">SQLite</a>, <a href="https://pyodide.org">Pyodide</a>, <a href="https://pandas.pydata.org">pandas</a> y <a href="https://docs.r-wasm.org/webr/latest/">webR</a>. Tu avance se guarda solo en este dispositivo.</p><p class="cred"><a href="../index.html">Sobre este laboratorio</a> · <a href="../../../ciencia-datos/index.html">Más recursos de ciencia de datos de Wilson Becerra</a></p></div>
+</section>
+
+<section id="v-lecciones" hidden>
+  <div class="lec">
+    <aside><ol id="lista"></ol></aside>
+    <article>
+      <div class="cab"><button class="sec" id="ant" aria-label="Lección anterior">Anterior</button><label class="solo-movil" for="salto">Lección</label><select id="salto" class="solo-movil"></select><button class="sec" id="sig" aria-label="Lección siguiente">Siguiente</button></div>
+      <h1 id="l-t"></h1><p class="intro" id="l-d"></p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Herramienta"></div>
+      <div class="dos">
+        <div><h3 id="tabla-t">Tabla de partida</h3><div class="scroll" id="antes"></div><div id="otra-t"></div><p class="nota" id="l-nota"></p><button class="sec" id="copiar-tabla" hidden>Copiar tabla para Excel</button></div>
+        <div id="taller">
+          <h3 id="l-pide"></h3><ul id="metas"></ul>
+          <textarea class="cod" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor de código"></textarea>
+          <div class="fichas" id="fichas" role="group" aria-label="Fichas de código"></div>
+          <div class="acc"><button class="boton" id="correr">Ejecutar</button><button class="sec" id="parar" hidden>Detener</button><button class="sec" id="deshacer">Deshacer</button><button class="sec" id="reiniciar">Reiniciar</button><button class="sec" id="ver-pista" hidden>Ver pista</button><button class="sec" id="solucion">Ver solución</button></div>
+          <p class="mini" id="peso"></p>
+          <div id="estado" role="status"></div>
+          <div class="scroll" id="despues"></div>
+          <h3 id="piezas-t">Qué hace cada pieza</h3><dl id="piezas"></dl>
+        </div>
+        <div id="guia" hidden></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="v-ejercicios" hidden>
+  <div class="ancho">
+    <h1>Ejercicios de limpieza</h1>
+    <p class="intro">Elige lenguaje, tema y nivel. Cada ejercicio se resuelve en uno o dos minutos y se revisa al ejecutarlo.</p>
+    <div class="tabs" id="tabs-ej" role="tablist" aria-label="Lenguaje"></div>
+    <div class="acc"><select id="f-tema" aria-label="Tema"></select><select id="f-nivel" aria-label="Nivel"><option value="0">Todos los niveles</option><option value="1">Básico</option><option value="2">Intermedio</option></select><label class="chk" for="f-pend"><input type="checkbox" id="f-pend"> Solo pendientes</label></div>
+    <p id="ej-n" role="status"></p><progress id="ej-p" aria-label="Avance"></progress>
+    <div id="ej"></div>
+  </div>
+</section>
+
+<section id="v-power-bi" hidden>
+  <div class="ancho">
+    <h1>Reto para Power BI y Excel</h1>
+    <p class="intro">Limpia el archivo en tu propio Power Query, calcula los nueve indicadores y escribe aquí tus resultados. La página te dice si vas bien y qué paso te pudo faltar.</p>
+    <div class="acc"><a class="boton" href="datos/ventas_sucias_2026.xlsx" download>Descargar Excel</a><a class="sec" href="datos/ventas_sucias_2026.csv" download style="text-decoration:none">Descargar CSV</a><button class="sec" id="copiar-csv">Copiar los datos</button><span class="mini" id="csv-msg" role="status">132 filas y 8 columnas. Pedidos inventados, de julio a noviembre de 2026.</span></div>
+    <div class="tabs" id="tabs-pq" role="tablist" aria-label="Programa"></div>
+    <div class="dos">
+      <div><h2>Limpieza, paso a paso</h2><p>Marca cada paso cuando lo termines.</p><div id="pasos"></div></div>
+      <div><h2>Tus indicadores <span id="ind-n"></span></h2><div id="inds"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-chuleta" hidden>
+  <div class="ancho">
+    <h1>Chuleta de limpieza</h1>
+    <p class="intro">La misma tarea en cada herramienta. Toca un código para copiarlo.</p>
+    <div class="acc"><input id="buscar" type="search" placeholder="Buscar: duplicados, fecha, nulo…" aria-label="Buscar en la chuleta"></div>
+    <div class="tabs" id="tabs-ch" role="tablist" aria-label="Herramienta"></div>
+    <p class="mini" id="ch-msg" role="status"></p>
+    <div id="ch"></div>
+  </div>
+</section>
+
+<section id="v-libre" hidden>
+  <div class="ancho">
+    <h1>Practica con tus datos</h1>
+    <p class="intro">Pega una tabla o abre un CSV, mira qué está sucio y límpialo con código. El archivo se queda en tu navegador.</p>
+    <div class="dos">
+      <div>
+        <div class="acc"><label class="sec arch" for="archivo">Abrir CSV<input type="file" id="archivo" accept=".csv,.txt,.tsv,text/csv"></label><button class="sec" id="ejemplo">Usar el archivo del reto</button></div>
+        <textarea class="cod" id="pega" spellcheck="false" autocapitalize="off" aria-label="Tabla en texto, con encabezados en la primera línea"></textarea>
+        <h2>Diagnóstico</h2><div id="diag"></div>
+      </div>
+      <div>
+        <div class="tabs" id="tabs-li" role="tablist" aria-label="Lenguaje"></div>
+        <textarea class="cod" id="ed-li" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Tu código"></textarea>
+        <div class="acc"><button class="boton" id="correr-li">Ejecutar</button><button class="sec" id="parar-li" hidden>Detener</button><button class="sec" id="copiar-li" hidden>Copiar resultado</button></div>
+        <div id="estado-li" role="status"></div><div class="scroll" id="sal-li"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="lecciones.js"></script><script src="ejercicios.js"></script><script src="motores.js"></script><script src="app.js"></script>
+</body></html>

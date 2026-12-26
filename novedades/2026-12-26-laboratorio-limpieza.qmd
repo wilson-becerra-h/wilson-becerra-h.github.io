@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de limpieza de datos"
+description: "Aprende a limpiar datos con SQL, Python y R: 12 lecciones, 120 ejercicios corregidos en el navegador y un reto para Power BI y Excel."
+date: 2026-12-26T15:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para aprender a limpiar datos: 12 lecciones, 120 ejercicios que se corrigen en el navegador con SQL, Python y R, y un reto de 9 indicadores para resolver en Power BI o Excel.
+
+[Ver el recurso →](../recursos/laboratorio-limpieza/index.html)
