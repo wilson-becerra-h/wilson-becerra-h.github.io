@@ -15,7 +15,7 @@ description: "Licenciado en Psicología. Estudio análisis y ciencia de datos, m
     <div class="wb-links">
       <a class="wb-pill" href="https://github.com/wilson-becerra-h">GitHub</a>
       <a class="wb-pill" href="https://orcid.org/0000-0002-4703-8589">ORCID</a>
-      <a class="wb-pill" href="https://www.linkedin.com/in/wilson-alexis-becerra-herrera-647b39354/">LinkedIn</a>
+      <a class="wb-pill" href="https://www.linkedin.com/in/wilson-becerra-h">LinkedIn</a>
       <a class="wb-pill" href="https://www.youtube.com/@WilsonBecerra123">YouTube</a>
     </div>
   </div>
