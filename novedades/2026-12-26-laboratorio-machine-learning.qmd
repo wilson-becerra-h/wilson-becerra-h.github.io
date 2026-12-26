@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de machine learning"
+description: "Diez algoritmos que se entrenan paso a paso en un gráfico, con metodología, experimentos y código en Python."
+date: 2026-12-26T15:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para entender los algoritmos de machine learning más usados viéndolos aprender: arrastras los datos, avanzas paso a paso y te llevas el código en Python con sus resultados.
+
+[Ver el recurso →](../recursos/laboratorio-machine-learning/index.html)

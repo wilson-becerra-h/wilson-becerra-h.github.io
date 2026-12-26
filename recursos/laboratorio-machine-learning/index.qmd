@@ -1,0 +1,78 @@
+---
+title: "Laboratorio de machine learning: diez algoritmos que se entrenan delante de ti"
+description: "Laboratorio interactivo con simuladores, metodología y código en Python paso a paso: regresión, Ridge y LASSO, boosting, logística, KNN, árboles, bosques, SVM y K-means."
+date: 2026-12-26T15:00:00
+categories: [machine learning, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Simulador de máquinas de soporte vectorial: una frontera curva rodea a un grupo de puntos y deja fuera al otro, con los controles al lado"
+resources:
+  - laboratorio.html
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#metodologia">Empezar por la metodología</a>
+</p>
+```
+
+Un algoritmo se entiende mejor cuando lo ves equivocarse y corregirse. En este laboratorio, elaborado por Wilson Becerra, cada modelo se entrena **paso a paso en un gráfico**: puedes arrastrar los datos, añadir otros y mover los parámetros para ver qué cambia.
+
+[![El simulador de SVM con kernel RBF.](thumbnail.png){fig-alt="Simulador de SVM con una frontera curva que rodea a un grupo de puntos"}](laboratorio.html#svm)
+
+## Qué vas a encontrar
+
+| Algoritmo | Para qué sirve | Qué ves en el gráfico |
+|:--|:--|:--|
+| [Regresión lineal](laboratorio.html#lineal) | Predecir un número | La recta busca el menor error |
+| [Regresión polinómica](laboratorio.html#polinomica) | Predecir con curvas | El sobreajuste, grado a grado |
+| [Ridge y LASSO](laboratorio.html#regularizacion) | Frenar un modelo con muchas variables | Los coeficientes se encogen o desaparecen |
+| [Gradient boosting](laboratorio.html#boosting) | Predecir con tablas de datos | Cada árbol corrige al anterior |
+| [Regresión logística](laboratorio.html#logistica) | Clasificar con probabilidades | La frontera y el efecto del umbral |
+| [KNN](laboratorio.html#knn) | Clasificar por parecido | La votación de los vecinos |
+| [Árbol de decisión](laboratorio.html#arbol) | Clasificar con reglas | Cada pregunta parte el espacio |
+| [Bosque aleatorio](laboratorio.html#bosque) | Clasificar con muchos árboles | El voto conjunto suaviza los errores |
+| [SVM](laboratorio.html#svm) | Clasificar con el mayor margen | La calle, los vectores de soporte y el kernel |
+| [K-means](laboratorio.html#kmeans) | Encontrar grupos | Los centros se mueven hasta estabilizarse |
+
+Además hay una sección de [metodología](laboratorio.html#metodologia), con los ocho pasos de un proyecto, la validación cruzada y las métricas, y otra para [comparar modelos](laboratorio.html#comparar) con los mismos datos.
+
+## Cómo usarlo
+
+1. **Avanza paso a paso** con el botón principal y lee la frase que explica cada movimiento.
+2. **Haz los tres experimentos** de cada algoritmo. Están pensados para que el modelo falle.
+3. **Copia el código** en Colab o Jupyter y ejecútalo por orden. Debajo de cada bloque está su resultado.
+4. **Responde la pregunta final.** Tu progreso se guarda solo en tu navegador.
+
+## Dos ideas para no perderse
+
+Un modelo se juzga con datos que no ha visto. En regresión, el error habitual es el cuadrático medio:
+
+$$
+MSE = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2
+$$
+
+En clasificación, la exactitud no basta cuando las clases están desequilibradas. Hay que mirar también:
+
+$$
+\text{Precisión} = \frac{VP}{VP + FP}, \qquad \text{Sensibilidad} = \frac{VP}{VP + FN}
+$$
+
+## Antes de empezar
+
+- Los datos de los simuladores son inventados. Los del código son conjuntos abiertos incluidos en scikit-learn, salvo dos ejemplos con datos simulados que se indican.
+- El código se ha ejecutado con scikit-learn 1.10. Con otra versión los números pueden variar un poco.
+
+## Para seguir
+
+- Antes de modelar, explora: [laboratorio de EDA en R y Python](../laboratorio-eda/index.qmd).
+- Practica para una entrevista con las [preguntas de análisis de datos](../preguntas-entrevista-datos/index.qmd).
+
+## Referencias
+
+Hastie, T., Tibshirani, R., y Friedman, J. (2009). *The elements of statistical learning: Data mining, inference, and prediction* (2.ª ed.). Springer.
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., y Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825-2830.
