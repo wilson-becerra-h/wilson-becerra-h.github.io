@@ -140,3 +140,4 @@ main:focus { outline: none; }
 .wb-acc-chk input { width: 22px; height: 22px; flex: none; accent-color: var(--wb-gold); margin: 0; }
 .wb-acc-reset { width: 100%; min-height: 44px; background: none; color: var(--wb-text); border: 1px solid var(--wb-borde, #3A3A42); border-radius: 10px; font-size: 15px; }
 @media print { #wb-acc, #wb-regla, .wb-salto { display: none !important; } }
+html[data-wb-tema] :is(.quarto-category, .quarto-categories, .listing-category, .quarto-title-meta-heading) { opacity: 1 !important; }
