@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Preguntas de entrevista para análisis de datos"
+description: "Guía interactiva con 720 preguntas y respuestas de Python, R, SQL, Power BI, Excel, ETL y más, con tarjetas y simulacro."
+date: 2026-12-26T13:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nueva guía interactiva para preparar entrevistas de análisis de datos: 720 preguntas con respuesta sobre diez temas, de SQL y Python a Power BI, ETL y análisis exploratorio. Puedes estudiarlas con tarjetas, buscarlas en una lista o hacer un simulacro con cronómetro.
+
+[Ver el recurso →](../recursos/preguntas-entrevista-datos/index.html)

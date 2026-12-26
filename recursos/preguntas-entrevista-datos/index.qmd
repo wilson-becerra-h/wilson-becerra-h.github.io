@@ -1,0 +1,59 @@
+---
+title: "Preguntas de entrevista para análisis de datos"
+description: "720 preguntas con respuesta de Python, R, SQL, Power BI, Power Query, Excel, nube, ETL, limpieza y análisis exploratorio, con tarjetas, buscador y simulacro."
+date: 2026-12-26T13:00:00
+categories: [entrevistas, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Captura de la guía: una pregunta de SQL sobre WHERE y HAVING con su respuesta y el código"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir la guía →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#sql">Empezar por SQL</a>
+</p>
+```
+
+En una entrevista de análisis de datos no basta con reconocer la respuesta: hay que **explicarla en voz alta y con un ejemplo**. Esta guía interactiva sirve para practicar eso con 720 preguntas, 72 de cada tema, desde lo básico hasta lo avanzado.
+
+[![Una tarjeta de la guía, con la respuesta y su código.](thumbnail.png){fig-alt="Captura de la guía con una pregunta de SQL, su respuesta y el código"}](app/index.html)
+
+## Qué temas incluye
+
+| Tema | Qué se practica |
+|:--|:--|
+| [Python](app/index.html#python) | pandas, limpieza, fechas, visualización y estadística |
+| [R](app/index.html#r) | dplyr, tidyr, ggplot2, pruebas y modelos |
+| [SQL](app/index.html#sql) | JOIN, CTE, funciones de ventana y casos de negocio |
+| [Power BI](app/index.html#powerbi) | Modelado, DAX, seguridad y rendimiento |
+| [Power Query](app/index.html#powerquery) | Transformaciones, lenguaje M y plegado de consultas |
+| [Excel](app/index.html#excel) | Búsquedas, tablas dinámicas y matrices dinámicas |
+| [Nube](app/index.html#nube) | Almacenes de datos, costes, permisos y servicios |
+| [ETL](app/index.html#etl) | Cargas incrementales, calidad y orquestación |
+| [Limpieza de datos](app/index.html#limpieza) | Nulos, duplicados, atípicos y validación |
+| [Análisis exploratorio](app/index.html#eda) | Distribuciones, relaciones, sesgos y comunicación |
+
+## Cómo usarla
+
+- **Tarjetas.** Lee la pregunta, responde y comprueba. Marca si ya te la sabes o si quieres repasarla.
+- **Lista.** Todas las preguntas de un tema, con buscador y filtros por nivel.
+- **Simulacro.** De 5 a 20 preguntas al azar con cronómetro. Al final ves qué temas reforzar.
+
+**Un consejo:** no memorices las respuestas. Úsalas como modelo y añade un caso tuyo: qué problema había, qué hiciste y qué cambió.
+
+## Antes de empezar
+
+- El SQL sigue la sintaxis de PostgreSQL, salvo donde se indica. En otros motores cambian sobre todo las fechas.
+- Las fórmulas de Excel usan los nombres en español y punto y coma como separador.
+- Los ejemplos de Python, R y SQL se han probado con datos simulados, salvo los que dependen de un servicio externo o de un paquete no disponible. Los de Excel, DAX y Power Query no se han ejecutado: compruébalos en tu versión.
+- Tu progreso se guarda **solo en tu navegador**.
+
+## Para seguir
+
+- Practica la programación con el [laboratorio de R](../laboratorio-r/index.qmd).
+- Repasa qué gráfico usar con el [catálogo visual de EDA](../catalogo-visual-eda/index.qmd).
