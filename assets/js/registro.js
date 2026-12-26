@@ -28,14 +28,14 @@
   d.innerHTML =
     '<button type="button" class="wb-reg-x" aria-label="Cerrar">✕</button>' +
     '<form><h2 id="wb-reg-t">Pon tu nombre y tu correo para entrar</h2>' +
-    '<p>Es gratis, sin contraseña ni cuenta. Solo una vez en este navegador.</p>' +
+    '<p>Es gratis y sin contraseña.</p>' +
     '<label for="wb-reg-n">Nombre</label><input id="wb-reg-n" name="n" autocomplete="name" required maxlength="120">' +
     '<label for="wb-reg-c">Correo</label><input id="wb-reg-c" name="c" type="email" autocomplete="email" required maxlength="160">' +
     '<input class="wb-reg-trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-    '<label class="wb-reg-ok"><input type="checkbox" name="nov"><span>Sí, quiero que Wilson me avise de recursos nuevos (opcional).</span></label>' +
+    '<label class="wb-reg-ok"><input type="checkbox" name="nov"><span>Avísame de recursos nuevos (opcional)</span></label>' +
     '<button type="submit" class="wb-btn wb-btn-primary">Entrar</button>' +
     '<p class="wb-reg-error" role="alert"></p>' +
-    '<p class="wb-reg-nota">Responsable: Wilson Alexis Becerra Herrera. Uso tus datos para darte acceso y, si marcas la casilla, para avisarte de novedades. Puedes acceder a ellos o borrarlos escribiéndome. <a target="_blank" rel="noopener">Política de privacidad</a></p></form>' +
+    '<p class="wb-reg-nota"><a target="_blank" rel="noopener">Privacidad</a></p></form>' +
     '<div class="wb-reg-gracias" hidden><h2 tabindex="-1">Gracias, ya tienes acceso</h2><p>Puedes usar todos los recursos de la web desde este navegador.</p><a class="wb-btn wb-btn-primary">Abrir el recurso</a></div>';
   document.body.appendChild(d);
   d.querySelector(".wb-reg-nota a").href = C.privacidad;
