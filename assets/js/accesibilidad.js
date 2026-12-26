@@ -41,14 +41,16 @@
   function mover(e) { if (regla) regla.style.top = e.clientY + "px"; }
 
   function montar() {
-    // Enlace para saltar el menú con el teclado
+    // Enlace para saltar el menú con el teclado (las versiones nuevas de Quarto ya traen uno)
     var main = document.querySelector("main") || document.getElementById("quarto-content");
     if (main) {
       if (!main.id) main.id = "contenido";
       main.setAttribute("tabindex", "-1");
-      var salto = document.createElement("a");
-      salto.className = "wb-salto"; salto.href = "#" + main.id; salto.textContent = "Saltar al contenido";
-      document.body.insertBefore(salto, document.body.firstChild);
+      if (!document.querySelector('a[href$="#' + main.id + '"]')) {
+        var salto = document.createElement("a");
+        salto.className = "wb-salto"; salto.href = "#" + main.id; salto.textContent = "Saltar al contenido";
+        document.body.insertBefore(salto, document.body.firstChild);
+      }
     }
 
     var caja = document.createElement("div");
