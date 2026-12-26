@@ -1,0 +1,142 @@
+/* Panel de accesibilidad. Letras alojadas en la propia web (licencia OFL, ver assets/fonts). */
+@font-face { font-family: "OpenDyslexic"; font-weight: 400; font-display: swap; src: url("../fonts/opendyslexic-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-weight: 700; font-display: swap; src: url("../fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
+/* ---------- Colores ---------- */
+html[data-wb-tema="claro"] {
+  color-scheme: light;
+  --wb-black: #FBF5E6; --wb-alt: #F5EDD9; --wb-card: #FFFBF0; --wb-card-2: #F1E7CF; --wb-line: #CDBF9F; --wb-line-2: #DDD1B5;
+  --wb-text: #1E1B16; --wb-soft: #35302A; --wb-muted: #575047;
+  --wb-gold: #7A5200; --wb-gold-hi: #5C3D00; --wb-ivory: #5B4A2A; --wb-sage: #2C5F4E; --wb-sage-hi: #1D4638;
+  --wb-borde: #8A7B5C; --wb-sobre: #FFFFFF;
+}
+html[data-wb-tema="contraste"] {
+  --wb-black: #000; --wb-alt: #000; --wb-card: #000; --wb-card-2: #000; --wb-line: #FFF; --wb-line-2: #FFF;
+  --wb-text: #FFF; --wb-soft: #FFF; --wb-muted: #FFF;
+  --wb-gold: #FFE600; --wb-gold-hi: #FFF799; --wb-ivory: #FFF; --wb-sage: #7DF9FF; --wb-sage-hi: #C9FDFF;
+  --wb-borde: #FFF; --wb-sobre: #000;
+}
+/* Los gráficos y el código conservan su fondo oscuro */
+html[data-wb-tema="claro"] :is(.wb-tds, div.sourceCode, pre) {
+  --wb-text: #EDEDEF; --wb-soft: #C8C8CE; --wb-muted: #A1A1AA; --wb-gold: #E3B95F; --wb-line: #26262B; color: #EDEDEF;
+}
+html[data-wb-tema="claro"] .wb-tds { background: #0F0F11; border-radius: 16px; padding: 1.2rem; }
+html[data-wb-tema="claro"] :is(pre, div.sourceCode) { background: #0F0F11; }
+
+html[data-wb-tema] {
+  --bs-body-bg: var(--wb-black); --bs-body-color: var(--wb-soft); --bs-heading-color: var(--wb-text); --bs-border-color: var(--wb-line);
+  --bs-link-color: var(--wb-gold); --bs-link-hover-color: var(--wb-gold-hi); --bs-emphasis-color: var(--wb-text);
+  --bs-secondary-color: var(--wb-muted); --bs-tertiary-bg: var(--wb-card);
+}
+html[data-wb-tema], html[data-wb-tema] body { background-color: var(--wb-black); color: var(--wb-soft); }
+html[data-wb-tema] :is(h1, h2, h3, h4, h5, h6) { color: var(--wb-text); }
+html[data-wb-tema] :is(#quarto-header, .navbar, .nav-footer, .navbar-collapse) { background-color: var(--wb-black) !important; }
+html[data-wb-tema] :is(.navbar .nav-item:not(:last-child) .nav-link, .nav-footer, .nav-footer a, .navbar-toggler) { color: var(--wb-soft) !important; }
+html[data-wb-tema] #quarto-search svg { color: var(--wb-soft) !important; }
+html[data-wb-tema="claro"] .navbar-toggler-icon { filter: invert(1); }
+html[data-wb-tema] #quarto-search .aa-DetachedSearchButtonIcon { color: var(--wb-soft); }
+html[data-wb-tema] :is(.wb-btn-primary, .wb-btn-datos, body.wb-datos .wb-btn-primary, .wb-pill:not(.wb-links .wb-pill), .wb-tag.wb-solid, .navbar .nav-item:last-child .nav-link) { color: var(--wb-sobre) !important; }
+html[data-wb-tema] .wb-banner .wb-pill { color: var(--wb-sobre) !important; }
+html[data-wb-tema] :is(.wb-btn-ghost, .wb-pill, .wb-tag, .listing-category, .quarto-category, .wb-colab) { border-color: var(--wb-borde) !important; }
+html[data-wb-tema] :is(.wb-subnav, .wb-datos-puerta) { background: var(--wb-alt); border-color: var(--wb-line); }
+html[data-wb-tema] main :not(pre) > code { background: var(--wb-card-2) !important; color: var(--wb-gold-hi) !important; }
+html[data-wb-tema] :is(.table, table) { --bs-table-color: var(--wb-soft); --bs-table-bg: transparent; color: var(--wb-soft); border-color: var(--wb-line); }
+html[data-wb-tema] .callout { background: var(--wb-card); border-color: var(--wb-line); color: var(--wb-soft); }
+html[data-wb-tema] .callout .callout-header { background: var(--wb-card-2) !important; color: var(--wb-text); }
+html[data-wb-tema] :is(input:not([type=range]), select, textarea, .form-control, .form-select, .input-group-text) { background-color: var(--wb-card); color: var(--wb-text); border-color: var(--wb-borde); }
+html[data-wb-tema] :is(.text-muted, .listing-date, .listing-description, .listing-title, figcaption, blockquote, .quarto-title-meta, .description) { color: var(--wb-soft) !important; }
+html[data-wb-tema] .wb-tds figcaption { color: var(--wb-soft) !important; }
+html[data-wb-tema] #wb-top { background: var(--wb-card); }
+html[data-wb-tema] .sidebar nav[role=doc-toc] ul > li > a { color: var(--wb-soft); }
+html[data-wb-tema] .sidebar nav[role=doc-toc] ul > li > a.active { color: var(--wb-gold); }
+html[data-wb-tema] .aa-Panel, html[data-wb-tema] .aa-DetachedContainer, html[data-wb-tema] .aa-Form { background: var(--wb-card) !important; color: var(--wb-text) !important; }
+
+/* Enlaces y textos que el tema compilado deja con color fijo */
+html[data-wb-tema] :is(main, #quarto-margin-sidebar, .wb-banner, .wb-section, .wb-contact) a:not(.wb-btn, .wb-card, .wb-row, .wb-pill, .wb-ruta a, .nav-link) { color: var(--wb-gold); }
+html[data-wb-tema] body.wb-datos main a:not(.wb-btn, .wb-card, .wb-row, .wb-pill, .wb-ruta a, .nav-link) { color: var(--wb-sage); }
+html[data-wb-tema] :is(.listing-category, .quarto-category, .quarto-category a) { opacity: 1; color: var(--wb-gold) !important; }
+html[data-wb-tema] #quarto-margin-sidebar .nav-link.active { color: var(--wb-gold) !important; border-color: var(--wb-gold) !important; }
+html[data-wb-tema] :is(caption, summary, .content, .content p, .quarto-title-meta-heading, .quarto-title-meta-contents, .quarto-listing-category *) { color: var(--wb-soft) !important; }
+html[data-wb-tema] :is(th, thead, tr.header, .table > thead) { color: var(--wb-text) !important; }
+html[data-wb-tema] ::placeholder { color: var(--wb-muted); opacity: 1; }
+
+/* Correcciones para todos: salida de código legible, comentarios con más contraste, tablas y fórmulas con scroll en el móvil */
+.cell-output pre, .cell-output pre code { color: #E8E2D4; }
+code span.co { color: #A3ABB6 !important; }
+details.code-fold > summary { color: var(--wb-soft); }
+main mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 767px) { main table:not(.quarto-listing-table, .gt_table) { display: block; max-width: 100%; overflow-x: auto; } }
+
+/* ---------- Tamaño ---------- */
+html[data-wb-texto="120"] { font-size: 21.6px; }
+html[data-wb-texto="140"] { font-size: 25.2px; }
+html[data-wb-texto] body { overflow-wrap: break-word; }
+html:is([data-wb-texto], [data-wb-letra], [data-wb-espacio]) main :is(h1, h2, h3, .wb-eyebrow, td, th) { overflow-wrap: anywhere; min-width: 0; }
+html:is([data-wb-texto], [data-wb-letra], [data-wb-espacio]) main table:not(.quarto-listing-table, .gt_table) { display: block; max-width: 100%; overflow-x: auto; }
+html:is([data-wb-texto], [data-wb-letra], [data-wb-espacio]) main :is(td, th) { min-width: 7em; }
+html:is([data-wb-texto], [data-wb-letra]) :is(.wb-about-head, .wb-about, .wb-links) { flex-wrap: wrap; }
+html:is([data-wb-texto], [data-wb-letra]) .wb-section-head > * { min-width: 0; max-width: 100%; }
+html:is([data-wb-texto], [data-wb-letra]) :is(.wb-about-head > *, .wb-contact, .wb-contact *) { min-width: 0; overflow-wrap: anywhere; }
+html[data-wb-texto] .wb-hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+html[data-wb-texto] main h2 { font-size: 1.6rem !important; }
+/* El menú crece menos que el texto y, si no cabe, pasa a otra línea */
+html[data-wb-texto] .navbar .nav-link { font-size: 19px; }
+html:is([data-wb-texto], [data-wb-letra]) .navbar-title { font-size: 20px !important; }
+@media (min-width: 992px) {
+  html:is([data-wb-texto], [data-wb-letra]) .navbar .navbar-container { flex-wrap: wrap; }
+  html:is([data-wb-texto], [data-wb-letra]) .navbar .navbar-nav { flex-wrap: wrap; justify-content: flex-end; }
+  html:is([data-wb-texto], [data-wb-letra]) .navbar .nav-link { white-space: nowrap; padding-inline: .5rem !important; font-size: 17px; }
+  html[data-wb-letra="dislexia"] .navbar .nav-link { font-size: 15px; letter-spacing: -.02em; }
+  html:is([data-wb-texto], [data-wb-letra]) .navbar-brand-container { flex-shrink: 0; width: auto; max-width: none; }
+}
+html[data-wb-letra="dislexia"] :is(.navbar-title, h1, h2, h3, .wb-eyebrow) { letter-spacing: -.02em !important; }
+
+/* ---------- Tipo de letra ---------- */
+html[data-wb-letra="legible"] { --wb-letra: "Atkinson Hyperlegible", Verdana, sans-serif; }
+html[data-wb-letra="dislexia"] { --wb-letra: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif; }
+html[data-wb-letra] body, html[data-wb-letra] body *:not(code, pre, pre *, kbd, .bi, mjx-container, mjx-container *, .katex, .katex *, svg *) { font-family: var(--wb-letra) !important; }
+html[data-wb-letra="dislexia"] body { font-size: .92rem; }
+html[data-wb-letra] em, html[data-wb-letra] i:not(.bi) { font-style: normal; font-weight: 700; }
+
+/* ---------- Ayudas de lectura ---------- */
+html[data-wb-espacio] :is(main, .nav-footer) :is(p, li, dd, dt, td, th, figcaption, blockquote, .wb-lead, .wb-row-desc) { letter-spacing: .06em !important; word-spacing: .16em !important; line-height: 2 !important; }
+/* OpenDyslexic ya viene muy espaciada: se añade menos */
+html[data-wb-espacio][data-wb-letra="dislexia"] :is(main, .nav-footer) :is(p, li, dd, dt, td, th, figcaption, blockquote, .wb-lead, .wb-row-desc) { letter-spacing: .01em !important; word-spacing: .1em !important; }
+html[data-wb-espacio]:not([data-wb-letra="dislexia"]) main :is(h1, h2, h3, h4) { letter-spacing: .03em !important; line-height: 1.35 !important; }
+html[data-wb-espacio] main :is(p, li) { text-align: left; hyphens: none; max-width: 70ch; }
+html[data-wb-enlaces] main a:not(.wb-btn, .wb-card, .wb-row, .anchorjs-link), html[data-wb-enlaces] :is(.wb-row-title, .wb-more, .wb-banner a, .nav-footer a) { text-decoration: underline !important; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+html[data-wb-quieto] { scroll-behavior: auto !important; }
+html[data-wb-quieto] *, html[data-wb-quieto] *::before, html[data-wb-quieto] *::after { animation: none !important; transition: none !important; }
+html[data-wb-quieto] .wb-reveal { opacity: 1 !important; transform: none !important; }
+#wb-regla { position: fixed; left: 0; right: 0; top: 45%; height: 5.5rem; transform: translateY(-50%); pointer-events: none; z-index: 1050;
+  border-block: 3px solid var(--wb-gold); box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .5); }
+
+/* ---------- Botón y panel ---------- */
+.wb-salto { position: fixed; left: 12px; top: 12px; transform: translateY(-300%); z-index: 3000; background: var(--wb-gold); color: var(--wb-sobre, #000) !important; padding: .7rem 1.1rem; border-radius: 8px; font-weight: 600; }
+.wb-salto:focus { transform: none; }
+main:focus { outline: none; }
+#wb-acc { position: fixed; left: 16px; bottom: 16px; z-index: 2147483647; font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.35; }
+#wb-acc button { cursor: pointer; font-family: inherit; }
+#wb-acc-btn { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--wb-black); background: var(--wb-gold); color: var(--wb-sobre, #000); display: grid; place-items: center; padding: 0; }
+#wb-acc-btn:hover { background: var(--wb-gold-hi); }
+#wb-acc :is(button, input):focus-visible { outline: 3px solid var(--wb-text); outline-offset: 3px; }
+#wb-acc-panel { position: absolute; left: 0; bottom: 62px; width: min(370px, calc(100vw - 32px)); max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--wb-card); color: var(--wb-text); border: 1px solid var(--wb-borde, #3A3A42); border-radius: 16px; padding: 14px 16px 16px; font-size: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+#wb-acc-panel[hidden] { display: none; }
+.wb-acc-cab { display: flex; justify-content: space-between; align-items: center; }
+.wb-acc-cab p { margin: 0; font-size: 19px; font-weight: 600; }
+.wb-acc-x { width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--wb-text); font-size: 18px; }
+#wb-acc fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+#wb-acc legend { float: none; font-size: 15px; font-weight: 500; color: var(--wb-soft); margin: 0 0 6px; padding: 0; }
+.wb-acc-ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wb-acc-ops label { position: relative; display: block; }
+.wb-acc-ops input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.wb-acc-ops span { display: grid; place-items: center; text-align: center; min-height: 48px; height: 100%; padding: 4px 6px; border: 1px solid var(--wb-borde, #3A3A42); border-radius: 10px; font-size: 15px; }
+.wb-acc-ops input:checked + span { background: var(--wb-gold); border-color: var(--wb-gold); color: var(--wb-sobre, #000); font-weight: 600; }
+.wb-acc-ops input:focus-visible + span { outline: 3px solid var(--wb-text); outline-offset: 2px; }
+.wb-acc-chk { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.wb-acc-chk input { width: 22px; height: 22px; flex: none; accent-color: var(--wb-gold); margin: 0; }
+.wb-acc-reset { width: 100%; min-height: 44px; background: none; color: var(--wb-text); border: 1px solid var(--wb-borde, #3A3A42); border-radius: 10px; font-size: 15px; }
+@media print { #wb-acc, #wb-regla, .wb-salto { display: none !important; } }
