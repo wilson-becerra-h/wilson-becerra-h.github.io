@@ -1,0 +1,77 @@
+.lab <- new.env()
+.lab$carga <- function() {
+  g <- globalenv()
+  for (n in c("aire", "ventas", "alumnos"))
+    assign(n, read.csv(paste0(n, ".csv"), na.strings = c("", "NA"), encoding = "UTF-8", stringsAsFactors = FALSE), envir = g)
+}
+.lab$txt <- function(x) paste(format(x, digits = 6, trim = TRUE), collapse = ", ")
+.lab$num <- function(x) is.numeric(x) || is.logical(x) && all(is.na(x))
+.lab$igual <- function(a, b, o = list()) {
+  if (is.null(a)) return("Falta guardar el resultado en `respuesta`.")
+  if (is.function(a)) return("`respuesta` es una función. Falta llamarla con paréntesis.")
+  if (is.data.frame(b)) {
+    if (!is.data.frame(a)) return(paste0("Se esperaba una tabla (data.frame) y has guardado un objeto de tipo ", class(a)[1], "."))
+    f <- setdiff(names(b), names(a)); s <- setdiff(names(a), names(b))
+    if (length(f)) return(paste0("Faltan columnas: ", paste(f, collapse = ", "), "."))
+    if (length(s)) return(paste0("Sobran columnas: ", paste(s, collapse = ", "), "."))
+    if (nrow(a) != nrow(b)) return(sprintf("Tu tabla tiene %d filas y se esperaban %d.", nrow(a), nrow(b)))
+    if (!identical(names(a), names(b)) && !is.null(o$cols)) return("Las columnas están en otro orden.")
+    for (n in names(b)) { m <- .lab$igual(a[[n]], b[[n]], list(noms = 0)); if (nzchar(m)) return(paste0("Columna ", n, ": ", m)) }
+    return("")
+  }
+  if (is.data.frame(a)) { if (ncol(a) == 1) a <- a[[1]] else return("Has guardado una tabla y se esperaba un valor o una columna.") }
+  if (length(dim(b)) == 2) {
+    if (length(dim(a)) != 2) return("Se esperaba una tabla de dos dimensiones (filas y columnas).")
+    if (!identical(as.integer(dim(a)), as.integer(dim(b)))) return(sprintf("Tu tabla es de %d × %d y se esperaba de %d × %d. ¿Filas y columnas cambiadas?", nrow(a), ncol(a), nrow(b), ncol(b)))
+    if (!is.null(rownames(a)) && setequal(rownames(a), rownames(b)) && setequal(colnames(a), colnames(b))) a <- a[rownames(b), colnames(b)]
+    else if (!is.null(rownames(a)) && setequal(rownames(a), colnames(b))) return("Las filas y las columnas están intercambiadas.")
+    return(.lab$igual(as.vector(a), as.vector(b), list(noms = 0)))
+  }
+  if (is.list(a)) a <- tryCatch(unlist(a), error = function(e) a)
+  if (is.list(b)) b <- unlist(b)
+  na <- names(a); nb <- names(b)
+  if (is.factor(a)) a <- as.character(a); if (is.factor(b)) b <- as.character(b)
+  if (inherits(b, "Date") && !inherits(a, "Date")) return("Se esperaba una fecha y has guardado otro tipo.")
+  if (inherits(a, "Date") || inherits(a, "difftime")) a <- if (inherits(b, "Date") || is.numeric(b)) as.numeric(a) else as.character(a)
+  if (inherits(b, "Date")) b <- as.numeric(b)
+  a <- as.vector(a); b <- as.vector(b)
+  if (length(a) != length(b)) return(sprintf("Tu respuesta tiene %d valores y se esperaban %d.", length(a), length(b)))
+  if (is.null(o$noms) && !is.null(na) && !is.null(nb)) {
+    if (!setequal(na, nb)) return(paste0("Los valores corresponden a otros grupos. Se esperaban: ", paste(head(nb, 8), collapse = ", "), "."))
+    if (is.null(o$orden)) a <- a[match(nb, na)] else if (!identical(na, nb)) return("Los elementos son correctos pero están en otro orden.")
+  }
+  if (.lab$num(b)) {
+    if (is.logical(a)) a <- as.numeric(a)
+    if (!is.numeric(a)) return(paste0("Se esperaban números y has guardado ", class(a)[1], "."))
+    b <- as.numeric(b)
+    if (!identical(is.na(a), is.na(b))) return(sprintf("Los ausentes no coinciden: tienes %d y se esperaban %d.", sum(is.na(a)), sum(is.na(b))))
+    k <- !is.na(b); tol <- if (is.null(o$tol)) 1e-6 else o$tol; ab <- if (is.null(o$abs)) 1e-8 else o$abs
+    mal <- which(abs(a[k] - b[k]) > pmax(ab, tol * abs(b[k])))
+    if (!length(mal)) return("")
+    if (length(b) > 1 && isTRUE(all.equal(sort(a[k]), sort(b[k]), tolerance = tol))) return("Los valores son correctos pero están en otro orden.")
+    if (length(b) == 1) return(paste0("Tu resultado es ", .lab$txt(a), " y no es el esperado."))
+    return(sprintf("%d de %d valores no coinciden. El primero que falla está en la posición %d.", length(mal), length(b), which(k)[mal[1]]))
+  }
+  if (is.logical(b)) { if (!is.logical(a)) return("Se esperaban valores TRUE o FALSE."); return(if (identical(a, b)) "" else "Algún TRUE o FALSE no coincide.") }
+  a <- as.character(a)
+  if (!is.null(o$set)) { a <- sort(a); b <- sort(b) }
+  if (identical(a, b)) return("")
+  if (setequal(a, b)) return("Los elementos son correctos pero están en otro orden.")
+  paste0("No coincide. Has guardado: ", paste(head(a, 6), collapse = ", "), if (length(a) > 6) "…", ".")
+}
+.lab$ev <- function(code, env, muestra) {
+  ex <- parse(text = code, keep.source = FALSE, encoding = "UTF-8")
+  for (e in ex) { v <- withVisible(eval(e, env)); if (muestra && v$visible) print(v$value) }
+}
+.lab$nuevo <- function(pre) { e <- new.env(parent = globalenv()); for (n in c("aire", "ventas", "alumnos")) assign(n, get(n, globalenv()), envir = e); set.seed(1); if (nzchar(pre)) .lab$ev(pre, e, FALSE); e }
+.lab$corre <- function(code, pre) {
+  .lab$env <- .lab$nuevo(pre); options(width = 76, digits = 6, warn = 1)
+  tryCatch({ .lab$ev(code, .lab$env, TRUE); "" }, error = function(e) {
+    cl <- conditionCall(e); m <- conditionMessage(e)
+    if (is.null(cl) || identical(cl[[1]], quote(parse)) || identical(cl[[1]], quote(eval))) m else paste0("En ", substr(paste(deparse(cl), collapse = " "), 1, 90), ": ", m) })
+}
+.lab$revisa <- function(sol, pre, o) {
+  if (!grepl("respuesta", sol)) return("")
+  s <- .lab$nuevo(pre); .lab$ev(sol, s, FALSE)
+  .lab$igual(get0("respuesta", .lab$env, inherits = FALSE), get("respuesta", s), o)
+}

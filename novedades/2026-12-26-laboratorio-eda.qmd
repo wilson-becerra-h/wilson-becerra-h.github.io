@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de EDA en R y Python"
+description: "Aprende a explorar datos viendo qué hace cada línea de código, y practica con 120 ejercicios corregidos en el navegador."
+date: 2026-12-26T14:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para aprender análisis exploratorio de datos: 12 lecciones con el código explicado línea por línea, gráficos que cambian junto con su código, guía de librerías, chuletas y 120 ejercicios en R y Python.
+
+[Ver el recurso →](../recursos/laboratorio-eda/index.html)

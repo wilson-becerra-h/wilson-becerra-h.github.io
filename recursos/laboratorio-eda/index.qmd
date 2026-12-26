@@ -1,0 +1,60 @@
+---
+title: "Laboratorio de EDA: aprende a explorar datos en R y Python"
+description: "12 lecciones con el código explicado línea por línea, gráficos que cambian contigo, guía de librerías, chuletas y 120 ejercicios corregidos en el navegador, en R y en Python."
+date: 2026-12-26T14:00:00
+categories: [EDA, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: R y Python
+image: thumbnail.png
+image-alt: "Captura del laboratorio: un histograma con sus controles y, debajo, el código que lo dibuja con las partes que cambian resaltadas"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#ejercicios">Ir a los ejercicios</a>
+</p>
+```
+
+El **análisis exploratorio de datos (EDA)** es lo primero que se hace con una tabla nueva: mirar qué hay, arreglar lo que está mal y buscar qué va junto con qué. En este laboratorio lo aprendes **viendo qué hace cada línea de código** y después lo practicas, en R o en Python.
+
+[![Mueves un control y cambian a la vez el gráfico y el trozo de código que lo produce.](thumbnail.png){fig-alt="Captura del laboratorio: un histograma con sus controles y el código que lo dibuja"}](app/index.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| Aprender | 12 lecciones con un gráfico interactivo y el código línea por línea: qué hace, qué aparece y qué queda en memoria |
+| Ejercicios | 120 ejercicios de básico a avanzado, la mayoría para resolver en R y en Python, con pistas y solución |
+| Librerías | 16 paquetes, con para qué sirve cada uno, cómo se instala y un ejemplo |
+| Esquemas y chuletas | Qué gráfico usar, cómo unir tablas y la misma tarea en R base, tidyverse y Python |
+| Cuaderno libre | Un editor para probar lo que quieras con las tres tablas de práctica |
+
+Los temas van en el orden de un análisis real: describir, limpiar, tratar los huecos y los valores atípicos, dibujar, agrupar, relacionar, seguir algo en el tiempo, transformar y medir la incertidumbre.
+
+## Qué se ejecuta y qué no
+
+Tu código se ejecuta con R y Python reales dentro de tu navegador. La primera vez se descargan, así que conviene tener wifi y un poco de paciencia.
+
+- **Funcionan en la página:** R base, pandas, NumPy, matplotlib y seaborn.
+- **Se explican, pero no se ejecutan ahí:** ggplot2, dplyr y el resto de paquetes de R, SciPy, scikit-learn, missingno y ydata-profiling. Para practicarlos, copia el código en RStudio o en Google Colab.
+
+Los datos son **inventados**, con errores puestos a propósito para que los encuentres. Tu código y tu progreso se guardan **solo en tu navegador**.
+
+## Para seguir
+
+- Si dudas de qué gráfico usar, consulta el [catálogo visual de EDA](../catalogo-visual-eda/index.qmd).
+- Si R es nuevo para ti, empieza por el [laboratorio de R](../laboratorio-r/index.qmd).
+
+## Referencias
+
+Los módulos 1 a 8 siguen el orden de las dos guías de la Iniciativa Aporta, publicadas con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Iniciativa Aporta. (s. f.). *Guía práctica de introducción al análisis exploratorio de datos*. datos.gob.es, Red.es.
+
+Iniciativa Aporta. (2024). *Guía práctica de introducción al análisis exploratorio de datos en Python*. datos.gob.es, Red.es.
+
+El laboratorio incluye software libre: [webR](https://docs.r-wasm.org/webr/latest/), [Pyodide](https://pyodide.org/), [seaborn](https://seaborn.pydata.org/) y [CodeMirror](https://codemirror.net/5/).

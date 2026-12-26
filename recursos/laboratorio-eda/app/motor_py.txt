@@ -1,0 +1,131 @@
+import os; os.environ['MPLBACKEND'] = 'agg'
+import json, io, ast, base64, sys, traceback, warnings, contextlib, builtins
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use('agg')
+import matplotlib.pyplot as plt
+_figs = []
+def _saca():
+    # Guarda las figuras abiertas y las cierra, como hace plt.show() en un cuaderno
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        for n in plt.get_fignums():
+            f = plt.figure(n)
+            if f.axes:
+                b = io.BytesIO(); f.savefig(b, dpi=110, bbox_inches='tight'); _figs.append(base64.b64encode(b.getvalue()).decode())
+        plt.close('all')
+plt.show = lambda *a, **k: _saca()
+plt.rcParams.update({'figure.figsize': (6.4, 4.2), 'axes.spines.top': False, 'axes.spines.right': False, 'axes.prop_cycle': plt.cycler(color=['#0b1f4b', '#e0115f', '#d99000', '#2f8f83'])})
+pd.set_option('display.width', 90, 'display.max_columns', 14, 'display.max_rows', 24)
+np.set_printoptions(legacy='1.25')
+_datos = {}; _ultimo = {}
+
+def _lab_carga():
+    for n in ('aire', 'ventas', 'alumnos'): _datos[n] = pd.read_csv(n + '.csv')
+
+def _ns(pre):
+    d = {'__name__': '__main__', 'pd': pd, 'np': np, 'plt': plt, **{k: v.copy() for k, v in _datos.items()}}
+    np.random.seed(1)
+    if pre: exec(pre, d)
+    return d
+
+_FALTA = object()
+def _plano(x):
+    if isinstance(x, (pd.Series,)):
+        return list(x.array), [str(i) for i in x.index]
+    if isinstance(x, (pd.Index, pd.api.extensions.ExtensionArray)): return list(x), None
+    if isinstance(x, np.ndarray): return list(x.ravel()), None
+    if isinstance(x, dict): return list(x.values()), [str(k) for k in x]
+    if isinstance(x, (list, tuple, set, range)):
+        r = []
+        for v in x: r += _plano(v)[0]
+        return r, None
+    return [x], None
+
+def _esnum(v): return isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
+def _esna(v):
+    try: return bool(pd.isna(v))
+    except Exception: return False
+
+def _igual(a, b, o={}):
+    if a is _FALTA or a is None or a is Ellipsis: return 'Falta guardar el resultado en `respuesta`.'
+    if callable(a): return '`respuesta` es una función o un método. Falta llamarlo con paréntesis: ()'
+    if isinstance(a, (pd.core.groupby.GroupBy,)): return 'Has agrupado, pero falta el resumen: .mean(), .sum(), .count()…'
+    if isinstance(b, pd.DataFrame):
+        if not isinstance(a, pd.DataFrame): return f'Se esperaba una tabla (DataFrame) y has guardado {type(a).__name__}.'
+        ca, cb = [str(c) for c in a.columns], [str(c) for c in b.columns]
+        f = [c for c in cb if c not in ca]; s = [c for c in ca if c not in cb]
+        if f and all(c in [str(i) for i in a.index] for c in cb): return 'Las filas y las columnas están intercambiadas.'
+        if f: return 'Faltan columnas: ' + ', '.join(f) + '.'
+        if s: return 'Sobran columnas: ' + ', '.join(s) + '.'
+        if len(a) != len(b): return f'Tu tabla tiene {len(a)} filas y se esperaban {len(b)}.'
+        if o.get('cols') and ca != cb: return 'Las columnas están en otro orden.'
+        a = a.set_axis(ca, axis=1); bb = b.set_axis(cb, axis=1)
+        for c in cb:
+            m = _igual(a[c], bb[c], {} if a.index.dtype == b.index.dtype and set(map(str, a.index)) == set(map(str, b.index)) and a.index.is_unique else {'noms': 0})
+            if m: return f'Columna {c}: {m}'
+        return ''
+    if isinstance(a, pd.DataFrame):
+        if a.shape[1] == 1: a = a.iloc[:, 0]
+        else: return 'Has guardado una tabla y se esperaba un valor o una columna.'
+    if isinstance(b, pd.Series) and str(b.dtype).startswith('datetime') and not (isinstance(a, pd.Series) and str(a.dtype).startswith('datetime')): return 'Se esperaba una fecha y has guardado otro tipo.'
+    if isinstance(a, pd.Timedelta): a = a.days
+    if isinstance(a, pd.Timestamp) and isinstance(b, str): a = a.strftime('%Y-%m-%d')
+    (x, nx), (y, ny) = _plano(a), _plano(b)
+    if len(x) != len(y): return f'Tu respuesta tiene {len(x)} valores y se esperaban {len(y)}.'
+    if 'noms' not in o and nx is not None and ny is not None and len(set(ny)) == len(ny) and not isinstance(b.index, pd.RangeIndex):
+        if set(nx) != set(ny): return 'Los valores corresponden a otros grupos. Se esperaban: ' + ', '.join(ny[:8]) + '.'
+        if o.get('orden'):
+            if nx != ny: return 'Los elementos son correctos pero están en otro orden.'
+        else:
+            d = dict(zip(nx, x)); x = [d[k] for k in ny]
+    if o.get('set'): x, y = sorted(map(str, x)), sorted(map(str, y))
+    if all(_esnum(v) or _esna(v) for v in y):
+        x = [int(v) if isinstance(v, (bool, np.bool_)) else v for v in x]
+        malos = [v for v in x if not (_esnum(v) or _esna(v))]
+        if malos: return f'Se esperaban números y has guardado {type(malos[0]).__name__}.'
+        nxa, nya = sum(map(_esna, x)), sum(map(_esna, y))
+        if [_esna(v) for v in x] != [_esna(v) for v in y]: return f'Los ausentes no coinciden: tienes {nxa} y se esperaban {nya}.'
+        tol, ab = o.get('tol', 1e-6), o.get('abs', 1e-8)
+        ok = lambda p, q: _esna(q) or abs(float(p) - float(q)) <= max(ab, tol * abs(float(q)))
+        mal = [i for i, (p, q) in enumerate(zip(x, y)) if not ok(p, q)]
+        if not mal: return ''
+        lim = lambda l: sorted(float(v) for v in l if not _esna(v))
+        if len(y) > 1 and all(ok(p, q) for p, q in zip(lim(x), lim(y))): return 'Los valores son correctos pero están en otro orden.'
+        if len(y) == 1: return f'Tu resultado es {float(x[0]):.6g} y no es el esperado.'
+        return f'{len(mal)} de {len(y)} valores no coinciden. El primero que falla está en la posición {mal[0]} (contando desde 0).'
+    if all(isinstance(v, (bool, np.bool_)) for v in y):
+        if not all(isinstance(v, (bool, np.bool_)) for v in x): return 'Se esperaban valores True o False.'
+        return '' if [bool(v) for v in x] == [bool(v) for v in y] else 'Algún True o False no coincide.'
+    x, y = [str(v) for v in x], [str(v) for v in y]
+    if x == y: return ''
+    if set(x) == set(y): return 'Los elementos son correctos pero están en otro orden.'
+    return 'No coincide. Has guardado: ' + ', '.join(x[:6]) + ('…' if len(x) > 6 else '') + '.'
+
+def _lab_corre(j):
+    j = json.loads(j)
+    if j.get('carga'): _lab_carga(); return 'null'
+    plt.close('all'); _figs.clear(); out = io.StringIO(); err = ''; ns = None
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out), warnings.catch_warnings():
+        warnings.simplefilter('default'); warnings.filterwarnings('ignore', category=matplotlib.MatplotlibDeprecationWarning); warnings.showwarning = lambda m, c, *a, **k: print('Aviso:', m, file=out)
+        try:
+            ns = _ns(j['pre']); arbol = ast.parse(j['code'], 'tu código'); fin = None
+            if arbol.body and isinstance(arbol.body[-1], ast.Expr): fin = ast.Expression(arbol.body.pop().value)
+            exec(compile(arbol, 'tu código', 'exec'), ns)
+            if fin is not None:
+                v = eval(compile(fin, 'tu código', 'eval'), ns)
+                if v is not None and not type(v).__module__.startswith(('matplotlib', 'seaborn')) and not (isinstance(v, (list, tuple, np.ndarray)) and 'matplotlib' in str(type(v[0] if len(v) else 0))+repr(v)[:200]): print(v if isinstance(v, (pd.DataFrame, pd.Series)) else repr(v))
+        except SyntaxError as e: err = f'Error de sintaxis en la línea {e.lineno}: {e.msg}'
+        except BaseException as e:
+            ln = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == 'tu código']
+            err = (f'Línea {ln[-1]}. ' if ln else '') + f'{type(e).__name__}: {e}'
+        _saca(); figs = list(_figs)
+    r = {'out': out.getvalue()[:12000], 'err': err, 'figs': figs, 'msg': ''}
+    if j.get('sol') and not err and 'respuesta' in j['sol']:
+        s = _ns(j['pre'])
+        with contextlib.redirect_stdout(io.StringIO()), warnings.catch_warnings():
+            warnings.simplefilter('ignore'); exec(j['sol'], s); plt.close('all')
+        r['msg'] = _igual(ns.get('respuesta', _FALTA), s['respuesta'], j.get('o') or {})
+        if j.get('prueba'):
+            p, n = _plano(s['respuesta'].T.stack() if isinstance(s['respuesta'], pd.DataFrame) and all(t.kind in 'fiu' for t in s['respuesta'].dtypes if hasattr(t,'kind')) else s['respuesta'] if not isinstance(s['respuesta'], pd.DataFrame) else list(s['respuesta'].shape))
+            r['val'] = [None if _esna(v) else float(v) if _esnum(v) or isinstance(v, (bool, np.bool_)) else str(v)[:10] if isinstance(v, pd.Timestamp) else str(v) for v in p][:5000]
+    return json.dumps(r)
