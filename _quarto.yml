@@ -74,6 +74,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme: [cosmo, assets/theme.scss]
     highlight-style: github-dark
     toc: false

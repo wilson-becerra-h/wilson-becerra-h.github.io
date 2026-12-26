@@ -3,6 +3,11 @@ pagetitle: "Psicometría y ciencia de datos"
 description: "Psicometría y ciencia de datos con R y Python: recursos, blog y proyectos de Wilson Alexis Becerra Herrera."
 page-layout: custom
 section-divs: false
+format:
+  html:
+    include-in-header:
+      - assets/accesibilidad.html
+      - assets/datos-estructurados.html
 listing:
   - id: banner
     contents: ["novedades/*.qmd", "!novedades/index.qmd"]
@@ -135,10 +140,21 @@ date-format: "D MMM YYYY"
       <h3 style="margin:0">¿Hablamos?</h3>
       <p style="margin:0">Para comentar un proyecto, una duda de psicometría o una colaboración.</p>
       <a class="wb-btn wb-btn-primary" style="text-align:center" href="mailto:wilsonbe@ucm.es">Escríbeme</a>
+      <a class="wb-btn wb-btn-ghost" style="text-align:center" href="https://wa.me/34624152738" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
       <div style="display:flex;gap:1.2rem;justify-content:center;font-family:'Space Grotesk',sans-serif">
         <a href="https://github.com/wilson-becerra-h">GitHub</a>
         <a href="https://www.linkedin.com/in/wilson-becerra-h">LinkedIn</a>
       </div>
+    </div>
+  </div>
+</section>
+<section class="wb-section wb-alt">
+  <div class="wb-wrap">
+    <div class="wb-section-head"><div><p class="wb-eyebrow">Dudas</p><h2>Preguntas frecuentes</h2></div></div>
+    <div class="wb-faq">
+      <details><summary>¿Tengo que instalar algo para usar los laboratorios?</summary><p>No. Se abren en el navegador. Para ejecutar en tu ordenador el código de las guías sí necesitas R o Python.</p></details>
+      <details><summary>¿Hay que pagar o registrarse?</summary><p>No. Los recursos de esta web se consultan gratis y sin crear una cuenta.</p></details>
+      <details><summary>¿Por dónde empiezo?</summary><p>Si vienes por tests y escalas, por <a href="recursos/index.html">Psicometría</a>. Si buscas limpieza, visualización o machine learning, por <a href="ciencia-datos/index.html">Ciencia de datos</a>. Si tienes otra duda, <a href="contacto.html">escríbeme</a>.</p></details>
     </div>
   </div>
 </section>

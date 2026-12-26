@@ -74,6 +74,25 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  // 6. Puntos del gráfico de la portada: aparecen en cascada
+  // 6. Botón flotante de WhatsApp
+  var wa = document.createElement("a");
+  wa.id = "wb-wa";
+  wa.href = "https://wa.me/34624152738";
+  wa.target = "_blank";
+  wa.rel = "noopener";
+  wa.setAttribute("aria-label", "Escribir a Wilson por WhatsApp (se abre en otra pestaña)");
+  wa.innerHTML = '<i class="bi bi-whatsapp" aria-hidden="true"></i>';
+  document.body.appendChild(wa);
+
+  // 7. Conversiones: clics en correo, WhatsApp y descargas. gtag solo existe si se aceptan las cookies.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || typeof window.gtag !== "function") return;
+    var h = a.href, ev = null;
+    if (h.indexOf("mailto:") === 0) ev = "contacto_correo";
+    else if (h.indexOf("https://wa.me/") === 0) ev = "contacto_whatsapp";
+    else if (a.hasAttribute("download") || /\.(pdf|xlsx|csv|zip|docx|ipynb|R|py)([?#]|$)/.test(h)) ev = "descarga_recurso";
+    if (ev) window.gtag("event", ev, { pagina: location.pathname, archivo: ev === "descarga_recurso" ? h.split("/").pop() : undefined });
+  });
 })();
 </script>

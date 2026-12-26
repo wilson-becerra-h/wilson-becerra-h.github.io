@@ -234,9 +234,22 @@ figure img, .figure-img { border-radius: 12px; }
 // Barra de progreso de lectura
 #wb-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--wb-gold), var(--wb-ivory)); z-index: 2000; transition: width .1s linear; }
 // Botón volver arriba
-#wb-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--wb-line); background: rgba(15,15,17,.9); color: var(--wb-gold); display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s ease; z-index: 1040; }
+#wb-top { position: fixed; right: 23px; bottom: 84px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--wb-line); background: rgba(15,15,17,.9); color: var(--wb-gold); display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s ease; z-index: 1040; }
 #wb-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 #wb-top:hover { border-color: var(--wb-gold); }
+
+// Botón flotante de WhatsApp
+#wb-wa { position: fixed; right: 20px; bottom: 20px; width: 52px; height: 52px; border-radius: 50%; background: #25D366; color: #000 !important; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; z-index: 1040; transition: transform .2s ease; }
+#wb-wa:hover { transform: translateY(-2px); }
+@media print { #wb-wa, #wb-top { display: none; } }
+
+// Preguntas frecuentes
+.wb-faq { border-top: 1px solid var(--wb-line);
+  details { border-bottom: 1px solid var(--wb-line); }
+  summary { cursor: pointer; padding: 1.1rem .2rem; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--wb-text); }
+  summary:hover { color: var(--wb-gold); }
+  p { margin: 0 0 1.2rem; padding: 0 .2rem; max-width: 720px; color: var(--wb-soft); }
+}
 
 // Colab
 .wb-colab { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #5C4A20; padding: .5rem 1rem; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
