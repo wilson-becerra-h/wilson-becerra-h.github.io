@@ -1,0 +1,115 @@
+---
+title: "TCT y TRI: dos formas de leer el mismo test"
+description: "Cómo se relacionan la teoría clásica de los tests y la teoría de respuesta al ítem, qué equivale a qué y cómo se interpreta un resultado con cada una."
+date: 2026-12-26
+categories: [TCT, TRI, psicometría]
+image: portada.png
+image-alt: "Dos gráficos: la curva de un ítem con dos grupos que obtienen p de 0,31 y 0,69, y el error típico de medida, que aumenta en los niveles extremos"
+---
+
+Una persona acierta 15 de 20 ítems. ¿Qué sabemos de ella? La **teoría clásica de los tests** (TCT) parte de esa puntuación y pregunta cuánto error contiene. La **teoría de respuesta al ítem** (TRI) mira qué ítems ha acertado y pregunta qué nivel de rasgo hace más probable ese patrón. Los datos son los mismos, pero la lectura cambia.
+
+Para ver las ideas en movimiento, ten abierta la [chuleta interactiva de TCT y TRI](../../../recursos/chuleta-tct-tri/index.html). En cada apartado te indico qué pestaña mirar.
+
+## Qué dice cada teoría
+
+La **TCT** trabaja con la puntuación total. Lo que observamos es la suma de una puntuación verdadera y un error:
+
+$$
+X = V + E
+$$
+
+La **TRI** trabaja con cada ítem. En el modelo logístico de dos parámetros, la probabilidad de acertar depende del nivel de la persona, $\theta$, y de dos propiedades del ítem: su discriminación, $a$, y su dificultad, $b$:
+
+$$
+P(\theta) = \frac{1}{1 + e^{-a(\theta - b)}}
+$$
+
+## Dónde se encuentran
+
+No son teorías rivales. La puntuación verdadera de la TCT se puede obtener desde la TRI: es la suma de las probabilidades de acierto en todos los ítems,
+
+$$
+V(\theta) = \sum_{j} P_j(\theta)
+$$
+
+Los índices de los ítems también se corresponden:
+
+| Pregunta | En TCT | En TRI |
+|:--|:--|:--|
+| ¿Es difícil el ítem? | Proporción de aciertos, $p$ | Parámetro $b$ |
+| ¿Distingue entre personas? | Correlación ítem-test corregida | Parámetro $a$ |
+| ¿Cuánto rasgo tiene la persona? | Puntuación $X$ | Nivel $\theta$ |
+| ¿Con qué precisión mido? | Fiabilidad y error típico | Información y error típico en cada $\theta$ |
+
+Cuidado con el sentido de la primera fila: una $p$ **alta** indica un ítem fácil, y eso equivale a una $b$ **baja**.
+
+Con un rasgo normal estandarizado, sin aciertos al azar y con el modelo de ojiva normal, la relación es exacta (Lord y Novick, 1968). Si $\rho$ es la correlación biserial entre el ítem y el rasgo:
+
+$$
+a = \frac{\rho}{\sqrt{1-\rho^2}}, \qquad b = \frac{-\Phi^{-1}(p)}{\rho}
+$$
+
+**Ejemplo.** Un ítem con $p = 0{,}70$ y $\rho = 0{,}50$ tiene $a \approx 0{,}58$ y $b \approx -1{,}05$. Es fácil: una persona situada una desviación típica por debajo de la media ya lo acierta la mitad de las veces. En la escala logística, $a$ sería aproximadamente $1{,}7 \times 0{,}58 = 0{,}98$.
+
+*En la chuleta:* pestaña **TCT ↔ TRI**.
+
+## Dónde se separan
+
+![A la izquierda, un ítem con a = 1,5 y b = 0 respondido por dos grupos. A la derecha, el error típico de θ en un test simulado de 20 ítems.](portada.png){fig-alt="A la izquierda, la misma curva del ítem con dos grupos que obtienen p de 0,31 y 0,69. A la derecha, el error típico de theta vale 0,40 en el centro y 0,73 en theta 2,5"}
+
+**1. La dependencia de la muestra.** En el gráfico de la izquierda, el ítem es el mismo para los dos grupos. En el grupo A lo acierta el 31 %, y en el B, el 69 %. Mirando solo $p$ parecerían dos ítems distintos, aunque $b$ vale 0 en ambos casos. Esta es la **invarianza** de la TRI. Se cumple si el modelo ajusta y si los parámetros de los dos grupos están en la misma escala.
+
+**2. El error de medida.** La TCT suele resumir la precisión en un único error típico para todas las personas. En la TRI, el error depende del nivel. En el gráfico de la derecha es 0,40 en el centro y 0,73 en $\theta = 2{,}5$, porque el test tiene pocos ítems adecuados para niveles tan altos.
+
+*En la chuleta:* pestañas **CCI** e **Información**.
+
+## Cómo se interpreta un resultado
+
+Volvamos a la persona del principio, en un test simulado de 20 ítems con fiabilidad 0,84 y desviación típica 4,57.
+
+**Con TCT.** El error típico de medida es
+
+$$
+\sigma_E = 4{,}57\sqrt{1 - 0{,}84} \approx 1{,}8
+$$
+
+Con 15 aciertos, el intervalo del 95 % va aproximadamente de 11,4 a 18,6. En un informe escribiría:
+
+> Ha obtenido 15 puntos de 20. Teniendo en cuenta el error de medida, su puntuación verdadera se situaría entre 11 y 19 puntos, con un nivel de confianza del 95 %.
+
+**Con TRI.** Supongamos que la estimación es $\hat\theta = 1$, con un error típico de 0,43. El intervalo del 95 % va de 0,15 a 1,85. En un informe:
+
+> Su nivel estimado está una desviación típica por encima de la media de la población de referencia, con un intervalo de confianza del 95 % entre 0,15 y 1,85.
+
+Las dos lecturas son coherentes: en este test, a $\theta = 1$ le corresponden 14,6 aciertos esperados. La segunda añade algo útil: como personas e ítems comparten escala, también sabemos que esa persona tiene más de un 50 % de probabilidad de acertar cualquier ítem con $b < 1$.
+
+Ninguno de los dos números dice por sí solo si el resultado es bueno o malo. Para eso hacen falta un baremo o un punto de corte, y pruebas de validez para el uso que se le quiera dar.
+
+*En la chuleta:* pestañas **Fiabilidad**, **Verosimilitud** y **Corte y TDS**.
+
+## Entonces, ¿cuál uso?
+
+- **TCT**, si la muestra es pequeña, el test es fijo y necesitas una puntuación fácil de explicar.
+- **TRI**, si quieres un banco de ítems, un test adaptativo, comparar formas distintas o saber en qué niveles mides bien. Exige más muestra y comprobar los supuestos y el ajuste.
+- **Las dos**, en la mayoría de los análisis: la TCT para una primera revisión de los ítems y la TRI para estudiar la precisión en cada nivel.
+
+En la práctica, los resultados pueden parecerse mucho. Fan (1998) comparó ambos enfoques con datos de una evaluación a gran escala y encontró índices de personas e ítems muy similares. La TRI no mejora por sí sola un test mal construido.
+
+## Conclusión
+
+La TCT resume **cómo ha ido el test**; la TRI modela **qué ocurre entre cada persona y cada ítem**. Si entiendes que $p$ se corresponde con $b$, la discriminación con $a$ y la fiabilidad con la información, puedes pasar de una lectura a la otra.
+
+Para practicarlo, abre la [chuleta interactiva](../../../recursos/chuleta-tct-tri/index.html), entra en **TCT ↔ TRI** y busca el ítem más fácil: tendrá la $p$ más alta y la $b$ más baja.
+
+## Referencias
+
+Embretson, S. E., y Reise, S. P. (2000). *Item response theory for psychologists*. Lawrence Erlbaum.
+
+Fan, X. (1998). Item response theory and classical test theory: An empirical comparison of their item/person statistics. *Educational and Psychological Measurement, 58*(3), 357-381.
+
+Hambleton, R. K., y Jones, R. W. (1993). Comparison of classical test theory and item response theory and their applications to test development. *Educational Measurement: Issues and Practice, 12*(3), 38-47. <https://doi.org/10.1111/j.1745-3992.1993.tb00543.x>
+
+Lord, F. M., y Novick, M. R. (1968). *Statistical theories of mental test scores*. Addison-Wesley.
+
+Muñiz, J. (2018). *Introducción a la psicometría: teoría clásica y TRI*. Pirámide.

@@ -1,0 +1,11 @@
+---
+title: "En el blog: TCT y TRI, dos formas de leer el mismo test"
+description: "Cómo se relacionan la teoría clásica y la TRI, y cómo se interpreta un resultado con cada una."
+date: 2026-12-26T09:00:00
+categories: [blog]
+destacada: false
+---
+
+Nueva entrada en el blog: **TCT y TRI: dos formas de leer el mismo test**, con un ejemplo resuelto y las pestañas de la chuleta interactiva que conviene mirar en cada apartado.
+
+[Leer la entrada →](../blog/posts/tct-tri-relacion/index.html)

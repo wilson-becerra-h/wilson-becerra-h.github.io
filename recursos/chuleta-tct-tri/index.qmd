@@ -10,7 +10,7 @@ resources:
   - chuleta.html
 ---
 
-Una chuleta para estudiar **psicometría tocando**: cada fórmula muestra sus números sustituidos y cada gráfico se redibuja al mover un deslizador. Debajo de cada gráfico, un texto explica qué está pasando y cómo se interpretaría en un informe, con el lenguaje de la detección de señales (TDS) y las curvas ROC cuando encaja.
+Chuleta elaborada por Wilson Becerra para estudiar **psicometría tocando**: cada fórmula muestra sus números sustituidos y cada gráfico se redibuja al mover un deslizador. Debajo de cada gráfico, un texto explica qué está pasando y cómo se interpretaría en un informe, con el lenguaje de la detección de señales (TDS) y las curvas ROC cuando encaja.
 
 ```{=html}
 <style>
@@ -28,7 +28,7 @@ Una chuleta para estudiar **psicometría tocando**: cada fórmula muestra sus n�
 | Bloque | Qué practicas |
 |:--|:--|
 | CCI | Qué hacen $a$, $b$, $c$ y $D$ en la curva y en la información del ítem (ML1P, ML2P y ML3P) |
-| Información del test | Sumar la información de 14 ítems, quitar ítems y ver dónde sube el error típico |
+| Información del test | Sumar la información de 16 ítems, quitar ítems y ver dónde sube el error típico |
 | Verosimilitud | Estimar $\theta$ por máxima verosimilitud o con un *prior* $N(0, 1)$ según el patrón de respuestas |
 | MRG | Curvas acumuladas y por categoría del modelo de respuesta graduada, moviendo los umbrales |
 | Ajuste | AIC, BIC y razón de verosimilitudes entre modelos, y Bonferroni para el ajuste de ítems |
@@ -54,7 +54,8 @@ $$
 ## Para seguir
 
 - Empieza por la CCI: mueve cada parámetro por separado y compara con la curva gris de referencia.
-- Los valores por defecto son los de un test de cálculo de 14 ítems y una escala Likert de actitudes, y sirven para practicar la lectura de salidas de `ltm` y `CTT` en R. Los patrones de distractores y el ejemplo del punto de corte son ilustrativos.
+- Los ejemplos usan un test simulado de 16 ítems y 1200 personas. Los parámetros de la escala Likert, los patrones de distractores y el ejemplo del punto de corte son ilustrativos.
+- Para entender cómo se conectan las dos teorías, lee en el blog [TCT y TRI: dos formas de leer el mismo test](../../blog/posts/tct-tri-relacion/index.html).
 - Todo funciona en el navegador, sin instalar nada.
 - Para ver una CCI con código en R, tienes el recurso [Curva característica del ítem (2PL) en R](../cci-2pl-r/index.html).
 
