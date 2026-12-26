@@ -26,9 +26,6 @@ website:
   open-graph:
     locale: es_ES
   twitter-card: true
-  google-analytics:
-    tracking-id: "G-5XN3YSV84F"
-    anonymize-ip: true
   cookie-consent:              # Analytics solo cuenta a quien acepta (RGPD)
     type: express
     style: simple
@@ -81,5 +78,7 @@ format:
     code-copy: true
     smooth-scroll: true
     anchor-sections: true
-    include-in-header: assets/accesibilidad.html   # Panel de accesibilidad
+    include-in-header:
+      - assets/accesibilidad.html   # Panel de accesibilidad
+      - assets/analitica.html       # Tipografías y Google Analytics (solo si se acepta)
     include-after-body: assets/site.html   # JavaScript de la web (banner, animaciones, etc.)

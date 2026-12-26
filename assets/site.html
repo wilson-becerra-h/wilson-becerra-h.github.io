@@ -84,6 +84,25 @@
   wa.innerHTML = '<i class="bi bi-whatsapp" aria-hidden="true"></i>';
   document.body.appendChild(wa);
 
+  // 6b. Accesibilidad: descripción de figuras, tablas anchas y avisos plegables con el teclado
+  document.querySelectorAll("main figure img:not([alt])").forEach(function (i) {
+    var c = i.closest("figure").querySelector("figcaption"); i.alt = c ? c.textContent.trim() : "";
+  });
+  document.querySelectorAll("main table, main .cell-output pre").forEach(function (t) { if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; });
+  document.querySelectorAll(".callout-header[data-bs-toggle]").forEach(function (h) {
+    h.setAttribute("role", "button"); h.tabIndex = 0;
+    h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); } });
+  });
+
+  // 6c. Aviso de cookies: el texto de serie habla de anuncios y esta web no tiene
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      var t = document.querySelector(".cc-nb-text"), h = document.querySelector(".cc-nb-title");
+      if (h) h.textContent = "¿Me dejas contar las visitas?";
+      if (t) t.textContent = "Uso Google Analytics para saber qué recursos se leen. Solo se activa si aceptas. No hay anuncios.";
+    }, 0);
+  });
+
   // 7. Conversiones: clics en correo, WhatsApp y descargas. gtag solo existe si se aceptan las cookies.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
