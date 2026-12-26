@@ -1,0 +1,16 @@
+library(ggplot2)
+
+datos <- read.csv("horas_ansiedad.csv")
+
+# Primero, el grafico: la relacion debe ser lineal
+ggplot(datos, aes(horas, ansiedad)) +
+  geom_point() +
+  geom_smooth(method = "lm", colour = "black") +
+  labs(x = "Horas de estudio por semana", y = "Ansiedad ante los exámenes") +
+  theme_classic(base_size = 13)
+
+# Pearson con su IC del 95 %
+cor.test(datos$horas, datos$ansiedad)
+
+# Spearman, si la relacion es monotona o hay atipicos
+cor.test(datos$horas, datos$ansiedad, method = "spearman", exact = FALSE)

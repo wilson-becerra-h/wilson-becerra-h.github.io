@@ -1,0 +1,26 @@
+library(effectsize)
+library(ggplot2)
+
+datos <- read.csv("dos_grupos.csv")
+
+# t de Welch (la opcion por defecto en R)
+t.test(ansiedad ~ grupo, data = datos)
+
+# Tamano del efecto con su intervalo de confianza
+cohens_d(ansiedad ~ grupo, data = datos)
+
+# Supuestos: normalidad de los residuos y varianzas
+modelo <- lm(ansiedad ~ grupo, data = datos)
+shapiro.test(residuals(modelo))
+car::leveneTest(ansiedad ~ factor(grupo), data = datos)
+
+# Figura en estilo APA: medias e IC del 95 %
+ic95 <- function(y) {
+  e <- qt(.975, length(y) - 1) * sd(y) / sqrt(length(y))
+  data.frame(y = mean(y), ymin = mean(y) - e, ymax = mean(y) + e)
+}
+ggplot(datos, aes(grupo, ansiedad)) +
+  geom_jitter(width = .08, colour = "grey65") +
+  stat_summary(fun.data = ic95) +
+  labs(x = "Grupo", y = "Ansiedad ante los exámenes") +
+  theme_classic(base_size = 13)

@@ -1,0 +1,75 @@
+---
+title: "Laboratorio de tesis: del objetivo a los resultados en APA"
+description: "Estadística y metodología para tu tesis, con casos de artículos reales, tutoriales con capturas en SPSS, JASP, jamovi y R, analizador de datos y chuletas."
+date: 2026-12-26T12:00:00
+categories: [metodología, estadística, tesis]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Portada del laboratorio de tesis: dos curvas normales que se solapan, con la potencia del estudio y los controles de tamaño del efecto y personas por grupo"
+resources:
+  - app/**
+  - chuletas-estadistica-tesis.pdf
+  - resultados-apa7.docx
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#casos">Ver los casos con artículos</a>
+</p>
+```
+
+¿Qué prueba uso? ¿Cuántas personas necesito? ¿Cómo escribo este resultado? Son las preguntas que frenan muchas tesis. He preparado este laboratorio para responderlas **practicando**: eliges en qué punto estás y te lleva a la explicación, a la herramienta o al tutorial que necesitas.
+
+[![Portada del laboratorio: mueve el tamaño del efecto y la muestra, y mira si tu estudio detectaría la diferencia.](thumbnail.png){fig-alt="Portada del laboratorio con dos curvas normales y los controles de tamaño del efecto y personas por grupo"}](app/index.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| Módulos | 12 temas, de los objetivos y la muestra a la defensa, con fórmulas y ejemplos resueltos |
+| Casos | 8 estudios publicados para aprender a identificar el diseño, las variables, la prueba y hasta dónde llega su conclusión |
+| Detecta el error | 10 fragmentos ficticios con fallos típicos de tesis |
+| Árbol de decisión | Responde unas preguntas y obtén la prueba, sus supuestos y un modelo de redacción |
+| Tutoriales | El mismo análisis con capturas, paso a paso, en SPSS (con PSPP), JASP, jamovi y R, y su tabla en APA |
+| Laboratorio | 15 herramientas: analizador de tus datos en CSV o Excel, muestra y potencia, comprobador de resultados, matriz de antecedentes y simuladores |
+| Chuletas y preguntas | 15 fichas de consulta y 61 preguntas que explican cada respuesta |
+
+## Cómo identificar un estudio
+
+Antes de citar un artículo en tus antecedentes, hazte estas preguntas:
+
+1. **¿Qué quería saber?** El verbo del objetivo (describir, comparar, relacionar, evaluar) adelanta el análisis.
+2. **¿Intervino y hubo sorteo?** Con sorteo es un experimento. Sin sorteo, un cuasiexperimento. Si solo midió, es no experimental.
+3. **¿Cuánto efecto hay?** Mira el tamaño y su intervalo, no solo el valor $p$.
+4. **¿Cuadran los números?** El valor $p$ sale del estadístico y de sus grados de libertad, así que se puede comprobar.
+
+Por ejemplo, un ANOVA publicado sin tamaño del efecto todavía permite calcularlo:
+
+$$
+\eta^2 = \frac{F \cdot gl_1}{F \cdot gl_1 + gl_2}
+$$
+
+En el laboratorio lo haces con los datos de cada artículo y luego con los tuyos.
+
+## Para llevar
+
+- [Chuletas en PDF](chuletas-estadistica-tesis.pdf), dos páginas para imprimir.
+- [Resultados de ejemplo en Word](resultados-apa7.docx), con tablas y figuras en APA 7 para adaptar.
+
+Los datos de la tesis de ejemplo son ficticios. Lo que escribas o cargues en el laboratorio **se queda en tu navegador**: no se envía a ningún sitio. Aun así, quita nombres y correos de tu archivo antes de usarlo. Esta guía no sustituye la normativa de tu universidad ni el criterio de quien dirige tu tesis.
+
+## Para seguir
+
+- Si trabajas con cuestionarios, continúa con la [guía de estimadores para el AFC](../guia-estimadores-afc/index.qmd).
+- ¿Se te resisten las puntuaciones típicas? Prueba el [laboratorio de la curva normal](../laboratorio-curva-normal/index.qmd).
+
+## Referencias
+
+Aquí van las principales. La lista completa, con los ocho artículos de los casos, está en la sección [Fuentes](app/index.html#referencias) del laboratorio.
+
+American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.).
+
+Lakens, D. (2022). Sample size justification. *Collabra: Psychology*, *8*(1), 33267. <https://doi.org/10.1525/collabra.33267>
+
+Nuijten, M. B., Hartgerink, C. H. J., van Assen, M. A. L. M., Epskamp, S., y Wicherts, J. M. (2016). The prevalence of statistical reporting errors in psychology (1985–2013). *Behavior Research Methods*, *48*(4), 1205–1226. <https://doi.org/10.3758/s13428-015-0664-2>

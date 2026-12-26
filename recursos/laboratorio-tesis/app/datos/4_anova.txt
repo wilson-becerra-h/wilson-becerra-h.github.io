@@ -1,0 +1,34 @@
+library(rstatix)
+library(effectsize)
+library(ggplot2)
+
+datos <- read.csv("tres_grupos.csv")
+datos$grupo <- factor(datos$grupo)
+
+# ANOVA de Welch (no supone varianzas iguales)
+oneway.test(ansiedad ~ grupo, data = datos)
+
+# ANOVA clasico y tamano del efecto
+modelo <- aov(ansiedad ~ grupo, data = datos)
+summary(modelo)
+eta_squared(modelo, partial = FALSE, alternative = "two.sided")
+omega_squared(modelo, partial = FALSE, alternative = "two.sided")
+
+# Supuestos
+shapiro.test(residuals(modelo))
+car::leveneTest(ansiedad ~ grupo, data = datos)
+
+# Comparaciones entre pares
+games_howell_test(datos, ansiedad ~ grupo)
+TukeyHSD(modelo)
+
+# Figura en estilo APA: medias e IC del 95 %
+ic95 <- function(y) {
+  e <- qt(.975, length(y) - 1) * sd(y) / sqrt(length(y))
+  data.frame(y = mean(y), ymin = mean(y) - e, ymax = mean(y) + e)
+}
+ggplot(datos, aes(grupo, ansiedad)) +
+  geom_jitter(width = .08, colour = "grey65") +
+  stat_summary(fun.data = ic95) +
+  labs(x = "Grupo", y = "Ansiedad ante los exámenes") +
+  theme_classic(base_size = 13)

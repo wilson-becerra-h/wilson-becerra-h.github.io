@@ -1,0 +1,26 @@
+library(effectsize)
+library(ggplot2)
+
+datos <- read.csv("antes_despues.csv")
+dif <- datos$antes - datos$despues
+
+# Normalidad de las diferencias
+shapiro.test(dif)
+
+# t para muestras relacionadas
+t.test(datos$antes, datos$despues, paired = TRUE)
+
+# d de Cohen de las diferencias (dz)
+cohens_d(dif)
+
+# Figura: una linea por persona
+largo <- data.frame(
+  id = rep(datos$id, 2),
+  momento = factor(rep(c("Antes", "Despues"), each = nrow(datos))),
+  ansiedad = c(datos$antes, datos$despues))
+ggplot(largo, aes(momento, ansiedad)) +
+  geom_line(aes(group = id), colour = "grey75") +
+  stat_summary(aes(group = 1), fun = mean, geom = "line", linewidth = 1.2) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  labs(x = "Momento", y = "Ansiedad ante los exámenes") +
+  theme_classic(base_size = 13)

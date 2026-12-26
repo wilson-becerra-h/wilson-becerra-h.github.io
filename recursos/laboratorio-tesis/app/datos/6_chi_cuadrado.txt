@@ -1,0 +1,25 @@
+library(effectsize)
+library(ggplot2)
+
+datos <- read.csv("tres_grupos.csv")
+tabla <- table(datos$grupo, datos$aprueba)
+tabla
+
+# Porcentajes por fila
+round(prop.table(tabla, 1) * 100, 1)
+
+# Chi cuadrado y frecuencias esperadas
+prueba <- chisq.test(tabla)
+prueba
+prueba$expected
+
+# V de Cramer
+cramers_v(tabla, adjust = FALSE, alternative = "two.sided")
+
+# Figura: porcentaje que aprueba en cada grupo
+ggplot(datos, aes(grupo, fill = aprueba)) +
+  geom_bar(position = "fill", colour = "black") +
+  scale_y_continuous(labels = function(x) paste0(x * 100, " %")) +
+  scale_fill_manual(values = c("white", "grey55")) +
+  labs(x = "Grupo", y = "Porcentaje", fill = "Aprueba") +
+  theme_classic(base_size = 13)

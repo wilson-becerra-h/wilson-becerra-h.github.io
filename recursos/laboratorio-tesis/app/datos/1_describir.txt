@@ -1,0 +1,13 @@
+# Instala los paquetes una sola vez:
+# install.packages(c("rstatix", "effectsize", "ggplot2"))
+library(rstatix)
+
+datos <- read.csv("tres_grupos.csv")
+str(datos)
+
+# Media, desviacion tipica, mediana y rango por grupo
+datos |> group_by(grupo) |> 
+  get_summary_stats(ansiedad, show = c("n", "mean", "sd", "median", "min", "max"))
+
+# Normalidad en cada grupo (Shapiro-Wilk)
+datos |> group_by(grupo) |> shapiro_test(ansiedad)
