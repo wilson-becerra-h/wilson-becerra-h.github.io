@@ -153,7 +153,7 @@ date-format: "D MMM YYYY"
     <div class="wb-section-head"><div><p class="wb-eyebrow">Dudas</p><h2>Preguntas frecuentes</h2></div></div>
     <div class="wb-faq">
       <details><summary>¿Tengo que instalar algo para usar los laboratorios?</summary><p>No. Se abren en el navegador. Para ejecutar en tu ordenador el código de las guías sí necesitas R o Python.</p></details>
-      <details><summary>¿Hay que pagar o registrarse?</summary><p>No. Los recursos de esta web se consultan gratis y sin crear una cuenta.</p></details>
+      <details><summary>¿Hay que pagar?</summary><p>No. Todos los recursos de esta web son gratuitos.</p></details>
       <details><summary>¿Por dónde empiezo?</summary><p>Si vienes por tests y escalas, por <a href="recursos/index.html">Psicometría</a>. Si buscas limpieza, visualización o machine learning, por <a href="ciencia-datos/index.html">Ciencia de datos</a>. Si tienes otra duda, <a href="contacto.html">escríbeme</a>.</p></details>
     </div>
   </div>

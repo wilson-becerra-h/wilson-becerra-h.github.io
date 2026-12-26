@@ -243,6 +243,23 @@ figure img, .figure-img { border-radius: 12px; }
 #wb-wa:hover { transform: translateY(-2px); }
 @media print { #wb-wa, #wb-top { display: none; } }
 
+// Registro previo a los recursos
+.wb-registro { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; margin: auto; padding: 1.8rem; background: var(--wb-card); color: var(--wb-soft); border: 1px solid var(--wb-line); border-radius: 16px;
+  &::backdrop { background: rgba(0,0,0,.75); }
+  [hidden] { display: none; }
+  h2 { font-size: 1.4rem; margin: 0 2rem .5rem 0; padding: 0; border: 0; color: var(--wb-text); outline: none; }
+  label { display: block; margin: 1rem 0 .35rem; font-family: 'Space Grotesk', sans-serif; font-size: .9rem; font-weight: 600; color: var(--wb-text); }
+  input:not([type=checkbox]) { width: 100%; min-height: 48px; padding: .6rem .9rem; font-size: 1rem; background: var(--wb-card-2); color: var(--wb-text); border: 1px solid #6B6B75; border-radius: 10px; }
+  input:focus-visible { outline: 2px solid var(--wb-gold); outline-offset: 2px; }
+  .wb-reg-ok { display: flex; gap: .7rem; align-items: flex-start; font-weight: 400; margin: 1.2rem 0; input { flex: none; width: 22px; height: 22px; accent-color: var(--wb-gold); } }
+  .wb-btn { width: 100%; border: 0; text-align: center; }
+  .wb-reg-trampa { position: absolute; left: -9999px; width: 1px !important; }
+  .wb-reg-error { color: #FFB4A8; margin: .6rem 0 0; font-size: .9rem; &:empty { display: none; } }
+  .wb-reg-nota { margin: 1rem 0 0; font-size: .8rem; color: var(--wb-muted); a { text-decoration: underline; } }
+  .wb-reg-x { position: absolute; right: .6rem; top: .6rem; width: 44px; height: 44px; background: none; border: 0; color: var(--wb-text); }
+}
+.wb-reg-puerta { display: grid; place-items: center; align-content: center; gap: .6rem; min-height: 280px; padding: 2rem; margin: 1.2rem 0; text-align: center; border: 1px solid var(--wb-line); border-radius: 16px; background: var(--wb-card); button { border: 0; } }
+
 // Preguntas frecuentes
 .wb-faq { border-top: 1px solid var(--wb-line);
   details { border-bottom: 1px solid var(--wb-line); }
