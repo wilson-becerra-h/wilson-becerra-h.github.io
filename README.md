@@ -54,6 +54,7 @@ _quarto.yml          configuración: menú, pie, colores, buscador
 index.qmd            portada (banner, novedades, recursos, blog, contacto)
 sobre-mi.qmd         página "Sobre mí"
 contacto.qmd         página de contacto
+ciencia-datos/       subweb de ciencia de datos (muestra los recursos con la categoría "ciencia de datos")
 novedades/           una novedad = un archivo AAAA-MM-DD-titulo.qmd (la última sale en el banner)
 recursos/            una carpeta por recurso, con index.qmd (R) o index.ipynb (Python)
 blog/posts/          una carpeta por entrada, con index.qmd

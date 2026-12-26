@@ -10,6 +10,7 @@ Web personal de Wilson Alexis Becerra Herrera, hecha con Quarto y publicada en G
 ## Dónde va cada cosa
 - Novedad → `novedades/AAAA-MM-DD-titulo-corto.qmd` (plantilla `_plantillas/novedad.qmd`). La más reciente sale sola en el banner.
 - Recurso → `recursos/nombre-corto/index.qmd` (R) o `index.ipynb` (Python), con `lenguaje:`, `categories:` e `image: thumbnail.png` generado desde el propio código (plantilla `_plantillas/recurso.qmd`).
+- Recurso de ciencia de datos → misma carpeta `recursos/`, y además `ciencia de datos` en `categories:`, `body-classes: wb-datos` e `include-before-body: ../../assets/datos-nav.html`. Así sale solo en la subweb `ciencia-datos/` (acento salvia) y no en la página de psicometría.
 - Entrada del blog → `blog/posts/titulo-corto/index.qmd` (plantilla `_plantillas/entrada.qmd`).
 - Imágenes generales → `assets/img/`. Foto → `assets/img/foto.jpg`. CV → `assets/cv.pdf`.
 

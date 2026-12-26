@@ -41,7 +41,7 @@ date-format: "D MMM YYYY"
       <h1>Medir bien para <em>decidir mejor.</em></h1>
       <p class="wb-lead">Soy Wilson Becerra, licenciado en Psicología. Estudio análisis y ciencia de datos, métodos cuantitativos y psicometría en la Universidad Complutense de Madrid. Uno medición psicológica, modelado matemático e IA para construir y validar instrumentos de medida y convertir datos en conclusiones sólidas con R y Python.</p>
       <div class="wb-hero-actions">
-        <a class="wb-btn wb-btn-primary" href="recursos/index.html">Explorar recursos</a>
+        <a class="wb-btn wb-btn-primary" href="#recursos">Explorar recursos</a>
         <a class="wb-btn wb-btn-ghost" href="blog/index.html">Leer el blog</a>
       </div>
     </div>
@@ -60,8 +60,8 @@ date-format: "D MMM YYYY"
 
 <section class="wb-wrap" style="padding-bottom: 88px">
   <div class="wb-grid-3">
-    <div class="wb-card wb-area wb-reveal"><h3>Psicometría</h3><p>Construcción y validación de escalas: TRI, análisis factorial exploratorio y confirmatorio, invarianza y fiabilidad.</p></div>
-    <div class="wb-card wb-area wb-reveal"><h3>Ciencia de datos</h3><p>Limpieza, visualización y modelado: regresión, modelos mixtos y machine learning con R y Python.</p></div>
+    <a class="wb-card wb-area wb-reveal" href="recursos/index.html"><h3>Psicometría</h3><p>Construcción y validación de escalas: TRI, análisis factorial exploratorio y confirmatorio, invarianza y fiabilidad.</p><span class="wb-more">Ver psicometría →</span></a>
+    <a class="wb-card wb-area wb-reveal" href="ciencia-datos/index.html"><h3>Ciencia de datos</h3><p>Limpieza, visualización y modelado: regresión, modelos mixtos y machine learning con R y Python.</p><span class="wb-more">Ver ciencia de datos →</span></a>
     <div class="wb-card wb-area wb-reveal"><h3>Métodos cuantitativos</h3><p>Diseño de estudios, tamaño muestral, ecuaciones estructurales e investigación reproducible.</p></div>
   </div>
 </section>
@@ -81,11 +81,11 @@ date-format: "D MMM YYYY"
   </div>
 </section>
 
-<section class="wb-section">
+<section class="wb-section" id="recursos">
   <div class="wb-wrap">
     <div class="wb-section-head">
       <div><p class="wb-eyebrow">Recursos</p><h2>Código que puedes usar</h2></div>
-      <a href="recursos/index.html">Ver todos →</a>
+      <span><a href="recursos/index.html">Psicometría →</a> &nbsp; <a href="ciencia-datos/index.html">Ciencia de datos →</a></span>
     </div>
 ```
 
@@ -108,6 +108,13 @@ date-format: "D MMM YYYY"
 :::
 
 ```{=html}
+  </div>
+</section>
+
+<section class="wb-datos-puerta wb-section">
+  <div class="wb-wrap">
+    <div><h2>Ciencia de datos, en su propio espacio</h2><p>Programación, análisis exploratorio y visualización, reunidos aparte de la psicometría.</p></div>
+    <a class="wb-btn wb-btn-datos" href="ciencia-datos/index.html">Entrar en Ciencia de datos →</a>
   </div>
 </section>
 

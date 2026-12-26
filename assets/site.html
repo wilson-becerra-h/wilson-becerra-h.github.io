@@ -24,6 +24,11 @@
     }
   }
 
+  // 1b. Menú de la subweb de ciencia de datos: a todo el ancho, justo debajo de la barra superior
+  var subnav = document.querySelector(".wb-subnav");
+  var header = document.getElementById("quarto-header");
+  if (subnav && header) header.insertAdjacentElement("afterend", subnav);
+
   // 2. Barra superior más compacta al hacer scroll
   function onScroll() {
     var y = window.scrollY || 0;

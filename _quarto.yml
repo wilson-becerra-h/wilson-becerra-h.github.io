@@ -7,7 +7,6 @@ project:
   resources:
     - assets/img/
     - assets/js/
-    - assets/cv.pdf
     - .nojekyll
 
 execute:
@@ -45,10 +44,12 @@ website:
     right:
       - text: "Inicio"
         href: index.qmd
+      - text: "Psicometría"
+        href: recursos/index.qmd
+      - text: "Ciencia de datos"
+        href: ciencia-datos/index.qmd
       - text: "Blog"
         href: blog/index.qmd
-      - text: "Recursos"
-        href: recursos/index.qmd
       - text: "Novedades"
         href: novedades/index.qmd
       - text: "Sobre mí"

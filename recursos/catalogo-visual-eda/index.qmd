@@ -4,6 +4,8 @@ description: "32 gráficos y 37 indicadores para el análisis exploratorio de da
 author: "Wilson Alexis Becerra Herrera"
 date: 2026-12-22
 categories: [EDA, visualización, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
 lenguaje: Python
 image: thumbnail.png
 image-alt: "Tres páginas del catálogo con histogramas, cajas, violines, barras y otros gráficos"

@@ -1,10 +1,14 @@
 ---
-title: "Recursos"
-description: "Scripts de R y notebooks de Python que puedes ver, copiar y ejecutar."
+title: "Recursos de psicometría"
+description: "Guías, código en R y herramientas interactivas para medir en psicología."
 listing:
   contents: ["*/index.qmd", "*/index.ipynb"]
+  exclude:
+    categories: "ciencia de datos"   # estos salen en ciencia-datos/
   sort: "date desc"
   template: ../assets/listing-recursos.ejs
   fields: [title, date, description, categories, image, image-alt, lenguaje]
   categories: true
 ---
+
+¿Buscas programación, análisis exploratorio o visualización? Está en [Ciencia de datos →](../ciencia-datos/index.qmd)

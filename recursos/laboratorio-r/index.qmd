@@ -2,7 +2,9 @@
 title: "Laboratorio de R: aprende R paso a paso"
 description: "Un laboratorio interactivo con teoría breve, 270 ejercicios por niveles corregidos con R real en el navegador, repaso rápido y tarjetas. De los primeros pasos a las funciones y los paquetes."
 date: 2026-12-20
-categories: [aprendizaje, programación]
+categories: [aprendizaje, programación, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
 lenguaje: R
 image: thumbnail.png
 image-alt: "Captura del laboratorio: un ejercicio de vectores lógicos con el código del alumno, su salida en R y la corrección"

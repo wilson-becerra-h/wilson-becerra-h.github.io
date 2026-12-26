@@ -68,5 +68,3 @@ R (tidyverse, lavaan, psych, mirt) · Python (pandas, NumPy, matplotlib, scikit-
 - Modelos de ecuaciones estructurales e invarianza de medida.
 - Modelado matemático y computacional de procesos psicológicos.
 - Análisis de datos con inteligencia artificial aplicado a la investigación en psicología.
-
-[Descargar CV (PDF)](assets/cv.pdf){.wb-btn .wb-btn-ghost}

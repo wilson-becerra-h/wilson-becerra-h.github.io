@@ -5,6 +5,9 @@ title: "[Título del recurso]"
 description: "[Qué hace y para qué sirve, en una línea]"
 date: AAAA-MM-DD
 categories: [TRI]          # TRI | AFE/AFC | fiabilidad | datos | visualización | modelos | ...
+# Si es de ciencia de datos, añade "ciencia de datos" a categories y quita la # de estas dos líneas:
+# body-classes: wb-datos
+# include-before-body: ../../assets/datos-nav.html
 lenguaje: R                # R | Python
 image: thumbnail.png       # gráfico de resultado para la tarjeta (guárdalo desde el código)
 image-alt: "[Descripción del gráfico]"

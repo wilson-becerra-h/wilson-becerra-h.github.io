@@ -1,0 +1,52 @@
+---
+pagetitle: "Ciencia de datos y análisis de datos"
+description: "Recursos de ciencia y análisis de datos: programación, análisis exploratorio y visualización, por Wilson Alexis Becerra Herrera."
+page-layout: custom
+section-divs: false
+body-classes: wb-datos
+include-before-body: ../assets/datos-nav.html
+listing:
+  - id: recursos-datos
+    contents: ["../recursos/*/index.qmd", "../recursos/*/index.ipynb"]
+    include:
+      categories: "ciencia de datos"
+    sort: "date desc"
+    template: ../assets/listing-recursos.ejs
+    fields: [title, date, description, categories, image, image-alt, lenguaje]
+---
+
+```{=html}
+<section class="wb-hero">
+  <div class="wb-wrap wb-hero-grid">
+    <div class="wb-hero-text">
+      <p class="wb-eyebrow">Análisis de datos · Python y R</p>
+      <h1>Ciencia de datos, <em>del dato a la decisión.</em></h1>
+      <p class="wb-lead">Guías y herramientas para aprender a programar, explorar datos y contarlos con buenos gráficos.</p>
+      <div class="wb-hero-actions">
+        <a class="wb-btn wb-btn-primary" href="#recursos">Ver recursos</a>
+        <a class="wb-btn wb-btn-ghost" href="../recursos/index.html">Ir a psicometría</a>
+      </div>
+    </div>
+    <div class="wb-ruta" id="ruta">
+      <h2>Por dónde empezar</h2>
+      <ol>
+        <li><a href="../recursos/laboratorio-r/index.html"><strong>Programa</strong><span>Laboratorio de R, con ejercicios corregidos en el navegador</span></a></li>
+        <li><a href="../recursos/catalogo-visual-eda/index.html"><strong>Explora</strong><span>Catálogo visual de EDA: qué gráfico usar y cómo leerlo</span></a></li>
+        <li><a href="../recursos/guia-plotly-avanzado/index.html"><strong>Comunica</strong><span>Gráficas interactivas con Plotly en Python</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wb-section wb-alt" id="recursos">
+  <div class="wb-wrap">
+    <div class="wb-section-head"><h2>Recursos de ciencia de datos</h2></div>
+```
+
+::: {#recursos-datos}
+:::
+
+```{=html}
+  </div>
+</section>
+```
