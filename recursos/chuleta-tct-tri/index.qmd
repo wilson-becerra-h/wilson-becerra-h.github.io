@@ -1,0 +1,69 @@
+---
+title: "Chuleta interactiva de TCT y TRI"
+description: "Fórmulas y gráficos de la Teoría Clásica de los Tests y de la Teoría de Respuesta al Ítem que cambian en vivo al mover cada parámetro: CCI, información, verosimilitud, MRG, ajuste, fiabilidad, Spearman-Brown y alfa."
+date: 2026-12-26
+categories: [TRI, fiabilidad, psicometría]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Curva característica del ítem y su función de información, con deslizadores para a, b, c y theta"
+resources:
+  - chuleta.html
+---
+
+Una chuleta para estudiar **psicometría tocando**: cada fórmula muestra sus números sustituidos y cada gráfico se redibuja al mover un deslizador. Debajo de cada gráfico, un texto explica qué está pasando y cómo se interpretaría en un informe, con el lenguaje de la detección de señales (TDS) y las curvas ROC cuando encaja.
+
+```{=html}
+<style>
+.wb-lab-frame{width:100%;height:max(640px,88vh);border:1px solid #26262B;border-radius:16px;background:#0a2540;display:block;margin:1.2rem 0 .6rem}
+.wb-lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.6rem}
+</style>
+<iframe class="wb-lab-frame" src="chuleta.html" title="Chuleta interactiva de TCT y TRI" loading="lazy"></iframe>
+<div class="wb-lab-actions">
+  <a class="wb-colab" href="chuleta.html" target="_blank" rel="noopener">⤢ Abrir a pantalla completa</a>
+</div>
+```
+
+## Qué vas a encontrar
+
+| Bloque | Qué practicas |
+|:--|:--|
+| CCI | Qué hacen $a$, $b$, $c$ y $D$ en la curva y en la información del ítem (ML1P, ML2P y ML3P) |
+| Información del test | Sumar la información de 14 ítems, quitar ítems y ver dónde sube el error típico |
+| Verosimilitud | Estimar $\theta$ por máxima verosimilitud o con un *prior* $N(0, 1)$ según el patrón de respuestas |
+| MRG | Curvas acumuladas y por categoría del modelo de respuesta graduada, moviendo los umbrales |
+| Ajuste | AIC, BIC y razón de verosimilitudes entre modelos, y Bonferroni para el ajuste de ítems |
+| Corte y TDS | Riesgo de clasificar mal a una persona cerca de un punto de corte |
+| TCT ↔ TRI | Relación entre $p$ y $b$, y entre la discriminación corregida y $a$ |
+| Fiabilidad | $X = V + E$, error típico de medida e intervalos |
+| Spearman-Brown y alfa | Alargar el test, cuántos ítems hacen falta y de qué depende $\alpha$ |
+| Ítems y azar | Dificultad, discriminación, corrección del azar y seis patrones de distractores |
+
+## Las fórmulas clave
+
+$$
+P(\theta) = c + (1-c)\,\frac{1}{1+e^{-Da(\theta-b)}}, \qquad
+I(\theta) = \sum_j I_j(\theta), \qquad SE(\theta) = \frac{1}{\sqrt{I(\theta)}}
+$$
+
+$$
+\sigma_E = \sigma_X\sqrt{1-\rho_{XX'}}, \qquad
+\rho_n = \frac{n\rho}{1+(n-1)\rho}, \qquad
+\alpha = \frac{k}{k-1}\left(1-\frac{\sum s_j^2}{s_X^2}\right)
+$$
+
+## Para seguir
+
+- Empieza por la CCI: mueve cada parámetro por separado y compara con la curva gris de referencia.
+- Los valores por defecto son los de un test de cálculo de 14 ítems y una escala Likert de actitudes, y sirven para practicar la lectura de salidas de `ltm` y `CTT` en R. Los patrones de distractores y el ejemplo del punto de corte son ilustrativos.
+- Todo funciona en el navegador, sin instalar nada.
+- Para ver una CCI con código en R, tienes el recurso [Curva característica del ítem (2PL) en R](../cci-2pl-r/index.html).
+
+## Referencias
+
+Embretson, S. E., y Reise, S. P. (2000). *Item response theory for psychologists*. Lawrence Erlbaum.
+
+Lord, F. M., y Novick, M. R. (1968). *Statistical theories of mental test scores*. Addison-Wesley.
+
+Muñiz, J. (2018). *Introducción a la psicometría: teoría clásica y TRI*. Pirámide.
+
+Samejima, F. (1969). Estimation of latent ability using a response pattern of graded scores. *Psychometrika Monograph Supplement, 34*(4, Pt. 2), 100.

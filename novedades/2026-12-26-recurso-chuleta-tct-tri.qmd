@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: chuleta interactiva de TCT y TRI"
+description: "Fórmulas y gráficos de TCT y TRI que cambian en vivo al mover cada parámetro."
+date: 2026-12-26
+categories: [recurso]
+destacada: false
+---
+
+He publicado una **chuleta interactiva de TCT y TRI**: curva característica del ítem, información y error típico, verosimilitud, modelo de respuesta graduada, comparación de modelos, fiabilidad, Spearman-Brown, alfa, análisis de ítems y corrección del azar. Cada fórmula muestra sus números y cada gráfico se redibuja al mover los deslizadores.
+
+[Ver el recurso →](../recursos/chuleta-tct-tri/index.html)

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuleta interactiva TCT y TRI</title>
+<meta name="claude:search" content="Chuleta interactiva de psicometría para estudiar Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Mueves deslizadores y ves en vivo cómo cambian las fórmulas y los gráficos: curva característica del ítem, información, error típico, verosimilitud, modelo de respuesta graduada, comparación de modelos, fiabilidad, Spearman-Brown, alfa y corrección del azar. Fondo azul marino con acentos celeste y rosa.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--pan:#0f3157;--pan2:#133b68;--line:#2a5384;--ink:#ffffff;--mut:#b4c9e0;--sky:#8fd3ff;--pink:#ff5c8a;--yel:#ffd166;--lil:#c3a6ff;--mint:#7fe3c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;color:var(--sky)}
+p{margin:.3em 0 .7em;max-width:70ch}
+a{color:var(--sky)}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 8px}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:300}
+header h1 b{font-weight:700}
+.lead{color:var(--mut);font-size:17px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .scroll{display:flex;gap:6px;padding:10px 18px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;background:var(--pan);font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--pan2);outline:2px solid var(--sky)}
+nav a.t{background:transparent;color:var(--mut);padding-inline:4px 2px}
+section{padding:34px 0 22px;border-top:1px solid var(--line)}
+.band{background:#0c2c4f}
+.grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--pan);border-radius:14px;padding:16px}
+.ctl label{display:block;font-size:15px;margin-top:10px}
+.ctl label span{float:right;margin-left:8px;color:var(--sky);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--pink);margin:2px 0}
+select,input[type=number]{width:100%;font:16px inherit;font-family:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;margin-top:4px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:15px;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+svg.ch{width:100%;display:block;background:var(--pan);border-radius:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.read div{background:var(--pan);border-radius:12px;padding:8px 14px;flex:1 1 120px}
+.read small{display:block;color:var(--mut);font-size:13px}
+.read b{font-size:24px;font-variant-numeric:tabular-nums}
+.f{background:var(--pan);border-left:3px solid var(--sky);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.say{background:#2a1a3d;border-left:3px solid var(--pink);border-radius:10px;padding:10px 14px;margin:10px 0}
+.say b{color:var(--pink)}
+.tds{background:#112f2c;border-left:3px solid var(--mint);border-radius:10px;padding:10px 14px;margin:10px 0}
+.tds b{color:var(--mint)}
+ul.if{padding-left:1.1em;margin:.3em 0}ul.if li{margin:.25em 0}
+.k{color:var(--yel)}.p{color:var(--pink)}.s{color:var(--sky)}.m{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.n td,table.n th{text-align:right}#tmod input{width:120px}table.n td:first-child,table.n th:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+tr.hi td{background:#3a1f45;color:#fff}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--pan)}}
+</style>
+
+<header class="w">
+<h1>Chuleta interactiva <b>TCT y TRI</b></h1>
+<p class="lead">Mueve cada deslizador y mira qué le pasa a la fórmula y al gráfico. Los valores por defecto son los de las diapositivas, la guía de prácticas (test de cálculo, <i>N</i> = 1000; actitud hacia la historia) y el examen.</p>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+<a class="t" href="#cci">TRI</a><a href="#cci">CCI</a><a href="#info">Información</a><a href="#vero">Verosimilitud</a><a href="#mrg">MRG</a><a href="#ajuste">Ajuste</a><a href="#corte">Corte y TDS</a><a href="#puente">TCT ↔ TRI</a>
+<a class="t" href="#fiab">TCT</a><a href="#fiab">Fiabilidad</a><a href="#sb">Spearman-Brown</a><a href="#alfa">Alfa</a><a href="#item">Ítem</a><a href="#azar">Azar</a><a href="#distr">Distractores</a><a href="#form">Formulario</a>
+</div></nav>
+
+<!-- ===================== CCI ===================== -->
+<section id="cci" class="band"><div class="w">
+<h2>Curva característica del ítem: qué hace cada parámetro</h2>
+<div class="grid">
+<div class="ctl">
+<label for="preset">Ítem de ejemplo</label>
+<select id="preset">
+<option value="1,0,0,1">Referencia: a = 1, b = 0, c = 0</option>
+<option value="1.0121,-0.0367,0,1">ML1P · V13 (a común 1.0121)</option>
+<option value="1.70,-0.7416,0,1">ML2P · V12, el más discriminativo</option>
+<option value="0.5848,-0.2799,0,1">ML2P · V3, el menos discriminativo</option>
+<option value="0.7718,-3.3343,0,1">ML2P · V1, el más fácil</option>
+<option value="0.8606,1.0253,0,1">ML2P · V5, el más difícil</option>
+<option value="1.045,-0.2541,0.1462,1">ML3P · V7 (c = .146)</option>
+<option value="1,0,0,1.7">Diapositivas: a = 1, b = 0, D = 1.7</option>
+</select>
+<label for="ca">a · discriminación <span id="vca"></span></label><input type="range" id="ca" min="0" max="3" step="0.01" value="1">
+<label for="cb">b · dificultad <span id="vcb"></span></label><input type="range" id="cb" min="-3" max="3" step="0.01" value="0">
+<label for="cc">c · pseudoazar <span id="vcc"></span></label><input type="range" id="cc" min="0" max="0.5" step="0.01" value="0">
+<label for="ct">θ de la persona <span id="vct"></span></label><input type="range" id="ct" min="-4" max="4" step="0.05" value="1">
+<div class="btns" role="group" aria-label="Constante D">
+<button id="d1" aria-pressed="true">D = 1 (ltm)</button><button id="d17" aria-pressed="false">D = 1.7</button>
+</div>
+<p class="note">La curva gris es la referencia (a = 1, b = 0, c = 0) para comparar.</p>
+</div>
+<div>
+<div class="f" id="fcci"></div>
+<div class="two">
+<svg class="ch" id="gcci" data-h="300" role="img" aria-label="Curva característica del ítem"></svg>
+<svg class="ch" id="ginf" data-h="300" role="img" aria-label="Función de información del ítem"></svg>
+</div>
+<div class="read">
+<div><small>P(θ) acierto</small><b id="rP"></b></div>
+<div><small>Q(θ) fallo</small><b id="rQ"></b></div>
+<div><small>I(θ) información</small><b id="rI"></b></div>
+<div><small>Pendiente en b</small><b id="rS"></b></div>
+<div><small>θ de máxima información</small><b id="rM"></b></div>
+</div>
+<ul class="if" id="icci"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== INFO TEST ===================== -->
+<section id="info"><div class="w">
+<h2>Información del test y error típico: dónde mide bien</h2>
+<p>Los 14 ítems del ML2P (test de cálculo, guía p. 59). La información del test es la suma de la de los ítems, y el error típico es <span class="s">SE = 1/√I</span>. Quita ítems y mira cómo cae la información en su zona.</p>
+<div class="grid">
+<div class="ctl">
+<label for="tt">θ <span id="vtt"></span></label><input type="range" id="tt" min="-4" max="4" step="0.05" value="-0.45">
+<p style="margin-top:12px">Ítems incluidos</p>
+<div class="btns" id="itbtn"></div>
+<div class="btns"><button id="iall">Todos</button><button id="ihard">Solo b &gt; 0</button><button id="ieasy">Solo b &lt; 0</button></div>
+</div>
+<div>
+<div class="two">
+<svg class="ch" id="gtif" data-h="300" role="img" aria-label="Información del test"></svg>
+<svg class="ch" id="gse" data-h="300" role="img" aria-label="Error típico"></svg>
+</div>
+<div class="read">
+<div><small>I(θ) del test</small><b id="rTI"></b></div>
+<div><small>SE(θ)</small><b id="rSE"></b></div>
+<div><small>Fiabilidad en θ, 1 − SE²</small><b id="rRel"></b></div>
+<div><small>Máximo de información</small><b id="rTM"></b></div>
+</div>
+<div class="say"><b>Cómo lo diría el profesor:</b> <span id="sinfo"></span></div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== VEROSIMILITUD ===================== -->
+<section id="vero" class="band"><div class="w">
+<h2>Verosimilitud: cómo se estima θ</h2>
+<p>Diapositiva 37: 4 ítems con a = 1, D = 1.7 y b = (−1, 0, 1, 2). Cambia el patrón de respuestas pulsando cada ítem.</p>
+<div class="grid">
+<div class="ctl">
+<p>Patrón (1 = acierto)</p>
+<div class="btns" id="patbtn"></div>
+<p style="margin-top:12px">Estimación</p>
+<div class="btns" role="group" aria-label="Estimador">
+<button id="eml" aria-pressed="true">ML (solo datos)</button><button id="emap" aria-pressed="false">Bayes: prior N(0, 1)</button>
+</div>
+<div class="f" id="fver"></div>
+</div>
+<div>
+<svg class="ch" id="gver" data-h="300" role="img" aria-label="Función de verosimilitud"></svg>
+<div class="read">
+<div><small>Estimación de θ</small><b id="rML"></b></div>
+<div><small>SE ≈ 1/√I</small><b id="rMLse"></b></div>
+<div><small>L en el máximo</small><b id="rLmax"></b></div>
+</div>
+<div class="scroll"><table id="tver" class="n"></table></div>
+<ul class="if" id="iver"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== MRG ===================== -->
+<section id="mrg"><div class="w">
+<h2>Modelo de respuesta graduada (ítems Likert)</h2>
+<p>Ítems de la escala de actitud hacia la historia (guía, <code>grm()</code>). Cada umbral b<sub>k</sub> es el θ en el que P*(X ≥ k) = .5.</p>
+<div class="grid">
+<div class="ctl">
+<label for="gsel">Ítem</label><select id="gsel"></select>
+<label for="ga">a <span id="vga"></span></label><input type="range" id="ga" min="0.2" max="4" step="0.01" value="1.5">
+<label for="gsh">Desplazar umbrales <span id="vgsh"></span></label><input type="range" id="gsh" min="-3" max="3" step="0.05" value="0">
+<label for="gsp">Separar umbrales (×) <span id="vgsp"></span></label><input type="range" id="gsp" min="0.2" max="2" step="0.05" value="1">
+<div class="btns" role="group" aria-label="Tipo de curva"><button id="gcum" aria-pressed="false">CCO acumuladas</button><button id="gcat" aria-pressed="true">CCR por categoría</button></div>
+</div>
+<div>
+<div class="f" id="fgrm"></div>
+<div class="two">
+<svg class="ch" id="ggrm" data-h="300" role="img" aria-label="Curvas del MRG"></svg>
+<svg class="ch" id="ggri" data-h="300" role="img" aria-label="Información del ítem MRG"></svg>
+</div>
+<ul class="if" id="igrm"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== AJUSTE ===================== -->
+<section id="ajuste" class="band"><div class="w">
+<h2>Comparar modelos y ajuste de ítems</h2>
+<p>Valores de la guía (14 ítems, <i>N</i> = 1000). Edítalos con los de tu salida de <code>anova()</code> o <code>summary()</code>.</p>
+<div class="scroll"><table id="tmod" class="n"></table></div>
+<div class="read" id="rlr"></div>
+<div class="f" data-tex="AIC=-2LL+2k\qquad BIC=-2LL+k\ln N\qquad LR=-2(LL_{simple}-LL_{complejo})\sim\chi^2_{gl},\; gl=k_c-k_s"></div>
+<div class="say"><b>Decisión:</b> <span id="smod"></span></div>
+<h3 style="margin-top:22px">Bonferroni para <code>item.fit()</code></h3>
+<div class="grid">
+<div class="ctl">
+<label for="bk">Número de ítems <span id="vbk"></span></label><input type="range" id="bk" min="1" max="45" step="1" value="14">
+<label for="ba">α global <span id="vba"></span></label><input type="range" id="ba" min="0.01" max="0.10" step="0.01" value="0.05">
+<label for="bB">Réplicas B <span id="vbB"></span></label><input type="range" id="bB" min="10" max="1000" step="10" value="100">
+</div>
+<div>
+<div class="read">
+<div><small>Umbral α/k</small><b id="rbon"></b></div>
+<div><small>p mínimo posible con B</small><b id="rbmin"></b></div>
+<div><small>¿Se puede detectar?</small><b id="rbok"></b></div>
+</div>
+<div class="f" data-tex="\alpha^*=\dfrac{\alpha}{k}\qquad p_{\min}=\dfrac{1}{B+1}"></div>
+<p class="note">Con B = 10 el p más pequeño es .091 (feedback del profesor): nunca bajaría de .05. En la guía, V9 tiene p = .04 en el ML2P, que no supera Bonferroni (.0036).</p>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== CORTE ===================== -->
+<section id="corte"><div class="w">
+<h2>Decidir con un punto de corte: el lenguaje de TDS y ROC</h2>
+<div class="grid">
+<div class="ctl">
+<label for="kt">θ estimada <span id="vkt"></span></label><input type="range" id="kt" min="-3" max="3" step="0.05" value="0.3">
+<label for="ks">SE de θ estimada <span id="vks"></span></label><input type="range" id="ks" min="0.1" max="1.2" step="0.01" value="0.5">
+<label for="kc">Corte «apto» <span id="vkc"></span></label><input type="range" id="kc" min="-2" max="2.5" step="0.05" value="0">
+</div>
+<div>
+<svg class="ch" id="gcut" data-h="280" role="img" aria-label="Distribución del error alrededor de la estimación"></svg>
+<div class="read">
+<div><small>Decisión</small><b id="rdec"></b></div>
+<div><small>P(error de clasificación)</small><b id="rerr"></b></div>
+<div><small>Intervalo 95 %</small><b id="ric"></b></div>
+</div>
+<div class="tds"><b>En lenguaje TDS:</b> <span id="stds"></span></div>
+<p class="note">Aproximación normal del error (ejemplo ilustrativo).</p>
+</div>
+</div>
+<div class="scroll" style="margin-top:14px"><table>
+<tr><th>TDS / ROC</th><th>Ítem en TCT</th><th>Ítem en TRI</th><th>Decisión sobre personas</th></tr>
+<tr><td>d′ (separación)</td><td>discriminación r<sup>c</sup></td><td>parámetro a</td><td>fiabilidad, 1/SE</td></tr>
+<tr><td>Criterio</td><td>dificultad p (inversa)</td><td>parámetro b</td><td>punto de corte</td></tr>
+<tr><td>Falsa alarma</td><td>acierto por azar</td><td>parámetro c</td><td>«apto» sin serlo</td></tr>
+<tr><td>Omisión</td><td>fallo de quien sabe</td><td>asíntota &lt; 1</td><td>«no apto» siéndolo</td></tr>
+</table></div>
+</div></section>
+
+<!-- ===================== PUENTE ===================== -->
+<section id="puente" class="band"><div class="w">
+<h2>Puente TCT ↔ TRI: los 14 ítems de cálculo</h2>
+<div class="two">
+<svg class="ch" id="gpb" data-h="300" role="img" aria-label="Dificultad TCT frente a b"></svg>
+<svg class="ch" id="gra" data-h="300" role="img" aria-label="Discriminación TCT frente a a"></svg>
+</div>
+<div class="read">
+<div><small>r(p, b)</small><b id="rpb"></b></div>
+<div><small>r(r<sup>c</sup>, a)</small><b id="rra"></b></div>
+</div>
+<p><b class="p">p alto ↔ b bajo:</b> el ítem fácil en TCT es el que tiene b negativo en TRI. <b class="s">r<sup>c</sup> alta ↔ a alta:</b> el ítem que discrimina en TCT tiene la CCI más empinada. La diferencia: p y r<sup>c</sup> dependen de la muestra; a y b no (invarianza, si el modelo ajusta).</p>
+</div></section>
+
+<!-- ===================== FIABILIDAD ===================== -->
+<section id="fiab"><div class="w">
+<h2>TCT · X = V + E: fiabilidad y error típico de medida</h2>
+<div class="grid">
+<div class="ctl">
+<label for="fs">DT observada σ<sub>X</sub> <span id="vfs"></span></label><input type="range" id="fs" min="0.5" max="15" step="0.01" value="2.99">
+<label for="fr">Fiabilidad ρ<sub>XX′</sub> <span id="vfr"></span></label><input type="range" id="fr" min="0" max="0.99" step="0.001" value="0.71">
+<label for="fx">Puntuación observada X <span id="vfx"></span></label><input type="range" id="fx" min="0" max="40" step="1" value="12">
+<label for="fz">Confianza</label>
+<select id="fz"><option value="1.645">90 %</option><option value="1.96" selected>95 %</option><option value="2.576">99 %</option></select>
+</div>
+<div>
+<div class="f" id="ffia"></div>
+<svg class="ch" id="gfia" data-h="190" role="img" aria-label="Varianza verdadera y de error"></svg>
+<div class="read">
+<div><small>σ<sub>E</sub> error típico</small><b id="rse"></b></div>
+<div><small>σ²<sub>V</sub> verdadera</small><b id="rvv"></b></div>
+<div><small>σ²<sub>E</sub> error</small><b id="rve"></b></div>
+<div><small>Intervalo para V</small><b id="rint"></b></div>
+</div>
+<ul class="if" id="ifia"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== SB ===================== -->
+<section id="sb" class="band"><div class="w">
+<h2>Spearman-Brown: alargar o acortar el test</h2>
+<div class="grid">
+<div class="ctl">
+<label for="sr">Fiabilidad actual ρ <span id="vsr"></span></label><input type="range" id="sr" min="0.05" max="0.95" step="0.001" value="0.607">
+<label for="sn">Factor n (veces la longitud) <span id="vsn"></span></label><input type="range" id="sn" min="0.25" max="6" step="0.05" value="2">
+<label for="sk">Ítems actuales <span id="vsk"></span></label><input type="range" id="sk" min="2" max="60" step="0.5" value="7.5">
+<label for="sg">Fiabilidad deseada <span id="vsg"></span></label><input type="range" id="sg" min="0.5" max="0.98" step="0.005" value="0.8">
+<p class="note">Por defecto: dos mitades de la guía (15 ítems, cada mitad ≈ 7.5), r = .607 → S-B con n = 2.</p>
+</div>
+<div>
+<div class="f" id="fsb"></div>
+<svg class="ch" id="gsb" data-h="290" role="img" aria-label="Curva de Spearman-Brown"></svg>
+<div class="read">
+<div><small>ρ con n</small><b id="rsb"></b></div>
+<div><small>n necesario</small><b id="rsn"></b></div>
+<div><small>Ítems necesarios</small><b id="rsi"></b></div>
+</div>
+<ul class="if" id="isb"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== ALFA ===================== -->
+<section id="alfa"><div class="w">
+<h2>Alfa de Cronbach: consistencia interna</h2>
+<div class="grid">
+<div class="ctl">
+<label for="ak">Número de ítems k <span id="vak"></span></label><input type="range" id="ak" min="2" max="40" step="1" value="15">
+<label for="ar">Correlación media entre ítems r̄ <span id="var"></span></label><input type="range" id="ar" min="0" max="0.8" step="0.005" value="0.14">
+<p style="margin-top:14px">Con varianzas (fórmula del examen)</p>
+<label for="av">Σ varianzas de los ítems</label><input type="number" id="av" value="2.8" step="0.1" min="0">
+<label for="ax">Varianza del total σ²<sub>X</sub></label><input type="number" id="ax" value="8.94" step="0.1" min="0.01">
+</div>
+<div>
+<div class="f" id="falf"></div>
+<svg class="ch" id="galf" data-h="290" role="img" aria-label="Alfa según el número de ítems"></svg>
+<div class="read">
+<div><small>α estandarizada</small><b id="ral"></b></div>
+<div><small>α con varianzas</small><b id="ralv"></b></div>
+<div><small>Lectura</small><b id="ralr"></b></div>
+</div>
+<ul class="if" id="ialf"></ul>
+<p class="note">El caso por defecto (15 ítems, r̄ ≈ .14) se acerca al α = .71 del test de cálculo; las varianzas por defecto son un ejemplo ilustrativo.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== ÍTEM ===================== -->
+<section id="item" class="band"><div class="w">
+<h2>Análisis de ítems TCT: dificultad y discriminación</h2>
+<div class="grid">
+<div class="ctl">
+<label for="ip">Dificultad p <span id="vip"></span></label><input type="range" id="ip" min="0" max="1" step="0.01" value="0.11">
+<label for="ir">Discriminación r<sup>c</sup> <span id="vir"></span></label><input type="range" id="ir" min="-0.5" max="0.7" step="0.01" value="0.14">
+<label for="isel">Cargar un ítem de la guía</label><select id="isel"></select>
+</div>
+<div>
+<div class="two">
+<svg class="ch" id="gmap" data-h="300" role="img" aria-label="Mapa de ítems dificultad y discriminación"></svg>
+<svg class="ch" id="gvar" data-h="300" role="img" aria-label="Varianza del ítem según p"></svg>
+</div>
+<div class="read">
+<div><small>Varianza p(1 − p)</small><b id="rvar"></b></div>
+<div><small>hardFlag (p &lt; .35)</small><b id="rhf"></b></div>
+<div><small>pBisFlag (r &lt; .20)</small><b id="rpf"></b></div>
+</div>
+<div class="say"><b>Decisión (diap. 18):</b> <span id="sitem"></span></div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== AZAR ===================== -->
+<section id="azar"><div class="w">
+<h2>Corrección del azar</h2>
+<div class="grid">
+<div class="ctl">
+<label for="zn">Ítems del test <span id="vzn"></span></label><input type="range" id="zn" min="5" max="60" step="1" value="15">
+<label for="za">Aciertos A <span id="vza"></span></label><input type="range" id="za" min="0" max="15" step="1" value="10">
+<label for="ze">Errores E <span id="vze"></span></label><input type="range" id="ze" min="0" max="15" step="1" value="3">
+<label for="zk">Opciones por ítem <span id="vzk"></span></label><input type="range" id="zk" min="2" max="6" step="1" value="4">
+</div>
+<div>
+<div class="f" id="fazar"></div>
+<svg class="ch" id="gazar" data-h="200" role="img" aria-label="Aciertos frente a puntuación corregida"></svg>
+<div class="read">
+<div><small>Omisiones O</small><b id="rzo"></b></div>
+<div><small>X<sub>c</sub> corregida</small><b id="rzx"></b></div>
+<div><small>Aciertos esperados adivinando todo</small><b id="rzg"></b></div>
+</div>
+<ul class="if" id="iazar"></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== DISTRACTORES ===================== -->
+<section id="distr" class="band"><div class="w">
+<h2>Gráfico de distractores por grupos: seis patrones</h2>
+<div class="grid">
+<div class="ctl">
+<p>Elige un patrón</p>
+<div class="btns" id="dbtn"></div>
+<p class="note" style="margin-top:12px">Patrones ilustrativos, como los que dibuja <code>plot.distractors()</code> del profesor: % que elige cada opción en los grupos bajo, medio y alto.</p>
+</div>
+<div>
+<svg class="ch" id="gdis" data-h="300" role="img" aria-label="Porcentaje por opción y grupo"></svg>
+<div class="btns" id="dleg" style="font-size:14px;gap:14px;margin:8px 4px"></div>
+<div class="say"><b id="dtit"></b> <span id="dtxt"></span></div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== FORMULARIO ===================== -->
+<section id="form"><div class="w">
+<h2>Formulario rápido</h2>
+<style>.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}.fg>div{background:var(--pan);border-radius:12px;padding:12px 14px}.fg h3{font-size:16px;margin:0 0 6px}.fg p{font-size:14px;color:var(--mut);margin:6px 0 0}</style>
+<div class="fg" id="fgrid"></div>
+<p class="note" style="margin-top:18px">Base: diapositivas de los temas 2 (TCT) y 3 (TRI), guía de prácticas en R y scripts 4_TCT, 51, 52 y 53_TRI de Medición. En <code>ltm</code>, D = 1; algunas diapositivas usan D = 1.7.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const f2=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
+const f3=x=>f2(x,3);
+const C={sky:'#8fd3ff',pink:'#ff5c8a',yel:'#ffd166',lil:'#c3a6ff',mint:'#7fe3c4',mut:'#b4c9e0',grid:'#24507f',ink:'#ffffff',gray:'#6f8aa8'};
+const PAL=[C.sky,C.pink,C.yel,C.lil,C.mint,'#ff9f6b','#9be15d','#f78fd5','#6fb1ff','#e8e8e8','#ffb3c1','#a0f0ff','#d2b48c','#b0ffa0'];
+function tex(el,s){if(!el)return;if(window.katex){try{katex.render(s,el,{throwOnError:false,displayMode:true})}catch(e){el.textContent=s}}else el.textContent=s}
+const seq=(a,b,st)=>{const r=[];for(let x=a;x<=b+1e-9;x+=st)r.push(+x.toFixed(6));return r};
+function nice(a,b,n=6){const sp=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(sp))),k=sp/m,st=(k<1.5?1:k<3?2:k<7?5:10)*m;const r=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)r.push(+v.toFixed(10));return r}
+const charts={};
+function plot(id,fn){charts[id]=fn;render(id)}
+function render(id){const svg=$(id),cfg=charts[id]();if(!svg||!cfg)return;
+ const W=svg.clientWidth||600,H=+svg.dataset.h||300;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const m={l:48,r:16,t:16,b:40},[x0,x1]=cfg.x,[y0,y1]=cfg.y;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(Math.min(Math.max(v,y0),y1)-y0)/(y1-y0)*(H-m.t-m.b);
+ let s='';
+ for(const t of (cfg.xt||nice(x0,x1,W<420?4:7))){s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" stroke="${C.grid}" stroke-width="1"/><text x="${X(t)}" y="${H-m.b+16}" fill="${C.mut}" font-size="12" text-anchor="middle">${cfg.xf?cfg.xf(t):+t.toFixed(2)}</text>`}
+ for(const t of (cfg.yt||nice(y0,y1,5))){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${C.grid}" stroke-width="1"/><text x="${m.l-6}" y="${Y(t)+4}" fill="${C.mut}" font-size="12" text-anchor="end">${+t.toFixed(3)}</text>`}
+ for(const a of (cfg.areas||[])){const p=a.pts.map(q=>`${X(q[0])},${Y(q[1])}`).join(' ');s+=`<polygon points="${X(a.pts[0][0])},${Y(a.base??y0)} ${p} ${X(a.pts[a.pts.length-1][0])},${Y(a.base??y0)}" fill="${a.col}" opacity="${a.op??.3}"/>`}
+ for(const h of (cfg.hl||[]))s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.col||C.mut}" stroke-dasharray="4 4"/>`;
+ for(const v of (cfg.vl||[])){s+=`<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H-m.b}" stroke="${v.col||C.mut}" stroke-dasharray="${v.dash||'4 4'}" stroke-width="${v.w||1.2}"/>`;if(v.lab)s+=`<text x="${X(v.x)+4}" y="${m.t+12}" fill="${v.col||C.mut}" font-size="12">${v.lab}</text>`}
+ for(const se of cfg.series||[]){const d=se.pts.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" fill="none" stroke="${se.col}" stroke-width="${se.w||2.4}" ${se.dash?`stroke-dasharray="${se.dash}"`:''} opacity="${se.op??1}"/>`;if(se.lab){const q=se.pts[se.li??se.pts.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-m.r-60)}" y="${Y(q[1])-6}" fill="${se.col}" font-size="12">${se.lab}</text>`}}
+ for(const d of cfg.dots||[]){s+=`<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${d.r||5}" fill="${d.col||C.pink}" stroke="#0a2540" stroke-width="1.5"/>`;if(d.lab)s+=`<text x="${X(d.x)+(d.dx??7)}" y="${Y(d.y)+(d.dy??-7)}" fill="${d.tc||C.ink}" font-size="12" text-anchor="${d.ta||'start'}">${d.lab}</text>`}
+ s+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" fill="${C.mut}" font-size="13" text-anchor="middle">${cfg.xl||''}</text><text transform="translate(13,${(m.t+H-m.b)/2}) rotate(-90)" fill="${C.mut}" font-size="13" text-anchor="middle">${cfg.yl||''}</text>`;
+ if(cfg.title)s+=`<text x="${m.l+6}" y="${m.t+14}" fill="${C.ink}" font-size="13" font-weight="600">${cfg.title}</text>`;
+ svg.innerHTML=s}
+const ro=new ResizeObserver(es=>es.forEach(e=>charts[e.target.id]&&render(e.target.id)));
+document.querySelectorAll('svg.ch').forEach(s=>ro.observe(s));
+const num=id=>+$(id).value;
+function setv(id,v,d=2){const e=$('v'+id);if(e)e.textContent=typeof v==='string'?v:f2(v,d)}
+const TH=seq(-4,4,0.02);
+const P3=(t,a,b,c,D)=>c+(1-c)/(1+Math.exp(-D*a*(t-b)));
+const I3=(t,a,b,c,D)=>{const p=P3(t,a,b,c,D);return D*D*a*a*((1-p)/p)*((p-c)/(1-c))**2};
+const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function Phi(x){const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+function lnG(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lnG(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x)}
+function gQ(s,x){if(x<=0)return 1;if(x<s+1){let sum=1/s,del=sum,ap=s;for(let n=0;n<500;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-14)break}return 1-sum*Math.exp(-x+s*Math.log(x)-lnG(s))}let b=x+1-s,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-s);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-14)break}return Math.exp(-x+s*Math.log(x)-lnG(s))*h}
+const pchi=(x,df)=>gQ(df/2,x/2);
+const fp=p=>p<.001?'< .001':f3(p).replace(/^0/,'');
+const cor=(x,y)=>{const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)**2;sy+=(y[i]-my)**2}return sxy/Math.sqrt(sx*sy)};
+function toggle(on,off){on.setAttribute('aria-pressed','true');off.setAttribute('aria-pressed','false')}
+
+/* ===== CCI ===== */
+let D=1;
+function cci(){const a=num('ca'),b=num('cb'),c=num('cc'),t=num('ct');
+ setv('ca',a);setv('cb',b);setv('cc',c);setv('ct',t);
+ const P=P3(t,a,b,c,D),I=I3(t,a,b,c,D),slope=D*a*(1-c)/4;
+ const tmax=b+Math.log((1+Math.sqrt(1+8*c))/2)/(D*a||1e-9);
+ const mod=c>0?'ML3P':'ML2P';
+ tex($('fcci'),`P(\\theta)=${c>0?f2(c)+'+(1-'+f2(c)+')':''}\\dfrac{1}{1+e^{-${D===1?'':'1.7\\cdot'}${f2(a)}(${f2(t)}-(${f2(b)}))}}=\\mathbf{${f3(P)}}\\qquad\\text{(${mod}, D = ${D})}`);
+ $('rP').textContent=f3(P);$('rQ').textContent=f3(1-P);$('rI').textContent=f3(I);$('rS').textContent=f3(slope);$('rM').textContent=a>0?f2(tmax):'—';
+ const ref=TH.map(x=>[x,P3(x,1,0,0,D)]);
+ plot('gcci',()=>({x:[-4,4],y:[0,1],xl:'θ (nivel de rasgo)',yl:'P(θ)',title:'CCI',
+  series:[{pts:ref,col:C.gray,w:1.6,dash:'5 4'},{pts:TH.map(x=>[x,P3(x,a,b,c,D)]),col:C.sky,w:3}],
+  hl:[{y:.5},{y:(1+c)/2,col:C.yel},...(c>0?[{y:c,col:C.pink}]:[])],vl:[{x:b,col:C.yel,lab:'b'}],
+  dots:[{x:t,y:P,lab:'P = '+f3(P)}]}));
+ const Iref=TH.map(x=>[x,I3(x,1,0,0,D)]),Ic=TH.map(x=>[x,I3(x,a,b,c,D)]);const ym=Math.max(.3,...Ic.map(q=>q[1]),...Iref.map(q=>q[1]))*1.1;
+ plot('ginf',()=>({x:[-4,4],y:[0,ym],xl:'θ',yl:'I(θ)',title:'Información del ítem',
+  series:[{pts:Iref,col:C.gray,w:1.6,dash:'5 4'},{pts:Ic,col:C.pink,w:3}],areas:[{pts:Ic,col:C.pink,op:.18}],
+  vl:[{x:tmax,col:C.yel,lab:'máx.'}],dots:[{x:t,y:I,col:C.sky,lab:'I = '+f3(I)}]}));
+ const L=[];
+ L.push(`<b class="k">b = ${f2(b)}</b>: ${b>0.5?'ítem <b>difícil</b>, hace falta θ alto para acertar; la curva se va a la <b>derecha</b>.':b<-0.5?'ítem <b>fácil</b>; la curva se va a la <b>izquierda</b>, incluso θ bajos aciertan.':'dificultad media.'} ${c>0?'Con c > 0, en θ = b la probabilidad es (1 + c)/2 = '+f3((1+c)/2)+', no .5.':'En θ = b, P = .5.'}`);
+ L.push(`<b class="s">a = ${f2(a)}</b>: ${a<0.3?'casi no discrimina (curva plana): no separa a quienes saben de quienes no.':a>1.5?'discrimina mucho: la curva es muy empinada cerca de b y la información es alta pero estrecha.':'discriminación moderada.'} La información máxima crece con a² (${f3(D*D*a*a*(1-c)/4*(c>0?1:1))}${c>0?' aprox.':''}).`);
+ L.push(`<b class="p">c = ${f2(c)}</b>: ${c>0?'asíntota inferior: aun con θ muy bajo se acierta un '+Math.round(c*100)+' % por azar (falsas alarmas). Resta información y desplaza su máximo a la derecha de b.':'sin acierto por azar (c = 0): ML1P o ML2P.'}`);
+ L.push(`Persona con θ = ${f2(t)}: ${t>b?'está por encima de b, más probable acertar que fallar.':'está por debajo de b, más probable fallar.'} Logit: ${D===1?'':'1.7·'}a(θ − b) = ${f2(D*a*(t-b))}.`);
+ $('icci').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+}
+['ca','cb','cc','ct'].forEach(i=>$(i).addEventListener('input',cci));
+$('preset').addEventListener('change',e=>{const v=e.target.value.split(',').map(Number);$('ca').value=v[0];$('cb').value=v[1];$('cc').value=v[2];D=v[3];toggle(D===1?$('d1'):$('d17'),D===1?$('d17'):$('d1'));cci()});
+$('d1').addEventListener('click',()=>{D=1;toggle($('d1'),$('d17'));cci()});
+$('d17').addEventListener('click',()=>{D=1.7;toggle($('d17'),$('d1'));cci()});
+
+/* ===== INFO TEST ===== */
+const IT=['V1','V2','V3','V4','V5','V6','V7','V8','V9','V10','V11','V12','V13','V15'];
+const B2=[-3.3343,-1.4328,-0.2799,-2.0036,1.0253,0.7506,-0.6377,-0.3033,-2.2031,-0.1811,0.0265,-0.7416,-0.0290,0.3424];
+const A2=[0.7718,1.2294,0.5848,0.7490,0.8606,1.1543,0.8949,1.1450,0.8755,0.9319,1.0042,1.7000,1.3254,1.2309];
+const inc=IT.map(()=>true);
+$('itbtn').innerHTML=IT.map((n,i)=>`<button id="ib${i}" aria-pressed="true" title="a = ${A2[i]}, b = ${B2[i]}">${n}</button>`).join('');
+IT.forEach((n,i)=>$('ib'+i).addEventListener('click',()=>{inc[i]=!inc[i];$('ib'+i).setAttribute('aria-pressed',inc[i]);tif()}));
+const setInc=f=>{IT.forEach((n,i)=>{inc[i]=f(i);$('ib'+i).setAttribute('aria-pressed',inc[i])});tif()};
+$('iall').addEventListener('click',()=>setInc(()=>true));$('ihard').addEventListener('click',()=>setInc(i=>B2[i]>0));$('ieasy').addEventListener('click',()=>setInc(i=>B2[i]<0));
+function tif(){const t=num('tt');setv('tt',t);
+ const Ii=(x,i)=>I3(x,A2[i],B2[i],0,1);
+ const T=TH.map(x=>[x,IT.reduce((s,n,i)=>s+(inc[i]?Ii(x,i):0),0)]);
+ const It=IT.reduce((s,n,i)=>s+(inc[i]?Ii(t,i):0),0),se=1/Math.sqrt(It);
+ let mx=T[0];T.forEach(q=>{if(q[1]>mx[1])mx=q});
+ $('rTI').textContent=f2(It);$('rSE').textContent=f2(se);$('rRel').textContent=It>0?f2(1-1/It):'—';$('rTM').textContent=`${f2(mx[1])} en θ = ${f2(mx[0])}`;
+ const ser=IT.map((n,i)=>inc[i]?{pts:TH.map(x=>[x,Ii(x,i)]),col:PAL[i],w:1.2,op:.75}:null).filter(Boolean);
+ plot('gtif',()=>({x:[-4,4],y:[0,Math.max(3.6,mx[1]*1.1)],xl:'θ',yl:'Información',title:'Información del test (suma) y de cada ítem',series:[...ser,{pts:T,col:C.sky,w:3.2}],areas:[{pts:T,col:C.sky,op:.12}],vl:[{x:t,col:C.pink}],dots:[{x:t,y:It,col:C.pink}]}));
+ const S=T.map(q=>[q[0],1/Math.sqrt(q[1])]);
+ plot('gse',()=>({x:[-4,4],y:[0,2],xl:'θ',yl:'SE(θ)',title:'Error típico de medida',series:[{pts:S,col:C.pink,w:3}],hl:[{y:.5,col:C.yel},{y:.3,col:C.mint}],vl:[{x:t,col:C.sky}],dots:[{x:t,y:Math.min(se,2),col:C.sky,lab:'SE = '+f2(se)}]}));
+ const n=inc.filter(Boolean).length;
+ $('sinfo').innerHTML=n===0?'Sin ítems no hay información: el error es infinito.':`Con ${n} ítems, el test es más preciso en θ ≈ ${f2(mx[0])} (I = ${f2(mx[1])}, SE = ${f2(1/Math.sqrt(mx[1]))}). En θ = ${f2(t)} el SE es ${f2(se)}${se>.5?', por encima de .50: ahí la precisión es <b>limitada</b> para decisiones individuales.':se<.3?', muy preciso.':', aceptable.'} ${mx[0]<0?'Como la información está en θ negativos, faltan ítems difíciles para diferenciar a los mejores.':'La información está en θ altos: sirve para seleccionar a los mejores.'}`;
+}
+$('tt').addEventListener('input',tif);
+
+/* ===== VEROSIMILITUD ===== */
+const VB=[-1,0,1,2],pat=[1,1,1,0];let prior=false;
+$('patbtn').innerHTML=VB.map((b,i)=>`<button id="pb${i}" aria-pressed="${pat[i]===1}">Ítem ${i+1} (b = ${b}): <b id="pv${i}">${pat[i]}</b></button>`).join('');
+VB.forEach((b,i)=>$('pb'+i).addEventListener('click',()=>{pat[i]=1-pat[i];$('pb'+i).setAttribute('aria-pressed',pat[i]===1);$('pv'+i).textContent=pat[i];vero()}));
+$('eml').addEventListener('click',()=>{prior=false;toggle($('eml'),$('emap'));vero()});
+$('emap').addEventListener('click',()=>{prior=true;toggle($('emap'),$('eml'));vero()});
+function vero(){const Pv=(t,i)=>P3(t,1,VB[i],0,1.7);
+ const L=t=>VB.reduce((s,b,i)=>s*(pat[i]?Pv(t,i):1-Pv(t,i)),1);
+ const post=t=>L(t)*phi(t);
+ const f=prior?post:L;
+ const pts=TH.map(t=>[t,f(t)]);let mx=pts[0];pts.forEach(q=>{if(q[1]>mx[1])mx=q});
+ const all=pat.every(v=>v===1),none=pat.every(v=>v===0),edge=!prior&&(all||none);
+ const Ith=VB.reduce((s,b,i)=>s+I3(mx[0],1,b,0,1.7),0)+(prior?1:0);
+ $('rML').textContent=edge?(all?'+∞':'−∞'):f2(mx[0]);$('rMLse').textContent=edge?'—':f2(1/Math.sqrt(Ith));$('rLmax').textContent=f3(L(mx[0]));
+ const ym=Math.max(...pts.map(q=>q[1]))*1.15||1;
+ plot('gver',()=>({x:[-4,4],y:[0,ym],xl:'θ',yl:prior?'L(θ)·g(θ)':'L(θ)',title:prior?'Posterior (no normalizada)':'Verosimilitud del patrón',series:[{pts,col:C.sky,w:3},...(prior?[{pts:TH.map(t=>[t,L(t)*ym/1.15/Math.max(...TH.map(L))]),col:C.gray,w:1.5,dash:'5 4',lab:'L reescalada'}]:[])],areas:[{pts,col:C.sky,op:.15}],vl:edge?[]:[{x:mx[0],col:C.pink,lab:prior?'MAP':'θ ML'}],dots:edge?[]:[{x:mx[0],y:mx[1]}]}));
+ const sym=VB.map((b,i)=>pat[i]?`P_${i+1}`:`Q_${i+1}`).join('\\cdot ');
+ tex($('fver'),`L(\\theta)=${sym}${prior?'\\cdot g(\\theta)':''}`);
+ const tv=[-1,-0.5,0,0.5,1,1.5,2,2.5],lv=tv.map(L),best=lv.indexOf(Math.max(...lv));
+ $('tver').innerHTML='<tr><th class="name">θ</th>'+tv.map(t=>`<th>${t}</th>`).join('')+'</tr>'+VB.map((b,i)=>`<tr><td class="name">${pat[i]?'P':'Q'}${i+1}</td>`+tv.map(t=>`<td>${f3(pat[i]?Pv(t,i):1-Pv(t,i)).replace(/^0/,'')}</td>`).join('')+'</tr>').join('')+'<tr class="hi"><td class="name">L</td>'+tv.map((t,j)=>`<td>${j===best?'<b>':''}${f3(lv[j]).replace(/^0/,'')}${j===best?'</b>':''}</td>`).join('')+'</tr>';
+ const I=[];
+ if(edge)I.push(`Patrón ${all?'todo aciertos':'todo fallos'}: L ${all?'crece':'decrece'} siempre, no hay máximo finito; la estimación ML no existe. Por eso se usan métodos bayesianos (MAP/EAP) con un prior.`);
+ else I.push(`El máximo de la curva es la estimación: θ = ${f2(mx[0])}. ${pat.join('')==='1110'&&!prior?'En la tabla de la diapositiva 37, el mayor valor es L = .449 en θ = 1.5; el máximo exacto está cerca de 1.6.':''}`);
+ if(prior)I.push('El prior N(0, 1) «tira» de la estimación hacia 0 (encogimiento) y da una estimación finita con cualquier patrón.');
+ I.push('Acertar ítems difíciles mueve el máximo a la derecha; fallar ítems fáciles lo mueve a la izquierda. Un patrón incoherente (fallar el fácil y acertar el difícil) da una curva más plana: más error.');
+ $('iver').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+
+/* ===== MRG ===== */
+const GP=[[.564,2.078,2.875,3.649,1.503],[.048,2.224,2.967,3.826,1.817],[-.680,2.784,4.035,4.920,1.113],[.223,2.556,3.996,4.923,1.220],[.274,2.316,3.586,1.337],[.292,2.070,3.186,4.022,1.165],[.381,2.011,2.387,2.889,1.975],[-.032,1.895,2.694,3.369,1.781],[.019,1.691,2.626,3.223,1.764],[-.526,2.265,4.285,5.832,.852],[-.063,1.677,1.884,2.111,3.675],[-.667,2.047,3.840,5.007,1.022]];
+$('gsel').innerHTML=GP.map((g,i)=>`<option value="${i}" ${i===10?'selected':''}>Ítem ${i+1} · a = ${g[g.length-1]}</option>`).join('');
+let cum=false;
+function gload(){const g=GP[+$('gsel').value];$('ga').value=g[g.length-1];$('gsh').value=0;$('gsp').value=1;grm()}
+$('gsel').addEventListener('change',gload);
+['ga','gsh','gsp'].forEach(i=>$(i).addEventListener('input',grm));
+$('gcum').addEventListener('click',()=>{cum=true;toggle($('gcum'),$('gcat'));grm()});
+$('gcat').addEventListener('click',()=>{cum=false;toggle($('gcat'),$('gcum'));grm()});
+function grm(){const g=GP[+$('gsel').value],a=num('ga'),sh=num('gsh'),sp=num('gsp');setv('ga',a);setv('gsh',sh);setv('gsp',sp);
+ const b0=g.slice(0,-1),mid=b0.reduce((s,x)=>s+x)/b0.length,b=b0.map(x=>mid+(x-mid)*sp+sh),K=b.length+1;
+ const Ps=t=>[1,...b.map(bk=>1/(1+Math.exp(-a*(t-bk)))),0];
+ const cat=t=>{const p=Ps(t);return p.slice(0,-1).map((v,k)=>v-p[k+1])};
+ const ser=[];
+ if(cum)b.forEach((bk,k)=>ser.push({pts:TH.map(t=>[t,Ps(t)[k+1]]),col:PAL[k],w:2.6,lab:`P*≥${k+2}`,li:Math.round((bk+4)/0.02+40)<TH.length?Math.round((bk+4)/0.02+40):TH.length-1}));
+ else for(let k=0;k<K;k++)ser.push({pts:TH.map(t=>[t,cat(t)[k]]),col:PAL[k],w:2.6});
+ const dots=cum?[]:Array.from({length:K},(v,k)=>{let best=0,bt=0;TH.forEach(t=>{const c=cat(t)[k];if(c>best){best=c;bt=t}});return{x:bt,y:best,col:PAL[k],lab:String(k+1),dx:0,dy:-9,ta:'middle',r:3}});
+ plot('ggrm',()=>({x:[-4,4],y:[0,1],xl:'θ',yl:cum?'P*(X ≥ k)':'P(X = k)',title:cum?'CCO: curvas acumuladas':'CCR: probabilidad de cada categoría',series:ser,vl:b.map((bk,k)=>({x:bk,col:PAL[cum?k:k+1],dash:'2 4',w:1})),hl:cum?[{y:.5}]:[],dots}));
+ const info=t=>{const p=Ps(t),dP=p.map(v=>a*v*(1-v));let I=0;for(let k=0;k<K;k++){const pk=p[k]-p[k+1],dk=dP[k]-dP[k+1];I+=dk*dk/Math.max(pk,1e-12)}return I};
+ const ip=TH.map(t=>[t,info(t)]);
+ plot('ggri',()=>({x:[-4,4],y:[0,Math.max(1,...ip.map(q=>q[1]))*1.1],xl:'θ',yl:'I(θ)',title:'Información del ítem',series:[{pts:ip,col:C.pink,w:3}],areas:[{pts:ip,col:C.pink,op:.18}]}));
+ tex($('fgrm'),`P^*_{k}(\\theta)=\\dfrac{1}{1+e^{-${f2(a)}(\\theta-b_k)}},\\quad b=(${b.map(x=>f2(x)).join(',\\,')})\\qquad P(X=k)=P^*_k-P^*_{k+1}`);
+ const gaps=b.slice(1).map((x,i)=>x-b[i]),mg=Math.min(...gaps);
+ const I=[`<b class="s">a = ${f2(a)}</b>: ${a>2.5?'muy discriminativo: las curvas son estrechas y la información alta.':a<1?'poco discriminativo: curvas anchas y planas, poca información.':'discriminación media.'}`,
+ `${b.length} umbrales → ${K} categorías. ${mg<0.4?`Umbrales muy juntos (separación mínima ${f2(mg)}): alguna categoría intermedia casi nunca es la más probable, se podrían fusionar categorías.`:'Umbrales bien separados: cada categoría tiene una zona de θ en la que es la más probable.'}`,
+ `${b[0]>1?'Hasta el primer umbral hace falta θ alto: casi todos eligen la categoría 1 (poco rechazo en la escala).':b[b.length-1]<-1?'Incluso θ bajos eligen la categoría más alta.':'Los umbrales cubren la zona central de θ.'} Mover todos los umbrales desplaza la información en θ, sin cambiar su altura.`];
+ $('igrm').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+
+/* ===== AJUSTE ===== */
+const MOD=[['ML1P',-7892.64,15],['ML2P',-7856.37,28],['ML3P',-7853.50,42]];
+$('tmod').innerHTML='<tr><th class="name">Modelo</th><th>log L</th><th>Parámetros k</th><th>AIC</th><th>BIC</th></tr>'+MOD.map((r,i)=>`<tr><td class="name">${r[0]}</td><td><input type="number" id="ll${i}" value="${r[1]}" step="0.01" aria-label="log L ${r[0]}"></td><td><input type="number" id="kk${i}" value="${r[2]}" step="1" aria-label="k ${r[0]}"></td><td id="aic${i}"></td><td id="bic${i}"></td></tr>`).join('')+'<tr><td class="name">N</td><td><input type="number" id="mN" value="1000" step="1" aria-label="N"></td><td></td><td></td><td></td></tr>';
+function ajuste(){const N=num('mN'),R=MOD.map((r,i)=>{const ll=num('ll'+i),k=num('kk'+i);return{n:r[0],ll,k,aic:-2*ll+2*k,bic:-2*ll+k*Math.log(N)}});
+ const ma=Math.min(...R.map(r=>r.aic)),mb=Math.min(...R.map(r=>r.bic));
+ R.forEach((r,i)=>{$('aic'+i).innerHTML=(r.aic===ma?'<b class="p">':'')+f2(r.aic)+(r.aic===ma?'</b>':'');$('bic'+i).innerHTML=(r.bic===mb?'<b class="p">':'')+f2(r.bic)+(r.bic===mb?'</b>':'')});
+ const lr=[[0,1],[1,2]].map(([s,c])=>{const x=-2*(R[s].ll-R[c].ll),df=R[c].k-R[s].k;return{s:R[s].n,c:R[c].n,x,df,p:pchi(x,df)}});
+ $('rlr').innerHTML=lr.map(l=>`<div><small>${l.s} frente a ${l.c}</small><b>χ²(${l.df}) = ${f2(l.x)}</b><small>p ${l.p<.001?'< .001':'= '+fp(l.p)}</small></div>`).join('');
+ const s1=lr[0].p<.05,s2=lr[1].p<.05;
+ const best=s1?(s2?'ML3P':'ML2P'):'ML1P';
+ $('smod').innerHTML=`${s1?`El ${lr[0].c} mejora significativamente al ${lr[0].s} (χ²(${lr[0].df}) = ${f2(lr[0].x)}, p ${lr[0].p<.001?'< .001':'= '+fp(lr[0].p)})`:`El ${lr[0].c} no mejora al ${lr[0].s}`}; ${s2?`el ML3P también mejora (p = ${fp(lr[1].p)}), pero revisa si sus estimaciones son estables (SE de c y b).`:`el ML3P no aporta mejora (p = ${fp(lr[1].p)}).`} Por la prueba de razón de verosimilitudes se retendría el <b class="p">${best}</b>. AIC menor: ${R.find(r=>r.aic===ma).n}; BIC menor (penaliza más con N grande): ${R.find(r=>r.bic===mb).n}. Si discrepan, decide con el ajuste absoluto, la parsimonia y la estabilidad.`;
+}
+document.querySelectorAll('#tmod input').forEach(e=>e.addEventListener('input',ajuste));
+function bon(){const k=num('bk'),a=num('ba'),B=num('bB');setv('bk',String(k));setv('ba',a);setv('bB',String(B));const t=a/k,pm=1/(B+1);$('rbon').textContent=f2(t,4);$('rbmin').textContent=f2(pm,4);$('rbok').textContent=pm<t?'Sí':'No, sube B';}
+['bk','ba','bB'].forEach(i=>$(i).addEventListener('input',bon));
+
+/* ===== CORTE ===== */
+function corte(){const t=num('kt'),s=num('ks'),c=num('kc');setv('kt',t);setv('ks',s);setv('kc',c);
+ const apto=t>=c,pe=apto?Phi((c-t)/s):1-Phi((c-t)/s);
+ $('rdec').textContent=apto?'Apto':'No apto';$('rerr').textContent=f3(pe);$('ric').textContent=`[${f2(t-1.96*s)}; ${f2(t+1.96*s)}]`;
+ const g=TH.map(x=>[x,phi((x-t)/s)/s]),ym=Math.max(...g.map(q=>q[1]))*1.15;
+ const wrong=g.filter(q=>apto?q[0]<c:q[0]>=c);
+ plot('gcut',()=>({x:[-4,4],y:[0,ym],xl:'θ verdadera posible',yl:'densidad',series:[{pts:g,col:C.sky,w:3}],areas:wrong.length>1?[{pts:wrong,col:C.pink,op:.45}]:[],vl:[{x:c,col:C.yel,lab:'corte',dash:'6 3',w:2},{x:t,col:C.sky,lab:'estimada'}]}));
+ const inside=t-1.96*s<c&&c<t+1.96*s;
+ $('stds').innerHTML=apto?`clasificarla como apta tiene un ${Math.round(pe*100)} % de riesgo de <b>falsa alarma</b> (decir «apto» a quien está por debajo del corte).`:`clasificarla como no apta tiene un ${Math.round(pe*100)} % de riesgo de <b>omisión</b> (rechazar a quien sí supera el corte).`;
+ $('stds').innerHTML+=inside?' El intervalo incluye el corte: con esta precisión no se puede decidir con seguridad. Hacen falta ítems con mucha información <b>cerca del corte</b>, igual que en ROC se elige el corte según los costes de cada error (matriz de pagos).':' El intervalo queda lejos del corte: la decisión es segura.';
+}
+['kt','ks','kc'].forEach(i=>$(i).addEventListener('input',corte));
+
+/* ===== PUENTE ===== */
+const PT=[.912,.800,.538,.794,.318,.335,.620,.569,.844,.536,.495,.701,.508,.420];
+const RP=[.178,.349,.226,.246,.274,.356,.306,.384,.246,.329,.350,.455,.418,.389];
+const TCTN=['I15','I16','I17','I18','I19','I20','I21','I22','I23','I24','I25','I26','I27','I29'];
+$('rpb').textContent=f2(cor(PT,B2));$('rra').textContent=f2(cor(RP,A2));
+plot('gpb',()=>({x:[0.25,1],y:[-3.6,1.4],xl:'p (TCT): proporción de aciertos',yl:'b (ML2P)',title:'Dificultad',dots:PT.map((p,i)=>({x:p,y:B2[i],col:C.pink,lab:IT[i],r:4}))}));
+plot('gra',()=>({x:[0.15,0.5],y:[0.4,1.9],xl:'r corregida (TCT)',yl:'a (ML2P)',title:'Discriminación',dots:RP.map((r,i)=>({x:r,y:A2[i],col:C.sky,lab:IT[i],r:4}))}));
+
+/* ===== FIABILIDAD ===== */
+function fia(){const sx=num('fs'),r=num('fr'),x=num('fx'),z=+$('fz').value;setv('fs',sx);setv('fr',r,3);setv('fx',String(x));
+ const se=sx*Math.sqrt(1-r),vx=sx*sx,vv=r*vx,ve=vx-vv;
+ $('rse').textContent=f2(se);$('rvv').textContent=f2(vv);$('rve').textContent=f2(ve);$('rint').textContent=`${f2(x-z*se,1)} – ${f2(x+z*se,1)}`;
+ tex($('ffia'),`\\rho_{XX'}=\\dfrac{\\sigma^2_V}{\\sigma^2_X}=\\dfrac{${f2(vv)}}{${f2(vx)}}=${f3(r)}\\qquad \\sigma_E=\\sigma_X\\sqrt{1-\\rho_{XX'}}=${f2(sx)}\\sqrt{1-${f3(r)}}=\\mathbf{${f2(se)}}`);
+ plot('gfia',()=>({x:[x-4*sx,x+4*sx],y:[0,1],xl:'Puntuación',yl:'',yt:[],title:`X = ${x} ± ${z}·σE`,areas:[{pts:[[x-z*se,1],[x+z*se,1]],col:C.pink,op:.35}],series:[{pts:seq(-4,4,.05).map(u=>[x+u*se,Math.exp(-u*u/2)*.9]),col:C.sky,w:2.6}],vl:[{x,col:C.yel,lab:'X'}]}));
+ const I=[`Si la fiabilidad sube, σ<sub>E</sub> baja y el intervalo se estrecha. Con ρ = 1 no hay error; con ρ = 0 toda la varianza es error (σ<sub>E</sub> = σ<sub>X</sub>).`,
+ `De la varianza observada (${f2(vx)}), un ${Math.round(r*100)} % es varianza verdadera y un ${Math.round((1-r)*100)} % es error.`,
+ `${r<.7?'Fiabilidad por debajo de .70: insuficiente incluso para investigación.':r<.9?'Aceptable para investigación o grupos; para decisiones individuales conviene ≥ .90.':'Alta: apta para decisiones individuales.'}`,
+ 'Ejemplo de la guía: σX = 2.99 y α = .71 → σE = 1.61 aciertos.'];
+ $('ifia').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+['fs','fr','fx','fz'].forEach(i=>$(i).addEventListener('input',fia));
+
+/* ===== SB ===== */
+function sb(){const r=num('sr'),n=num('sn'),k=num('sk'),g=num('sg');setv('sr',r,3);setv('sn',n);setv('sk',f2(k,1));setv('sg',g,3);
+ const rn=n*r/(1+(n-1)*r),nn=g*(1-r)/(r*(1-g));
+ $('rsb').textContent=f3(rn);$('rsn').textContent=f2(nn);$('rsi').textContent=`${f2(nn*k,1)} → ${Math.ceil(nn*k-1e-9)}`;
+ tex($('fsb'),`\\rho_{n}=\\dfrac{n\\rho}{1+(n-1)\\rho}=\\dfrac{${f2(n)}\\cdot${f3(r)}}{1+${f2(n-1)}\\cdot${f3(r)}}=\\mathbf{${f3(rn)}}\\qquad n=\\dfrac{\\rho_d(1-\\rho)}{\\rho(1-\\rho_d)}=${f2(nn)}`);
+ const ns=seq(0.25,6,0.05);
+ plot('gsb',()=>({x:[0,6],y:[0,1],xl:'n (factor de longitud)',yl:'fiabilidad',series:[{pts:ns.map(m=>[m,m*r/(1+(m-1)*r)]),col:C.sky,w:3},...[.3,.5,.8].filter(v=>Math.abs(v-r)>.04).map(v=>({pts:ns.map(m=>[m,m*v/(1+(m-1)*v)]),col:C.gray,w:1.2,dash:'4 4',lab:'ρ = '+v}))],hl:[{y:g,col:C.yel}],vl:[{x:1,col:C.mut,lab:'actual'},...(nn<=6?[{x:nn,col:C.yel,lab:'deseada'}]:[])],dots:[{x:n,y:rn,lab:f3(rn)}]}));
+ const I=[`Duplicar el test (n = 2) no duplica la fiabilidad: ${f3(r)} → ${f3(2*r/(1+r))}. La curva crece cada vez menos (rendimientos decrecientes).`,
+ n<1?`n < 1 es acortar el test: la fiabilidad baja a ${f3(rn)}.`:`Con n = ${f2(n)} el test tendría unos ${Math.round(n*k)} ítems paralelos.`,
+ 'Supuesto: los ítems añadidos son paralelos a los que ya hay (miden lo mismo con la misma calidad).',
+ 'Dos mitades: la correlación entre mitades (.607) es la fiabilidad de medio test; se corrige con n = 2 → .755. Para llegar a .80 desde .755: n = 1.30, unos 19–20 ítems.'];
+ $('isb').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+['sr','sn','sk','sg'].forEach(i=>$(i).addEventListener('input',sb));
+
+/* ===== ALFA ===== */
+function alfa(){const k=num('ak'),r=num('ar'),sv=num('av'),vx=num('ax');setv('ak',String(k));setv('ar',r,3);
+ const a=k*r/(1+(k-1)*r),av=k/(k-1)*(1-sv/vx);
+ $('ral').textContent=f3(a);$('ralv').textContent=f3(av);$('ralr').textContent=a<.6?'insuficiente':a<.7?'baja':a<.8?'aceptable':a<.9?'buena':a<.95?'muy buena':'¿redundancia?';
+ tex($('falf'),`\\alpha=\\dfrac{k}{k-1}\\left(1-\\dfrac{\\sum s^2_j}{s^2_X}\\right)=\\dfrac{${k}}{${k-1}}\\left(1-\\dfrac{${f2(sv)}}{${f2(vx)}}\\right)=${f3(av)}\\qquad \\alpha_{est}=\\dfrac{k\\bar r}{1+(k-1)\\bar r}=${f3(a)}`);
+ const ks=seq(2,40,1);
+ plot('galf',()=>({x:[2,40],y:[0,1],xl:'k (número de ítems)',yl:'α',series:[{pts:ks.map(m=>[m,m*r/(1+(m-1)*r)]),col:C.sky,w:3},...[.05,.3].map(v=>({pts:ks.map(m=>[m,m*v/(1+(m-1)*v)]),col:C.gray,w:1.2,dash:'4 4',lab:'r̄ = '+v}))],hl:[{y:.7,col:C.yel},{y:.9,col:C.mint}],dots:[{x:k,y:a,lab:'α = '+f3(a)}]}));
+ const I=['Con la misma r̄, más ítems → α más alta: alfa depende de la longitud, no solo de la homogeneidad.',
+ 'Si los ítems no se relacionan (r̄ = 0), α = 0 por muchos ítems que haya. Si Σs²j se acerca a s²X, α cae.',
+ 'Alfa alta no prueba unidimensionalidad. Un ítem inverso sin recodificar la hunde (diap. 17: .40 → .66 al recodificar).',
+ 'Mira «alfa si se elimina»: si sube al quitar un ítem, ese ítem resta consistencia (en la guía, solo I28: .7104 → .7116).'];
+ $('ialf').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+['ak','ar','av','ax'].forEach(i=>$(i).addEventListener('input',alfa));
+
+/* ===== ÍTEM ===== */
+const ITX=[...TCTN.map((n,i)=>[n,PT[i],RP[i]]),['I28',.11,.14]];
+$('isel').innerHTML='<option value="">—</option>'+ITX.map((x,i)=>`<option value="${i}">${x[0]} · p = ${x[1]}, r = ${x[2]}</option>`).join('');
+$('isel').addEventListener('change',e=>{if(e.target.value==='')return;const x=ITX[+e.target.value];$('ip').value=x[1];$('ir').value=x[2];item()});
+function item(){const p=num('ip'),r=num('ir');setv('ip',p);setv('ir',r);
+ $('rvar').textContent=f3(p*(1-p));$('rhf').textContent=p<.35?'X (difícil)':'—';$('rpf').textContent=r<.2?'X (baja)':'—';
+ const d=r<-.1?'clave posiblemente errónea o ítem inverso: <b>revisar la plantilla</b>.':r<.15?'discrimina muy poco: <b>eliminar</b> (o reescribir).':r<.2?'discriminación pobre: <b>revisar</b> el ítem.':r<=.3?'discriminación aceptable: <b>mantener</b>.':r<=.4?'discrimina bien: <b>mantener</b>.':'discrimina muchísimo: mantener, pero <b>revisar si es redundante</b> con otro ítem.';
+ const dd=p>.85?'Muy fácil: casi todos aciertan, poca varianza y poca discriminación posible.':p<.35?'Difícil (lo marca hardFlag). Mira las omisiones: ¿no alcanzado?':'Dificultad media: varianza alta, buena para discriminar.';
+ $('sitem').innerHTML=`${dd} Con r<sup>c</sup> = ${f2(r)}, ${d}`;
+ plot('gmap',()=>({x:[0,1],y:[-.5,.7],xl:'p (dificultad: más alto = más fácil)',yl:'r corregida',title:'Mapa de ítems',areas:[{pts:[[.35,.7],[1,.7]],base:.2,col:C.mint,op:.12}],hl:[{y:.2,col:C.yel},{y:0,col:C.mut},{y:-.1,col:C.pink}],vl:[{x:.35,col:C.yel}],dots:[...ITX.map(x=>({x:x[1],y:x[2],col:C.gray,r:3.5})),{x:p,y:r,col:C.pink,r:7,lab:'tu ítem'}]}));
+ const ps=seq(0,1,.01);
+ plot('gvar',()=>({x:[0,1],y:[0,.3],xl:'p',yl:'p(1 − p)',title:'Varianza del ítem: máxima con p = .5',series:[{pts:ps.map(q=>[q,q*(1-q)]),col:C.sky,w:3}],dots:[{x:p,y:p*(1-p),lab:f3(p*(1-p))}],vl:[{x:.5,col:C.mut}]}));
+}
+['ip','ir'].forEach(i=>$(i).addEventListener('input',item));
+
+/* ===== AZAR ===== */
+function azar(){const n=num('zn');$('za').max=n;$('ze').max=n;let A=Math.min(num('za'),n),E=Math.min(num('ze'),n-A);$('za').value=A;$('ze').value=E;const k=num('zk');
+ setv('zn',String(n));setv('za',String(A));setv('ze',String(E));setv('zk',String(k));
+ const O=n-A-E,Xc=A-E/(k-1);$('rzo').textContent=O;$('rzx').textContent=f2(Xc);$('rzg').textContent=f2(n/k,1);
+ tex($('fazar'),`X_c=A-\\dfrac{E}{k-1}=${A}-\\dfrac{${E}}{${k-1}}=\\mathbf{${f2(Xc)}}`);
+ plot('gazar',()=>({x:[-n/3,n],y:[0,3],yt:[],xl:'puntos',yl:'',title:'',areas:[{pts:[[0,2.6],[A,2.6]],base:1.8,col:C.sky,op:.8},{pts:[[0,1.2],[Math.max(Xc,0),1.2]],base:.4,col:C.pink,op:.8},...(Xc<0?[{pts:[[Xc,1.2],[0,1.2]],base:.4,col:C.yel,op:.8}]:[])],dots:[{x:A,y:2.2,col:C.sky,r:0.1,lab:'A = '+A},{x:Math.max(Xc,0),y:.8,col:C.pink,r:.1,lab:'Xc = '+f2(Xc)}],vl:[{x:0,col:C.mut,dash:'1 0'}]}));
+ const I=[`Por cada ${k-1} errores se supone que 1 acierto fue suerte: se restan ${f2(E/(k-1))} puntos.`,
+ 'Las omisiones no restan: omitir sale mejor que adivinar al azar (en esperanza, adivinar da 0 puntos netos).',
+ `Más opciones por ítem → se resta menos por cada error (con ${k} opciones, ${f2(1/(k-1))} por error).`,
+ 'En la guía, la corrección casi no cambia el orden de las personas: r(A, Xc) ≈ .98.'];
+ $('iazar').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+}
+['zn','za','ze','zk'].forEach(i=>$(i).addEventListener('input',azar));
+
+/* ===== DISTRACTORES ===== */
+const DP=[
+ ['A · Funciona bien',{'B (clave)':[30,60,90],A:[30,20,5],C:[25,12,3],D:[15,8,2]},'La clave sube del grupo bajo al alto y todos los distractores bajan. Discrimina, como una d′ alta en TDS.'],
+ ['B · Distractor inútil',{'B (clave)':[40,65,92],A:[35,20,5],C:[25,15,3],D:[0,0,0]},'Nadie elige D. Con solo 3 opciones efectivas, el acierto por azar sube (más «falsas alarmas»). Reescribir D.'],
+ ['C · ¿Doble clave?',{'B (clave)':[35,45,50],A:[40,20,5],C:[10,28,42],D:[15,7,3]},'El distractor C también sube con el nivel: los que saben lo eligen. Revisar el enunciado y las opciones.'],
+ ['D · Clave mal puesta',{'B (clave)':[45,25,10],A:[10,30,70],C:[25,25,12],D:[20,20,8]},'La «clave» baja con el nivel y A sube: r corregida negativa. Revisar la plantilla (diap. 18).'],
+ ['E · Techo (muy fácil)',{'B (clave)':[85,95,99],A:[8,3,1],C:[5,2,0],D:[2,0,0]},'Casi todos aciertan en todos los grupos: poca discriminación (como I15, p = .91).'],
+ ['F · Mucha omisión',{'B (clave)':[5,15,35],'Omisión (9)':[80,70,50],A:[10,10,10],C:[5,5,5]},'La omisión domina incluso en el grupo alto: ítem muy difícil o no alcanzado por tiempo (como I28, 75 % de omisiones).']];
+let di=0;
+$('dbtn').innerHTML=DP.map((d,i)=>`<button id="db${i}" aria-pressed="${i===0}">${d[0]}</button>`).join('');
+DP.forEach((d,i)=>$('db'+i).addEventListener('click',()=>{di=i;DP.forEach((x,j)=>$('db'+j).setAttribute('aria-pressed',j===i));dis()}));
+function dis(){const d=DP[di],ks=Object.keys(d[1]);
+ const col=k=>k.includes('clave')?C.pink:k.includes('Omis')?C.yel:k==='A'?C.sky:k==='C'?C.lil:C.mint;
+ plot('gdis',()=>({x:[0.8,3.2],y:[0,100],xt:[1,2,3],xf:t=>['','bajo','medio','alto'][t],xl:'Grupo de rendimiento',yl:'% que elige la opción',title:d[0],series:ks.map(k=>({pts:d[1][k].map((v,i)=>[i+1,v]),col:col(k),w:k.includes('clave')?3.6:2.2})),dots:ks.flatMap(k=>d[1][k].map((v,i)=>({x:i+1,y:v,col:col(k),r:4})))}));
+ $('dleg').innerHTML=ks.map(k=>`<span><span style="display:inline-block;width:14px;height:4px;background:${col(k)};vertical-align:middle;margin-right:6px"></span>${k}</span>`).join('');$('dtit').textContent=d[0]+':';$('dtxt').textContent=d[2];
+}
+
+/* ===== FORMULARIO ===== */
+const FG=[
+ ['Modelo TCT','X=V+E,\\quad \\sigma^2_X=\\sigma^2_V+\\sigma^2_E','V y E no correlacionan; la media de E es 0.'],
+ ['Fiabilidad y error típico','\\rho_{XX\'}=\\frac{\\sigma^2_V}{\\sigma^2_X},\\quad \\sigma_E=\\sigma_X\\sqrt{1-\\rho_{XX\'}}','Intervalo: X ± z·σE.'],
+ ['Spearman-Brown','\\rho_n=\\frac{n\\rho}{1+(n-1)\\rho},\\quad n=\\frac{\\rho_d(1-\\rho)}{\\rho(1-\\rho_d)}','Mitades: n = 2.'],
+ ['Alfa de Cronbach','\\alpha=\\frac{k}{k-1}\\Big(1-\\frac{\\sum s^2_j}{s^2_X}\\Big)','Estandarizada: kr̄ / (1 + (k − 1)r̄).'],
+ ['Dificultad y varianza','p_j=\\frac{A_j}{N},\\quad s^2_j=p_j(1-p_j)','p alto = fácil. Varianza máxima en p = .5.'],
+ ['Discriminación','r^c_{jX}=r(X_j,\\,X-X_j)','Corregida: ítem contra el resto. Bandas de la diap. 18.'],
+ ['Corrección del azar','X_c=A-\\frac{E}{k-1}','k = opciones; las omisiones no restan.'],
+ ['ML1P / Rasch','P(\\theta)=\\frac{1}{1+e^{-D(\\theta-b)}}','Mismo a para todos los ítems: curvas paralelas.'],
+ ['ML2P','P(\\theta)=\\frac{1}{1+e^{-Da(\\theta-b)}}','a = pendiente; en θ = b, P = .5.'],
+ ['ML3P','P(\\theta)=c+(1-c)\\frac{1}{1+e^{-Da(\\theta-b)}}','c = asíntota inferior; en θ = b, P = (1 + c)/2.'],
+ ['Información ML2P','I_j(\\theta)=D^2a^2P_jQ_j,\\quad I_{\\max}=\\frac{D^2a^2}{4}','Máxima en θ = b.'],
+ ['Información ML3P','I_j=D^2a^2\\frac{Q_j}{P_j}\\Big(\\frac{P_j-c}{1-c}\\Big)^2','Máximo algo a la derecha de b.'],
+ ['Test y error','I(\\theta)=\\sum_j I_j(\\theta),\\quad SE(\\theta)=\\frac{1}{\\sqrt{I(\\theta)}}','Fiabilidad en θ ≈ 1 − SE² (θ con varianza 1).'],
+ ['Verosimilitud','L(\\theta)=\\prod_j P_j^{u_j}Q_j^{1-u_j}','ML: máximo de L. Bayes: L·g(θ).'],
+ ['MRG (Samejima)','P^*_k=\\frac{1}{1+e^{-a(\\theta-b_k)}},\\quad P_k=P^*_k-P^*_{k+1}','Umbrales ordenados; k − 1 umbrales para k categorías.'],
+ ['Ajuste relativo','AIC=-2LL+2k,\\quad BIC=-2LL+k\\ln N','Menor es mejor. LR = −2ΔLL ~ χ² con gl = Δk.']];
+$('fgrid').innerHTML=FG.map((f,i)=>`<div><h3>${f[0]}</h3><div id="fg${i}"></div><p>${f[2]}</p></div>`).join('');
+
+function texAll(){document.querySelectorAll('[data-tex]').forEach(e=>tex(e,e.dataset.tex));FG.forEach((f,i)=>tex($('fg'+i),f[1]))}
+function all(){cci();tif();vero();gload();ajuste();bon();corte();fia();sb();alfa();item();azar();dis();texAll()}
+all();
+if(!window.katex)window.addEventListener('load',()=>{if(window.katex)all()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
