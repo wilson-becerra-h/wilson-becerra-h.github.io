@@ -105,3 +105,11 @@ table.num{font-size:14px}table.num td,table.num th{padding-right:12px}table.num 
 #a-p>p{margin:0 0 12px;overflow-wrap:anywhere}#a-p select{text-overflow:ellipsis}#a-n .nota{margin:0 0 8px}
 .marcas{border:0;margin:0 0 14px;padding:0;max-height:300px;overflow-y:auto}.marcas legend{padding:0;margin-bottom:4px;font-weight:700}
 .marcas label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.marcas input{flex:none;width:22px;height:22px;accent-color:var(--azul)}
+
+/* checklist */
+.ck .sel{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;max-width:none}.ck .sel small{display:block;font:400 14px/1.2 "Atkinson Hyperlegible",sans-serif;font-variant-numeric:tabular-nums}.ck .sel button{padding:7px 4px}
+.ck h2{margin-top:26px}.ck h3{margin:30px 0 4px}.ck ol{padding-left:22px;margin:0 0 8px}
+.cki{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 14px;padding:13px 0;border-top:1px solid var(--line)}.cki input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--azul)}
+.cki label{display:block;font-weight:700;line-height:1.4;cursor:pointer}.cki strong{font:600 14px "Schibsted Grotesk",sans-serif;color:var(--rojot);white-space:nowrap;margin-left:4px}.cki p{margin:3px 0 0;font-size:16px;color:var(--mut)}
+.cki:has(input:checked) label{color:var(--ok)}
+@media(min-width:901px){.ck>div:first-child{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow-y:auto}}

@@ -10,11 +10,13 @@ resources:
   - app/**
   - chuletas-estadistica-tesis.pdf
   - resultados-apa7.docx
+  - checklist-tesis-cuantitativa.pdf
 ---
 
 ```{=html}
 <p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
   <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#checklist">¿Empiezo bien? Haz el checklist</a>
   <a class="wb-btn wb-btn-ghost" href="app/index.html#casos">Ver los casos con artículos</a>
 </p>
 ```
@@ -27,6 +29,7 @@ resources:
 
 | Sección | Para qué sirve |
 |:--|:--|
+| Checklist | 50 puntos para antes, durante y después de una tesis cuantitativa, adaptados a tu tipo de estudio. Te dice si puedes avanzar o qué resolver primero |
 | Módulos | 12 temas, de los objetivos y la muestra a la defensa, con fórmulas y ejemplos resueltos |
 | Casos | 8 estudios publicados para aprender a identificar el diseño, las variables, la prueba y hasta dónde llega su conclusión |
 | Detecta el error | 10 fragmentos ficticios con fallos típicos de tesis |
@@ -54,6 +57,7 @@ En el laboratorio lo haces con los datos de cada artículo y luego con los tuyos
 
 ## Para llevar
 
+- [Checklist de tesis cuantitativa en PDF](checklist-tesis-cuantitativa.pdf), una página por fase.
 - [Chuletas en PDF](chuletas-estadistica-tesis.pdf), dos páginas para imprimir.
 - [Resultados de ejemplo en Word](resultados-apa7.docx), con tablas y figuras en APA 7 para adaptar.
 
