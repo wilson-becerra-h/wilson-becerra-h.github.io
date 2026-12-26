@@ -142,3 +142,23 @@ main:focus { outline: none; }
 @media print { #wb-acc, #wb-regla, .wb-salto { display: none !important; } }
 html[data-wb-tema] :is(.quarto-category, .quarto-categories, .listing-category, .quarto-title-meta-heading) { opacity: 1 !important; }
 html[data-wb-tema] a.visually-hidden-focusable { color: var(--wb-gold); background: var(--wb-black); }
+
+/* Buscador: el panel entero sigue el modo elegido */
+html[data-wb-tema] :is(.aa-DetachedFormContainer, .aa-DetachedContainer, .aa-Panel, .aa-PanelLayout, .aa-List, .aa-Item, .search-result-header, .search-result-text, .search-result-container) { background-color: var(--wb-card) !important; color: var(--wb-text) !important; border-color: var(--wb-line) !important; }
+html[data-wb-tema] .aa-DetachedContainer :is(.aa-Input, .aa-DetachedCancelButton, .aa-ClearButton, .aa-SubmitButton, .aa-InputWrapperPrefix, svg, i, .search-result-title, .search-result-text, .search-result-section, .search-result-more, .search-result-crumbs, a, p, span, div) { color: var(--wb-text) !important; opacity: 1; }
+html[data-wb-tema] .aa-Form { border-color: var(--wb-borde) !important; }
+html[data-wb-tema] .aa-Input::placeholder { color: var(--wb-muted) !important; }
+html[data-wb-tema] .search-result-header { background-color: var(--wb-card-2) !important; }
+html[data-wb-tema] .aa-Item[aria-selected="true"], html[data-wb-tema] .aa-Item[aria-selected="true"] :is(.search-result-text, .search-result-container, .search-item) { background-color: var(--wb-card-2) !important; }
+html[data-wb-tema] .aa-Item[aria-selected="true"] { box-shadow: inset 4px 0 0 var(--wb-gold); }
+html[data-wb-tema] :is(mark, .search-match, .aa-Panel mark) { background-color: var(--wb-gold) !important; color: var(--wb-sobre) !important; }
+
+/* Aviso y centro de cookies: siempre oscuros, con botones y selector legibles en los tres modos */
+.termsfeed-com---nb :is(.cc-nb-okagree, .cc-nb-reject, .cc-nb-changep) { background: #E8E2D4 !important; color: #000 !important; }
+[class*="termsfeed-com---pc"] select { background-color: #000 !important; color: #FFF !important; border: 1px solid #8A8A94 !important; }
+
+/* Figuras que conservan su fondo oscuro en modo crema */
+html[data-wb-tema="claro"] main :is(.wb-fig, .wb-z) :is(p, figcaption, label, .wb-fig-t, .wb-fig-s, .wb-carga, .wb-z-n) { color: #EDEDEF !important; }
+html[data-wb-tema] :is(.aa-DetachedContainer, .aa-Panel) .aa-Item :is(.search-item, .search-item *):not(mark, .search-match) { background-color: transparent !important; color: var(--wb-text) !important; }
+html[data-wb-tema] :is(.aa-DetachedContainer, .aa-Panel) .aa-Item .search-item { border-color: var(--wb-line) !important; }
+html[data-wb-tema="contraste"] .aa-Item[aria-selected="true"] { outline: 3px solid var(--wb-gold); outline-offset: -3px; }
