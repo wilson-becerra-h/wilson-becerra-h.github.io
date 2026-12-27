@@ -9,12 +9,12 @@ const PT = [.912, .800, .538, .794, .318, .335, .620, .569, .844, .536, .495, .7
 const RP = [.178, .349, .226, .246, .274, .356, .306, .384, .246, .329, .350, .455, .418, .389];
 
 /* ---------- CCI ---------- */
-$('tri_cci').innerHTML = `<h3>Curva característica del ítem: qué hace cada parámetro (diap. 7–22)</h3>
+$('tri_cci').innerHTML = `<h3>Curva característica del ítem: qué hace cada parámetro</h3>
 <p>La CCI es la regresión del acierto sobre el nivel de rasgo. a: pendiente (0.3–2.5); b: dificultad, el θ con P = .5 si c = 0 (−3 a 3); c: pseudoazar, la asíntota inferior (0 a .5); D = 1.7 (métrica normal) o 1 (logística, la de <code>ltm</code>).</p>
 <div class="grid"><div class="ctl">
 <label for="Ttc_pre">Ítem de ejemplo</label><select id="Ttc_pre">
-<option value="1,0,0,1">Referencia: a = 1, b = 0, c = 0</option><option value="1,1,0,1">Rasch, ítem 2 de la diap. 13 (b = 1)</option><option value="2,0,0,1">ML2P, ítem 2 de la diap. 18 (a = 2)</option><option value="1,0,0.2,1">ML3P, ítem 2 de la diap. 19 (c = .20)</option><option value="2.1,-2,0.2,1.7">Ejercicio de la diap. 20 (D = 1.7)</option>
-<option value="1.70,-0.7416,0,1">Guía · V12, el más discriminativo</option><option value="0.5848,-0.2799,0,1">Guía · V3, el menos discriminativo</option><option value="0.7718,-3.3343,0,1">Guía · V1, el más fácil</option><option value="0.8606,1.0253,0,1">Guía · V5, el más difícil</option><option value="1.045,-0.2541,0.1462,1">Guía · V7 en el ML3P (c = .146)</option></select>
+<option value="1,0,0,1">Referencia: a = 1, b = 0, c = 0</option><option value="1,1,0,1">Rasch, ítem 2 de el ejemplo (b = 1)</option><option value="2,0,0,1">ML2P, ítem 2 de el ejemplo (a = 2)</option><option value="1,0,0.2,1">ML3P, ítem 2 de el ejemplo (c = .20)</option><option value="2.1,-2,0.2,1.7">Ejercicio de el ejemplo (D = 1.7)</option>
+<option value="1.70,-0.7416,0,1">Ejemplo · V12, el más discriminativo</option><option value="0.5848,-0.2799,0,1">Ejemplo · V3, el menos discriminativo</option><option value="0.7718,-3.3343,0,1">Ejemplo · V1, el más fácil</option><option value="0.8606,1.0253,0,1">Ejemplo · V5, el más difícil</option><option value="1.045,-0.2541,0.1462,1">Ejemplo · V7 en el ML3P (c = .146)</option></select>
 ${L.sl('Ttc_a', 'a · discriminación', 0, 3, 0.01, 1)}${L.sl('Ttc_b', 'b · dificultad', -3, 3, 0.01, 0)}${L.sl('Ttc_c', 'c · pseudoazar', 0, 0.5, 0.01, 0)}${L.sl('Ttc_t', 'θ de la persona', -4, 4, 0.05, 1)}
 ${L.seg('Ttc_D', [['1', 'D = 1 (ltm)'], ['1.7', 'D = 1.7']], '1')}
 <p class="note">La curva gris es la referencia para comparar.</p>
@@ -31,10 +31,10 @@ function cci() {
   L.plot('Ttc_g', () => ({ x: [-4, 4], y: [0, 1], xl: 'θ', yl: 'P(θ)', series: [{ pts: TH.map(x => [x, M.P3(x, 1, 0, 0, D)]), col: C.gray, w: 1.5, dash: '5 4' }, { pts: TH.map(x => [x, M.P3(x, a, b, c, D)]), col: C.sky, w: 3 }], hl: [{ y: .5 }, ...(c > 0 ? [{ y: c, col: C.pink, lab: 'c' }, { y: (1 + c) / 2, col: C.yel }] : [])], vl: [{ x: b, col: C.yel, lab: 'b' }], dots: [{ x: t, y: P, lab: f3(P) }] }));
   const Ic = TH.map(x => [x, M.I3(x, a, b, c, D)]), ym = Math.max(.3, ...Ic.map(q => q[1]), D * D / 4) * 1.1;
   L.plot('Ttc_i', () => ({ x: [-4, 4], y: [0, ym], xl: 'θ', yl: 'I(θ)', series: [{ pts: TH.map(x => [x, M.I3(x, 1, 0, 0, D)]), col: C.gray, w: 1.5, dash: '5 4' }, { pts: Ic, col: C.pink, w: 3 }], areas: [{ pts: Ic, col: C.pink, op: .18 }], vl: [{ x: tm, col: C.yel, lab: 'máx.' }], dots: [{ x: t, y: I, col: C.sky }] }));
-  $('Ttc_li').innerHTML = [`<b class="k">b = ${f(b)}</b>: ${b > .5 ? 'ítem difícil; la curva se desplaza a la <b>derecha</b>: hace falta más θ para acertar.' : b < -.5 ? 'ítem fácil; la curva se desplaza a la <b>izquierda</b>.' : 'dificultad media.'} ${c > 0 ? `Con c > 0, en θ = b la probabilidad es (1 + c)/2 = ${f3((1 + c) / 2)} (ejercicio de la diap. 23).` : 'En θ = b, P = .5.'}`,
+  $('Ttc_li').innerHTML = [`<b class="k">b = ${f(b)}</b>: ${b > .5 ? 'ítem difícil; la curva se desplaza a la <b>derecha</b>: hace falta más θ para acertar.' : b < -.5 ? 'ítem fácil; la curva se desplaza a la <b>izquierda</b>.' : 'dificultad media.'} ${c > 0 ? `Con c > 0, en θ = b la probabilidad es (1 + c)/2 = ${f3((1 + c) / 2)} (ejercicio de el ejemplo).` : 'En θ = b, P = .5.'}`,
     `<b class="s">a = ${f(a)}</b>: ${a < .3 ? 'casi plana: no discrimina.' : a > 1.5 ? 'muy empinada: discrimina mucho cerca de b; información alta y estrecha.' : 'discriminación moderada.'} La información máxima crece con a².`,
     `<b class="p">c = ${f(c)}</b>: ${c > 0 ? `incluso con θ muy bajo se acierta un ${Math.round(c * 100)} % por azar, como una tasa de falsas alarmas. Resta información y mueve su máximo a la derecha de b.` : 'sin acierto por azar.'}`,
-    'Error frecuente (feedback del profesor): decir que un b mayor hace el ítem «más sencillo». Es al revés.',
+    'Error frecuente: decir que un b mayor hace el ítem «más sencillo». Es al revés.',
     'b está en la escala θ de la muestra de calibración (media 0, DT 1): b = −2 es fácil <i>respecto a esa población</i>. En un test de rendimiento típico (actitudes, ansiedad) no se dice «difícil»: un b alto indica que hace falta mucho rasgo para respaldar el ítem.'].map(x => `<li>${x}</li>`).join('');
 }
 L.bind(['Ttc_a', 'Ttc_b', 'Ttc_c', 'Ttc_t'], cci); L.onSeg('Ttc_D', cci);
@@ -42,23 +42,23 @@ $('Ttc_pre').onchange = e => { const v = e.target.value.split(',').map(Number); 
 cci();
 
 /* ---------- modelos anidados ---------- */
-$('tri_mod').innerHTML = `<h3>Cuatro modelos anidados (feedback del profesor)</h3>
+$('tri_mod').innerHTML = `<h3>Cuatro modelos anidados</h3>
 <p>Rasch (a = 1 y D = 1), ML1P (una a común estimada para todos los ítems), ML2P (una a por ítem) y ML3P (además, una c por ítem). En todos menos el ML3P, c = 0. Como los complejos contienen a los simples, se pueden comparar con la razón de verosimilitudes (<code>anova()</code>).</p>
 <div class="grid"><div class="ctl">${L.seg('Ttm_m', [['rasch', 'Rasch'], ['1p', 'ML1P'], ['2p', 'ML2P'], ['3p', 'ML3P']], '2p')}
 ${L.sl('Ttm_a', 'a común (ML1P)', 0.3, 2.5, 0.01, 1.0121)}
-<p class="note" style="margin-top:8px">Se dibujan 5 ítems de la guía. En el ML1P la a común estimada fue 1.0121.</p></div><div>
+<p class="note" style="margin-top:8px">Se dibujan 5 ítems del ejemplo. En el ML1P la a común estimada fue 1.0121.</p></div><div>
 ${L.svg('Ttm_g', 300, 'Curvas de varios ítems según el modelo')}
 <div class="scroll" id="Ttm_t"></div><div class="say" id="Ttm_s"></div></div></div>
-<h4 style="margin-top:16px">Ejercicio de la diapositiva 29: dos ítems y una persona</h4>
+<h4 style="margin-top:16px">Ejercicio de el ejemplo: dos ítems y una persona</h4>
 <div class="grid"><div class="ctl">${L.sl('Ttj_a1', 'a₁', 0.2, 2.5, 0.05, 1)}${L.sl('Ttj_b1', 'b₁', -3, 3, 0.05, 0.5)}${L.sl('Ttj_a2', 'a₂', 0.2, 2.5, 0.05, 0.5)}${L.sl('Ttj_b2', 'b₂', -3, 3, 0.05, 2.5)}${L.sl('Ttj_t', 'θ', -3, 3, 0.05, 2)}</div><div>
-<div class="scroll" id="Ttj_t2"></div><div class="say" id="Ttj_s"></div><p class="note">Con independencia local, la probabilidad conjunta es el producto. La diapositiva 31 da .36, .46, .08 y .10 (con D = 1).</p></div></div>`;
+<div class="scroll" id="Ttj_t2"></div><div class="say" id="Ttj_s"></div><p class="note">Con independencia local, la probabilidad conjunta es el producto. El ejemplo da .36, .46, .08 y .10 (con D = 1).</p></div></div>`;
 const SEL = [0, 2, 4, 6, 11];
 function mod() {
   L.show('Ttm_a'); const m = L.segVal('Ttm_m'), ac = L.v('Ttm_a');
   const par = j => m === 'rasch' ? [1, B2[j], 0] : m === '1p' ? [ac, B2[j], 0] : m === '2p' ? [A2[j], B2[j], 0] : [A2[j] * 1.05, B2[j] + .15, [0, .02, .14, 0, .146, 0, 0, 0, 0, 0, 0, 0, 0, 0][j] || 0];
   L.plot('Ttm_g', () => ({ x: [-4, 4], y: [0, 1], xl: 'θ', yl: 'P(θ)', series: SEL.map((j, i) => ({ pts: TH.map(x => { const [a, b, c] = par(j); return [x, M.P3(x, a, b, c, 1)]; }), col: L.PAL[i], w: 2.6, lab: IT[j], li: Math.round((Math.min(3.6, Math.max(-3.6, B2[j])) + 4) / .02) })), hl: [{ y: .5 }] }));
   $('Ttm_t').innerHTML = L.table(['Modelo', 'Parámetros por ítem', 'Total (14 ítems)', 'Curvas'], [['Rasch', 'b', '14', 'paralelas, pendiente 1'], ['ML1P', 'b (+ una a común)', '15', 'paralelas'], ['ML2P', 'a, b', '28', 'se cruzan'], ['ML3P', 'a, b, c', '42', 'suelo en c']].map(r => ({ cells: r, cls: r[0].toLowerCase().includes(m === 'rasch' ? 'rasch' : m === '1p' ? 'ml1p' : m === '2p' ? 'ml2p' : 'ml3p') ? 'hi' : '' })));
-  $('Ttm_s').innerHTML = `<b class="t">${m === 'rasch' ? 'Rasch' : m === '1p' ? 'ML1P' : m === '2p' ? 'ML2P' : 'ML3P'}:</b> ${m === '2p' ? 'cada ítem tiene su pendiente: las curvas se cruzan, y el orden de dificultad puede cambiar según θ.' : m === '3p' ? 'curvas del ML3P ilustrativas: en la guía c ≈ 0 salvo en V3, V5 y V7, con errores típicos enormes; por eso se retiene el ML2P.' : 'todas las curvas son paralelas: solo cambia su posición (b).'} En sentido estricto, Rasch es el ML1P con la a común fijada en 1.`;
+  $('Ttm_s').innerHTML = `<b class="t">${m === 'rasch' ? 'Rasch' : m === '1p' ? 'ML1P' : m === '2p' ? 'ML2P' : 'ML3P'}:</b> ${m === '2p' ? 'cada ítem tiene su pendiente: las curvas se cruzan, y el orden de dificultad puede cambiar según θ.' : m === '3p' ? 'curvas del ML3P ilustrativas: en el ejemplo c ≈ 0 salvo en V3, V5 y V7, con errores típicos enormes; por eso se retiene el ML2P.' : 'todas las curvas son paralelas: solo cambia su posición (b).'} En sentido estricto, Rasch es el ML1P con la a común fijada en 1.`;
 }
 L.onSeg('Ttm_m', mod); L.bind(['Ttm_a'], mod); mod();
 function joint() { L.show('Ttj_a1', 'Ttj_b1', 'Ttj_a2', 'Ttj_b2', 'Ttj_t'); const t = L.v('Ttj_t'), p1 = M.P3(t, L.v('Ttj_a1'), L.v('Ttj_b1'), 0, 1), p2 = M.P3(t, L.v('Ttj_a2'), L.v('Ttj_b2'), 0, 1);
@@ -67,7 +67,7 @@ function joint() { L.show('Ttj_a1', 'Ttj_b1', 'Ttj_a2', 'Ttj_b2', 'Ttj_t'); cons
 L.bind(['Ttj_a1', 'Ttj_b1', 'Ttj_a2', 'Ttj_b2', 'Ttj_t'], joint); joint();
 
 /* ---------- unidimensionalidad ---------- */
-$('tri_uni').innerHTML = `<h3>Supuesto de unidimensionalidad: análisis paralelo (diap. 25, script 51)</h3>
+$('tri_uni').innerHTML = `<h3>Supuesto de unidimensionalidad: análisis paralelo (el ejemplo, script 51)</h3>
 <p>Se comparan los autovalores de los datos con los de datos aleatorios del mismo tamaño. Se retienen los componentes cuyo autovalor real supera al simulado. En el script se usan correlaciones tetracóricas (<code>fa.parallel(items, cor = "tet")</code>) porque los ítems son dicotómicos; con Pearson pueden aparecer «factores de dificultad».</p>
 <div class="grid"><div class="ctl">
 ${L.sl('Ttu_n', 'Personas', 200, 2000, 100, 1000, 0)}${L.sl('Ttu_k', 'Ítems', 6, 24, 1, 14, 0)}${L.sl('Ttu_q', 'Ítems que miden una segunda dimensión', 0, 12, 1, 0, 0)}${L.sl('Ttu_r', 'Correlación entre dimensiones', 0, 1, 0.05, 0.3)}
@@ -75,7 +75,7 @@ ${L.seg('Ttu_c', [['tet', 'Tetracóricas (aprox.)'], ['pea', 'Pearson']], 'tet')
 <div class="btns"><button type="button" class="pri" id="Ttu_go">Simular</button></div>
 <p class="note">Simulación con ML2P (a ≈ 1.2). Las tetracóricas se aproximan con la fórmula del coseno; es una ilustración del método, no reproduce <code>fa.parallel</code>. Cambia a Pearson y verás aparecer un falso segundo factor (de dificultad).</p></div><div>
 ${L.svg('Ttu_g', 300, 'Autovalores reales y simulados')}<div class="say" id="Ttu_s"></div>
-<div class="comp"><b class="t">Lo que dice el feedback:</b> en la guía, con 15 ítems el análisis paralelo sugiere 2 componentes; V14 (I28) tiene comunalidad h² = .077. Los ítems con comunalidad muy baja (&lt; .09) deberían eliminarse; al quitarlo, se recomienda 1 componente. Evita etiquetas como «unidimensionalidad aproximada» o «esencial» si no las trabajas, y no afirmes una segunda dimensión sin mostrar la matriz de pesos de dos factores.</div></div></div>`;
+<div class="comp"><b class="t">Para el informe:</b> en el ejemplo, con 15 ítems el análisis paralelo sugiere 2 componentes; V14 (I28) tiene comunalidad h² = .077. Los ítems con comunalidad muy baja (&lt; .09) deberían eliminarse; al quitarlo, se recomienda 1 componente. Evita etiquetas como «unidimensionalidad aproximada» o «esencial» si no las trabajas, y no afirmes una segunda dimensión sin mostrar la matriz de pesos de dos factores.</div></div></div>`;
 function uni() {
   L.show('Ttu_n', 'Ttu_k', 'Ttu_q', 'Ttu_r'); const N = L.v('Ttu_n'), k = L.v('Ttu_k'), q = Math.min(L.v('Ttu_q'), k - 2), rho = L.v('Ttu_r'), R = M.rng(11 + N + k * 7 + q * 13);
   const X = [...Array(N)].map(() => { const t1 = R.n(), t2 = rho * t1 + Math.sqrt(1 - rho * rho) * R.n(); return [...Array(k)].map((_, j) => { const t = j >= k - q ? t2 : t1, b = -1.5 + 3 * j / (k - 1); return R.u() < M.P3(t, 1.2, b, 0, 1.7) ? 1 : 0; }); });
@@ -91,7 +91,7 @@ function uni() {
 ['Ttu_n', 'Ttu_k', 'Ttu_q', 'Ttu_r'].forEach(id => { $(id).addEventListener('input', () => L.show(id)); $(id).addEventListener('change', uni); }); $('Ttu_go').onclick = uni; L.onSeg('Ttu_c', uni); uni();
 
 /* ---------- independencia local ---------- */
-$('tri_il').innerHTML = `<h3>Independencia local (diap. 26–28)</h3>
+$('tri_il').innerHTML = `<h3>Independencia local</h3>
 <p>Para un mismo nivel θ, acertar un ítem no debe cambiar la probabilidad de acertar otro: las correlaciones entre ítems dentro de cada nivel de θ deberían ser nulas. Se rompe con testlets (varias preguntas sobre el mismo texto), ítems encadenados o contenidos que se repiten. En <code>ltm</code>, <code>margins(fit2, "two")</code> compara frecuencias observadas y esperadas por pares y marca con *** los residuos mayores de 3.5.</p>
 <div class="grid"><div class="ctl">${L.sl('Tti_d', 'Dependencia entre dos ítems (testlet)', 0, 1, 0.05, 0)}${L.sl('Tti_t', 'θ del grupo', -2, 2, 0.1, 0)}</div><div>
 <div class="scroll" id="Tti_tb"></div><div class="say" id="Tti_s"></div><p class="note">Ilustración: la probabilidad de acertar el ítem 2 sube cuando se ha acertado el 1, más allá de lo que explica θ.</p></div></div>`;
@@ -105,15 +105,15 @@ L.bind(['Tti_d', 'Tti_t'], il); il();
 
 /* ---------- verosimilitud ---------- */
 const VB = [-1, 0, 1, 2], pat = [1, 1, 1, 0]; let prior = false;
-$('tri_ver').innerHTML = `<h3>Estimación de θ por máxima verosimilitud (diap. 32–45)</h3>
-<p>Diapositiva 37: 4 ítems con a = 1, D = 1.7 y b = (−1, 0, 1, 2), patrón 1-1-1-0. La θ estimada es la que hace más probable el patrón observado. Pulsa cada ítem para cambiar la respuesta.</p>
+$('tri_ver').innerHTML = `<h3>Estimación de θ por máxima verosimilitud</h3>
+<p>Ejemplo: 4 ítems con a = 1, D = 1.7 y b = (−1, 0, 1, 2), patrón 1-1-1-0. La θ estimada es la que hace más probable el patrón observado. Pulsa cada ítem para cambiar la respuesta.</p>
 <div class="grid"><div class="ctl"><p>Patrón (1 = acierto)</p><div class="btns" id="Ttv_pb">${VB.map((b, i) => `<button type="button" id="Ttv_b${i}" aria-pressed="${pat[i] === 1}">Ítem ${i + 1} (b = ${b}): <b id="Ttv_v${i}">${pat[i]}</b></button>`).join('')}</div>
 <p style="margin-top:10px">Estimación</p>${L.seg('Ttv_e', [['ml', 'ML (solo datos)'], ['map', 'Bayes: prior N(0, 1)']], 'ml')}
 <div class="f" id="Ttv_f"></div></div><div>
 ${L.svg('Ttv_g', 290, 'Función de verosimilitud')}
-<div class="read">${L.readout([['θ estimada', '', 'Ttv_rt'], ['SE ≈ 1/√I', '', 'Ttv_rs'], ['L en el máximo', '', 'Ttv_rl'], ['Prob. marginal del patrón (diap. 42)', '', 'Ttv_rm']])}</div>
+<div class="read">${L.readout([['θ estimada', '', 'Ttv_rt'], ['SE ≈ 1/√I', '', 'Ttv_rs'], ['L en el máximo', '', 'Ttv_rl'], ['Prob. marginal del patrón', '', 'Ttv_rm']])}</div>
 <div class="scroll" id="Ttv_t"></div><ul class="if" id="Ttv_i"></ul>
-<details><summary style="cursor:pointer;color:var(--sky)">Código de las diapositivas 39 y 42</summary><pre class="codigo"><code>pr &lt;- function (z,a,b,c) {
+<details><summary style="cursor:pointer;color:var(--sky)">Código de R del ejemplo</summary><pre class="codigo"><code>pr &lt;- function (z,a,b,c) {
   w = exp(a*(z-b))
   prob = c + (1-c) * ((w)/(1+w))
   return (prob)
@@ -123,10 +123,10 @@ funcz &lt;- function(z) {
   log(p1) + log(p2) + (1)*log(1-p3) # l(theta)
 }
 est &lt;- optimize(funcz, interval=c(-5, 5), maximum=TRUE)$maximum
-# Probabilidad marginal (diap. 42)
+# Probabilidad marginal
 funcz(z, a = c(1,1,1,1), b = c(-1, 0, 1, 2)) # 0.132</code></pre></details>
 </div></div>
-<h4 style="margin-top:14px">El caso más simple (diap. 33–36)</h4>
+<h4 style="margin-top:14px">El caso más simple</h4>
 <p>Dos ítems con b₁ = −0.7 y b₂ = 1; la persona acierta el primero y falla el segundo. L(θ) = P₁·Q₂ es máxima en el punto medio, θ = 0.15.</p>`;
 function vero() {
   const Pv = (t, i) => M.P3(t, 1, VB[i], 0, 1.7), Lk = t => VB.reduce((s, b, i) => s * (pat[i] ? Pv(t, i) : 1 - Pv(t, i)), 1), fn = prior ? (t => Lk(t) * M.dnorm(t)) : Lk;
@@ -140,20 +140,20 @@ function vero() {
   L.tex($('Ttv_f'), `L(\\theta)=${VB.map((b, i) => pat[i] ? `P_${i + 1}` : `Q_${i + 1}`).join('\\cdot ')}${prior ? '\\cdot g(\\theta)' : ''}`);
   const tv = [-1, -.5, 0, .5, 1, 1.5, 2, 2.5], lv = tv.map(Lk), best = lv.indexOf(Math.max(...lv));
   $('Ttv_t').innerHTML = `<table class="n"><thead><tr><th>θ</th>${tv.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${VB.map((b, i) => `<tr><td>${pat[i] ? 'P' : '1 − P'}${i + 1}</td>${tv.map(t => `<td>${L.p0(pat[i] ? Pv(t, i) : 1 - Pv(t, i))}</td>`).join('')}</tr>`).join('')}<tr class="hi"><td>L</td>${tv.map((t, j) => `<td>${j === best ? '<b>' : ''}${L.p0(lv[j])}${j === best ? '</b>' : ''}</td>`).join('')}</tr></tbody></table>`;
-  $('Ttv_i').innerHTML = [edge ? `Patrón de ${all ? 'todo aciertos' : 'todo fallos'}: L ${all ? 'crece' : 'baja'} sin parar y la estimación ML no existe. Los métodos bayesianos (MAP, EAP) lo resuelven con un prior.` : `El máximo de la curva es la estimación: θ = ${f(mx[0])}.${pat.join('') === '1110' && !prior ? ' En la tabla de la diapositiva, el mayor valor es L = .449 en θ = 1.5; el máximo exacto está cerca de 1.6.' : ''}`, prior ? 'El prior N(0, 1) acerca la estimación a 0 y da una estimación finita con cualquier patrón.' : 'Acertar ítems difíciles mueve el máximo a la derecha; fallar ítems fáciles, a la izquierda. Un patrón incoherente da una curva más plana: más error.', 'La probabilidad marginal suma L(θ)·g(θ) en θ = −3, …, 3 y sirve para estimar los parámetros de los ítems sin conocer las θ (máxima verosimilitud marginal).'].map(x => `<li>${x}</li>`).join('');
+  $('Ttv_i').innerHTML = [edge ? `Patrón de ${all ? 'todo aciertos' : 'todo fallos'}: L ${all ? 'crece' : 'baja'} sin parar y la estimación ML no existe. Los métodos bayesianos (MAP, EAP) lo resuelven con un prior.` : `El máximo de la curva es la estimación: θ = ${f(mx[0])}.${pat.join('') === '1110' && !prior ? ' En la tabla del ejemplo, el mayor valor es L = .449 en θ = 1.5; el máximo exacto está cerca de 1.6.' : ''}`, prior ? 'El prior N(0, 1) acerca la estimación a 0 y da una estimación finita con cualquier patrón.' : 'Acertar ítems difíciles mueve el máximo a la derecha; fallar ítems fáciles, a la izquierda. Un patrón incoherente da una curva más plana: más error.', 'La probabilidad marginal suma L(θ)·g(θ) en θ = −3, …, 3 y sirve para estimar los parámetros de los ítems sin conocer las θ (máxima verosimilitud marginal).'].map(x => `<li>${x}</li>`).join('');
 }
 VB.forEach((b, i) => $('Ttv_b' + i).onclick = () => { pat[i] = 1 - pat[i]; $('Ttv_b' + i).setAttribute('aria-pressed', pat[i] === 1); $('Ttv_v' + i).textContent = pat[i]; vero(); });
 L.onSeg('Ttv_e', v => { prior = v === 'map'; vero(); }); vero();
 
 /* ---------- ajuste del ítem ---------- */
-$('tri_fit').innerHTML = `<h3>Ajuste absoluto de un ítem: Q1 de Yen (diap. 55–66)</h3>
+$('tri_fit').innerHTML = `<h3>Ajuste absoluto de un ítem: Q1 de Yen</h3>
 <p>Se agrupa a las personas por su θ estimada y se compara, en cada grupo, la proporción observada de aciertos con la que predice el modelo. Si se alejan mucho, el ítem no ajusta. En <code>item.fit()</code> el p se aproxima con B réplicas de Monte Carlo. (El script pone S-X², pero es la Q1 de Yen.)</p>
 <div class="grid"><div class="ctl">${L.sl('Ttf_n', 'Personas', 200, 3000, 100, 1000, 0)}${L.sl('Ttf_g', 'Grupos', 5, 15, 1, 10, 0)}${L.seg('Ttf_m', [['ok', 'El ítem sigue el modelo'], ['bad', 'El ítem no lo sigue']], 'ok')}<div class="btns"><button type="button" id="Ttf_go">Nueva muestra</button></div></div><div>
 ${L.svg('Ttf_gr', 300, 'Proporciones observadas y esperadas')}
 <div class="read">${L.readout([['Q1', '', 'Ttf_q'], ['gl = grupos − parámetros', '', 'Ttf_df'], ['p (χ²)', '', 'Ttf_p']])}</div>
 <div class="say" id="Ttf_s"></div>
 <p class="note">Ilustración con θ conocidas y p de χ² teórica. En el ejemplo «no lo sigue», los datos salen de una curva con asíntota superior baja y el modelo ajustado es un ML2P.</p></div></div>
-<h4>Error tipo I, potencia y comparaciones múltiples (diap. 61–65)</h4>
+<h4>Error tipo I, potencia y comparaciones múltiples</h4>
 <div class="two"><div class="scroll">${L.table(['Naturaleza de H0', 'Mantenerla', 'Rechazarla'], [['Verdadera (el modelo ajusta)', 'Correcta (1 − α)', '<b class="p">Error tipo I (α)</b>'], ['Falsa (no ajusta)', '<b class="p">Error tipo II (β)</b>', 'Correcta (1 − β, potencia)']])}</div>
 <div class="tdsbox"><b class="t">Puente con TDS:</b> rechazar H0 en un ítem que sí ajusta es una falsa alarma; no detectar uno que desajusta, una omisión. Con muchos ítems, las falsas alarmas se acumulan: por eso se corrige con Bonferroni o Benjamini-Hochberg (<code>p.adjust()</code>).</div></div>
 <div class="grid"><div class="ctl"><label for="Ttb_ps">Valores p (separados por comas)</label><input type="text" id="Ttb_ps" value="0.04, 0.091, 0.20, 0.35, 0.50, 0.62, 0.003, 0.81, 0.27, 0.12, 0.66, 0.44, 0.95, 0.018"><label for="Ttb_al">α</label><input type="number" id="Ttb_al" value="0.05" step="0.01"></div><div class="scroll" id="Ttb_t"></div></div>`;
@@ -179,12 +179,12 @@ L.bind(['Ttb_ps', 'Ttb_al'], padj); padj();
 
 /* ---------- comparar modelos ---------- */
 const MOD = [['ML1P', -7892.64, 15], ['ML2P', -7856.37, 28], ['ML3P', -7853.50, 42]];
-$('tri_cmp').innerHTML = `<h3>Ajuste relativo: AIC, BIC y razón de verosimilitudes (diap. 67–72)</h3>
-<p>Los modelos más complejos siempre ajustan mejor, así que −2LL no sirve por sí solo. AIC penaliza el número de parámetros; BIC también el tamaño muestral, y lleva a modelos más simples. Si los modelos están anidados, la razón de verosimilitudes contrasta si el complejo mejora de verdad. Valores de la guía (14 ítems, N = 1000); edítalos con tu salida.</p>
+$('tri_cmp').innerHTML = `<h3>Ajuste relativo: AIC, BIC y razón de verosimilitudes</h3>
+<p>Los modelos más complejos siempre ajustan mejor, así que −2LL no sirve por sí solo. AIC penaliza el número de parámetros; BIC también el tamaño muestral, y lleva a modelos más simples. Si los modelos están anidados, la razón de verosimilitudes contrasta si el complejo mejora de verdad. Valores del ejemplo (14 ítems, N = 1000); edítalos con tu salida.</p>
 <div class="scroll"><table class="n" id="cm_t"><thead><tr><th>Modelo</th><th>log L</th><th>k</th><th>−2LL</th><th>AIC</th><th>BIC</th></tr></thead><tbody>${MOD.map((r, i) => `<tr><td>${r[0]}</td><td><input type="number" id="cm_l${i}" value="${r[1]}" step="0.01" aria-label="log L ${r[0]}" style="width:110px"></td><td><input type="number" id="cm_k${i}" value="${r[2]}" aria-label="k ${r[0]}"></td><td id="cm_d${i}"></td><td id="cm_a${i}"></td><td id="cm_b${i}"></td></tr>`).join('')}<tr><td>N</td><td><input type="number" id="cm_n" value="1000" aria-label="N"></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 <div class="read" id="cm_r"></div><div class="f" data-tex="AIC=2k-2LL\\qquad BIC=\\ln(n)\\,k-2LL\\qquad LR=-2LL_{\\text{reducido}}-(-2LL_{\\text{general}})\\sim\\chi^2_{\\Delta k}"></div>
 <div class="say" id="cm_s"></div>
-<div class="comp"><b class="t">Ojo con la diapositiva 71:</b> pone χ²(4) en la comparación ML2P–ML3P, pero la diferencia de parámetros es 42 − 28 = 14 gl (p = .973). Y recuerda el orden del profesor: primero que el modelo se pueda estimar (errores típicos razonables, convergencia), luego el ajuste absoluto y después el relativo. Aunque el ML3P mejorase, si sus estimaciones son inestables (p. ej., a = 16.38 con SE = 60.2) se retiene el ML2P. En las tablas, incluye siempre gl y p.</div>`;
+<div class="comp"><b class="t">Ojo con el ejemplo:</b> pone χ²(4) en la comparación ML2P–ML3P, pero la diferencia de parámetros es 42 − 28 = 14 gl (p = .973). Y recuerda el orden: primero que el modelo se pueda estimar (errores típicos razonables, convergencia), luego el ajuste absoluto y después el relativo. Aunque el ML3P mejorase, si sus estimaciones son inestables (p. ej., a = 16.38 con SE = 60.2) se retiene el ML2P. En las tablas, incluye siempre gl y p.</div>`;
 function cmp() { const N = L.v('cm_n'), R = MOD.map((r, i) => { const ll = L.v('cm_l' + i), k = L.v('cm_k' + i); return { n: r[0], ll, k, d: -2 * ll, aic: -2 * ll + 2 * k, bic: -2 * ll + k * Math.log(N) }; });
   const ma = Math.min(...R.map(r => r.aic)), mb = Math.min(...R.map(r => r.bic));
   R.forEach((r, i) => { $('cm_d' + i).textContent = f(r.d); $('cm_a' + i).innerHTML = r.aic === ma ? `<b class="p">${f(r.aic)}</b>` : f(r.aic); $('cm_b' + i).innerHTML = r.bic === mb ? `<b class="p">${f(r.bic)}</b>` : f(r.bic); });
@@ -196,8 +196,8 @@ L.qsa('#cm_t input').forEach(e => e.addEventListener('input', cmp)); cmp();
 
 /* ---------- información ---------- */
 const inc = IT.map(() => true);
-$('tri_info').innerHTML = `<h3>Información del test y error típico (diap. 73–81)</h3>
-<p>La información del test es la suma de la de sus ítems y el error típico es SE(θ) = 1/√I(θ): una ventaja clara de la TRI es que la precisión va asociada a cada nivel de θ. Los 14 ítems del ML2P de la guía; quita ítems para ver cómo cambia.</p>
+$('tri_info').innerHTML = `<h3>Información del test y error típico</h3>
+<p>La información del test es la suma de la de sus ítems y el error típico es SE(θ) = 1/√I(θ): una ventaja clara de la TRI es que la precisión va asociada a cada nivel de θ. Los 14 ítems del ML2P del ejemplo; quita ítems para ver cómo cambia.</p>
 <div class="grid"><div class="ctl">${L.sl('Ttn_t', 'θ', -4, 4, 0.05, -0.45)}<p style="margin-top:10px">Ítems incluidos</p><div class="btns" id="Ttn_b">${IT.map((n, i) => `<button type="button" id="Ttn_i${i}" aria-pressed="true" title="a = ${A2[i]}, b = ${B2[i]}">${n}</button>`).join('')}</div>
 <div class="btns"><button type="button" id="Ttn_all">Todos</button><button type="button" id="Ttn_h">Solo b &gt; 0</button><button type="button" id="Ttn_e">Solo b &lt; 0</button></div></div><div>
 <div class="two">${L.svg('Ttn_g', 290, 'Información del test')}${L.svg('Ttn_s', 290, 'Error típico')}</div>
@@ -218,10 +218,10 @@ const setInc = fn => { IT.forEach((n, i) => { inc[i] = fn(i); $('Ttn_i' + i).set
 $('Ttn_all').onclick = () => setInc(() => true); $('Ttn_h').onclick = () => setInc(i => B2[i] > 0); $('Ttn_e').onclick = () => setInc(i => B2[i] < 0); L.bind(['Ttn_t'], info); info();
 
 /* ---------- MRG ---------- */
-const GP = { s96: ['Diap. 96–97: a = 1, b = (−3, −2.5, −1.5, 0)', [-3, -2.5, -1.5, 0, 1], 1.7], i1: ['Diap. 98: I1 (a = 0.5)', [-1, 0, 1.5, 0.5], 1.7], i2: ['Diap. 98: I2 (a = 2)', [-0.5, 0.5, 2, 2], 1.7] };
+const GP = { s96: ['En el ejemplo: a = 1, b = (−3, −2.5, −1.5, 0)', [-3, -2.5, -1.5, 0, 1], 1.7], i1: ['En el ejemplo: I1 (a = 0.5)', [-1, 0, 1.5, 0.5], 1.7], i2: ['En el ejemplo: I2 (a = 2)', [-0.5, 0.5, 2, 2], 1.7] };
 const GG = [[.564, 2.078, 2.875, 3.649, 1.503], [.048, 2.224, 2.967, 3.826, 1.817], [-.680, 2.784, 4.035, 4.920, 1.113], [.223, 2.556, 3.996, 4.923, 1.220], [.274, 2.316, 3.586, 1.337], [.292, 2.070, 3.186, 4.022, 1.165], [.381, 2.011, 2.387, 2.889, 1.975], [-.032, 1.895, 2.694, 3.369, 1.781], [.019, 1.691, 2.626, 3.223, 1.764], [-.526, 2.265, 4.285, 5.832, .852], [-.063, 1.677, 1.884, 2.111, 3.675], [-.667, 2.047, 3.840, 5.007, 1.022]];
-GG.forEach((g, i) => GP['g' + i] = [`Guía, actitud hacia la historia · item${i + 1} (a = ${g[g.length - 1]})`, g, 1]);
-$('tri_mrg').innerHTML = `<h3>Modelo de respuesta graduada de Samejima (diap. 86–110)</h3>
+GG.forEach((g, i) => GP['g' + i] = [`Ejemplo, actitud hacia la historia · item${i + 1} (a = ${g[g.length - 1]})`, g, 1]);
+$('tri_mrg').innerHTML = `<h3>Modelo de respuesta graduada de Samejima</h3>
 <p>Para ítems de categorías ordenadas (tipo Likert). Las curvas operantes (CCO) son P*(X ≥ k), un ML2P por umbral; las curvas de respuesta (CCR) dan la probabilidad de cada categoría, restando CCO consecutivas. Se estima una a y K − 1 umbrales b.</p>
 <div class="grid"><div class="ctl"><label for="Ttg_s">Ítem</label><select id="Ttg_s">${Object.entries(GP).map(([k, g]) => `<option value="${k}" ${k === 'g10' ? 'selected' : ''}>${g[0]}</option>`).join('')}</select>
 ${L.sl('Ttg_a', 'a', 0.2, 4, 0.01, 3.675)}${L.sl('Ttg_sh', 'Desplazar umbrales', -3, 3, 0.05, 0)}${L.sl('Ttg_sp', 'Separar umbrales (×)', 0.2, 2, 0.05, 1)}
@@ -243,14 +243,14 @@ function grm() {
   const ps = Ps(t0), cs = cat(t0);
   $('Ttg_tb').innerHTML = L.table(['En θ = ' + f(t0), ...[...Array(K)].map((_, k) => 'k = ' + (k + 1))], [['P*(X ≥ k)', ...ps.slice(0, K).map(v => f3(v))], ['P(X = k)', ...cs.map(v => f3(v))]], 'n');
   const gaps = b.slice(1).map((x, i) => x - b[i]), mg = Math.min(...gaps);
-  $('Ttg_li').innerHTML = [`<b class="s">a = ${f(a)}</b>: ${a > 2.5 ? 'muy discriminativo: CCO empinadas y CCR estrechas, poco solapadas.' : a < 1 ? 'poco discriminativo: CCR anchas y muy solapadas.' : 'discriminación media.'}`, `${mg < .4 ? `Umbrales muy juntos (separación mínima ${f(mg)}): la categoría intermedia casi nunca es la más probable y ha sido muy poco elegida (diap. 101).` : 'Cada categoría tiene una zona de θ en la que es la más probable.'}`, `${b[0] > 1 ? 'Umbrales altos: hace falta mucho rasgo para elegir categorías altas (ítem «intenso», difícil de respaldar).' : b[b.length - 1] < -1 ? 'Umbrales bajos: es fácil puntuar alto.' : 'Umbrales en la zona central de θ.'} La información de un ítem politómico suele ser más plana y los SE más bajos que en los dicotómicos (feedback del profesor).`].map(x => `<li>${x}</li>`).join('');
+  $('Ttg_li').innerHTML = [`<b class="s">a = ${f(a)}</b>: ${a > 2.5 ? 'muy discriminativo: CCO empinadas y CCR estrechas, poco solapadas.' : a < 1 ? 'poco discriminativo: CCR anchas y muy solapadas.' : 'discriminación media.'}`, `${mg < .4 ? `Umbrales muy juntos (separación mínima ${f(mg)}): la categoría intermedia casi nunca es la más probable y ha sido muy poco elegida.` : 'Cada categoría tiene una zona de θ en la que es la más probable.'}`, `${b[0] > 1 ? 'Umbrales altos: hace falta mucho rasgo para elegir categorías altas (ítem «intenso», difícil de respaldar).' : b[b.length - 1] < -1 ? 'Umbrales bajos: es fácil puntuar alto.' : 'Umbrales en la zona central de θ.'} La información de un ítem politómico suele ser más plana y los SE más bajos que en los dicotómicos.`].map(x => `<li>${x}</li>`).join('');
 }
 $('Ttg_s').onchange = () => { const g = GP[$('Ttg_s').value]; $('Ttg_a').value = g[1][g[1].length - 1]; $('Ttg_sh').value = 0; $('Ttg_sp').value = 1; L.qsa('#Ttg_D button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === g[2])); grm(); };
 L.bind(['Ttg_a', 'Ttg_sh', 'Ttg_sp', 'Ttg_t'], grm); L.onSeg('Ttg_v', grm); L.onSeg('Ttg_D', grm); grm();
 
 /* ---------- DIF ---------- */
-$('tri_dif').innerHTML = `<h3>Funcionamiento diferencial del ítem (diap. 19–20 y 111–113)</h3>
-<p>Un ítem está sesgado si dos personas con el mismo θ, de grupos distintos, tienen distinta probabilidad de acertar. Ejemplo de la diapositiva: «FRESA : ROJO» con la opción «limón : amarillo» depende de experiencias culturales. Se compara la CCI del grupo de referencia con la del focal.</p>
+$('tri_dif').innerHTML = `<h3>Funcionamiento diferencial del ítem</h3>
+<p>Un ítem está sesgado si dos personas con el mismo θ, de grupos distintos, tienen distinta probabilidad de acertar. Ejemplo: «FRESA : ROJO» con la opción «limón : amarillo» depende de experiencias culturales. Se compara la CCI del grupo de referencia con la del focal.</p>
 <div class="grid"><div class="ctl">${L.sl('Ttdf_b', 'Diferencia en b (focal − referencia)', -1.5, 1.5, 0.05, 0.6)}${L.sl('Ttdf_a', 'a del grupo focal (referencia a = 1.2)', 0.3, 2.5, 0.05, 1.2)}</div><div>
 ${L.svg('Ttdf_g', 290, 'CCI de dos grupos')}<div class="read">${L.readout([['Área entre curvas (con signo)', '', 'Ttdf_s'], ['Área sin signo', '', 'Ttdf_u'], ['Tipo de DIF', '', 'Ttdf_t']])}</div>
 <div class="say" id="Ttdf_say"></div></div></div>`;
@@ -263,9 +263,9 @@ function dif() { L.show('Ttdf_b', 'Ttdf_a'); const db = L.v('Ttdf_b'), af = L.v(
 L.bind(['Ttdf_b', 'Ttdf_a'], dif); dif();
 
 /* ---------- invarianza ---------- */
-$('tri_inv').innerHTML = `<h3>Invarianza: la gran ventaja de la TRI (diap. 3 y 5)</h3>
+$('tri_inv').innerHTML = `<h3>Invarianza: la gran ventaja de la TRI</h3>
 <p>Se aplica el mismo test a dos muestras de distinto nivel. En TCT, la dificultad p cambia con la muestra; en TRI, si el modelo ajusta, el parámetro b es el mismo.</p>
-<div class="grid"><div class="ctl">${L.sl('Ttiv_m', 'Media de θ de la muestra 2 (la 1 tiene media 0)', -2, 2, 0.1, 1.2)}<p class="note" style="margin-top:8px">Cálculo teórico con los 14 ítems del ML2P de la guía.</p></div><div>
+<div class="grid"><div class="ctl">${L.sl('Ttiv_m', 'Media de θ de la muestra 2 (la 1 tiene media 0)', -2, 2, 0.1, 1.2)}<p class="note" style="margin-top:8px">Cálculo teórico con los 14 ítems del ML2P del ejemplo.</p></div><div>
 ${L.svg('Ttiv_g', 300, 'p de cada ítem en las dos muestras frente a b')}<div class="say" id="Ttiv_s"></div></div></div>`;
 function inv() { L.show('Ttiv_m'); const m = L.v('Ttiv_m'), q = M.seq(-5, 5, .05);
   const pOf = (j, mu) => M.sum(q.map(t => M.P3(t, A2[j], B2[j], 0, 1) * M.dnorm(t, mu) * .05));
@@ -275,8 +275,8 @@ function inv() { L.show('Ttiv_m'); const m = L.v('Ttiv_m'), q = M.seq(-5, 5, .05
 L.bind(['Ttiv_m'], inv); inv();
 
 /* ---------- TAI ---------- */
-$('tri_cat').innerHTML = `<h3>Test adaptativo informatizado (diap. 118–129)</h3>
-<p>Un TAI necesita un banco de ítems calibrado con TRI y un algoritmo que decide cómo empezar, qué ítem dar en cada paso (aquí, el de máxima información en la θ estimada), cómo estimar θ y cuándo parar. Compara con una aplicación aleatoria, como en la diapositiva 126.</p>
+$('tri_cat').innerHTML = `<h3>Test adaptativo informatizado</h3>
+<p>Un TAI necesita un banco de ítems calibrado con TRI y un algoritmo que decide cómo empezar, qué ítem dar en cada paso (aquí, el de máxima información en la θ estimada), cómo estimar θ y cuándo parar. Compara con una aplicación aleatoria, como en el ejemplo.</p>
 <div class="grid"><div class="ctl">${L.sl('Ttk_t', 'θ verdadera de la persona', -3, 3, 0.1, 1.2)}${L.sl('Ttk_n', 'Ítems a aplicar', 5, 40, 1, 20, 0)}${L.sl('Ttk_se', 'Parar si SE &lt;', 0.15, 0.6, 0.01, 0.3)}
 <div class="btns"><button type="button" class="pri" id="Ttk_go">Aplicar el test</button></div>
 <p class="note">Banco simulado de 150 ítems ML2P (a entre 0.6 y 2.2, b entre −3 y 3). Estimación EAP con prior N(0, 1).</p></div><div>
@@ -295,13 +295,13 @@ function cat() {
   L.plot('Ttk_g', () => ({ x: [0, n], y: [-4, 4], xl: 'ítems aplicados', yl: 'θ estimada', hl: [{ y: T, col: C.yel, lab: 'θ verdadera', dash: '0', w: 2 }], areas: [], series: [{ pts: A.hist.map(h => [h[0], h[1] + 1.645 * h[2]]), col: C.sky, w: 1, dash: '3 3', op: .7 }, { pts: A.hist.map(h => [h[0], h[1] - 1.645 * h[2]]), col: C.sky, w: 1, dash: '3 3', op: .7 }, { pts: A.hist.map(h => [h[0], h[1]]), col: C.sky, w: 3, lab: 'adaptativo' }, { pts: Rn.hist.map(h => [h[0], h[1]]), col: C.pink, w: 2, lab: 'aleatorio' }], dots: A.resp.map((r, i) => ({ x: i + 1, y: A.hist[i + 1][1], r: 4, col: r.u ? C.mint : C.red })) }));
   $('Ttk_r').innerHTML = L.readout([['TAI: θ final (SE)', `${f(A.th)} (${f(A.se)})`], ['TAI: ítems usados', A.resp.length], ['Aleatorio: θ final (SE)', `${f(Rn.th)} (${f(Rn.se)})`], ['Aleatorio: ítems', Rn.resp.length]]);
   $('Ttk_tb').innerHTML = L.table(['Nº ítem', 'Acierto/Error', 'a', 'b', 'θ', 'SE'], A.resp.slice(0, 12).map((r, i) => [i + 1, r.u ? '1' : '0', f(r.a), f(r.b), f(A.hist[i + 1][1]), f(A.hist[i + 1][2])]), 'n');
-  $('Ttk_s').innerHTML = `<b class="t">Resultado:</b> el TAI llega a SE = ${f(A.se)} con ${A.resp.length} ítems; la aplicación aleatoria, con ${Rn.resp.length} ítems, se queda en SE = ${f(Rn.se)}. Tras un acierto, el TAI da un ítem más difícil; tras un fallo, uno más fácil. Ventajas (diap. 123): más seguridad del test, menos tiempo y más precisión con los mismos ítems. Puntos verdes: aciertos; rojos: fallos.`;
+  $('Ttk_s').innerHTML = `<b class="t">Resultado:</b> el TAI llega a SE = ${f(A.se)} con ${A.resp.length} ítems; la aplicación aleatoria, con ${Rn.resp.length} ítems, se queda en SE = ${f(Rn.se)}. Tras un acierto, el TAI da un ítem más difícil; tras un fallo, uno más fácil. Ventajas: más seguridad del test, menos tiempo y más precisión con los mismos ítems. Puntos verdes: aciertos; rojos: fallos.`;
 }
 ['Ttk_t', 'Ttk_n', 'Ttk_se'].forEach(id => { $(id).addEventListener('input', () => L.show(id)); $(id).addEventListener('change', cat); }); $('Ttk_go').onclick = cat; cat();
 
 /* ---------- puntos de corte ---------- */
 $('tri_corte').innerHTML = `<h3>Decidir con un punto de corte: lenguaje de TDS y ROC</h3>
-<p>La θ de cada persona se interpreta con su error típico. Si la persona está cerca del corte y el SE es grande, la clasificación es dudosa. En TRI también se pueden fijar los cortes a partir de las CCI (García et al., 2013, con eCat-Listening y los niveles del MCER; diap. 114–117).</p>
+<p>La θ de cada persona se interpreta con su error típico. Si la persona está cerca del corte y el SE es grande, la clasificación es dudosa. En TRI también se pueden fijar los cortes a partir de las CCI (García et al., 2013, con eCat-Listening y los niveles del MCER; el ejemplo).</p>
 <div class="grid"><div class="ctl">${L.sl('Ttco_t', 'θ estimada', -3, 3, 0.05, 0.3)}${L.sl('Ttco_s', 'SE', 0.1, 1.2, 0.01, 0.5)}${L.sl('Ttco_c', 'Corte «apto»', -2, 2.5, 0.05, 0)}</div><div>
 ${L.svg('Ttco_g', 260, 'Incertidumbre alrededor de la estimación')}<div class="read">${L.readout([['Decisión', '', 'Ttco_d'], ['P(error de clasificación)', '', 'Ttco_e'], ['Intervalo 95 %', '', 'Ttco_i']])}</div>
 <div class="tdsbox" id="Ttco_say"></div><p class="note">Aproximación normal del error; ejemplo ilustrativo.</p></div></div>`;

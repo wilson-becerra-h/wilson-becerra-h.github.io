@@ -92,7 +92,7 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <div class="row">
 <a class="brand" href="#inicio">Laboratorio de <span>Medición</span></a>
 <nav id="topnav" aria-label="Módulos">
-<a href="#inicio">Inicio</a><a href="#r">R</a><a href="#tds">TDS</a><a href="#roc">ROC</a><a href="#mds">MDS</a><a href="#tct">TCT</a><a href="#tri">TRI</a><a href="#integrar">Analizar datos</a><a href="#practica">Banco de preguntas</a><a href="#retos">Retos</a><a href="#simulacro">Simulacro</a><a href="#codigo">Código R</a><a href="#formulario">Formulario</a><a href="#profesor">Feedback</a>
+<a href="#inicio">Inicio</a><a href="#r">R</a><a href="#tds">TDS</a><a href="#roc">ROC</a><a href="#mds">MDS</a><a href="#tct">TCT</a><a href="#tri">TRI</a><a href="#integrar">Analizar datos</a><a href="#practica">Banco de preguntas</a><a href="#retos">Retos</a><a href="#simulacro">Simulacro</a><a href="#formulario">Formulario</a><a href="#profesor">Checklist</a>
 </nav>
 </div>
 </header>
@@ -120,12 +120,11 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <div class="w">
 <div class="hero">
 <div>
-<h1>Laboratorio de <b>Medición</b> para tu examen</h1>
-<p class="lead">Todo el temario en un solo sitio: TDS, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Cada módulo tiene simuladores que se tocan, las fórmulas con sus números y el código R del profesor. Después practicas con el banco de preguntas, los retos de cálculo y el simulacro.</p>
+<h1>Laboratorio de <b>Medición</b></h1>
+<p class="lead">Todo el temario en un solo sitio: TDS, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Cada módulo tiene simuladores que se tocan, las fórmulas con sus números y las líneas de R equivalentes. Después practicas con el banco de preguntas, los retos de cálculo y el simulacro.</p>
 <div class="stats" id="hstats">
 <div><b id="st_q">657</b><small>preguntas con solución</small></div>
 <div><b>45+</b><small>simuladores interactivos</small></div>
-<div><b>14</b><small>scripts de R</small></div>
 <div><b id="st_done">0</b><small>preguntas que ya has hecho</small></div>
 </div>
 <div class="btns"><a class="mod" href="#tds" style="display:inline-block;padding:10px 18px;background:var(--pink);border-radius:999px;font-weight:600">Empezar por TDS</a><a class="mod" href="#simulacro" style="display:inline-block;padding:10px 18px;border-radius:999px">Hacer un simulacro</a></div>
@@ -133,8 +132,8 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <div class="mapa">
 <svg viewBox="0 0 560 360" role="img" aria-label="Mapa del curso: de la detección de señales a la teoría de respuesta al ítem" style="width:100%;display:block">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b4c9e0"/></marker></defs>
-<text x="20" y="28" fill="#b4c9e0" font-size="13">Tema 1 · Medición sin tests</text>
-<text x="330" y="28" fill="#b4c9e0" font-size="13">Temas 2 y 3 · Con tests</text>
+<text x="20" y="28" fill="#b4c9e0" font-size="13">Medición sin tests</text>
+<text x="330" y="28" fill="#b4c9e0" font-size="13">Con tests</text>
 <path d="M30,150 C60,60 120,60 150,150" fill="none" stroke="#5aa9ff" stroke-width="3"/>
 <path d="M70,150 C100,60 160,60 190,150" fill="none" stroke="#ff5c8a" stroke-width="3"/>
 <line x1="118" y1="62" x2="118" y2="150" stroke="#ffd166" stroke-width="2.5"/>
@@ -168,11 +167,11 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <h2>Cómo usar el laboratorio para aprobar</h2>
 <div class="steps">
 <div><h4>1 · Entiende</h4><p>Abre cada módulo y mueve los deslizadores hasta poder predecir qué va a pasar antes de soltarlo.</p></div>
-<div><h4>2 · Conecta con R</h4><p>Cada simulador indica qué línea del script del profesor calcula lo mismo. El código completo está en «Código R».</p></div>
-<div><h4>3 · Practica</h4><p>El banco tiene las preguntas de los exámenes que preparamos. Filtra por tema, tipo y nivel, y repasa las falladas.</p></div>
+<div><h4>2 · Conecta con R</h4><p>Cada simulador indica qué línea de R calcula lo mismo.</p></div>
+<div><h4>3 · Practica</h4><p>El banco tiene más de 600 preguntas. Filtra por tema, tipo y nivel, y repasa las falladas.</p></div>
 <div><h4>4 · Calcula</h4><p>Los retos generan ejercicios nuevos cada vez, con la solución paso a paso.</p></div>
 <div><h4>5 · Ensaya</h4><p>Haz un simulacro cronometrado y corrige con las soluciones.</p></div>
-<div><h4>6 · Interpreta</h4><p>Repasa «Analizar datos» y «Feedback»: el profesor pide interpretar, no solo ejecutar.</p></div>
+<div><h4>6 · Interpreta</h4><p>Repasa «Analizar datos» y la «Checklist»: hay que interpretar, no solo ejecutar.</p></div>
 </div>
 </div>
 
@@ -180,12 +179,12 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <h2>Los módulos</h2>
 <div class="cards">
 <a class="mod" href="#r"><span class="pill">Intro</span><b>Inicio con R</b><p>Funciones básicas, objetos, lectura de datos y qué paquete usa cada tema.</p></a>
-<a class="mod" href="#tds"><span class="pill tds">Tema 1</span><b>Detección de señales</b><p>Ruido y señal, d′, β, C, los cuatro tipos de respuesta y la matriz de pagos.</p></a>
-<a class="mod" href="#roc"><span class="pill roc">Tema 1</span><b>Curvas ROC</b><p>Sensibilidad, especificidad, precisión, AUC, Youden y el corte óptimo con datos reales.</p></a>
-<a class="mod" href="#mds"><span class="pill mds">Tema 1</span><b>Escalamiento multidimensional</b><p>De una matriz de distancias a un mapa: B, autovalores, coordenadas y Stress.</p></a>
-<a class="mod" href="#tct"><span class="pill tct">Tema 2</span><b>Teoría Clásica de los Tests</b><p>Simula un test y analiza ítems, distractores, alfa, Spearman-Brown y error típico.</p></a>
-<a class="mod" href="#tri"><span class="pill tri">Tema 3</span><b>Teoría de Respuesta al Ítem</b><p>CCI, información, verosimilitud, ajuste, MRG, DIF y test adaptativo.</p></a>
-<a class="mod" href="#integrar"><span class="pill">Integrar</span><b>Analizar datos con TCT y TRI</b><p>El protocolo del profesor, el mapa de errores y cómo redactar un informe.</p></a>
+<a class="mod" href="#tds"><span class="pill tds">TDS</span><b>Detección de señales</b><p>Ruido y señal, d′, β, C, los cuatro tipos de respuesta y la matriz de pagos.</p></a>
+<a class="mod" href="#roc"><span class="pill roc">ROC</span><b>Curvas ROC</b><p>Sensibilidad, especificidad, precisión, AUC, Youden y el corte óptimo con datos reales.</p></a>
+<a class="mod" href="#mds"><span class="pill mds">MDS</span><b>Escalamiento multidimensional</b><p>De una matriz de distancias a un mapa: B, autovalores, coordenadas y Stress.</p></a>
+<a class="mod" href="#tct"><span class="pill tct">TCT</span><b>Teoría Clásica de los Tests</b><p>Simula un test y analiza ítems, distractores, alfa, Spearman-Brown y error típico.</p></a>
+<a class="mod" href="#tri"><span class="pill tri">TRI</span><b>Teoría de Respuesta al Ítem</b><p>CCI, información, verosimilitud, ajuste, MRG, DIF y test adaptativo.</p></a>
+<a class="mod" href="#integrar"><span class="pill">Integrar</span><b>Analizar datos con TCT y TRI</b><p>Un protocolo ordenado, el mapa de errores y cómo redactar un informe.</p></a>
 <a class="mod" href="#practica"><span class="pill">Práctica</span><b>Banco de preguntas</b><p>Verdadero o falso, elección múltiple, completar y problemas con solución.</p></a>
 </div>
 </div>
@@ -202,20 +201,20 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <section class="view" id="r" hidden>
 <div class="w">
 <h2>Inicio con R</h2>
-<p class="lead">Script <code>0_INICIO_CON_R.R</code> y guía de prácticas, págs. 2–3. Lo justo para entender cualquier línea de los scripts de la asignatura.</p>
+<p class="lead">Lo justo para entender cualquier línea de R que aparece en el laboratorio.</p>
 <div class="blk" id="r_pk">
 <h3>Qué paquete y qué funciones usa cada tema</h3>
 <div class="scroll"><table>
-<thead><tr><th>Tema</th><th>Script</th><th>Paquete</th><th>Funciones clave</th></tr></thead>
+<thead><tr><th>Tema</th><th>Paquete</th><th>Funciones clave</th></tr></thead>
 <tbody>
-<tr><td><span class="pill tds">TDS</span></td><td><code>1_TDS.R</code></td><td>R base</td><td><code>seq()</code>, <code>pnorm()</code>, <code>dnorm()</code>, <code>qnorm()</code>, <code>cbind()</code>, <code>plot()</code>, <code>lines()</code>, <code>abline()</code></td></tr>
-<tr><td><span class="pill roc">ROC</span></td><td><code>2_ROC.R</code></td><td>ROCR (y pROC para DeLong)</td><td><code>read.table()</code>, <code>prediction()</code>, <code>performance()</code>, <code>roc()</code>, <code>roc.test()</code></td></tr>
-<tr><td><span class="pill mds">MDS</span></td><td><code>3_MDS.R</code></td><td>MASS, stats, qgraph</td><td><code>as.dist()</code>, <code>dist()</code>, <code>isoMDS()</code>, <code>cmdscale()</code>, <code>eigen()</code>, <code>t()</code></td></tr>
-<tr><td><span class="pill tct">TCT</span></td><td><code>4_TCT.R</code></td><td>CTT, foreign</td><td><code>read.spss()</code>, <code>score()</code>, <code>itemAnalysis()</code>, <code>distractorAnalysis()</code>, <code>spearman.brown()</code>, <code>plot.distractors()</code></td></tr>
-<tr><td><span class="pill tri">TRI</span></td><td><code>51/52/53_TRI</code></td><td>psych, ltm</td><td><code>fa.parallel()</code>, <code>fa()</code>, <code>rasch()</code>, <code>ltm()</code>, <code>tpm()</code>, <code>grm()</code>, <code>item.fit()</code>, <code>anova()</code>, <code>factor.scores()</code>, <code>information()</code></td></tr>
+<tr><td><span class="pill tds">TDS</span></td><td>R base</td><td><code>seq()</code>, <code>pnorm()</code>, <code>dnorm()</code>, <code>qnorm()</code>, <code>cbind()</code>, <code>plot()</code>, <code>lines()</code>, <code>abline()</code></td></tr>
+<tr><td><span class="pill roc">ROC</span></td><td>ROCR (y pROC para DeLong)</td><td><code>read.table()</code>, <code>prediction()</code>, <code>performance()</code>, <code>roc()</code>, <code>roc.test()</code></td></tr>
+<tr><td><span class="pill mds">MDS</span></td><td>MASS, stats, qgraph</td><td><code>as.dist()</code>, <code>dist()</code>, <code>isoMDS()</code>, <code>cmdscale()</code>, <code>eigen()</code>, <code>t()</code></td></tr>
+<tr><td><span class="pill tct">TCT</span></td><td>CTT, foreign</td><td><code>read.spss()</code>, <code>score()</code>, <code>itemAnalysis()</code>, <code>distractorAnalysis()</code>, <code>spearman.brown()</code>, <code>plot.distractors()</code></td></tr>
+<tr><td><span class="pill tri">TRI</span></td><td>psych, ltm</td><td><code>fa.parallel()</code>, <code>fa()</code>, <code>rasch()</code>, <code>ltm()</code>, <code>tpm()</code>, <code>grm()</code>, <code>item.fit()</code>, <code>anova()</code>, <code>factor.scores()</code>, <code>information()</code></td></tr>
 </tbody></table></div>
 </div>
-<div class="blk"><h3>Funciones de R de la guía</h3><p>Pulsa una tarjeta para ver un ejemplo. Usa el buscador para encontrar cualquier función.</p>
+<div class="blk"><h3>Funciones de R del ejemplo</h3><p>Pulsa una tarjeta para ver un ejemplo. Usa el buscador para encontrar cualquier función.</p>
 <input type="search" id="r_q" placeholder="Buscar función (p. ej., apply, which, merge)" aria-label="Buscar función de R">
 <div class="cards" id="r_cards" style="margin-top:12px"></div></div>
 <div class="blk"><h3>Prueba tus reflejos con R</h3><p>¿Qué devuelve cada línea? Escribe tu respuesta mentalmente y pulsa para comprobar.</p><div id="r_quiz"></div></div>
@@ -226,12 +225,12 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <section class="view" id="tds" hidden>
 <div class="w">
 <h2>Teoría de la Detección de Señales</h2>
-<p class="lead">Diapositivas TDS (Tema 1), script <code>1_TDS.R</code> y guía, págs. 4–11. Una persona decide «SÍ» cuando la evidencia <i>X</i> supera su criterio <i>X<sub>c</sub></i>. Con eso se separan dos cosas: cuánto discrimina (<i>d′</i>) y cuánto le cuesta decir que sí (<i>β</i>, <i>C</i>).</p>
+<p class="lead">Una persona decide «SÍ» cuando la evidencia <i>X</i> supera su criterio <i>X<sub>c</sub></i>. Con eso se separan dos cosas: cuánto discrimina (<i>d′</i>) y cuánto le cuesta decir que sí (<i>β</i>, <i>C</i>).</p>
 <div class="sub">
-<button data-jump="tds_sim">Simulador d′ y Xc</button><button data-jump="tds_datos">Desde los datos</button><button data-jump="tds_pasos">Los 4 pasos</button><button data-jump="tds_cmp">Comparar sujetos</button><button data-jump="tds_pagos">Matriz de pagos</button><button data-jump="tds_normal">La normal en R</button><button data-jump="tds_tarea">La tarea semanal</button>
+<button data-jump="tds_sim">Simulador d′ y Xc</button><button data-jump="tds_datos">Desde los datos</button><button data-jump="tds_pasos">Los 4 pasos</button><button data-jump="tds_cmp">Comparar sujetos</button><button data-jump="tds_pagos">Matriz de pagos</button><button data-jump="tds_normal">La normal en R</button><button data-jump="tds_tarea">Ejercicio</button>
 <button data-jump="tds_interp">Interpretar y redactar</button></div>
 <div class="blk">
-<h3>Paradigma experimental (diap. 12)</h3>
+<h3>Paradigma experimental</h3>
 <div class="two">
 <div><ul class="if">
 <li>Dos estados de la naturaleza: <b class="s">señal</b> (s) y <b class="p">ruido</b> (r), con probabilidades P(s) y P(r).</li>
@@ -268,10 +267,10 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <section class="view" id="roc" hidden>
 <div class="w">
 <h2>Curvas ROC</h2>
-<p class="lead">Diapositivas 40–61, script <code>2_ROC.R</code> y guía, págs. 12–16. Una curva ROC es la TDS con datos: cada punto de corte de un test es un criterio <i>X<sub>c</sub></i>, y la curva junta todos los cortes posibles.</p>
+<p class="lead">Una curva ROC es la TDS con datos: cada punto de corte de un test es un criterio <i>X<sub>c</sub></i>, y la curva junta todos los cortes posibles.</p>
 <div class="sub"><button data-jump="roc_lab">Laboratorio con datos</button><button data-jump="roc_tabla">Tabla de cortes</button><button data-jump="roc_perf">Las 3 gráficas de ROCR</button><button data-jump="roc_bin">ROC desde la TDS</button><button data-jump="roc_cost">Corte óptimo y costes</button><button data-jump="roc_prev">Prevalencia</button><button data-jump="roc_delong">Comparar curvas</button><button data-jump="roc_interp">Interpretar y redactar</button></div>
 <div class="blk">
-<h3>Vocabulario de la diapositiva 44</h3>
+<h3>Vocabulario de el ejemplo</h3>
 <div class="two">
 <div class="scroll"><table>
 <thead><tr><th>Estado real</th><th>Test dice «depresión»</th><th>Test dice «no depresión»</th></tr></thead>
@@ -288,8 +287,8 @@ pre.salida{background:#0b2238;color:#cfe3f7}
 <div class="blk" id="roc_cost"></div>
 <div class="blk" id="roc_prev"></div>
 <div class="blk" id="roc_delong">
-<h3>Comparar dos curvas: test de DeLong (diap. 60)</h3>
-<p>El test de DeLong compara dos tests en términos de AUC. En el ejemplo del profesor (predicción de hemorragia subaracnoidea, datos <code>aSAH</code> de pROC) el test 1 (S100B) tiene AUC = .73 y el test 2 (escala WFNS) AUC = .82; la diferencia es significativa (p = .027).</p>
+<h3>Comparar dos curvas: test de DeLong</h3>
+<p>El test de DeLong compara dos tests en términos de AUC. En un ejemplo clásico (predicción de hemorragia subaracnoidea, datos <code>aSAH</code> de pROC) el test 1 (S100B) tiene AUC = .73 y el test 2 (escala WFNS) AUC = .82; la diferencia es significativa (p = .027).</p>
 <pre class="codigo"><code>library(pROC)
 data(aSAH)
 roc1 &lt;- roc(aSAH$outcome, aSAH$s100b) # test 1
@@ -301,7 +300,7 @@ roc.test(roc1, roc2)
 <div class="blk interp" id="roc_interp">
 <h3>Cómo se interpreta y se redacta: cribado de depresión en atención primaria</h3>
 <div class="comp"><b class="t">Contexto inventado (para practicar):</b> Un centro de salud aplica un cuestionario de síntomas depresivos (0–21 puntos) a 120 pacientes. Una entrevista clínica, que hace de criterio de referencia, diagnostica depresión en 30 de ellos (prevalencia del 25 %). Se quiere un punto de corte para derivar a salud mental.</div>
-<div class="cards"><div class="card"><h4>1 · Describe la curva</h4><p>AUC = .86: si se elige al azar un paciente con depresión y otro sin ella, en el 86 % de los casos el primero puntúa más alto. Según la diapositiva 53, entre .70 y .90 son buenas clasificaciones.</p></div><div class="card"><h4>2 · Elige el corte</h4><p>El máximo de Youden está en X &gt; 9: S = .83 y Es = .79 (J = .62). Con X &gt; 7 se llega a S = .93 con Es = .66.</p></div><div class="card"><h4>3 · Mira la precisión</h4><p>Con X &gt; 9 hay 25 aciertos y 19 falsas alarmas: precisión = .57. Algo más de la mitad de los derivados tiene depresión. La precisión depende de la prevalencia: en población general, con menos casos, bajaría mucho.</p></div><div class="card"><h4>4 · Decide con los costes</h4><p>Si el objetivo es no dejar a nadie sin diagnosticar, conviene un corte más bajo (X &gt; 7), aunque aumente la carga de entrevistas. Si las plazas de salud mental son muy escasas, el de Youden.</p></div></div>
+<div class="cards"><div class="card"><h4>1 · Describe la curva</h4><p>AUC = .86: si se elige al azar un paciente con depresión y otro sin ella, en el 86 % de los casos el primero puntúa más alto. Como referencia, entre .70 y .90 son buenas clasificaciones.</p></div><div class="card"><h4>2 · Elige el corte</h4><p>El máximo de Youden está en X &gt; 9: S = .83 y Es = .79 (J = .62). Con X &gt; 7 se llega a S = .93 con Es = .66.</p></div><div class="card"><h4>3 · Mira la precisión</h4><p>Con X &gt; 9 hay 25 aciertos y 19 falsas alarmas: precisión = .57. Algo más de la mitad de los derivados tiene depresión. La precisión depende de la prevalencia: en población general, con menos casos, bajaría mucho.</p></div><div class="card"><h4>4 · Decide con los costes</h4><p>Si el objetivo es no dejar a nadie sin diagnosticar, conviene un corte más bajo (X &gt; 7), aunque aumente la carga de entrevistas. Si las plazas de salud mental son muy escasas, el de Youden.</p></div></div>
 <div class="say"><b class="t">Así se redactaría en el informe:</b> «El cuestionario discriminó adecuadamente entre pacientes con y sin depresión (AUC = .86). El punto de corte que maximiza el índice de Youden (X &gt; 9) ofrece una sensibilidad de .83 y una especificidad de .79; con él, el 57 % de los derivados tendría depresión (precisión), un valor condicionado por la prevalencia del 25 % de esta muestra de atención primaria. Como en un cribado una omisión es más grave que una falsa alarma, proponemos X &gt; 7 (sensibilidad .93), asumiendo una mayor carga de entrevistas de confirmación. Para comparar este cuestionario con otro habría que contrastar las dos AUC con el test de DeLong.»</div>
 <div class="tdsbox"><b class="t">Ojo al interpretar:</b> Sensibilidad y especificidad no cambian con la prevalencia; la precisión sí. El AUC resume todos los cortes, pero en la práctica se usa uno, que debe justificarse con la matriz de pagos. Y todo depende de la calidad del criterio de referencia y de que la muestra se parezca a la población donde se usará el test.</div>
 </div>
@@ -313,10 +312,10 @@ roc.test(roc1, roc2)
 <section class="view" id="mds" hidden>
 <div class="w">
 <h2>Escalamiento multidimensional</h2>
-<p class="lead">Diapositivas 62–100, script <code>3_MDS.R</code> y guía, págs. 17–24. El MDS parte de una matriz de distancias o disimilitudes entre objetos y busca un mapa de pocas dimensiones en el que esas distancias se conserven.</p>
+<p class="lead">El MDS parte de una matriz de distancias o disimilitudes entre objetos y busca un mapa de pocas dimensiones en el que esas distancias se conserven.</p>
 <div class="sub"><button data-jump="mds_datos">Los datos</button><button data-jump="mds_paso">Paso a paso (métrico)</button><button data-jump="mds_mapa">El mapa y sus giros</button><button data-jump="mds_stress">Stress y número de dimensiones</button><button data-jump="mds_recta">Carretera o línea recta</button><button data-jump="mds_eucl">Distancia euclídea</button><button data-jump="mds_eig">Autovalores (ideas previas)</button><button data-jump="mds_interp">Interpretar y redactar</button></div>
 <div class="blk">
-<h3>Métrico y no métrico (diap. 96)</h3>
+<h3>Métrico y no métrico</h3>
 <div class="two">
 <div class="card"><h4>MDS métrico o clásico</h4><p><code>cmdscale()</code> de R base. Supone que la entrada son distancias lineales, como los kilómetros entre ciudades. Se resuelve «a mano» con la doble centración y los autovalores.</p></div>
 <div class="card"><h4>MDS no métrico u ordinal</h4><p><code>isoMDS()</code> de MASS (Shepard, 1962). Solo conserva el orden de las disimilitudes. Es iterativo: ajusta la configuración hasta minimizar el Stress. Es el más usado en ciencias del comportamiento.</p></div>
@@ -344,7 +343,7 @@ roc.test(roc1, roc2)
 <section class="view" id="tct" hidden>
 <div class="w">
 <h2>Teoría Clásica de los Tests</h2>
-<p class="lead">Tema 2, script <code>4_TCT.R</code>, <code>plot.distractors.R</code> y guía, págs. 25–44. La TCT descompone la puntuación observada en verdadera más error, <i>X</i> = <i>V</i> + <i>E</i>, y estudia los ítems y la fiabilidad del test completo. Todos sus índices (p, r corregida, α, σ<sub>E</sub>) son <b>de la muestra</b>: con otras personas, los mismos ítems darían otros valores.</p>
+<p class="lead">La TCT descompone la puntuación observada en verdadera más error, <i>X</i> = <i>V</i> + <i>E</i>, y estudia los ítems y la fiabilidad del test completo. Todos sus índices (p, r corregida, α, σ<sub>E</sub>) son <b>de la muestra</b>: con otras personas, los mismos ítems darían otros valores.</p>
 <div class="sub"><button data-jump="tct_sim">Simulador de test</button><button data-jump="tct_items">Tabla de ítems</button><button data-jump="tct_distr">Distractores</button><button data-jump="tct_fiab">Fiabilidad y error</button><button data-jump="tct_xv">X frente a V</button><button data-jump="tct_sb">Spearman-Brown</button><button data-jump="tct_alfa">Alfa y covarianzas</button><button data-jump="tct_azar">Corrección del azar</button><button data-jump="tct_cambio">¿Cambio real?</button><button data-jump="tct_teoria">Diseño de tests</button><button data-jump="tct_interp">Interpretar y redactar</button></div>
 <div class="blk" id="tct_sim"></div>
 <div class="blk" id="tct_items"></div>
@@ -356,14 +355,14 @@ roc.test(roc1, roc2)
 <div class="blk" id="tct_azar"></div>
 <div class="blk" id="tct_cambio"></div>
 <div class="blk" id="tct_teoria">
-<h3>Diseño y construcción de tests (diap. 3–22)</h3>
+<h3>Diseño y construcción de tests</h3>
 <div class="cards">
 <div class="card"><h4>Tipos de tests</h4><p>Rendimiento óptimo o típico; papel o informatizado (fijo o adaptativo); referido a normas o a criterio; respuesta seleccionada o construida; velocidad o potencia.</p></div>
 <div class="card"><h4>Fases (Muñiz y Fonseca, 2019)</h4><p>Marco general, definición de la variable, especificaciones, construcción de ítems, edición, estudios piloto, otros instrumentos, aplicación, propiedades psicométricas y versión final.</p></div>
-<div class="card"><h4>TRO frente a TRT (diap. 11)</h4><p>Rendimiento óptimo: opción múltiple, distinguir omisiones de ítems no alcanzados, corregir el azar. Rendimiento típico: categorías ordenadas, sin tiempo límite, sesgos de aquiescencia, deseabilidad social y categorías extremas.</p></div>
-<div class="card"><h4>Cuantificación (diap. 14)</h4><p>Opción múltiple 1/0; respuesta construida con rúbricas; categorías ordenadas de 1 a 5 en ítems directos y de 5 a 1 en ítems inversos.</p></div>
+<div class="card"><h4>TRO frente a TRT</h4><p>Rendimiento óptimo: opción múltiple, distinguir omisiones de ítems no alcanzados, corregir el azar. Rendimiento típico: categorías ordenadas, sin tiempo límite, sesgos de aquiescencia, deseabilidad social y categorías extremas.</p></div>
+<div class="card"><h4>Cuantificación</h4><p>Opción múltiple 1/0; respuesta construida con rúbricas; categorías ordenadas de 1 a 5 en ítems directos y de 5 a 1 en ítems inversos.</p></div>
 <div class="card"><h4>Redacción de ítems de opción múltiple</h4><p>Un contenido por ítem, idea principal en el enunciado, solo opciones plausibles (unas 3), una sola correcta, posición balanceada, sin «todas las anteriores», sin pistas ni humor.</p></div>
-<div class="card"><h4>DIF (diap. 19)</h4><p>Para el mismo nivel de rasgo, un grupo (focal) tiene menor probabilidad de acierto que otro (referencia). Uniforme o no uniforme. Se detecta con Mantel-Haenszel, regresión logística o TRI.</p></div>
+<div class="card"><h4>DIF</h4><p>Para el mismo nivel de rasgo, un grupo (focal) tiene menor probabilidad de acierto que otro (referencia). Uniforme o no uniforme. Se detecta con Mantel-Haenszel, regresión logística o TRI.</p></div>
 </div>
 <div class="f" data-tex="\text{DIF por regresión logística: }\operatorname{logit}P(X=1)=\beta_0+\beta_1\theta+\beta_2 g+\beta_3\theta g"></div>
 <p class="note">Si β₂ ≠ 0 con β₃ = 0, el DIF es uniforme; si β₃ ≠ 0, no uniforme. Mira el simulador de DIF en el módulo TRI.</p>
@@ -383,10 +382,10 @@ roc.test(roc1, roc2)
 <section class="view" id="tri" hidden>
 <div class="w">
 <h2>Teoría de Respuesta al Ítem</h2>
-<p class="lead">Tema 3 (partes 1–3), scripts <code>51_TRI_UNIDIMENSIONALIDAD.R</code>, <code>52_TRI_DICOTOMICOS.R</code>, <code>53_TRI_POLITOMICOS.R</code> y guía, págs. 45–74. La TRI modela la probabilidad de acertar cada ítem en función del nivel de rasgo θ.</p>
+<p class="lead">La TRI modela la probabilidad de acertar cada ítem en función del nivel de rasgo θ.</p>
 <div class="sub"><button data-jump="tri_vs">TCT frente a TRI</button><button data-jump="tri_cci">CCI</button><button data-jump="tri_mod">Modelos anidados</button><button data-jump="tri_uni">Unidimensionalidad</button><button data-jump="tri_il">Independencia local</button><button data-jump="tri_ver">Verosimilitud</button><button data-jump="tri_fit">Ajuste del ítem</button><button data-jump="tri_cmp">Comparar modelos</button><button data-jump="tri_info">Información</button><button data-jump="tri_mrg">MRG</button><button data-jump="tri_dif">DIF</button><button data-jump="tri_inv">Invarianza</button><button data-jump="tri_cat">TAI</button><button data-jump="tri_corte">Puntos de corte</button><button data-jump="tri_interp">Interpretar y redactar</button></div>
 <div class="blk" id="tri_vs">
-<h3>¿Por qué TRI? (diap. 3–6)</h3>
+<h3>¿Por qué TRI?</h3>
 <div class="scroll"><table>
 <thead><tr><th>Característica</th><th>TCT</th><th>TRI</th></tr></thead>
 <tbody>
@@ -399,7 +398,7 @@ roc.test(roc1, roc2)
 <tr><td>Muestra para calibrar</td><td>200–500</td><td>En general más de 500</td></tr>
 <tr><td>Fiabilidad</td><td><i>r<sub>xx</sub></i>, <i>S<sub>e</sub></i> (igual para todos)</td><td><i>I</i>(θ), <i>SE</i>(θ) (para cada nivel)</td></tr>
 </tbody></table></div>
-<p>Problema fundamental de la TCT (diap. 4): con tres personas evaluadas con tests distintos (WAIS 54, Raven 58, Matrices 50) no se puede saber quién es más inteligente sin muestras equivalentes. En TRI, si los ítems están en la misma escala, sí (θ = 3.01, 2.64, 2.56).</p>
+<p>Problema fundamental de la TCT: con tres personas evaluadas con tests distintos (WAIS 54, Raven 58, Matrices 50) no se puede saber quién es más inteligente sin muestras equivalentes. En TRI, si los ítems están en la misma escala, sí (θ = 3.01, 2.64, 2.56).</p>
 </div>
 <div class="blk" id="tri_cci"></div>
 <div class="blk" id="tri_mod"></div>
@@ -429,7 +428,7 @@ roc.test(roc1, roc2)
 <section class="view" id="integrar" hidden>
 <div class="w">
 <h2>Analizar un test con TCT y TRI</h2>
-<p class="lead">Lo que el profesor espera al analizar datos o tablas: contexto, protocolo ordenado, interpretación crítica y lenguaje de TDS y ROC para explicar errores y decisiones.</p>
+<p class="lead">Qué hacer al analizar datos o tablas: contexto, protocolo ordenado, interpretación crítica y lenguaje de TDS y ROC para explicar errores y decisiones.</p>
 <div id="int_body"></div>
 </div>
 </section>
@@ -438,7 +437,7 @@ roc.test(roc1, roc2)
 <section class="view" id="practica" hidden>
 <div class="w">
 <h2>Banco de preguntas</h2>
-<p class="lead">Las preguntas de los exámenes de práctica de TDS, ROC, MDS, TCT y TRI, con su solución comentada. Las de verdadero o falso y elección múltiple se corrigen solas; en las demás ves la solución y te puntúas tú.</p>
+<p class="lead">Preguntas de práctica de TDS, ROC, MDS, TCT y TRI, con su solución comentada. Las de verdadero o falso y elección múltiple se corrigen solas; en las demás ves la solución y te puntúas tú.</p>
 <div id="pr_body"><p>Cargando preguntas…</p></div>
 </div>
 </section>
@@ -461,14 +460,7 @@ roc.test(roc1, roc2)
 </div>
 </section>
 
-<!-- ======================= CÓDIGO ======================= -->
-<section class="view" id="codigo" hidden>
-<div class="w">
-<h2>Código R</h2>
-<p class="lead">Los scripts del profesor tal cual, y las versiones comentadas que unen diapositivas, guía y código. Busca una función, pulsa sobre su nombre en el código y verás qué hace.</p>
-<div id="co_body"><p>Cargando scripts…</p></div>
-</div>
-</section>
+
 
 <!-- ======================= FORMULARIO ======================= -->
 <section class="view" id="formulario" hidden>
@@ -479,19 +471,17 @@ roc.test(roc1, roc2)
 </div>
 </section>
 
-<!-- ======================= PROFESOR ======================= -->
+<!-- ======================= CHECKLIST ======================= -->
 <section class="view" id="profesor" hidden>
 <div class="w">
-<h2>Lo que pide el profesor</h2>
-<p class="lead">El feedback de las prácticas convertido en una lista de comprobación. Repásala antes del examen: son los puntos que más se penalizan.</p>
+<h2>Lista de comprobación</h2>
+<p class="lead">Los puntos que más se suelen pasar por alto al analizar e interpretar. Repásala antes de entregar un análisis o de un examen.</p>
 <div id="fb_body"></div>
 </div>
 </section>
 </main>
 
-<footer class="w" style="padding:30px 18px 50px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)">
-Base: diapositivas de Medición (Tema 1: TDS, ROC y MDS; Tema 2: TCT; Tema 3: TRI), guía para las prácticas en R y scripts del profesor. Los datos de ejemplo que no proceden de esos materiales están marcados como ilustrativos o simulados, y las fórmulas que no aparecen en las diapositivas, como complemento.
-</footer>
+<footer class="w" style="padding:30px 18px 50px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)">Laboratorio de Medición · Wilson Becerra. Los datos son simulados o ilustrativos, y las fórmulas que no son estándar en los manuales de referencia están marcadas como complemento. El progreso se guarda solo en tu navegador.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="js/core.js"></script>

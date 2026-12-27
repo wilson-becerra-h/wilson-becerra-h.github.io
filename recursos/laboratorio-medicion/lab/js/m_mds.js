@@ -3,7 +3,7 @@ LAB.reg('mds', async function () {
 const L = LAB, M = L.M, $ = L.$, f = L.f, f3 = L.f3, C = L.C;
 $('mds_datos').innerHTML = '<p>Cargando datos…</p>';
 const DB = await L.load('mds');
-const NAMES = { ciudades: 'Ciudades: km por carretera (diap. 66)', deportes: 'Deportes: preferencias de 16 personas (diap. 68)', politicos: 'Políticos: preferencias de 32 personas (diap. 70)' };
+const NAMES = { ciudades: 'Ciudades: km por carretera', deportes: 'Deportes: preferencias de 16 personas', politicos: 'Políticos: preferencias de 32 personas' };
 const DIMS = { ciudades: ['¿Este–oeste?', '¿Norte–sur?'], deportes: ['¿Competitivo frente a no competitivo?', '¿Individual frente a colectivo?'], politicos: ['¿Espectro ideológico?', '¿Gobernabilidad?'] };
 const st = { ds: 'ciudades', step: '1', src: 'iso', fx: 1, fy: 1, ang: 0 };
 const sel = id => `<label for="${id}">Datos</label><select id="${id}">${Object.entries(NAMES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>`;
@@ -34,8 +34,8 @@ $('md_ds').onchange = e => { st.ds = e.target.value; syncSel(); all(); };
 function syncSel() { ['md_ds', 'mp_ds', 'mm_ds', 'ms_ds'].forEach(id => { if ($(id)) $(id).value = st.ds; }); }
 
 /* ---------- paso a paso ---------- */
-$('mds_paso').innerHTML = `<h3>MDS métrico paso a paso (diap. 85–93)</h3>
-<p>Es lo que hace <code>cmdscale()</code> por dentro, como en el código de la diapositiva 93.</p>
+$('mds_paso').innerHTML = `<h3>MDS métrico paso a paso</h3>
+<p>Es lo que hace <code>cmdscale()</code> por dentro, como en el código de el ejemplo.</p>
 <div class="grid"><div class="ctl">${sel('mp_ds')}
 ${L.seg('mp_s', [['1', '1 · D²'], ['2', '2 · B = −½·JD²J'], ['3', '3 · autovalores'], ['4', '4 · C = V·√L'], ['5', '5 · Stress']], '1')}
 <p class="note" style="margin-top:10px">J centra filas y columnas: B tiene filas y columnas que suman 0. El −0.5 es una convención.</p></div><div>
@@ -45,23 +45,23 @@ $('mp_ds').onchange = e => { st.ds = e.target.value; syncSel(); all(); };
 function paso() {
   const o = DB[st.ds], D = o.D, lab = o.labels, n = D.length, R = M.cmdscale(D, 2), s = st.step;
   const dec = st.ds === 'ciudades' ? 2 : 3, mat = (A, d = dec) => L.table(['', ...lab.map(short)], A.map((r, i) => [`<b>${short(lab[i])}</b>`, ...r.map(v => f(v, d))]), 'n');
-  const fx = { 1: 'D^{(2)}_{ij}=d_{ij}^2', 2: 'B=-\\tfrac12\\,J\\,D^{(2)}J,\\quad J=I-\\tfrac1n\\mathbf{1}\\mathbf{1}^\\top', 3: 'B=V\\Lambda V^\\top', 4: 'C=V_k\\sqrt{\\Lambda_k}', 5: '\\text{Stress (diap. 93)}=\\frac{\\sum(d_{ij}-\\hat d_{ij})^2}{\\sum d_{ij}^2}\\qquad \\text{Stress-1 de Kruskal}=\\sqrt{\\frac{\\sum(d_{ij}-\\hat d_{ij})^2}{\\sum \\hat d_{ij}^2}}' }[s];
+  const fx = { 1: 'D^{(2)}_{ij}=d_{ij}^2', 2: 'B=-\\tfrac12\\,J\\,D^{(2)}J,\\quad J=I-\\tfrac1n\\mathbf{1}\\mathbf{1}^\\top', 3: 'B=V\\Lambda V^\\top', 4: 'C=V_k\\sqrt{\\Lambda_k}', 5: '\\text{Stress}=\\frac{\\sum(d_{ij}-\\hat d_{ij})^2}{\\sum d_{ij}^2}\\qquad \\text{Stress-1 de Kruskal}=\\sqrt{\\frac{\\sum(d_{ij}-\\hat d_{ij})^2}{\\sum \\hat d_{ij}^2}}' }[s];
   L.tex($('mp_f'), fx);
   $('mp_g').style.display = s === '3' ? 'block' : 'none';
   if (s === '1') { $('mp_t').innerHTML = mat(D.map(r => r.map(v => v * v)), 0); $('mp_say').innerHTML = '<b class="t">Paso 1:</b> se elevan al cuadrado todas las distancias (en R, <code>d2 &lt;- as.matrix(d^2)</code>).'; }
-  if (s === '2') { $('mp_t').innerHTML = mat(R.B); $('mp_say').innerHTML = `<b class="t">Paso 2:</b> doble centración: a cada D² se le restan la media de su fila y la de su columna y se suma la media total; luego se multiplica por −0.5. ${st.ds === 'ciudades' ? 'Compara con la diapositiva 86: B[CORUNA, CORUNA] = 347019.49.' : ''}`; }
+  if (s === '2') { $('mp_t').innerHTML = mat(R.B); $('mp_say').innerHTML = `<b class="t">Paso 2:</b> doble centración: a cada D² se le restan la media de su fila y la de su columna y se suma la media total; luego se multiplica por −0.5. ${st.ds === 'ciudades' ? 'Compara con el ejemplo: B[CORUNA, CORUNA] = 347019.49.' : ''}`; }
   if (s === '3') { $('mp_t').innerHTML = L.table(['', ...R.eig.map((_, i) => 'λ' + (i + 1))], [['Autovalor', ...R.eig.map(v => f(v, dec))], ...lab.map((l, i) => [short(l), ...R.vec[i].map(v => f(v, 2))])], 'n');
     L.plot('mp_g', () => ({ x: [0.5, R.eig.length + .5], y: [Math.min(0, ...R.eig) * 1.1, Math.max(...R.eig) * 1.1], xt: R.eig.map((_, i) => i + 1), xl: 'autovalor', yl: 'λ', rects: R.eig.map((v, i) => ({ x0: i + .65, x1: i + 1.35, y0: 0, y1: v, col: v < 0 ? C.pink : i < 2 ? C.mint : C.gray })), hl: [{ y: 0 }] }));
     const pos = R.eig.filter(v => v > 0), tot = M.sum(pos);
-    $('mp_say').innerHTML = `<b class="t">Paso 3:</b> los dos primeros autovalores recogen el ${L.pct((R.eig[0] + R.eig[1]) / tot)} de la suma de autovalores positivos. ${R.eig.some(v => v < -1e-6) ? 'Hay autovalores negativos: las distancias no son exactamente euclídeas (pasa con km por carretera).' : ''} ${st.ds === 'ciudades' ? 'Diapositiva 87: 761888.08, 522622.18, 37227.02…' : ''} Los vectores propios pueden salir con el signo cambiado respecto a R: es la misma solución reflejada.`; }
-  if (s === '4') { $('mp_t').innerHTML = L.table(['', 'Dimensión 1', 'Dimensión 2'], lab.map((l, i) => [l, f(R.X[i][0]), f(R.X[i][1])]), 'n'); $('mp_say').innerHTML = `<b class="t">Paso 4:</b> cada coordenada es el vector propio por la raíz de su autovalor (<code>C &lt;- selected_vectors * rep(sqrt(selected_values), each = n)</code>). ${st.ds === 'ciudades' ? 'Diapositiva 89: CORUNA (413.31, −408.23), salvo el signo.' : ''}`; }
+    $('mp_say').innerHTML = `<b class="t">Paso 3:</b> los dos primeros autovalores recogen el ${L.pct((R.eig[0] + R.eig[1]) / tot)} de la suma de autovalores positivos. ${R.eig.some(v => v < -1e-6) ? 'Hay autovalores negativos: las distancias no son exactamente euclídeas (pasa con km por carretera).' : ''} ${st.ds === 'ciudades' ? 'En el ejemplo: 761888.08, 522622.18, 37227.02…' : ''} Los vectores propios pueden salir con el signo cambiado respecto a R: es la misma solución reflejada.`; }
+  if (s === '4') { $('mp_t').innerHTML = L.table(['', 'Dimensión 1', 'Dimensión 2'], lab.map((l, i) => [l, f(R.X[i][0]), f(R.X[i][1])]), 'n'); $('mp_say').innerHTML = `<b class="t">Paso 4:</b> cada coordenada es el vector propio por la raíz de su autovalor (<code>C &lt;- selected_vectors * rep(sqrt(selected_values), each = n)</code>). ${st.ds === 'ciudades' ? 'En el ejemplo: CORUNA (413.31, −408.23), salvo el signo.' : ''}`; }
   if (s === '5') { const Dh = M.distMat(R.X); let a = 0, b = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { a += (D[i][j] - Dh[i][j]) ** 2; b += D[i][j] ** 2; }
-    $('mp_t').innerHTML = L.table(['Medida', 'Valor'], [['Stress de la diapositiva 93', f(a / b, 5)], ['Stress-1 de Kruskal (complemento)', f(M.kruskal(D, R.X), 5)], ['Stress de isoMDS(k = 2) en %', f(o.iso[1].stress, 4) + ' %']], 'n');
+    $('mp_t').innerHTML = L.table(['Medida', 'Valor'], [['Stress (cociente de sumas de cuadrados)', f(a / b, 5)], ['Stress-1 de Kruskal (complemento)', f(M.kruskal(D, R.X), 5)], ['Stress de isoMDS(k = 2) en %', f(o.iso[1].stress, 4) + ' %']], 'n');
     $('mp_say').innerHTML = '<b class="t">Paso 5:</b> el Stress mide cuánto se alejan las distancias del mapa de las originales: 0 es perfecto. El de MASS se da en porcentaje y se compara con 5 % (bueno) y 10 % (aceptable).'; }
 }
 
 /* ---------- mapa ---------- */
-$('mds_mapa').innerHTML = `<h3>El mapa: reflejar y rotar no cambia nada (diap. 90–91)</h3>
+$('mds_mapa').innerHTML = `<h3>El mapa: reflejar y rotar no cambia nada</h3>
 <p>Las distancias entre puntos no cambian si se refleja un eje (×−1) o se gira el mapa: por eso el orden y el signo de las columnas son arbitrarios. Se refleja para que el mapa se lea mejor, como en el script con <code>POINTS &lt;- CIUDADES_MDS$points*(-1)</code>.</p>
 <div class="grid"><div class="ctl">${sel('mm_ds')}
 ${L.seg('mm_src', [['iso', 'isoMDS (no métrico)'], ['cmd', 'cmdscale (métrico)']], 'iso')}
@@ -87,13 +87,13 @@ function mapa() {
   L.plot('mm_g', () => ({ x: [-ext, ext], y: [-ext, ext], title: 'ESPACIO BIDIMENSIONAL', xl: `Dim 1 ${DIMS[st.ds][0]}`, yl: `Dim 2 ${DIMS[st.ds][1]}`, hl: [{ y: 0, dash: '2 3' }], vl: [{ x: 0, dash: '2 3' }], dots: P.map((p, i) => ({ x: p[0], y: p[1], r: 5, col: C.pink, lab: o.labels[i], tc: '#ffb3c6', dy: -8, ta: 'middle', dx: 0 })), xf: t => Math.abs(ext) > 50 ? Math.round(t) : +t.toFixed(1), yf: t => Math.abs(ext) > 50 ? Math.round(t) : +t.toFixed(1) }));
   const [r1, r2] = procrustesCor(o.cmd, o.iso[1].points);
   $('mm_st').textContent = f(o.iso[1].stress, 4) + ' %'; $('mm_c1').textContent = f3(Math.abs(r1)); $('mm_c2').textContent = f3(Math.abs(r2));
-  const msg = { ciudades: 'Tras reflejar las dos dimensiones, la dimensión 1 ordena de oeste (Coruña, Cáceres, Sevilla) a este (Barcelona, Valencia) y la 2 de norte (Coruña, Bilbao) a sur (Sevilla). Madrid queda en el centro. Ojo: son km por carretera, no en línea recta.', deportes: 'Hipótesis de las diapositivas: una dimensión separa deportes competitivos (fútbol, baloncesto, tenis, atletismo) de actividades no competitivas (caminar, nadar, bicicleta, correr) y otra los individuales de los colectivos.', politicos: 'Hipótesis de las diapositivas: la dimensión 1 recoge el espectro ideológico y la 2 la gobernabilidad. Para validarlo se correlacionan las dimensiones con una variable criterio: con el número de votos, r = .05 para la dimensión 1 (hipótesis: 0) y r = .44 para la 2 (hipótesis: +) (diap. 74).' }[st.ds];
+  const msg = { ciudades: 'Tras reflejar las dos dimensiones, la dimensión 1 ordena de oeste (Coruña, Cáceres, Sevilla) a este (Barcelona, Valencia) y la 2 de norte (Coruña, Bilbao) a sur (Sevilla). Madrid queda en el centro. Ojo: son km por carretera, no en línea recta.', deportes: 'Hipótesis de los ejemplos: una dimensión separa deportes competitivos (fútbol, baloncesto, tenis, atletismo) de actividades no competitivas (caminar, nadar, bicicleta, correr) y otra los individuales de los colectivos.', politicos: 'Hipótesis de los ejemplos: la dimensión 1 recoge el espectro ideológico y la 2 la gobernabilidad. Para validarlo se correlacionan las dimensiones con una variable criterio: con el número de votos, r = .05 para la dimensión 1 (hipótesis: 0) y r = .44 para la 2 (hipótesis: +).' }[st.ds];
   $('mm_s').innerHTML = `<b class="t">Interpretación:</b> ${msg} Métrico y no métrico dan casi el mismo mapa (correlaciones tras alinear con Procrustes de ${f(Math.abs(r1))} y ${f(Math.abs(r2))}).`;
 }
 
 /* ---------- stress ---------- */
 $('mds_stress').innerHTML = `<h3>¿Cuántas dimensiones? Stress de k = 1 a 4</h3>
-<p>Se compara el Stress de las soluciones con 1, 2, 3 y 4 dimensiones, como un gráfico de sedimentación, y se elige la más parsimoniosa con buen ajuste e interpretable. Referencias de MASS en porcentaje: bueno si es menor de 5 %, aceptable si es menor de 10 % (diap. 92).</p>
+<p>Se compara el Stress de las soluciones con 1, 2, 3 y 4 dimensiones, como un gráfico de sedimentación, y se elige la más parsimoniosa con buen ajuste e interpretable. Referencias de MASS en porcentaje: bueno si es menor de 5 %, aceptable si es menor de 10 %.</p>
 <div class="grid"><div class="ctl">${sel('ms_ds')}${L.seg('ms_k', [['1', 'k = 1'], ['2', 'k = 2'], ['3', 'k = 3'], ['4', 'k = 4']], '2')}<p class="note" style="margin-top:10px">El diagrama de Shepard enfrenta las distancias originales a las del mapa: cuanto más ordenados los puntos, mejor.</p></div><div>
 <div class="two">${L.svg('ms_g', 260, 'Stress según k')}${L.svg('ms_sh', 260, 'Diagrama de Shepard')}</div>
 <div class="scroll" id="ms_t"></div><div class="say" id="ms_s"></div>
@@ -109,14 +109,14 @@ function stress() {
   const mx = Math.max(...pts.flat()) * 1.05;
   L.plot('ms_sh', () => ({ x: [0, mx], y: [0, mx], xl: 'distancia original', yl: 'distancia en el mapa', title: `Shepard, k = ${k}`, series: [{ pts: [[0, 0], [mx, mx]], col: C.gray, dash: '4 4', w: 1 }], dots: pts.map(p => ({ x: p[0], y: p[1], r: 3.5, col: C.mint })), xf: t => Math.round(t), yf: t => Math.round(t) }));
   $('ms_t').innerHTML = L.table(['k', '1', '2', '3', '4'], [['Stress (%)', ...S.map(v => f(v, 4))], ['Valoración', ...S.map(v => v < 5 ? 'bueno' : v < 10 ? 'aceptable' : 'malo')]], 'n');
-  $('ms_s').innerHTML = `<b class="t">Decisión:</b> ${st.ds === 'ciudades' ? 'con k = 1 el Stress es del 25 %, inaceptable; con k = 2 baja al 0.016 % y añadir dimensiones apenas mejora. Se retienen 2 dimensiones, que además se interpretan bien (este–oeste y norte–sur).' : st.ds === 'deportes' ? 'el Stress ya es casi 0 con k = 1, porque las preferencias son muy regulares (datos de clase); se retienen 2 dimensiones por interpretabilidad, como en la diapositiva 69.' : 'con k = 1 el Stress es del 8.6 % (aceptable, pero alto); con k = 2 baja al 0.52 % y es bueno. Se retienen 2 dimensiones.'} No digas «mejora significativamente»: el Stress no lleva contraste, di «mejora de forma relevante».`;
+  $('ms_s').innerHTML = `<b class="t">Decisión:</b> ${st.ds === 'ciudades' ? 'con k = 1 el Stress es del 25 %, inaceptable; con k = 2 baja al 0.016 % y añadir dimensiones apenas mejora. Se retienen 2 dimensiones, que además se interpretan bien (este–oeste y norte–sur).' : st.ds === 'deportes' ? 'el Stress ya es casi 0 con k = 1, porque las preferencias son muy regulares (datos de ejemplo); se retienen 2 dimensiones por interpretabilidad, como en el ejemplo.' : 'con k = 1 el Stress es del 8.6 % (aceptable, pero alto); con k = 2 baja al 0.52 % y es bueno. Se retienen 2 dimensiones.'} No digas «mejora significativamente»: el Stress no lleva contraste, di «mejora de forma relevante».`;
 }
 
 /* ---------- carretera frente a línea recta ---------- */
 const CO = { CORUNA: [43.3623, -8.4115], BARCELONA: [41.3874, 2.1686], BILBAO: [43.263, -2.935], CACERES: [39.4753, -6.3724], MADRID: [40.4168, -3.7038], SEVILLA: [37.3891, -5.9845], VALENCIA: [39.4699, -0.3763], ZARAGOZA: [41.6488, -0.8891], MALAGA: [36.7213, -4.4214], VALLADOLID: [41.6523, -4.7245], MURCIA: [37.9922, -1.1307], OVIEDO: [43.3619, -5.8494] };
 const hav = (a, b) => { const R = 6371, t = Math.PI / 180, dl = (b[0] - a[0]) * t, dg = (b[1] - a[1]) * t; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-$('mds_recta').innerHTML = `<h3>La tarea semanal: carretera, línea recta y 12 ciudades</h3>
-<p>El feedback general del profesor insiste en que «los datos importan»: no sale el mismo mapa con distancias por carretera que en línea recta. Aquí se comparan tres análisis métricos: las 7 ciudades por carretera (datos de clase), las mismas 7 en línea recta y 12 ciudades en línea recta.</p>
+$('mds_recta').innerHTML = `<h3>Ejercicio: carretera, línea recta y 12 ciudades</h3>
+<p>Un principio básico: «los datos importan». No sale el mismo mapa con distancias por carretera que en línea recta. Aquí se comparan tres análisis métricos: las 7 ciudades por carretera (datos de ejemplo), las mismas 7 en línea recta y 12 ciudades en línea recta.</p>
 ${L.seg('mr_v', [['road7', '7 · carretera'], ['line7', '7 · línea recta'], ['line12', '12 · línea recta']], 'line12')}
 <div class="two" style="margin-top:8px">${L.svg('mr_g', 400, 'Mapa MDS')}<div><div class="scroll" id="mr_t"></div><div class="say" id="mr_s"></div></div></div>
 <div class="comp"><b class="t">Datos ilustrativos:</b> las distancias en línea recta se calculan aquí con la fórmula del círculo máximo a partir de coordenadas aproximadas de cada ciudad. En tu tarea debes indicar la fuente de los datos (programa, web, cómo se midió) y dar la matriz completa para que se pueda replicar.</div>`;
@@ -142,7 +142,7 @@ function recta() {
 }
 
 /* ---------- distancia euclídea ---------- */
-$('mds_eucl').innerHTML = `<h3>Distancia euclídea entre dos objetos (diap. 82)</h3>
+$('mds_eucl').innerHTML = `<h3>Distancia euclídea entre dos objetos</h3>
 <p>La distancia entre los deportes A y B suma, juez a juez, la diferencia al cuadrado de sus rangos.</p>
 <div class="grid"><div class="ctl"><div class="scroll"><table class="n"><thead><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr></thead><tbody>
 <tr><td>A</td>${[2, 4, 5, 8].map((v, i) => `<td><input type="number" id="me_a${i}" value="${v}" aria-label="Deporte A juez ${i + 1}"></td>`).join('')}</tr>
@@ -154,17 +154,17 @@ L.bind([0, 1, 2, 3].flatMap(i => ['me_a' + i, 'me_b' + i]), eucl); eucl();
 
 /* ---------- autovalores ---------- */
 const EX = {
-  e1: { n: 'Ejemplo 1: 7 ítems sin nada en común (diap. 76)', m: [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => i === j ? 1 : 0)), r: '1 1 1 1 1 1 1' },
-  e2: { n: 'Ejemplo 2: dos grupos de ítems (diap. 77)', m: [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => (i < 4) === (j < 4) ? 1 : 0)), r: '4 3 0 0 0 0 0' },
-  e3: { n: 'Ejemplo 3: versión realista (diap. 78)', m: (() => { const v = [1.00, 0.55, 0.53, 0.52, -0.05, -0.03, 0.09, 0.63, 1.00, 0.54, 0.64, 0.00, 0.07, 0.05, 0.60, 0.65, 1.00, 0.59, 0.06, 0.08, -0.05, 0.63, 0.46, 0.53, 1.00, -0.10, 0.02, -0.04, -0.01, -0.07, -0.06, -0.02, 1.00, 0.53, 0.51, -0.07, 0.05, 0.09, 0.04, 0.64, 1.00, 0.51, -0.03, -0.10, -0.01, 0.01, 0.57, 0.59, 1.00]; const A = [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => v[j * 7 + i])); return A.map((r, i) => r.map((x, j) => (x + A[j][i]) / 2)); })(), r: '2.71 2.11 0.47 0.47 0.43 0.43 0.38' }
+  e1: { n: 'Ejemplo 1: 7 ítems sin nada en común', m: [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => i === j ? 1 : 0)), r: '1 1 1 1 1 1 1' },
+  e2: { n: 'Ejemplo 2: dos grupos de ítems', m: [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => (i < 4) === (j < 4) ? 1 : 0)), r: '4 3 0 0 0 0 0' },
+  e3: { n: 'Ejemplo 3: versión realista', m: (() => { const v = [1.00, 0.55, 0.53, 0.52, -0.05, -0.03, 0.09, 0.63, 1.00, 0.54, 0.64, 0.00, 0.07, 0.05, 0.60, 0.65, 1.00, 0.59, 0.06, 0.08, -0.05, 0.63, 0.46, 0.53, 1.00, -0.10, 0.02, -0.04, -0.01, -0.07, -0.06, -0.02, 1.00, 0.53, 0.51, -0.07, 0.05, 0.09, 0.04, 0.64, 1.00, 0.51, -0.03, -0.10, -0.01, 0.01, 0.57, 0.59, 1.00]; const A = [...Array(7)].map((_, i) => [...Array(7)].map((_, j) => v[j * 7 + i])); return A.map((r, i) => r.map((x, j) => (x + A[j][i]) / 2)); })(), r: '2.71 2.11 0.47 0.47 0.43 0.43 0.38' }
 };
-$('mds_eig').innerHTML = `<h3>Ideas previas: autovalores (diap. 75–81)</h3>
+$('mds_eig').innerHTML = `<h3>Ideas previas: autovalores</h3>
 <p>En una matriz simétrica n × n hay n autovalores, que resumen la importancia de cada dirección. Pocos autovalores grandes indican que bastan pocas dimensiones. Es la misma idea que el análisis paralelo de la TRI.</p>
 <div class="grid"><div class="ctl">${L.seg('mi_e', Object.entries(EX).map(([k, e]) => [k, e.n.split(':')[0]]), 'e2')}<p class="note" id="mi_n" style="margin-top:10px"></p></div><div>${L.svg('mi_g', 240, 'Autovalores')}<div class="say" id="mi_s"></div></div></div>`;
 L.onSeg('mi_e', eig);
 function eig() { const k = L.segVal('mi_e'), e = EX[k], v = M.eigen(e.m).values;
   L.plot('mi_g', () => ({ x: [.5, 7.5], y: [0, Math.max(...v) * 1.15], xt: [1, 2, 3, 4, 5, 6, 7], xl: 'componente', yl: 'autovalor', rects: v.map((x, i) => ({ x0: i + .65, x1: i + 1.35, y0: 0, y1: Math.max(x, 0), col: x > 1 ? C.mint : C.gray, lab: f(x) })), hl: [{ y: 1, col: C.yel, lab: '1' }] }));
-  $('mi_n').textContent = e.n; $('mi_s').innerHTML = `<b class="t">Resultado:</b> ${v.map(x => f(x)).join(', ')}. En la diapositiva: ${e.r}. ${k === 'e3' ? 'La matriz de la diapositiva no es exactamente simétrica (R da autovalores complejos). Aquí se usa su versión simétrica, (R + Rᵀ)/2, y salen 2.72 y 2.12: dos dimensiones claras.' : k === 'e2' ? 'Dos grupos de ítems perfectamente relacionados: dos autovalores relevantes.' : 'Sin relaciones, cada ítem es su propia dimensión.'}`; }
+  $('mi_n').textContent = e.n; $('mi_s').innerHTML = `<b class="t">Resultado:</b> ${v.map(x => f(x)).join(', ')}. En el ejemplo: ${e.r}. ${k === 'e3' ? 'La matriz del ejemplo no es exactamente simétrica (R da autovalores complejos). Aquí se usa su versión simétrica, (R + Rᵀ)/2, y salen 2.72 y 2.12: dos dimensiones claras.' : k === 'e2' ? 'Dos grupos de ítems perfectamente relacionados: dos autovalores relevantes.' : 'Sin relaciones, cada ítem es su propia dimensión.'}`; }
 function all() { datos(); paso(); mapa(); stress(); }
 all(); recta(); eig(); L.mathIn($('mds'));
 });

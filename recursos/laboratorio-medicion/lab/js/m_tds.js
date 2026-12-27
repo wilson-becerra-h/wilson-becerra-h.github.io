@@ -13,7 +13,7 @@ ${L.sl('Sts_x', 'X<sub>c</sub> · criterio', -3, 5, 0.01, 2)}
 <p style="margin:12px 0 4px">Áreas que se ven</p>
 ${L.seg('Sts_area', [['si', 'A y FA (SÍ)'], ['no', 'E y RC (NO)'], ['todo', 'Las cuatro']], 'si')}
 <p style="margin:12px 0 4px">Ejemplos</p>
-<div class="btns"><button type="button" id="Sts_p1">Clase: d′ = 1, X<sub>c</sub> = 2</button><button type="button" id="Sts_p2">Liberal</button><button type="button" id="Sts_p3">d′ = 0</button><button type="button" id="Sts_p4">Observador ideal</button></div>
+<div class="btns"><button type="button" id="Sts_p1">Base: d′ = 1, X<sub>c</sub> = 2</button><button type="button" id="Sts_p2">Liberal</button><button type="button" id="Sts_p3">d′ = 0</button><button type="button" id="Sts_p4">Observador ideal</button></div>
 </div><div>
 <div class="f" id="Sts_f"></div>
 ${L.svg('Sts_g', 320, 'Distribuciones de ruido y señal con el criterio')}
@@ -49,10 +49,10 @@ sim();
 
 /* ---------- 2. Desde los datos ---------- */
 $('tds_datos').innerHTML = `<h3>Desde los datos: de las respuestas a d′ y β</h3>
-<p>Ejemplo de la diapositiva 14: reconocimiento de 1000 palabras (señal) y 1000 distractores (ruido). Cambia los recuentos o carga otro caso.</p>
+<p>Ejemplo de el ejemplo: reconocimiento de 1000 palabras (señal) y 1000 distractores (ruido). Cambia los recuentos o carga otro caso.</p>
 <div class="grid"><div class="ctl">
 ${L.num('Std_a', 'Aciertos (A)', 159, 1, 0)}${L.num('Std_e', 'Errores u omisiones (E)', 841, 1, 0)}${L.num('Std_fa', 'Falsas alarmas (FA)', 23, 1, 0)}${L.num('Std_rc', 'Rechazos correctos (RC)', 977, 1, 0)}
-<div class="btns"><button type="button" id="Std_p1">Diapositiva 14</button><button type="button" id="Std_p2">Tarea voluntaria (900 A, 300 FA)</button><button type="button" id="Std_p3">P(A) = .841, P(FA) = .159</button></div>
+<div class="btns"><button type="button" id="Std_p1">Ejemplo</button><button type="button" id="Std_p2">Tarea voluntaria (900 A, 300 FA)</button><button type="button" id="Std_p3">P(A) = .841, P(FA) = .159</button></div>
 </div><div>
 ${L.svg('Std_g', 300, 'Modelo ajustado a los datos')}
 <div class="read">${L.readout([['P(A)', '', 'Std_ra'], ['P(FA)', '', 'Std_rfa'], ['d′', '', 'Std_rd'], ['C', '', 'Std_rc2'], ['β', '', 'Std_rb'], ['X<sub>c</sub> = Z<sub>RC</sub>', '', 'Std_rx']])}</div>
@@ -65,7 +65,7 @@ function datos() {
   const A = L.v('Std_a'), E = L.v('Std_e'), FA = L.v('Std_fa'), RC = L.v('Std_rc');
   let pa = A / (A + E), pfa = FA / (FA + RC); let note = '';
   const adj = (p, n) => p <= 0 ? 1 / (2 * n) : p >= 1 ? 1 - 1 / (2 * n) : p;
-  if (pa <= 0 || pa >= 1 || pfa <= 0 || pfa >= 1) { note = 'Una tasa vale 0 o 1 y su Z sería infinita. Se ha aplicado la corrección 1/(2N) (complemento, no está en las diapositivas).'; pa = adj(pa, A + E); pfa = adj(pfa, FA + RC); }
+  if (pa <= 0 || pa >= 1 || pfa <= 0 || pfa >= 1) { note = 'Una tasa vale 0 o 1 y su Z sería infinita. Se ha aplicado la corrección 1/(2N) (complemento, no está en los ejemplos).'; pa = adj(pa, A + E); pfa = adj(pfa, FA + RC); }
   const za = M.qnorm(pa), zfa = M.qnorm(pfa), ze = M.qnorm(1 - pa), zrc = M.qnorm(1 - pfa), d = za - zfa, c = -0.5 * (za + zfa), b = Math.exp(d * c);
   DAT = { A, E, FA, RC, pa, pfa, za, zfa, ze, zrc, d, c, b };
   $('Std_ra').textContent = f3(pa); $('Std_rfa').textContent = f3(pfa); $('Std_rd').textContent = f3(d); $('Std_rc2').textContent = f3(c); $('Std_rb').textContent = f3(b); $('Std_rx').textContent = f3(zrc);
@@ -82,7 +82,7 @@ const setD = (a, e, fa, rc) => { $('Std_a').value = a; $('Std_e').value = e; $('
 $('Std_p1').onclick = () => setD(159, 841, 23, 977); $('Std_p2').onclick = () => setD(900, 100, 300, 700); $('Std_p3').onclick = () => setD(841, 159, 159, 841);
 
 /* ---------- 3. Los cuatro pasos ---------- */
-$('tds_pasos').innerHTML = `<h3>Los pasos de la TDS (diap. 15–20) con tus datos</h3>
+$('tds_pasos').innerHTML = `<h3>Los pasos de la TDS con tus datos</h3>
 <p>Siguen los recuentos del bloque anterior.</p>
 ${L.seg('Stp_s', [['1', 'Paso 1 · tasas'], ['2', 'Paso 2 · puntuaciones Z'], ['3', 'Paso 3 · d′'], ['4', 'Paso 4 · β y gráfico']], '1')}
 <div class="two" style="margin-top:10px"><div id="Stp_t"></div><div>${L.svg('Stp_g', 280, 'Paso de la TDS sobre la normal')}</div></div>`;
@@ -104,7 +104,7 @@ function pasos() {
 datos();
 
 /* ---------- 4. Comparar sujetos ---------- */
-$('tds_cmp').innerHTML = `<h3>Comparar dos sujetos (diap. 21)</h3>
+$('tds_cmp').innerHTML = `<h3>Comparar dos sujetos</h3>
 <p>«…y si para otro sujeto d′ = 0.5, ¿quién discrimina mejor? …frente a β = 0.5, ¿quién fue más liberal?» Fija cada sujeto con d′ y β.</p>
 <div class="two">
 <div class="ctl"><h4>Sujeto 1</h4>${L.sl('Stc_d1', 'd′', 0, 4, 0.05, 1)}${L.sl('Stc_b1', 'β', 0.1, 8, 0.05, 4.5)}</div>
@@ -123,7 +123,7 @@ function cmp() {
 L.bind(['Stc_d1', 'Stc_b1', 'Stc_d2', 'Stc_b2'], cmp); cmp();
 
 /* ---------- 5. Matriz de pagos ---------- */
-$('tds_pagos').innerHTML = `<h3>Matriz de pagos (diap. 25): ¿qué criterio conviene?</h3>
+$('tds_pagos').innerHTML = `<h3>Matriz de pagos: ¿qué criterio conviene?</h3>
 <p>«Los aciertos pagan y los errores cuestan, y lo hacen diferencialmente.» El criterio se fija según las probabilidades (prior y verosimilitud) y las consecuencias. Elige un caso y mueve los valores.</p>
 <div class="grid"><div class="ctl">
 <div class="btns"><button type="button" id="Stg_p1">Depredador</button><button type="button" id="Stg_p2">Cribado médico</button><button type="button" id="Stg_p3">Juicio penal</button><button type="button" id="Stg_p4">Neutro</button></div>
@@ -139,9 +139,9 @@ ${L.sl('Stg_cf', 'Coste de una falsa alarma C<sub>FA</sub>', 0, 10, 0.5, 1)}
 ${L.svg('Stg_g', 260, 'Valor esperado según el criterio')}
 <div class="read">${L.readout([['β óptimo', '', 'Stg_b'], ['X<sub>c</sub> óptimo', '', 'Stg_x'], ['P(A)', '', 'Stg_a'], ['P(FA)', '', 'Stg_fa'], ['Criterio', '', 'Stg_k']])}</div>
 <div class="say" id="Stg_s"></div>
-<div class="comp"><b class="t">Complemento:</b> la fórmula del β óptimo no aparece en las diapositivas, que plantean la idea en palabras. Es la expresión estándar de la TDS (Abad et al., 2011; Macmillan y Creelman, 2005). El valor esperado es P(s)·[P(A)·V<sub>A</sub> − P(E)·C<sub>E</sub>] + P(r)·[P(RC)·V<sub>RC</sub> − P(FA)·C<sub>FA</sub>].</div>
+<div class="comp"><b class="t">Complemento:</b> la fórmula del β óptimo no aparece en los ejemplos, que plantean la idea en palabras. Es la expresión estándar de la TDS (Abad et al., 2011; Macmillan y Creelman, 2005). El valor esperado es P(s)·[P(A)·V<sub>A</sub> − P(E)·C<sub>E</sub>] + P(r)·[P(RC)·V<sub>RC</sub> − P(FA)·C<sub>FA</sub>].</div>
 </div></div>`;
-const CASOS = { p1: ['Depredador (diap. 25)', 'Acierto: escapar a tiempo', 'Omisión: ¡la muerte!', 'Falsa alarma: gasto de energía', 'Rechazo correcto: seguir con su actividad', [.3, 1.5, 2, 10, 1, 1]], p2: ['Cribado de una enfermedad', 'Acierto: tratar a tiempo', 'Omisión: no diagnosticar a un enfermo', 'Falsa alarma: prueba extra innecesaria', 'Rechazo correcto: tranquilidad', [.1, 1.5, 3, 8, 1, 1]], p3: ['Juicio penal', 'Acierto: condenar al culpable', 'Omisión: absolver al culpable', 'Falsa alarma: condenar a un inocente', 'Rechazo correcto: absolver al inocente', [.5, 1.5, 2, 2, 2, 10]], p4: ['Neutro', 'Acierto', 'Omisión', 'Falsa alarma', 'Rechazo correcto', [.5, 1, 1, 1, 1, 1]] };
+const CASOS = { p1: ['Depredador', 'Acierto: escapar a tiempo', 'Omisión: ¡la muerte!', 'Falsa alarma: gasto de energía', 'Rechazo correcto: seguir con su actividad', [.3, 1.5, 2, 10, 1, 1]], p2: ['Cribado de una enfermedad', 'Acierto: tratar a tiempo', 'Omisión: no diagnosticar a un enfermo', 'Falsa alarma: prueba extra innecesaria', 'Rechazo correcto: tranquilidad', [.1, 1.5, 3, 8, 1, 1]], p3: ['Juicio penal', 'Acierto: condenar al culpable', 'Omisión: absolver al culpable', 'Falsa alarma: condenar a un inocente', 'Rechazo correcto: absolver al inocente', [.5, 1.5, 2, 2, 2, 10]], p4: ['Neutro', 'Acierto', 'Omisión', 'Falsa alarma', 'Rechazo correcto', [.5, 1, 1, 1, 1, 1]] };
 let caso = 'p1';
 function pagos() {
   L.show('Stg_ps', 'Stg_d', 'Stg_va', 'Stg_ce', 'Stg_vr', 'Stg_cf');
@@ -170,7 +170,7 @@ ${L.sl('Stn_p', 'probabilidad p para qnorm', 0.001, 0.999, 0.001, 0.159, 3)}
 ${L.svg('Stn_g', 260, 'Normal con área acumulada')}
 <div class="read">${L.readout([['pnorm(Z, mean) · área a la izquierda', '', 'Stn_rp'], ['dnorm(Z, mean) · altura', '', 'Stn_rd'], ['qnorm(p) · Z que deja p a la izquierda', '', 'Stn_rq']])}</div>
 <p>Las tres funciones son la clave de todo el tema: <b>pnorm</b> pasa de Z a probabilidad (área), <b>qnorm</b> hace lo contrario y <b>dnorm</b> da la altura de la curva, que es lo que entra en β.</p>
-<details><summary style="cursor:pointer;color:var(--sky)">Ver la tabla <code>res1</code> de la guía (Z de −4 a 4 cada 0.25)</summary><div class="scroll" id="Stn_t"></div></details>
+<details><summary style="cursor:pointer;color:var(--sky)">Ver la tabla <code>res1</code> del ejemplo (Z de −4 a 4 cada 0.25)</summary><div class="scroll" id="Stn_t"></div></details>
 </div></div>`;
 function normal() {
   L.show('Stn_z', 'Stn_m', 'Stn_p'); const z = L.v('Stn_z'), m = L.v('Stn_m'), p = L.v('Stn_p');
@@ -181,16 +181,16 @@ L.bind(['Stn_z', 'Stn_m', 'Stn_p'], normal); normal();
 $('Stn_t').innerHTML = L.table(['Z', 'F(X) = Zacum', 'f(x|r) = Zden0', 'f(x|s) = Zden1'], M.seq(-4, 4, .25).map(z => ({ cells: [f(z), M.pnorm(z).toFixed(5), M.dnorm(z).toFixed(5), M.dnorm(z, 1).toFixed(5)], cls: z === 2 ? 'hi' : '' })), 'n');
 
 /* ---------- 7. Tarea semanal ---------- */
-$('tds_tarea').innerHTML = `<h3>La tarea semanal de TDS (guía, pág. 11)</h3>
-<p>Partiendo del caso de clase (d′ = 1, X<sub>c</sub> = 2): situación 2, misma sensibilidad con otro criterio; situación 3, mismo criterio con otra sensibilidad. La tabla tiene las columnas que pide la entrega.</p>
+$('tds_tarea').innerHTML = `<h3>Ejercicio</h3>
+<p>Partiendo del caso de partida (d′ = 1, X<sub>c</sub> = 2): situación 2, misma sensibilidad con otro criterio; situación 3, mismo criterio con otra sensibilidad. La tabla tiene las columnas que pide la entrega.</p>
 <div class="two"><div class="ctl"><h4>Situación 2: cambia X<sub>c</sub></h4>${L.sl('Stt_x2', 'X<sub>c</sub>', -2, 4, 0.05, 0.5)}</div><div class="ctl"><h4>Situación 3: cambia d′</h4>${L.sl('Stt_d3', 'd′', 0.1, 4, 0.05, 2.5)}</div></div>
 <div class="three">${L.svg('Stt_g1', 200, 'Situación de clase')}${L.svg('Stt_g2', 200, 'Situación 2')}${L.svg('Stt_g3', 200, 'Situación 3')}</div>
 <div class="scroll" id="Stt_t"></div>
 <div class="say"><b class="t">Borrador del informe:</b> <span id="Stt_s"></span></div>
-<div class="comp"><b class="t">Ojo con el feedback:</b> en tu entrega de TDS el profesor señaló que faltaba elaborar la parte de la matriz de pagos. Relaciona siempre el criterio con un ejemplo concreto de costes y beneficios (usa el simulador de la matriz de pagos).</div>`;
+<div class="comp"><b class="t">Para el informe:</b> no te quedes en los números. Relaciona siempre el criterio con un ejemplo concreto de costes y beneficios, es decir, con la matriz de pagos (usa su simulador).</div>`;
 function tarea() {
   L.show('Stt_x2', 'Stt_d3');
-  const S = [['Clase', 1, 2], ['2 · otro Xc', 1, L.v('Stt_x2')], ['3 · otro d′', L.v('Stt_d3'), 2]].map(([n, d, x]) => { const pa = 1 - M.pnorm(x, d), pfa = 1 - M.pnorm(x), b = M.dnorm(x, d) / M.dnorm(x); return { n, d, x, b, pa, pfa }; });
+  const S = [['Base', 1, 2], ['2 · otro Xc', 1, L.v('Stt_x2')], ['3 · otro d′', L.v('Stt_d3'), 2]].map(([n, d, x]) => { const pa = 1 - M.pnorm(x, d), pfa = 1 - M.pnorm(x), b = M.dnorm(x, d) / M.dnorm(x); return { n, d, x, b, pa, pfa }; });
   $('Stt_t').innerHTML = L.table(['Situación', 'd′', 'β', 'X<sub>c</sub>', 'A', 'E', 'RC', 'FA', 'Comentario sobre el criterio'], S.map(s => [s.n, f(s.d), f3(s.b), f(s.x), f3(s.pa), f3(1 - s.pa), f3(1 - s.pfa), f3(s.pfa), crit(s.b)]), 'n');
   S.forEach((s, i) => { const R = Z.filter(z => z >= s.x); L.plot('Stt_g' + (i + 1), () => ({ x: [-4, 6], y: [0, .45], title: s.n, m: { l: 30 }, yt: false, areas: [{ pts: R.map(z => [z, M.dnorm(z, s.d)]), col: C.red, op: .35 }, { pts: R.map(z => [z, M.dnorm(z)]), col: C.blue, op: .45 }], series: [{ pts: Z.map(z => [z, M.dnorm(z)]), col: C.blue, w: 2 }, { pts: Z.map(z => [z, M.dnorm(z, s.d)]), col: C.red, w: 2 }], vl: [{ x: s.x, col: '#fff', dash: '0', w: 2 }] })); });
   const [a, b, c] = S;

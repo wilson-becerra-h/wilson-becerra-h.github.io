@@ -3,7 +3,7 @@ LAB.reg('tct', function () {
 const L = LAB, M = L.M, $ = L.$, f = L.f, f3 = L.f3, C = L.C;
 const KEY = [3, 1, 3, 4, 4, 2, 4, 4, 3, 4, 4, 3, 3, 3, 1];
 const NAMES15 = ['I15', 'I16', 'I17', 'I18', 'I19', 'I20', 'I21', 'I22', 'I23', 'I24', 'I25', 'I26', 'I27', 'I28', 'I29'];
-// parámetros ML2P de la guía (14 ítems) + I28 ilustrativo
+// parámetros ML2P del ejemplo (14 ítems) + I28 ilustrativo
 const A15 = [0.7718, 1.2294, 0.5848, 0.7490, 0.8606, 1.1543, 0.8949, 1.1450, 0.8755, 0.9319, 1.0042, 1.7000, 1.3254, 0.45, 1.2309];
 const B15 = [-3.3343, -1.4328, -0.2799, -2.0036, 1.0253, 0.7506, -0.6377, -0.3033, -2.2031, -0.1811, 0.0265, -0.7416, -0.0290, 4.8, 0.3424];
 const OM15 = [.01, .03, .05, .02, .57, .30, .08, .06, .02, .08, .10, .05, .10, .75, .48];
@@ -11,9 +11,9 @@ const S = { data: null, sel: 0 };
 
 /* ---------- simulador ---------- */
 $('tct_sim').innerHTML = `<h3>Simulador de un test de opción múltiple</h3>
-<p>Genera las respuestas de N personas a un test de 4 opciones (1–4, y 9 = omisión) y analízalo como en <code>4_TCT.R</code>. Puedes reproducir el test de cálculo de la guía o crear uno propio y añadirle un ítem defectuoso para ver cómo lo delatan los índices.</p>
+<p>Genera las respuestas de N personas a un test de 4 opciones (1–4, y 9 = omisión) y analízalo con los índices de la TCT. Puedes reproducir el test de cálculo del ejemplo o crear uno propio y añadirle un ítem defectuoso para ver cómo lo delatan los índices.</p>
 <div class="grid"><div class="ctl">
-<label for="Cts_pre">Test</label><select id="Cts_pre"><option value="calc">Test de cálculo (15 ítems, parámetros de la guía)</option><option value="own">Test propio</option></select>
+<label for="Cts_pre">Test</label><select id="Cts_pre"><option value="calc">Test de cálculo (15 ítems, parámetros del ejemplo)</option><option value="own">Test propio</option></select>
 ${L.sl('Cts_n', 'Personas N', 100, 2000, 50, 1000, 0)}
 <div id="Cts_own">
 ${L.sl('Cts_k', 'Ítems', 5, 30, 1, 15, 0)}
@@ -28,14 +28,14 @@ ${L.sl('Cts_g', 'Acierto al adivinar (entre los que no saben)', 0, 0.5, 0.01, 0.
 ${L.sl('Cts_mu', 'Nivel medio de la muestra (media de θ)', -2, 2, 0.1, 0)}
 ${L.sl('Cts_sd', 'Variabilidad de la muestra (DT de θ)', 0.3, 1.5, 0.05, 1)}
 <div class="btns"><button type="button" class="pri" id="Cts_go">Simular de nuevo</button></div>
-<p class="note">Respuestas simuladas con el ML2P de la guía (D = 1). Con el test de cálculo salen α ≈ .71, DT ≈ 3 y unas p muy parecidas a las reales, pero no son los datos reales.</p>
+<p class="note">Respuestas simuladas con el ML2P del ejemplo (D = 1). Con el test de cálculo salen α ≈ .71, DT ≈ 3 y unas p muy parecidas a las reales, pero no son los datos reales.</p>
 </div><div>
 <div class="read" id="Cts_sum"></div>
 <div class="two">${L.svg('Cts_hist', 250, 'Distribución de aciertos')}${L.svg('Cts_map', 250, 'Mapa de ítems')}</div>
 <div class="say" id="Cts_say"></div>
 </div></div>`;
 $('tct_items').innerHTML = `<h3>Tabla de ítems: <code>itemAnalysis()</code> y <code>reliability()</code></h3>
-<p>Pulsa una fila para ver sus opciones y su gráfico de distractores. Bandas de la r corregida (diap. 18): &lt; −.1 revisar la plantilla; 0–.15 eliminar; .15–.20 revisar; .20–.29 mantener; &gt; .3 alto; &gt; .4 revisar si hay redundancia.</p>
+<p>Pulsa una fila para ver sus opciones y su gráfico de distractores. Bandas de la r corregida: &lt; −.1 revisar la plantilla; 0–.15 eliminar; .15–.20 revisar; .20–.29 mantener; &gt; .3 alto; &gt; .4 revisar si hay redundancia.</p>
 <div class="scroll" id="Cti_t"></div>
 <pre class="codigo"><code>res1 &lt;- reliability(items_CALNUM_scored$scored)
 itemAnalysis(items = items_CALNUM_scored$scored, itemReport = TRUE, hardFlag = 0.35, pBisFlag = 0.2)$itemReport</code></pre>`;
@@ -124,14 +124,14 @@ $('Cts_own').style.display = 'none'; L.show('Cts_n', 'Cts_k', 'Cts_a', 'Cts_b', 
 simulate();
 
 /* ---------- fiabilidad y error típico ---------- */
-$('tct_fiab').innerHTML = `<h3>Fiabilidad y error típico de medida (diap. 23–27 y 40)</h3>
+$('tct_fiab').innerHTML = `<h3>Fiabilidad y error típico de medida</h3>
 <p>La fiabilidad es la correlación entre las puntuaciones de dos formas paralelas, y también la proporción de varianza observada que es verdadera. El error típico de medida indica cuánto se aleja X de V en promedio.</p>
 <div class="grid"><div class="ctl">
 ${L.sl('Ctf_s', 'DT observada σ<sub>X</sub>', 0.5, 15, 0.01, 2.99)}
 ${L.sl('Ctf_r', 'Fiabilidad ρ<sub>XX′</sub>', 0, 0.99, 0.001, 0.71, 3)}
 ${L.sl('Ctf_x', 'Puntuación observada X', 0, 40, 1, 12, 0)}
 <label for="Ctf_z">Confianza</label><select id="Ctf_z"><option value="1.645">90 %</option><option value="1.96" selected>95 %</option><option value="2.576">99 %</option></select>
-<div class="btns"><button type="button" id="Ctf_p1">Guía: σ<sub>X</sub> = 2.99, α = .71</button><button type="button" id="Ctf_p2">Diap. 40: ρ = .90</button><button type="button" id="Ctf_p3">Diap. 40: ρ = 0</button></div>
+<div class="btns"><button type="button" id="Ctf_p1">Ejemplo: σ<sub>X</sub> = 2.99, α = .71</button><button type="button" id="Ctf_p2">Ejemplo: ρ = .90</button><button type="button" id="Ctf_p3">Ejemplo: ρ = 0</button></div>
 </div><div>
 <div class="f" id="Ctf_f"></div>${L.svg('Ctf_g', 180, 'Intervalo para la puntuación verdadera')}
 <div class="read">${L.readout([['σ<sub>E</sub>', '', 'Ctf_se'], ['σ²<sub>V</sub>', '', 'Ctf_vv'], ['σ²<sub>E</sub>', '', 'Ctf_ve'], ['Intervalo para V', '', 'Ctf_iv']])}</div>
@@ -141,7 +141,7 @@ function fiab() {
   $('Ctf_se').textContent = f(se); $('Ctf_vv').textContent = f(r * vx); $('Ctf_ve').textContent = f(vx - r * vx); $('Ctf_iv').textContent = `${f(x - z * se, 1)} – ${f(x + z * se, 1)}`;
   L.tex($('Ctf_f'), `\\rho_{XX'}=\\frac{\\sigma^2_V}{\\sigma^2_X}=\\frac{${f(r * vx)}}{${f(vx)}}=${f3(r)}\\qquad \\sigma_E=\\sigma_X\\sqrt{1-\\rho_{XX'}}=${f(s)}\\sqrt{1-${f3(r)}}=\\mathbf{${f(se)}}`);
   L.plot('Ctf_g', () => ({ x: [x - 4 * s, x + 4 * s], y: [0, 1], yt: false, rects: [{ x0: x - z * se, x1: x + z * se, y0: 0, y1: 1, col: C.pink, op: .3 }], series: [{ pts: M.seq(-4, 4, .05).map(u => [x + u * se, Math.exp(-u * u / 2) * .9]), col: C.sky, w: 2.6 }], vl: [{ x, col: C.yel, lab: 'X', dash: '0', w: 2 }], xl: 'puntuación' }));
-  $('Ctf_i').innerHTML = [`Si la fiabilidad sube, σ<sub>E</sub> baja: con ρ = 1 no hay error y con ρ = 0 todo es error (σ<sub>E</sub> = σ<sub>X</sub>, como en la diapositiva 40: 9.65).`, `De la varianza observada, un ${Math.round(r * 100)} % es verdadera y un ${Math.round((1 - r) * 100)} % es error.`, r < .7 ? 'Por debajo de .70: insuficiente incluso para investigación.' : r < .9 ? 'Aceptable para investigación o grupos; para decisiones individuales conviene .90 o más.' : 'Alta: válida para decisiones individuales.', 'La TCT asume la misma precisión para todos; en TRI el error cambia con θ.'].map(x => `<li>${x}</li>`).join('');
+  $('Ctf_i').innerHTML = [`Si la fiabilidad sube, σ<sub>E</sub> baja: con ρ = 1 no hay error y con ρ = 0 todo es error (σ<sub>E</sub> = σ<sub>X</sub>, como en el ejemplo: 9.65).`, `De la varianza observada, un ${Math.round(r * 100)} % es verdadera y un ${Math.round((1 - r) * 100)} % es error.`, r < .7 ? 'Por debajo de .70: insuficiente incluso para investigación.' : r < .9 ? 'Aceptable para investigación o grupos; para decisiones individuales conviene .90 o más.' : 'Alta: válida para decisiones individuales.', 'La TCT asume la misma precisión para todos; en TRI el error cambia con θ.'].map(x => `<li>${x}</li>`).join('');
 }
 L.bind(['Ctf_s', 'Ctf_r', 'Ctf_x', 'Ctf_z'], fiab);
 $('Ctf_p1').onclick = () => { $('Ctf_s').value = 2.99; $('Ctf_r').value = .71; $('Ctf_x').value = 12; fiab(); };
@@ -150,8 +150,8 @@ $('Ctf_p3').onclick = () => { $('Ctf_s').value = 9.65; $('Ctf_r').value = 0; $('
 fiab();
 
 /* ---------- X frente a V ---------- */
-$('tct_xv').innerHTML = `<h3>Puntuación observada frente a verdadera (diap. 27)</h3>
-<p>Simulación de un examen de 1000 estudiantes con distinta fiabilidad. Se aprueba con X &gt; 20: cuanto menor es la fiabilidad, más personas quedan mal clasificadas (en la diapositiva, 8 %, 16 % y 23 % con r<sub>XX</sub> = .88, .62 y .32). Aquí los porcentajes salen algo distintos porque dependen de cuántas personas tengan su V cerca del corte: es otra característica de la muestra.</p>
+$('tct_xv').innerHTML = `<h3>Puntuación observada frente a verdadera</h3>
+<p>Simulación de un examen de 1000 estudiantes con distinta fiabilidad. Se aprueba con X &gt; 20: cuanto menor es la fiabilidad, más personas quedan mal clasificadas (en el ejemplo, 8 %, 16 % y 23 % con r<sub>XX</sub> = .88, .62 y .32). Aquí los porcentajes salen algo distintos porque dependen de cuántas personas tengan su V cerca del corte: es otra característica de la muestra.</p>
 <div class="grid"><div class="ctl">${L.sl('Ctx_r', 'Fiabilidad', 0.05, 0.99, 0.01, 0.88)}${L.sl('Ctx_c', 'Corte de aprobado', 10, 30, 1, 20, 0)}<div class="btns"><button type="button" id="Ctx_n">Nueva muestra</button></div></div><div>
 ${L.svg('Ctx_g', 340, 'Dispersión de V y X')}
 <div class="read">${L.readout([['Mal clasificados', '', 'Ctx_e'], ['Aprueban sin merecerlo (FA)', '', 'Ctx_fa'], ['Suspenden mereciendo aprobar (E)', '', 'Ctx_om'], ['r(X, V)', '', 'Ctx_rr']])}</div>
@@ -168,13 +168,13 @@ function xv() {
 L.bind(['Ctx_r', 'Ctx_c'], xv); $('Ctx_n').onclick = () => { seed++; xv(); }; xv();
 
 /* ---------- Spearman-Brown ---------- */
-$('tct_sb').innerHTML = `<h3>Fiabilidad y longitud: Spearman-Brown (diap. 28–33)</h3>
+$('tct_sb').innerHTML = `<h3>Fiabilidad y longitud: Spearman-Brown</h3>
 <div class="grid"><div class="ctl">
 ${L.sl('Ctb_r', 'Fiabilidad actual ρ', 0.05, 0.95, 0.001, 0.68, 3)}
 ${L.sl('Ctb_n', 'Factor n', 0.25, 8, 0.05, 2)}
 ${L.sl('Ctb_k', 'Ítems actuales J', 2, 60, 1, 6, 0)}
 ${L.sl('Ctb_g', 'Fiabilidad deseada', 0.5, 0.98, 0.005, 0.9, 3)}
-<div class="btns"><button type="button" id="Ctb_p1">Diap. 32: .68 → .90</button><button type="button" id="Ctb_p2">Guía: mitades .607</button><button type="button" id="Ctb_p3">Guía: .755 → .80</button></div>
+<div class="btns"><button type="button" id="Ctb_p1">Ejemplo: .68 → .90</button><button type="button" id="Ctb_p2">Ejemplo: mitades .607</button><button type="button" id="Ctb_p3">Ejemplo: .755 → .80</button></div>
 </div><div>
 <div class="f" id="Ctb_f"></div>${L.svg('Ctb_gr', 280, 'Curva de Spearman-Brown')}
 <div class="read">${L.readout([['ρ con n', '', 'Ctb_rn'], ['n necesario', '', 'Ctb_nn'], ['Ítems J′ = n·J', '', 'Ctb_jj']])}</div>
@@ -188,7 +188,7 @@ function sbf() {
   L.tex($('Ctb_f'), `\\rho_{nn}=\\frac{n\\,\\rho_{XX'}}{1+(n-1)\\rho_{XX'}}=\\frac{${f(n)}\\cdot${f3(r)}}{1+${f(n - 1)}\\cdot${f3(r)}}=\\mathbf{${f3(rn)}}\\qquad n=\\frac{\\rho_{nn}(1-\\rho_{XX'})}{\\rho_{XX'}(1-\\rho_{nn})}=\\mathbf{${f3(nn)}}`);
   const ns = M.seq(0.25, 8, 0.05);
   L.plot('Ctb_gr', () => ({ x: [0, 8], y: [0, 1], xl: 'n (veces la longitud)', yl: 'fiabilidad', series: [{ pts: ns.map(m => [m, m * r / (1 + (m - 1) * r)]), col: C.sky, w: 3 }], hl: [{ y: g, col: C.yel, lab: 'deseada' }], vl: [{ x: 1, col: C.mut, lab: 'actual' }, ...(nn <= 8 ? [{ x: nn, col: C.yel }] : [])], dots: [{ x: n, y: rn, lab: f3(rn) }] }));
-  $('Ctb_i').innerHTML = [`Duplicar el test no duplica la fiabilidad: ${f3(r)} → ${f3(2 * r / (1 + r))}. Cada ítem nuevo aporta menos (rendimientos decrecientes).`, `Para pasar de ${f3(r)} a ${f3(g)} hay que multiplicar la longitud por ${f(nn)}: de ${J} a unos ${Math.ceil(nn * J - 1e-9)} ítems. En la diapositiva 32 (test de incomunicación familiar, 6 ítems): n = 4.24, así que 5 formas, 30 ítems.`, 'Supuesto: los ítems añadidos son paralelos a los que ya hay.', 'Dos mitades: la correlación entre mitades es la fiabilidad de medio test, por eso se corrige con n = 2 (pares e impares en el script).'].map(x => `<li>${x}</li>`).join('');
+  $('Ctb_i').innerHTML = [`Duplicar el test no duplica la fiabilidad: ${f3(r)} → ${f3(2 * r / (1 + r))}. Cada ítem nuevo aporta menos (rendimientos decrecientes).`, `Para pasar de ${f3(r)} a ${f3(g)} hay que multiplicar la longitud por ${f(nn)}: de ${J} a unos ${Math.ceil(nn * J - 1e-9)} ítems. En el ejemplo (test de incomunicación familiar, 6 ítems): n = 4.24, así que 5 formas, 30 ítems.`, 'Supuesto: los ítems añadidos son paralelos a los que ya hay.', 'Dos mitades: la correlación entre mitades es la fiabilidad de medio test, por eso se corrige con n = 2 (pares e impares en el script).'].map(x => `<li>${x}</li>`).join('');
 }
 L.bind(['Ctb_r', 'Ctb_n', 'Ctb_k', 'Ctb_g'], sbf);
 $('Ctb_p1').onclick = () => { $('Ctb_r').value = .68; $('Ctb_n').value = 4.25; $('Ctb_k').value = 6; $('Ctb_g').value = .9; sbf(); };
@@ -197,8 +197,8 @@ $('Ctb_p3').onclick = () => { $('Ctb_r').value = .755; $('Ctb_n').value = 1.3; $
 sbf();
 
 /* ---------- alfa ---------- */
-$('tct_alfa').innerHTML = `<h3>Alfa de Cronbach y omega (diap. 34–39)</h3>
-<p>Alfa indica la covariación media entre los ítems y depende de la longitud del test. No es un indicador de unidimensionalidad: los casos 2 y 3 de las diapositivas tienen el mismo alfa con estructuras muy distintas.</p>
+$('tct_alfa').innerHTML = `<h3>Alfa de Cronbach y omega</h3>
+<p>Alfa indica la covariación media entre los ítems y depende de la longitud del test. No es un indicador de unidimensionalidad: los casos 2 y 3 de los ejemplos tienen el mismo alfa con estructuras muy distintas.</p>
 <div class="grid"><div class="ctl">
 ${L.seg('Cta_c', [['1', 'Caso 1'], ['2', 'Caso 2'], ['3', 'Caso 3']], '2')}
 ${L.sl('Cta_r', 'Correlación entre ítems', 0, 0.9, 0.01, 0.15)}
@@ -206,10 +206,10 @@ ${L.sl('Cta_k', 'Número de ítems k', 3, 30, 1, 9, 0)}
 </div><div>
 <div class="two"><div class="scroll" id="Cta_m"></div>${L.svg('Cta_g', 240, 'Alfa según k')}</div>
 <div class="f" id="Cta_f"></div><div class="say" id="Cta_s"></div></div></div>
-<h4 style="margin-top:18px">Coeficiente omega (diap. 38)</h4>
+<h4 style="margin-top:18px">Coeficiente omega</h4>
 <p>Para tests unidimensionales, con los pesos factoriales sin estandarizar λ<sub>j</sub> y las varianzas de los ítems σ²<sub>j</sub>:</p>
 <div class="f" id="Cto_f"></div>
-<p class="note">Con los 11 ítems de la diapositiva 38. En el test de cálculo (diap. 39): α = .71, dos mitades .76, omega = .72 (con <code>semTools::reliability()</code>).</p>`;
+<p class="note">Con los 11 ítems de el ejemplo. En el test de cálculo: α = .71, dos mitades .76, omega = .72 (con <code>semTools::reliability()</code>).</p>`;
 function alfa() {
   L.show('Cta_r', 'Cta_k'); const cs = L.segVal('Cta_c'), r = L.v('Cta_r'); let k = L.v('Cta_k');
   if (cs === '3') k = Math.max(3, Math.round(k / 3) * 3);
@@ -241,13 +241,13 @@ function azar() { const n = L.v('Ctz_n'); $('Ctz_a').max = n; $('Ctz_e').max = n
 L.bind(['Ctz_n', 'Ctz_a', 'Ctz_e', 'Ctz_k'], azar); azar();
 
 /* ---------- cambio real ---------- */
-$('tct_cambio').innerHTML = `<h3>Aplicación del error típico: ¿ha cambiado de verdad? (diap. 41)</h3>
+$('tct_cambio').innerHTML = `<h3>Aplicación del error típico: ¿ha cambiado de verdad?</h3>
 <p>Ejemplo «Incomunicación familiar» (1200 padres y madres): fiabilidad .68, varianza 13.50. Un padre puntúa 24 antes del entrenamiento y 18 después. ¿La diferencia supera lo que explicaría el error de medida?</p>
 <div class="grid"><div class="ctl">${L.num('Ctk_r', 'Fiabilidad', 0.68, 0.01, 0, 0.99)}${L.num('Ctk_v', 'Varianza de X', 13.5, 0.1, 0.1)}${L.num('Ctk_1', 'Puntuación antes', 24, 1)}${L.num('Ctk_2', 'Puntuación después', 18, 1)}${L.num('Ctk_z', 'z crítico (unilateral, .95)', 1.645, 0.001)}</div><div>
 <div class="f" id="Ctk_f"></div><div class="say" id="Ctk_s"></div>
 <p class="note">El error típico de la diferencia entre dos puntuaciones con el mismo error es σ<sub>E</sub>·√2.</p></div></div>`;
 function cambio() { const r = L.v('Ctk_r'), v = L.v('Ctk_v'), a = L.v('Ctk_1'), b = L.v('Ctk_2'), zc = L.v('Ctk_z'); const se = Math.sqrt(v) * Math.sqrt(1 - r), sd = se * Math.SQRT2, z = (a - b) / sd;
   L.tex($('Ctk_f'), `\\sigma_E=\\sqrt{${f(v)}}\\sqrt{1-${f(r)}}=${f3(se)}\\qquad z=\\frac{X_1-X_2}{\\sigma_E\\sqrt2}=\\frac{${a}-${b}}{${f3(sd)}}=\\mathbf{${f(z)}}`);
-  $('Ctk_s').innerHTML = `<b class="t">Decisión:</b> z = ${f(z)} ${Math.abs(z) > zc ? `&gt; ${zc}: se rechaza H0, el cambio es mayor que el que explicaría el error de medida.` : `≤ ${zc}: no se puede afirmar que haya un cambio real.`} En la diapositiva la decisión es rechazar H0.`; }
+  $('Ctk_s').innerHTML = `<b class="t">Decisión:</b> z = ${f(z)} ${Math.abs(z) > zc ? `&gt; ${zc}: se rechaza H0, el cambio es mayor que el que explicaría el error de medida.` : `≤ ${zc}: no se puede afirmar que haya un cambio real.`} En el ejemplo la decisión es rechazar H0.`; }
 L.bind(['Ctk_r', 'Ctk_v', 'Ctk_1', 'Ctk_2', 'Ctk_z'], cambio); cambio();
 });
