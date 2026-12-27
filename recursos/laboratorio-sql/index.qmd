@@ -1,0 +1,59 @@
+---
+title: "Laboratorio de SQL para análisis de datos"
+description: "Aprende SQL Server desde cero hasta nivel avanzado: 18 niveles, 278 ejercicios corregidos en el navegador, animaciones paso a paso, chuleta y revisor de consultas."
+date: 2026-12-27T13:20:00
+categories: [SQL, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: SQL
+image: thumbnail.png
+image-alt: "Captura del laboratorio: un ejercicio de JOIN con las tablas de usuarios y órdenes a la vista"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#practica">Ir a los ejercicios</a>
+</p>
+```
+
+En un estudio con 667 millones de consultas de herramientas de BI, lo más usado no era nada raro: agrupar aparecía en el 55 % de ellas, ordenar en el 54 % y unir tablas en el 46 % (Szlang et al., 2025). Este laboratorio parte de ahí: **dominar primero lo que más se usa**, practicarlo mucho y avanzar después hacia lo complejo.
+
+[![Un ejercicio de la sección Práctica, con la base de datos siempre a la vista.](thumbnail.png){fig-alt="Captura del laboratorio con un ejercicio de JOIN y las tablas de usuarios y órdenes"}](app/index.html#practica)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| [Animado](app/index.html#animado) | 10 animaciones que muestran qué hace cada línea con los datos |
+| [Práctica](app/index.html#practica) | 278 ejercicios cortos en 20 temas, con pistas, consultas para arreglar y retos de entrevista |
+| [Optimizar](app/index.html#optimizar) | Método de trabajo, consultas lentas frente a rápidas y un revisor para tu propio código |
+| [Niveles](app/index.html#niveles) | 18 niveles con lecciones y retos, de `SELECT` a cohortes, rachas y suscripciones |
+| [Consola](app/index.html#consola) | Un editor libre con dos tiendas de ejemplo |
+| [Chuleta](app/index.html#chuleta) | 65 funciones y cláusulas, con buscador y ejemplos que se ejecutan |
+| [Errores](app/index.html#errores) y [Repaso](app/index.html#repaso) | Fallos que dan números equivocados y un test rápido |
+
+Si empiezas de cero, mira la **primera animación** y sigue con el **nivel 1**. Si ya sabes SQL, ve directo a los retos de entrevista.
+
+## Qué motor se usa
+
+Las consultas se escriben como en **SQL Server** (`TOP`, `DATEADD`, `STRING_AGG`…), pero las ejecuta **SQLite** dentro de tu navegador, con una traducción automática. Cubre lo que aparece en el laboratorio, no todo T-SQL. Donde el comportamiento cambia, se avisa en el propio ejercicio.
+
+Los tiempos de la sección Optimizar son los de tu dispositivo: sirven para entender la idea, no para predecir los de un servidor.
+
+Los datos son **inventados**. Tu código y tu avance se guardan **solo en tu navegador**.
+
+## Para seguir
+
+- Limpia una tabla real en el [laboratorio de limpieza de datos](../laboratorio-limpieza/index.qmd).
+- Ensaya respuestas en voz alta con las [preguntas de entrevista](../preguntas-entrevista-datos/index.qmd).
+
+## Créditos y referencias
+
+La selección inicial de funciones se inspira en un post de Marcelo Castellani en LinkedIn. El orden de los temas avanzados toma como guía el índice público del curso [SQL Server para análisis de datos](https://menquisbi.com/curso/sql-server-para-analisis-de-datos), de Menquisbi. Las explicaciones, los datos y los ejercicios son propios.
+
+El laboratorio incluye software libre: [SQLite](https://www.sqlite.org/) con [sql.js](https://sql.js.org/).
+
+Szlang, J. V., Breß, S., Cattes, S., Dees, J., Funke, F., Heimel, M., Oleynik, M., Oukid, I., y Maltenberger, T. (2025). Workload insights from the Snowflake Data Cloud: What do production analytic queries really look like? *Proceedings of the VLDB Endowment, 18*(12). <https://www.vldb.org/pvldb/vol18/p5126-bress.pdf>

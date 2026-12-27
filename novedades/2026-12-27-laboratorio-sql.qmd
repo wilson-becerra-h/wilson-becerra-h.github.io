@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de SQL"
+description: "Aprende SQL Server para análisis de datos: 18 niveles, 278 ejercicios corregidos en el navegador, animaciones y un revisor de consultas."
+date: 2026-12-27T13:20:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para aprender SQL desde cero hasta nivel avanzado: 18 niveles, 278 ejercicios que se corrigen en el navegador, animaciones paso a paso, retos de entrevista y una sección para escribir consultas más claras y rápidas.
+
+[Ver el recurso →](../recursos/laboratorio-sql/index.html)
