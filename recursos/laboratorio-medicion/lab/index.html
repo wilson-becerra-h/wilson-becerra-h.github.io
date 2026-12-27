@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Medición</title>
+<meta name="claude:search" content="Laboratorio interactivo para preparar el examen de Medición (psicometría): Teoría de la Detección de Señales, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Tiene simuladores con deslizadores, gráficos que cambian en vivo, un banco de más de 600 preguntas con solución, retos de cálculo, los scripts de R y un formulario. Fondo azul marino con acentos celeste, rosa y amarillo.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0c2c4f;--pan:#0f3157;--pan2:#133b68;--line:#2a5384;--ink:#fff;--mut:#b4c9e0;--sky:#8fd3ff;--pink:#ff5c8a;--yel:#ffd166;--lil:#c3a6ff;--mint:#7fe3c4;--org:#ff9f6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;margin:0 0 .45em;font-weight:600}
+h2{font-size:clamp(26px,3.3vw,38px)}h3{font-size:21px;color:var(--sky);margin-top:.2em}h4{font-size:17px;color:var(--yel)}
+p,li{max-width:76ch}p{margin:.3em 0 .75em}
+a{color:var(--sky)}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}code{overflow-wrap:anywhere;color:#ffe3a3}
+pre,.scroll{overflow-x:auto}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:#081d33;border-bottom:1px solid var(--line);z-index:20}
+@media(min-width:900px){#top{position:sticky;top:0}}
+#top .row{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:8px 18px}
+#top .brand{font-weight:700;white-space:nowrap;text-decoration:none;color:#fff;font-size:17px}
+#top .brand span{color:var(--pink)}
+@media(max-width:760px){#top .row{flex-wrap:wrap;gap:2px;padding:8px 12px 4px}#topnav{width:100%}}
+#topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+#topnav a{flex:none;text-decoration:none;color:var(--mut);padding:8px 11px;border-radius:999px;font-size:14.5px;min-height:38px;display:inline-flex;align-items:center}
+#topnav a:hover,#topnav a:focus-visible{color:#fff;background:var(--pan);outline:none}
+#topnav a[aria-current=page]{background:var(--pink);color:#fff}
+section.view{padding:26px 0 60px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.sub button{font-size:14px;min-height:38px;padding:6px 12px}
+.blk{padding:30px 0 18px;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top:0}
+.lead{color:var(--mut);font-size:17.5px;max-width:80ch}
+.grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--pan);border-radius:14px;padding:16px}
+.ctl label{display:block;font-size:15px;margin-top:10px}
+.ctl label span{float:right;margin-left:8px;color:var(--sky);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--pink);margin:2px 0}
+select,input[type=number],input[type=text],input[type=search]{width:100%;font:16px "Hanken Grotesk",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;margin-top:4px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:15px;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button[aria-pressed=true],button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+button.pri{background:var(--sky);border-color:var(--sky);color:#06213b;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+svg.ch{width:100%;display:block;background:var(--pan);border-radius:14px;margin:6px 0}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.read div{background:var(--pan);border-radius:12px;padding:8px 14px;flex:1 1 130px}
+.read small{display:block;color:var(--mut);font-size:13px}
+.read b{font-size:22px;font-variant-numeric:tabular-nums}
+.f{background:var(--pan);border-left:3px solid var(--sky);border-radius:10px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.say{background:#2a1a3d;border-left:3px solid var(--pink);border-radius:10px;padding:10px 14px;margin:10px 0}
+.say b.t{color:var(--pink)}
+.tdsbox{background:#112f2c;border-left:3px solid var(--mint);border-radius:10px;padding:10px 14px;margin:10px 0}
+.tdsbox b.t{color:var(--mint)}
+.comp{background:#2c2a14;border-left:3px solid var(--yel);border-radius:10px;padding:10px 14px;margin:10px 0}
+.comp b.t{color:var(--yel)}
+.card{background:var(--pan);border-radius:14px;padding:14px 16px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}.f .katex-display{margin:.4em 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+ul.if{padding-left:1.1em;margin:.3em 0}ul.if li{margin:.3em 0}
+.k{color:var(--yel)}.p{color:var(--pink)}.s{color:var(--sky)}.m{color:var(--mut)}.g{color:var(--mint)}
+.note{font-size:13.5px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+table.n td,table.n th{text-align:right}table.n td:first-child,table.n th:first-child{text-align:left}
+tr.hi td{background:#3a1f45}tr.ok td{background:#123a2f}tr.bad td{background:#4a1f2c}
+td input{min-height:36px;padding:4px 6px;font-size:15px;width:84px}
+pre{background:#06182b;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;line-height:1.45}
+pre.salida{background:#0b2238;color:#cfe3f7}
+@media(max-width:600px){table{font-size:13px}}
+.pill{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--pan2);color:var(--mut);margin-right:4px}
+.pill.tdsbox{background:#1f3d63;color:var(--sky)}.pill.roc{background:#3b2350;color:var(--lil)}.pill.mds{background:#173f3a;color:var(--mint)}.pill.tct{background:#4a3a14;color:var(--yel)}.pill.tri{background:#4a1f2c;color:var(--pink)}
+</style>
+
+<header id="top">
+<div class="row">
+<a class="brand" href="#inicio">Laboratorio de <span>Medición</span></a>
+<nav id="topnav" aria-label="Módulos">
+<a href="#inicio">Inicio</a><a href="#r">R</a><a href="#tds">TDS</a><a href="#roc">ROC</a><a href="#mds">MDS</a><a href="#tct">TCT</a><a href="#tri">TRI</a><a href="#integrar">Analizar datos</a><a href="#practica">Banco de preguntas</a><a href="#retos">Retos</a><a href="#simulacro">Simulacro</a><a href="#codigo">Código R</a><a href="#formulario">Formulario</a><a href="#profesor">Feedback</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- ======================= INICIO ======================= -->
+<section class="view" id="inicio">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding:14px 0 10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.4vw,58px);font-weight:300;line-height:1.02}
+.hero h1 b{font-weight:700;color:var(--sky)}
+.mapa{background:var(--pan);border-radius:18px;padding:10px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.stats div{background:var(--pan);border-radius:12px;padding:10px 16px;flex:1 1 120px}
+.stats b{display:block;font-size:30px;color:var(--yel);font-variant-numeric:tabular-nums}
+.stats small{color:var(--mut)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.steps div{background:var(--pan);border-radius:14px;padding:14px;position:relative}
+.steps div h4{color:var(--sky)}
+.mod{display:block;text-decoration:none;color:var(--ink);background:var(--pan);border-radius:14px;padding:14px 16px;border:1px solid transparent}
+.mod:hover{border-color:var(--sky)}
+.mod b{font-size:19px}.mod p{color:var(--mut);margin:.3em 0 0;font-size:15px}
+</style>
+<div class="w">
+<div class="hero">
+<div>
+<h1>Laboratorio de <b>Medición</b> para tu examen</h1>
+<p class="lead">Todo el temario en un solo sitio: TDS, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Cada módulo tiene simuladores que se tocan, las fórmulas con sus números y el código R del profesor. Después practicas con el banco de preguntas, los retos de cálculo y el simulacro.</p>
+<div class="stats" id="hstats">
+<div><b id="st_q">657</b><small>preguntas con solución</small></div>
+<div><b>45+</b><small>simuladores interactivos</small></div>
+<div><b>14</b><small>scripts de R</small></div>
+<div><b id="st_done">0</b><small>preguntas que ya has hecho</small></div>
+</div>
+<div class="btns"><a class="mod" href="#tds" style="display:inline-block;padding:10px 18px;background:var(--pink);border-radius:999px;font-weight:600">Empezar por TDS</a><a class="mod" href="#simulacro" style="display:inline-block;padding:10px 18px;border-radius:999px">Hacer un simulacro</a></div>
+</div>
+<div class="mapa">
+<svg viewBox="0 0 560 360" role="img" aria-label="Mapa del curso: de la detección de señales a la teoría de respuesta al ítem" style="width:100%;display:block">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b4c9e0"/></marker></defs>
+<text x="20" y="28" fill="#b4c9e0" font-size="13">Tema 1 · Medición sin tests</text>
+<text x="330" y="28" fill="#b4c9e0" font-size="13">Temas 2 y 3 · Con tests</text>
+<path d="M30,150 C60,60 120,60 150,150" fill="none" stroke="#5aa9ff" stroke-width="3"/>
+<path d="M70,150 C100,60 160,60 190,150" fill="none" stroke="#ff5c8a" stroke-width="3"/>
+<line x1="118" y1="62" x2="118" y2="150" stroke="#ffd166" stroke-width="2.5"/>
+<line x1="20" y1="150" x2="200" y2="150" stroke="#2a5384"/>
+<text x="110" y="176" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">TDS</text>
+<text x="110" y="194" fill="#b4c9e0" font-size="12" text-anchor="middle">d′, β, C</text>
+<rect x="215" y="55" width="100" height="100" fill="none" stroke="#2a5384"/>
+<path d="M215,155 C225,90 250,68 315,55" fill="none" stroke="#c3a6ff" stroke-width="3"/>
+<line x1="215" y1="155" x2="315" y2="55" stroke="#7189a6" stroke-dasharray="4 4"/>
+<text x="265" y="176" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">ROC</text>
+<text x="265" y="194" fill="#b4c9e0" font-size="12" text-anchor="middle">AUC, Youden</text>
+<g fill="#7fe3c4"><circle cx="370" cy="80" r="6"/><circle cx="430" cy="64" r="6"/><circle cx="470" cy="110" r="6"/><circle cx="395" cy="138" r="6"/><circle cx="440" cy="148" r="6"/></g>
+<g stroke="#7fe3c4" stroke-opacity=".35"><line x1="370" y1="80" x2="430" y2="64"/><line x1="430" y1="64" x2="470" y2="110"/><line x1="395" y1="138" x2="440" y2="148"/><line x1="370" y1="80" x2="395" y2="138"/></g>
+<text x="420" y="176" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">MDS</text>
+<text x="420" y="194" fill="#b4c9e0" font-size="12" text-anchor="middle">distancias → mapa</text>
+<path d="M118,205 C118,240 200,240 200,262" fill="none" stroke="#b4c9e0" marker-end="url(#ar)"/>
+<path d="M265,205 C265,232 300,236 330,262" fill="none" stroke="#b4c9e0" marker-end="url(#ar)"/>
+<rect x="60" y="266" width="200" height="74" rx="14" fill="#4a3a14"/>
+<text x="160" y="296" fill="#ffd166" font-size="17" font-weight="700" text-anchor="middle">TCT · X = V + E</text>
+<text x="160" y="318" fill="#fff" font-size="12.5" text-anchor="middle">p, r corregida, α, σE, Spearman-Brown</text>
+<rect x="300" y="266" width="230" height="74" rx="14" fill="#4a1f2c"/>
+<path d="M318,330 C380,330 395,282 470,280 C500,279 510,279 520,279" fill="none" stroke="#ff5c8a" stroke-width="3"/>
+<text x="415" y="296" fill="#ff8fb0" font-size="17" font-weight="700" text-anchor="middle">TRI · P(θ)</text>
+<text x="415" y="318" fill="#fff" font-size="12.5" text-anchor="middle">a, b, c, I(θ), SE(θ), MRG, TAI</text>
+<path d="M262,303 L296,303" stroke="#b4c9e0" marker-end="url(#ar)"/>
+</svg>
+</div>
+</div>
+
+<div class="blk">
+<h2>Cómo usar el laboratorio para aprobar</h2>
+<div class="steps">
+<div><h4>1 · Entiende</h4><p>Abre cada módulo y mueve los deslizadores hasta poder predecir qué va a pasar antes de soltarlo.</p></div>
+<div><h4>2 · Conecta con R</h4><p>Cada simulador indica qué línea del script del profesor calcula lo mismo. El código completo está en «Código R».</p></div>
+<div><h4>3 · Practica</h4><p>El banco tiene las preguntas de los exámenes que preparamos. Filtra por tema, tipo y nivel, y repasa las falladas.</p></div>
+<div><h4>4 · Calcula</h4><p>Los retos generan ejercicios nuevos cada vez, con la solución paso a paso.</p></div>
+<div><h4>5 · Ensaya</h4><p>Haz un simulacro cronometrado y corrige con las soluciones.</p></div>
+<div><h4>6 · Interpreta</h4><p>Repasa «Analizar datos» y «Feedback»: el profesor pide interpretar, no solo ejecutar.</p></div>
+</div>
+</div>
+
+<div class="blk">
+<h2>Los módulos</h2>
+<div class="cards">
+<a class="mod" href="#r"><span class="pill">Intro</span><b>Inicio con R</b><p>Funciones básicas, objetos, lectura de datos y qué paquete usa cada tema.</p></a>
+<a class="mod" href="#tds"><span class="pill tds">Tema 1</span><b>Detección de señales</b><p>Ruido y señal, d′, β, C, los cuatro tipos de respuesta y la matriz de pagos.</p></a>
+<a class="mod" href="#roc"><span class="pill roc">Tema 1</span><b>Curvas ROC</b><p>Sensibilidad, especificidad, precisión, AUC, Youden y el corte óptimo con datos reales.</p></a>
+<a class="mod" href="#mds"><span class="pill mds">Tema 1</span><b>Escalamiento multidimensional</b><p>De una matriz de distancias a un mapa: B, autovalores, coordenadas y Stress.</p></a>
+<a class="mod" href="#tct"><span class="pill tct">Tema 2</span><b>Teoría Clásica de los Tests</b><p>Simula un test y analiza ítems, distractores, alfa, Spearman-Brown y error típico.</p></a>
+<a class="mod" href="#tri"><span class="pill tri">Tema 3</span><b>Teoría de Respuesta al Ítem</b><p>CCI, información, verosimilitud, ajuste, MRG, DIF y test adaptativo.</p></a>
+<a class="mod" href="#integrar"><span class="pill">Integrar</span><b>Analizar datos con TCT y TRI</b><p>El protocolo del profesor, el mapa de errores y cómo redactar un informe.</p></a>
+<a class="mod" href="#practica"><span class="pill">Práctica</span><b>Banco de preguntas</b><p>Verdadero o falso, elección múltiple, completar y problemas con solución.</p></a>
+</div>
+</div>
+
+<div class="blk">
+<h2>Tu progreso por tema</h2>
+<div id="hprog"></div>
+<p class="note">Se guarda solo en este navegador. Puedes borrarlo desde el banco de preguntas.</p>
+</div>
+</div>
+</section>
+
+<!-- ======================= R ======================= -->
+<section class="view" id="r" hidden>
+<div class="w">
+<h2>Inicio con R</h2>
+<p class="lead">Script <code>0_INICIO_CON_R.R</code> y guía de prácticas, págs. 2–3. Lo justo para entender cualquier línea de los scripts de la asignatura.</p>
+<div class="blk" id="r_pk">
+<h3>Qué paquete y qué funciones usa cada tema</h3>
+<div class="scroll"><table>
+<thead><tr><th>Tema</th><th>Script</th><th>Paquete</th><th>Funciones clave</th></tr></thead>
+<tbody>
+<tr><td><span class="pill tds">TDS</span></td><td><code>1_TDS.R</code></td><td>R base</td><td><code>seq()</code>, <code>pnorm()</code>, <code>dnorm()</code>, <code>qnorm()</code>, <code>cbind()</code>, <code>plot()</code>, <code>lines()</code>, <code>abline()</code></td></tr>
+<tr><td><span class="pill roc">ROC</span></td><td><code>2_ROC.R</code></td><td>ROCR (y pROC para DeLong)</td><td><code>read.table()</code>, <code>prediction()</code>, <code>performance()</code>, <code>roc()</code>, <code>roc.test()</code></td></tr>
+<tr><td><span class="pill mds">MDS</span></td><td><code>3_MDS.R</code></td><td>MASS, stats, qgraph</td><td><code>as.dist()</code>, <code>dist()</code>, <code>isoMDS()</code>, <code>cmdscale()</code>, <code>eigen()</code>, <code>t()</code></td></tr>
+<tr><td><span class="pill tct">TCT</span></td><td><code>4_TCT.R</code></td><td>CTT, foreign</td><td><code>read.spss()</code>, <code>score()</code>, <code>itemAnalysis()</code>, <code>distractorAnalysis()</code>, <code>spearman.brown()</code>, <code>plot.distractors()</code></td></tr>
+<tr><td><span class="pill tri">TRI</span></td><td><code>51/52/53_TRI</code></td><td>psych, ltm</td><td><code>fa.parallel()</code>, <code>fa()</code>, <code>rasch()</code>, <code>ltm()</code>, <code>tpm()</code>, <code>grm()</code>, <code>item.fit()</code>, <code>anova()</code>, <code>factor.scores()</code>, <code>information()</code></td></tr>
+</tbody></table></div>
+</div>
+<div class="blk"><h3>Funciones de R de la guía</h3><p>Pulsa una tarjeta para ver un ejemplo. Usa el buscador para encontrar cualquier función.</p>
+<input type="search" id="r_q" placeholder="Buscar función (p. ej., apply, which, merge)" aria-label="Buscar función de R">
+<div class="cards" id="r_cards" style="margin-top:12px"></div></div>
+<div class="blk"><h3>Prueba tus reflejos con R</h3><p>¿Qué devuelve cada línea? Escribe tu respuesta mentalmente y pulsa para comprobar.</p><div id="r_quiz"></div></div>
+</div>
+</section>
+
+<!-- ======================= TDS ======================= -->
+<section class="view" id="tds" hidden>
+<div class="w">
+<h2>Teoría de la Detección de Señales</h2>
+<p class="lead">Diapositivas TDS (Tema 1), script <code>1_TDS.R</code> y guía, págs. 4–11. Una persona decide «SÍ» cuando la evidencia <i>X</i> supera su criterio <i>X<sub>c</sub></i>. Con eso se separan dos cosas: cuánto discrimina (<i>d′</i>) y cuánto le cuesta decir que sí (<i>β</i>, <i>C</i>).</p>
+<div class="sub">
+<button data-jump="tds_sim">Simulador d′ y Xc</button><button data-jump="tds_datos">Desde los datos</button><button data-jump="tds_pasos">Los 4 pasos</button><button data-jump="tds_cmp">Comparar sujetos</button><button data-jump="tds_pagos">Matriz de pagos</button><button data-jump="tds_normal">La normal en R</button><button data-jump="tds_tarea">La tarea semanal</button>
+<button data-jump="tds_interp">Interpretar y redactar</button></div>
+<div class="blk">
+<h3>Paradigma experimental (diap. 12)</h3>
+<div class="two">
+<div><ul class="if">
+<li>Dos estados de la naturaleza: <b class="s">señal</b> (s) y <b class="p">ruido</b> (r), con probabilidades P(s) y P(r).</li>
+<li>Dos decisiones: SÍ o NO.</li>
+<li>Distribuciones condicionadas de la evidencia: f(x|s) y f(x|r). En el script, ruido N(0, 1) y señal N(d′, 1).</li>
+<li>Cuatro respuestas: <b>Acierto</b> (SÍ|s), <b>Error u omisión</b> (NO|s), <b>Falsa alarma</b> (SÍ|r) y <b>Rechazo correcto</b> (NO|r). E es el complementario de A, y RC el de FA.</li>
+</ul></div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Señal presente</th><th>Solo ruido</th></tr></thead>
+<tbody><tr><td><b>Dice SÍ</b></td><td class="g">Acierto (A)</td><td class="p">Falsa alarma (FA)</td></tr>
+<tr><td><b>Dice NO</b></td><td class="p">Error u omisión (E)</td><td class="g">Rechazo correcto (RC)</td></tr>
+<tr><td class="m">Suman 1</td><td class="m">P(A) + P(E) = 1</td><td class="m">P(FA) + P(RC) = 1</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="blk" id="tds_sim"></div>
+<div class="blk" id="tds_datos"></div>
+<div class="blk" id="tds_pasos"></div>
+<div class="blk" id="tds_cmp"></div>
+<div class="blk" id="tds_pagos"></div>
+<div class="blk" id="tds_normal"></div>
+<div class="blk" id="tds_tarea"></div>
+<div class="blk interp" id="tds_interp">
+<h3>Cómo se interpreta y se redacta: controladores aéreos de día y de noche</h3>
+<div class="comp"><b class="t">Contexto inventado (para practicar):</b> Un estudio de vigilancia evalúa a 40 controladores aéreos. Cada uno ve 200 pantallas con un avión no identificado (señal) y 200 sin él (ruido). La mitad trabaja en turno de día y la otra mitad de noche. Interesa saber si el turno de noche detecta peor o si solo responde distinto.</div>
+<div class="cards"><div class="card"><h4>1 · Describe los datos</h4><p>Turno de día: P(A) = .90 y P(FA) = .20. Turno de noche: P(A) = .80 y P(FA) = .20. Las tasas no son 0 ni 1, así que se pueden transformar en Z sin corrección.</p></div><div class="card"><h4>2 · Calcula y separa</h4><p>Día: d′ = 1.28 − (−0.84) = 2.12; C = −0.22; β = 0.63. Noche: d′ = 0.84 − (−0.84) = 1.68; C = 0; β = 1. Los de noche discriminan peor (d′ menor) y además tienen un criterio más conservador.</p></div><div class="card"><h4>3 · Interpreta con la matriz de pagos</h4><p>Omitir un avión es muchísimo más caro que una falsa alarma, así que el criterio óptimo es liberal (β &lt; 1). El turno de día se acerca a lo deseable; el de noche no: pierde sensibilidad (fatiga) y se vuelve más exigente para decir «sí», justo lo contrario de lo que conviene.</p></div><div class="card"><h4>4 · Limita la conclusión</h4><p>La TDS supone señal y ruido normales con la misma varianza. Los controladores no se asignaron al azar a los turnos (puede haber diferencias de experiencia) y la tarea de laboratorio no tiene las consecuencias reales de una omisión.</p></div></div>
+<div class="say"><b class="t">Así se redactaría en el informe:</b> «El turno de noche mostró menor sensibilidad que el de día (d′ = 1.68 frente a 2.12) y un criterio más conservador (β = 1.00 frente a 0.63). Es decir, no solo distingue peor los aviones del ruido, sino que además necesita más evidencia para dar la alarma. Dado que el coste de una omisión es muy superior al de una falsa alarma, ese desplazamiento del criterio es especialmente desfavorable. Se recomienda revisar la carga del turno nocturno y reforzar la consigna de alertar ante la duda. Estos resultados deben tomarse con cautela, porque los turnos no se asignaron al azar.»</div>
+<div class="tdsbox"><b class="t">Ojo al interpretar:</b> d′ y β miden cosas distintas: un sujeto puede discriminar bien y ser muy conservador. Una tasa alta de aciertos no significa buena discriminación si también hay muchas falsas alarmas. Y «liberal» no es «malo»: depende de los costes de cada error.</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= ROC ======================= -->
+<section class="view" id="roc" hidden>
+<div class="w">
+<h2>Curvas ROC</h2>
+<p class="lead">Diapositivas 40–61, script <code>2_ROC.R</code> y guía, págs. 12–16. Una curva ROC es la TDS con datos: cada punto de corte de un test es un criterio <i>X<sub>c</sub></i>, y la curva junta todos los cortes posibles.</p>
+<div class="sub"><button data-jump="roc_lab">Laboratorio con datos</button><button data-jump="roc_tabla">Tabla de cortes</button><button data-jump="roc_perf">Las 3 gráficas de ROCR</button><button data-jump="roc_bin">ROC desde la TDS</button><button data-jump="roc_cost">Corte óptimo y costes</button><button data-jump="roc_prev">Prevalencia</button><button data-jump="roc_delong">Comparar curvas</button><button data-jump="roc_interp">Interpretar y redactar</button></div>
+<div class="blk">
+<h3>Vocabulario de la diapositiva 44</h3>
+<div class="two">
+<div class="scroll"><table>
+<thead><tr><th>Estado real</th><th>Test dice «depresión»</th><th>Test dice «no depresión»</th></tr></thead>
+<tbody><tr><td>Depresión (s)</td><td class="g">A · verdadero positivo</td><td class="p">E · falso negativo</td></tr>
+<tr><td>No depresión (r)</td><td class="p">FA · falso positivo</td><td class="g">RC · verdadero negativo</td></tr></tbody></table></div>
+<div class="f" data-tex="S=P(A)=\frac{A}{A+E}\qquad Es=P(RC)=\frac{RC}{RC+FA}\qquad 1-Es=P(FA)\qquad \text{Precisión}=\frac{A}{A+FA}"></div>
+</div>
+<p>En <code>performance()</code> de ROCR, <code>"tpr"</code> = sensibilidad, <code>"fpr"</code> = 1 − especificidad, <code>"prec"</code> = precisión, <code>"sens"</code> y <code>"spec"</code>. La primera medida va al eje Y y la segunda al eje X.</p>
+</div>
+<div class="blk" id="roc_lab"></div>
+<div class="blk" id="roc_tabla"></div>
+<div class="blk" id="roc_perf"></div>
+<div class="blk" id="roc_bin"></div>
+<div class="blk" id="roc_cost"></div>
+<div class="blk" id="roc_prev"></div>
+<div class="blk" id="roc_delong">
+<h3>Comparar dos curvas: test de DeLong (diap. 60)</h3>
+<p>El test de DeLong compara dos tests en términos de AUC. En el ejemplo del profesor (predicción de hemorragia subaracnoidea, datos <code>aSAH</code> de pROC) el test 1 (S100B) tiene AUC = .73 y el test 2 (escala WFNS) AUC = .82; la diferencia es significativa (p = .027).</p>
+<pre class="codigo"><code>library(pROC)
+data(aSAH)
+roc1 &lt;- roc(aSAH$outcome, aSAH$s100b) # test 1
+roc2 &lt;- roc(aSAH$outcome, aSAH$wfns)  # test 2
+roc.test(roc1, roc2)
+# p-value = 0.02718, AUC1 = 0.73, AUC = 0.82</code></pre>
+<div class="say"><b class="t">Cómo leerlo:</b> la hipótesis nula es que las dos AUC son iguales. Con p &lt; .05 se concluye que WFNS clasifica mejor que S100B en esta muestra. Comparar AUC «a ojo» no basta: hace falta el contraste.</div>
+</div>
+<div class="blk interp" id="roc_interp">
+<h3>Cómo se interpreta y se redacta: cribado de depresión en atención primaria</h3>
+<div class="comp"><b class="t">Contexto inventado (para practicar):</b> Un centro de salud aplica un cuestionario de síntomas depresivos (0–21 puntos) a 120 pacientes. Una entrevista clínica, que hace de criterio de referencia, diagnostica depresión en 30 de ellos (prevalencia del 25 %). Se quiere un punto de corte para derivar a salud mental.</div>
+<div class="cards"><div class="card"><h4>1 · Describe la curva</h4><p>AUC = .86: si se elige al azar un paciente con depresión y otro sin ella, en el 86 % de los casos el primero puntúa más alto. Según la diapositiva 53, entre .70 y .90 son buenas clasificaciones.</p></div><div class="card"><h4>2 · Elige el corte</h4><p>El máximo de Youden está en X &gt; 9: S = .83 y Es = .79 (J = .62). Con X &gt; 7 se llega a S = .93 con Es = .66.</p></div><div class="card"><h4>3 · Mira la precisión</h4><p>Con X &gt; 9 hay 25 aciertos y 19 falsas alarmas: precisión = .57. Algo más de la mitad de los derivados tiene depresión. La precisión depende de la prevalencia: en población general, con menos casos, bajaría mucho.</p></div><div class="card"><h4>4 · Decide con los costes</h4><p>Si el objetivo es no dejar a nadie sin diagnosticar, conviene un corte más bajo (X &gt; 7), aunque aumente la carga de entrevistas. Si las plazas de salud mental son muy escasas, el de Youden.</p></div></div>
+<div class="say"><b class="t">Así se redactaría en el informe:</b> «El cuestionario discriminó adecuadamente entre pacientes con y sin depresión (AUC = .86). El punto de corte que maximiza el índice de Youden (X &gt; 9) ofrece una sensibilidad de .83 y una especificidad de .79; con él, el 57 % de los derivados tendría depresión (precisión), un valor condicionado por la prevalencia del 25 % de esta muestra de atención primaria. Como en un cribado una omisión es más grave que una falsa alarma, proponemos X &gt; 7 (sensibilidad .93), asumiendo una mayor carga de entrevistas de confirmación. Para comparar este cuestionario con otro habría que contrastar las dos AUC con el test de DeLong.»</div>
+<div class="tdsbox"><b class="t">Ojo al interpretar:</b> Sensibilidad y especificidad no cambian con la prevalencia; la precisión sí. El AUC resume todos los cortes, pero en la práctica se usa uno, que debe justificarse con la matriz de pagos. Y todo depende de la calidad del criterio de referencia y de que la muestra se parezca a la población donde se usará el test.</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= MDS ======================= -->
+<section class="view" id="mds" hidden>
+<div class="w">
+<h2>Escalamiento multidimensional</h2>
+<p class="lead">Diapositivas 62–100, script <code>3_MDS.R</code> y guía, págs. 17–24. El MDS parte de una matriz de distancias o disimilitudes entre objetos y busca un mapa de pocas dimensiones en el que esas distancias se conserven.</p>
+<div class="sub"><button data-jump="mds_datos">Los datos</button><button data-jump="mds_paso">Paso a paso (métrico)</button><button data-jump="mds_mapa">El mapa y sus giros</button><button data-jump="mds_stress">Stress y número de dimensiones</button><button data-jump="mds_recta">Carretera o línea recta</button><button data-jump="mds_eucl">Distancia euclídea</button><button data-jump="mds_eig">Autovalores (ideas previas)</button><button data-jump="mds_interp">Interpretar y redactar</button></div>
+<div class="blk">
+<h3>Métrico y no métrico (diap. 96)</h3>
+<div class="two">
+<div class="card"><h4>MDS métrico o clásico</h4><p><code>cmdscale()</code> de R base. Supone que la entrada son distancias lineales, como los kilómetros entre ciudades. Se resuelve «a mano» con la doble centración y los autovalores.</p></div>
+<div class="card"><h4>MDS no métrico u ordinal</h4><p><code>isoMDS()</code> de MASS (Shepard, 1962). Solo conserva el orden de las disimilitudes. Es iterativo: ajusta la configuración hasta minimizar el Stress. Es el más usado en ciencias del comportamiento.</p></div>
+</div>
+</div>
+<div class="blk" id="mds_datos"></div>
+<div class="blk" id="mds_paso"></div>
+<div class="blk" id="mds_mapa"></div>
+<div class="blk" id="mds_stress"></div>
+<div class="blk" id="mds_recta"></div>
+<div class="blk" id="mds_eucl"></div>
+<div class="blk" id="mds_eig"></div>
+<div class="blk interp" id="mds_interp">
+<h3>Cómo se interpreta y se redacta: cómo perciben los estudiantes las redes sociales</h3>
+<div class="comp"><b class="t">Contexto inventado (para practicar):</b> Veinticinco estudiantes de Psicología ordenan por preferencia ocho redes sociales. Se trasponen los datos, se calculan distancias euclídeas entre redes y se aplica un MDS no métrico con <code>isoMDS()</code>.</div>
+<div class="cards"><div class="card"><h4>1 · Describe los datos y el ajuste</h4><p>Matriz de 8 × 25 (redes × personas). Stress: 18 % con k = 1, 6 % con k = 2, 3 % con k = 3. Con dos dimensiones el ajuste es aceptable (&lt; 10 %) y la tercera apenas mejora.</p></div><div class="card"><h4>2 · Nombra las dimensiones</h4><p>La dimensión 1 separa redes de imagen y vídeo de redes de texto. La 2 separa uso personal de uso profesional. Son hipótesis: se nombran mirando qué objetos quedan en cada extremo.</p></div><div class="card"><h4>3 · Valida</h4><p>Se correlacionan las coordenadas con variables externas: la dimensión 1 con las horas de uso semanal (r = .71) y la 2 con el uso para buscar trabajo (r = .64). Si no hay validación, las etiquetas quedan como interpretación tentativa.</p></div><div class="card"><h4>4 · Limita</h4><p>Muestra pequeña y de una sola titulación. Los rangos de preferencia no son distancias percibidas: dos redes pueden estar «cerca» porque gustan igual, no porque se parezcan.</p></div></div>
+<div class="say"><b class="t">Así se redactaría en el informe:</b> «Se aplicó un MDS no métrico a las distancias euclídeas entre las preferencias de 25 estudiantes por ocho redes sociales. La solución bidimensional mostró un ajuste aceptable (Stress = 6 %), mientras que una tercera dimensión apenas lo mejoró (3 %), por lo que se retuvieron dos dimensiones por parsimonia e interpretabilidad. La primera dimensión diferencia redes centradas en imagen y vídeo de redes de texto, y la segunda opone el uso personal al profesional; ambas interpretaciones se apoyan en sus correlaciones con las horas de uso (r = .71) y con el uso para buscar empleo (r = .64). Al tratarse de una muestra pequeña y no probabilística de estudiantes, la configuración no debe generalizarse a otras poblaciones.»</div>
+<div class="tdsbox"><b class="t">Ojo al interpretar:</b> El signo y el orden de las dimensiones son arbitrarios: reflejar o rotar no cambia las distancias. No digas «mejora significativamente» si no hay contraste. Comprueba la calidad de los datos y explica de dónde salen.</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= TCT ======================= -->
+<section class="view" id="tct" hidden>
+<div class="w">
+<h2>Teoría Clásica de los Tests</h2>
+<p class="lead">Tema 2, script <code>4_TCT.R</code>, <code>plot.distractors.R</code> y guía, págs. 25–44. La TCT descompone la puntuación observada en verdadera más error, <i>X</i> = <i>V</i> + <i>E</i>, y estudia los ítems y la fiabilidad del test completo. Todos sus índices (p, r corregida, α, σ<sub>E</sub>) son <b>de la muestra</b>: con otras personas, los mismos ítems darían otros valores.</p>
+<div class="sub"><button data-jump="tct_sim">Simulador de test</button><button data-jump="tct_items">Tabla de ítems</button><button data-jump="tct_distr">Distractores</button><button data-jump="tct_fiab">Fiabilidad y error</button><button data-jump="tct_xv">X frente a V</button><button data-jump="tct_sb">Spearman-Brown</button><button data-jump="tct_alfa">Alfa y covarianzas</button><button data-jump="tct_azar">Corrección del azar</button><button data-jump="tct_cambio">¿Cambio real?</button><button data-jump="tct_teoria">Diseño de tests</button><button data-jump="tct_interp">Interpretar y redactar</button></div>
+<div class="blk" id="tct_sim"></div>
+<div class="blk" id="tct_items"></div>
+<div class="blk" id="tct_distr"></div>
+<div class="blk" id="tct_fiab"></div>
+<div class="blk" id="tct_xv"></div>
+<div class="blk" id="tct_sb"></div>
+<div class="blk" id="tct_alfa"></div>
+<div class="blk" id="tct_azar"></div>
+<div class="blk" id="tct_cambio"></div>
+<div class="blk" id="tct_teoria">
+<h3>Diseño y construcción de tests (diap. 3–22)</h3>
+<div class="cards">
+<div class="card"><h4>Tipos de tests</h4><p>Rendimiento óptimo o típico; papel o informatizado (fijo o adaptativo); referido a normas o a criterio; respuesta seleccionada o construida; velocidad o potencia.</p></div>
+<div class="card"><h4>Fases (Muñiz y Fonseca, 2019)</h4><p>Marco general, definición de la variable, especificaciones, construcción de ítems, edición, estudios piloto, otros instrumentos, aplicación, propiedades psicométricas y versión final.</p></div>
+<div class="card"><h4>TRO frente a TRT (diap. 11)</h4><p>Rendimiento óptimo: opción múltiple, distinguir omisiones de ítems no alcanzados, corregir el azar. Rendimiento típico: categorías ordenadas, sin tiempo límite, sesgos de aquiescencia, deseabilidad social y categorías extremas.</p></div>
+<div class="card"><h4>Cuantificación (diap. 14)</h4><p>Opción múltiple 1/0; respuesta construida con rúbricas; categorías ordenadas de 1 a 5 en ítems directos y de 5 a 1 en ítems inversos.</p></div>
+<div class="card"><h4>Redacción de ítems de opción múltiple</h4><p>Un contenido por ítem, idea principal en el enunciado, solo opciones plausibles (unas 3), una sola correcta, posición balanceada, sin «todas las anteriores», sin pistas ni humor.</p></div>
+<div class="card"><h4>DIF (diap. 19)</h4><p>Para el mismo nivel de rasgo, un grupo (focal) tiene menor probabilidad de acierto que otro (referencia). Uniforme o no uniforme. Se detecta con Mantel-Haenszel, regresión logística o TRI.</p></div>
+</div>
+<div class="f" data-tex="\text{DIF por regresión logística: }\operatorname{logit}P(X=1)=\beta_0+\beta_1\theta+\beta_2 g+\beta_3\theta g"></div>
+<p class="note">Si β₂ ≠ 0 con β₃ = 0, el DIF es uniforme; si β₃ ≠ 0, no uniforme. Mira el simulador de DIF en el módulo TRI.</p>
+</div>
+<div class="blk interp" id="tct_interp">
+<h3>Cómo se interpreta y se redacta: una prueba de razonamiento numérico en dos centros</h3>
+<div class="comp"><b class="t">Contexto inventado (para practicar):</b> Una prueba de razonamiento numérico de 20 ítems de 4 opciones se aplica a 350 estudiantes de 1.º de Bachillerato de dos centros: uno de una zona con nivel socioeconómico bajo (centro A) y otro con nivel alto (centro B). Sin límite estricto de tiempo; las omisiones se puntúan como error.</div>
+<div class="cards"><div class="card"><h4>1 · Describe el test y la muestra</h4><p>Media 11.4 (DT = 3.6). α = .78; mitades .66 → Spearman-Brown .80. σ<sub>E</sub> = 3.6·√.22 = 1.69 puntos. Muestra no probabilística, de dos centros.</p></div><div class="card"><h4>2 · Analiza los ítems</h4><p>El ítem 12 tiene p = .18 en el total, pero .09 en el centro A y .31 en el B. Su r corregida es .34 y la clave sube por grupos de rendimiento. El ítem 7 tiene r<sup>c</sup> = .08 y un distractor que eligen sobre todo los de rendimiento alto.</p></div><div class="card"><h4>3 · ¿Ítem difícil o muestra de nivel bajo?</h4><p>Una p baja no prueba que el ítem sea difícil «en sí»: la p de la TCT depende del nivel de la muestra. El ítem 12 discrimina bien y es difícil para estos estudiantes, pero lo sería menos en una muestra universitaria. Para separar la dificultad del ítem del nivel de las personas hace falta un modelo de TRI (parámetro b) o comparar con una muestra de referencia.</p></div><div class="card"><h4>4 · Decide</h4><p>Se mantiene el 12, que informa en el nivel alto. Se revisa el 7 por posible doble clave. Con σ<sub>E</sub> = 1.69, dos estudiantes que se diferencian en 2 puntos no son claramente distintos.</p></div></div>
+<div class="say"><b class="t">Así se redactaría en el informe:</b> «La prueba mostró una consistencia interna adecuada (α = .78; dos mitades corregidas = .80). El ítem 12 resultó el más difícil para esta muestra (p = .18), aunque discrimina bien (r<sup>c</sup> = .34); su dificultad varía mucho entre centros (.09 frente a .31), lo que refleja sobre todo diferencias en el nivel de los estudiantes y no necesariamente un defecto del ítem. El ítem 7 apenas discrimina (r<sup>c</sup> = .08) y uno de sus distractores atrae a los estudiantes de mayor rendimiento, por lo que se recomienda revisar su redacción. Los índices de la TCT dependen de la muestra, así que no deben trasladarse sin más a otras poblaciones; un análisis TRI permitiría estimar dificultades independientes del nivel de cada centro.»</div>
+<div class="tdsbox"><b class="t">Ojo al interpretar:</b> p, r<sup>c</sup>, α y σ<sub>E</sub> son de esta muestra: con personas más hábiles, los ítems parecen más fáciles; con una muestra más homogénea (menos variabilidad), α y r bajan aunque los ítems sean los mismos. Antes de llamar «difícil» o «malo» a un ítem, mira el nivel y la variabilidad de la muestra, el contenido del ítem y cómo se aplicó el test (tiempo, instrucciones sobre adivinar).</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= TRI ======================= -->
+<section class="view" id="tri" hidden>
+<div class="w">
+<h2>Teoría de Respuesta al Ítem</h2>
+<p class="lead">Tema 3 (partes 1–3), scripts <code>51_TRI_UNIDIMENSIONALIDAD.R</code>, <code>52_TRI_DICOTOMICOS.R</code>, <code>53_TRI_POLITOMICOS.R</code> y guía, págs. 45–74. La TRI modela la probabilidad de acertar cada ítem en función del nivel de rasgo θ.</p>
+<div class="sub"><button data-jump="tri_vs">TCT frente a TRI</button><button data-jump="tri_cci">CCI</button><button data-jump="tri_mod">Modelos anidados</button><button data-jump="tri_uni">Unidimensionalidad</button><button data-jump="tri_il">Independencia local</button><button data-jump="tri_ver">Verosimilitud</button><button data-jump="tri_fit">Ajuste del ítem</button><button data-jump="tri_cmp">Comparar modelos</button><button data-jump="tri_info">Información</button><button data-jump="tri_mrg">MRG</button><button data-jump="tri_dif">DIF</button><button data-jump="tri_inv">Invarianza</button><button data-jump="tri_cat">TAI</button><button data-jump="tri_corte">Puntos de corte</button><button data-jump="tri_interp">Interpretar y redactar</button></div>
+<div class="blk" id="tri_vs">
+<h3>¿Por qué TRI? (diap. 3–6)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Característica</th><th>TCT</th><th>TRI</th></tr></thead>
+<tbody>
+<tr><td>Modelo</td><td>Lineal</td><td>No lineal</td></tr>
+<tr><td>Nivel de análisis</td><td>Test</td><td>Ítem</td></tr>
+<tr><td>Relación ítem–rasgo</td><td>No especificada</td><td>Curva característica del ítem</td></tr>
+<tr><td>Supuestos</td><td>Débiles y fáciles de cumplir</td><td>Fuertes y difíciles de cumplir</td></tr>
+<tr><td>Invarianza</td><td>No</td><td>Sí, si el modelo ajusta</td></tr>
+<tr><td>Estadísticos de ítem</td><td><i>p<sub>j</sub></i>, <i>r<sub>jbp</sub></i></td><td><i>a<sub>j</sub></i>, <i>b<sub>j</sub></i>, <i>c<sub>j</sub></i></td></tr>
+<tr><td>Muestra para calibrar</td><td>200–500</td><td>En general más de 500</td></tr>
+<tr><td>Fiabilidad</td><td><i>r<sub>xx</sub></i>, <i>S<sub>e</sub></i> (igual para todos)</td><td><i>I</i>(θ), <i>SE</i>(θ) (para cada nivel)</td></tr>
+</tbody></table></div>
+<p>Problema fundamental de la TCT (diap. 4): con tres personas evaluadas con tests distintos (WAIS 54, Raven 58, Matrices 50) no se puede saber quién es más inteligente sin muestras equivalentes. En TRI, si los ítems están en la misma escala, sí (θ = 3.01, 2.64, 2.56).</p>
+</div>
+<div class="blk" id="tri_cci"></div>
+<div class="blk" id="tri_mod"></div>
+<div class="blk" id="tri_uni"></div>
+<div class="blk" id="tri_il"></div>
+<div class="blk" id="tri_ver"></div>
+<div class="blk" id="tri_fit"></div>
+<div class="blk" id="tri_cmp"></div>
+<div class="blk" id="tri_info"></div>
+<div class="blk" id="tri_mrg"></div>
+<div class="blk" id="tri_dif"></div>
+<div class="blk" id="tri_inv"></div>
+<div class="blk" id="tri_cat"></div>
+<div class="blk" id="tri_corte"></div>
+<div class="blk interp" id="tri_interp">
+<h3>Cómo se interpreta y se redacta: una escala de ansiedad ante los exámenes</h3>
+<div class="comp"><b class="t">Contexto inventado (para practicar):</b> Una escala de 10 ítems tipo Likert (1–5) sobre ansiedad ante los exámenes se aplica a 800 universitarios. Es un test de rendimiento típico: no hay respuestas correctas, se mide el nivel de rasgo. Se ajusta un modelo de respuesta graduada con <code>grm()</code>.</div>
+<div class="cards"><div class="card"><h4>1 · Supuestos y ajuste</h4><p>Análisis paralelo con correlaciones policóricas: 1 componente. Ningún ítem con comunalidad &lt; .09. Ajuste de ítems aceptable tras Bonferroni, salvo el ítem 4 («Duermo mal la noche antes»), que se revisa por su contenido más somático.</p></div><div class="card"><h4>2 · Lenguaje de rasgo, no de habilidad</h4><p>En un test de rendimiento típico no se habla de ítems «difíciles». Un umbral b alto indica que hace falta mucha ansiedad para elegir las categorías altas: el ítem es «intenso» o difícil de respaldar. El ítem 9 («Me quedo en blanco») tiene umbrales de 0.8 a 2.6; el ítem 1 («Me pongo nervioso»), de −1.9 a 0.4.</p></div><div class="card"><h4>3 · Precisión según el nivel de rasgo</h4><p>La información es máxima en θ ≈ 1 (SE ≈ .30) y baja por debajo de θ = −1 (SE &gt; .60). La escala distingue bien entre ansiedad media-alta y alta, pero poco entre personas con poca ansiedad.</p></div><div class="card"><h4>4 · Muestra y escala</h4><p>θ está en la escala de esta muestra (media 0, DT 1). «θ = 1» significa una DT por encima de la media de estos universitarios. En una muestra clínica la media sería mayor y los b, expresados en esa otra escala, saldrían más bajos: la invarianza de la TRI se cumple salvo una transformación lineal de la escala.</p></div></div>
+<div class="say"><b class="t">Así se redactaría en el informe:</b> «Se ajustó un modelo de respuesta graduada a la escala de ansiedad ante los exámenes (N = 800 universitarios), tras comprobar su unidimensionalidad (análisis paralelo: un componente). Los ítems más discriminativos fueron el 9 (a = 2.4) y el 3 (a = 2.1). Los umbrales indican que expresiones como «me quedo en blanco» solo se respaldan con niveles altos de ansiedad (b de 0.8 a 2.6), mientras que el nerviosismo general se respalda ya con niveles bajos. La escala mide con mayor precisión en niveles medio-altos de ansiedad (información máxima en θ ≈ 1; SE ≈ .30), lo que la hace útil para detectar estudiantes con ansiedad elevada, pero poco precisa para diferenciar niveles bajos. Las puntuaciones θ se refieren a esta población universitaria y deberían reescalarse para compararlas con muestras clínicas.»</div>
+<div class="tdsbox"><b class="t">Ojo al interpretar:</b> Un θ bajo no es «poca habilidad» si el test mide un rasgo (ansiedad, actitud): es «poco rasgo». Un ítem con b bajo no es «fácil» en sentido académico: es fácil de respaldar. Y en TCT una media baja de un ítem puede deberse a que la muestra tiene poco rasgo, no a que el ítem sea extremo. Relaciona siempre TRI con TCT: b con la media o p del ítem, a con la r corregida, la información con la fiabilidad.</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= INTEGRAR ======================= -->
+<section class="view" id="integrar" hidden>
+<div class="w">
+<h2>Analizar un test con TCT y TRI</h2>
+<p class="lead">Lo que el profesor espera al analizar datos o tablas: contexto, protocolo ordenado, interpretación crítica y lenguaje de TDS y ROC para explicar errores y decisiones.</p>
+<div id="int_body"></div>
+</div>
+</section>
+
+<!-- ======================= PRÁCTICA ======================= -->
+<section class="view" id="practica" hidden>
+<div class="w">
+<h2>Banco de preguntas</h2>
+<p class="lead">Las preguntas de los exámenes de práctica de TDS, ROC, MDS, TCT y TRI, con su solución comentada. Las de verdadero o falso y elección múltiple se corrigen solas; en las demás ves la solución y te puntúas tú.</p>
+<div id="pr_body"><p>Cargando preguntas…</p></div>
+</div>
+</section>
+
+<!-- ======================= RETOS ======================= -->
+<section class="view" id="retos" hidden>
+<div class="w">
+<h2>Retos de cálculo</h2>
+<p class="lead">Ejercicios generados al azar con los mismos cálculos que piden los exámenes. Escribe tu resultado, comprueba y mira la solución paso a paso. Cada vez que pulses «Otro», cambian los números.</p>
+<div id="re_body"></div>
+</div>
+</section>
+
+<!-- ======================= SIMULACRO ======================= -->
+<section class="view" id="simulacro" hidden>
+<div class="w">
+<h2>Simulacro de examen</h2>
+<p class="lead">Elige los temas y el número de preguntas. Se mezclan preguntas de todos los tipos, con cronómetro. Al terminar ves tu nota en las preguntas autocorregibles y repasas las demás con su solución.</p>
+<div id="si_body"></div>
+</div>
+</section>
+
+<!-- ======================= CÓDIGO ======================= -->
+<section class="view" id="codigo" hidden>
+<div class="w">
+<h2>Código R</h2>
+<p class="lead">Los scripts del profesor tal cual, y las versiones comentadas que unen diapositivas, guía y código. Busca una función, pulsa sobre su nombre en el código y verás qué hace.</p>
+<div id="co_body"><p>Cargando scripts…</p></div>
+</div>
+</section>
+
+<!-- ======================= FORMULARIO ======================= -->
+<section class="view" id="formulario" hidden>
+<div class="w">
+<h2>Formulario completo</h2>
+<p class="lead">Todas las fórmulas del curso con el significado de cada símbolo. Filtra por tema.</p>
+<div id="fo_body"></div>
+</div>
+</section>
+
+<!-- ======================= PROFESOR ======================= -->
+<section class="view" id="profesor" hidden>
+<div class="w">
+<h2>Lo que pide el profesor</h2>
+<p class="lead">El feedback de las prácticas convertido en una lista de comprobación. Repásala antes del examen: son los puntos que más se penalizan.</p>
+<div id="fb_body"></div>
+</div>
+</section>
+</main>
+
+<footer class="w" style="padding:30px 18px 50px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)">
+Base: diapositivas de Medición (Tema 1: TDS, ROC y MDS; Tema 2: TCT; Tema 3: TRI), guía para las prácticas en R y scripts del profesor. Los datos de ejemplo que no proceden de esos materiales están marcados como ilustrativos o simulados, y las fórmulas que no aparecen en las diapositivas, como complemento.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/m_tds.js"></script>
+<script src="js/m_roc.js"></script>
+<script src="js/m_mds.js"></script>
+<script src="js/m_tct.js"></script>
+<script src="js/m_tri.js"></script>
+<script src="js/m_extra.js"></script>
+<script src="js/m_banco.js"></script>
+<script>
+{
+const go = () => LAB.go((location.hash || '#inicio').slice(1));
+addEventListener('hashchange', go);
+if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

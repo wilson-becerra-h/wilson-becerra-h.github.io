@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de Medición"
+description: "TDS, ROC, MDS, TCT y TRI con simuladores, más de 600 preguntas resueltas, retos y simulacros."
+date: 2026-12-27
+categories: [recurso]
+destacada: false
+---
+
+He publicado el **Laboratorio de Medición**, un sitio interactivo para estudiar psicometría: detección de señales, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem. Tiene simuladores con gráficos en vivo, un banco de preguntas con solución, retos de cálculo, simulacros y ejemplos de cómo interpretar y redactar cada análisis.
+
+[Ver el recurso →](../recursos/laboratorio-medicion/index.html)

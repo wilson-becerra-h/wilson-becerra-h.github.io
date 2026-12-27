@@ -1,0 +1,65 @@
+---
+title: "Laboratorio de Medición: TDS, ROC, MDS, TCT y TRI"
+description: "Laboratorio interactivo de psicometría: simuladores de detección de señales, curvas ROC, escalamiento multidimensional, Teoría Clásica de los Tests y Teoría de Respuesta al Ítem, con más de 600 preguntas resueltas, retos de cálculo y simulacros."
+date: 2026-12-27
+categories: [TRI, fiabilidad, psicometría]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Portada del laboratorio con un mapa del curso: curvas de señal y ruido, curva ROC, mapa MDS, TCT y TRI"
+resources:
+  - lab/**
+---
+
+Un laboratorio para estudiar **medición en psicología** tocando: cada fórmula muestra sus números, cada gráfico se redibuja al mover un deslizador y cada simulador termina con una interpretación escrita. Recorre el temario completo de una asignatura de Medición, desde la detección de señales hasta los tests adaptativos.
+
+```{=html}
+<style>
+.wb-lab-frame{width:100%;height:max(700px,90vh);border:1px solid #26262B;border-radius:16px;background:#0a2540;display:block;margin:1.2rem 0 .6rem}
+.wb-lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.6rem}
+</style>
+<iframe class="wb-lab-frame" src="lab/index.html" title="Laboratorio de Medición" loading="lazy"></iframe>
+<div class="wb-lab-actions">
+  <a class="wb-colab" href="lab/index.html" target="_blank" rel="noopener">⤢ Abrir a pantalla completa</a>
+</div>
+```
+
+## Qué vas a encontrar
+
+| Módulo | Qué practicas |
+|:--|:--|
+| TDS | $d'$, $\beta$ y $C$; aciertos, omisiones, falsas alarmas y rechazos correctos; matriz de pagos |
+| ROC | Sensibilidad, especificidad, precisión, AUC, índice de Youden y punto de corte según los costes |
+| MDS | De una matriz de distancias a un mapa: matriz $B$, autovalores, coordenadas y Stress |
+| TCT | Simulador de un test: dificultad, discriminación, distractores, $\alpha$, Spearman-Brown y error típico |
+| TRI | CCI, modelos anidados, unidimensionalidad, verosimilitud, ajuste, información, MRG, DIF y test adaptativo |
+| Analizar datos | Protocolo TCT + TRI, mapa de errores y el simulador «¿ítem difícil o muestra de nivel bajo?» |
+| Práctica | Banco de preguntas con solución, retos de cálculo, simulacro cronometrado y formulario |
+
+## Una idea clave: ítem frente a muestra
+
+En la TCT, la proporción de aciertos $p$ de un ítem mezcla dos cosas: lo exigente que es el ítem y el nivel de las personas que lo responden. Un $p$ bajo no prueba que el ítem sea difícil; puede que la muestra tenga poco rasgo. La TRI separa ambas cosas porque sitúa ítems y personas en la misma escala $\theta$, aunque esa escala se fija con la muestra de calibración:
+
+$$
+P_j(\theta) = c_j + (1-c_j)\,\frac{1}{1+e^{-Da_j(\theta-b_j)}}, \qquad
+b' = \frac{b-\mu}{\sigma}, \qquad a' = a\,\sigma
+$$
+
+Si calibras con una muestra de media $\mu$ y desviación típica $\sigma$, los parámetros salen reescalados. Por eso la invarianza de la TRI se cumple salvo una transformación lineal. En tests de rendimiento típico (actitudes, ansiedad) se habla de **nivel de rasgo** y de ítems **difíciles de respaldar**, no de habilidad ni de ítems difíciles.
+
+## Para seguir
+
+- Cada módulo termina con un ejemplo de **cómo interpretar y redactar** los resultados con un contexto inventado.
+- El progreso del banco de preguntas se guarda solo en tu navegador.
+- Para ver una CCI con código en R, tienes [Curva característica del ítem (2PL) en R](../cci-2pl-r/index.html) y la [chuleta interactiva de TCT y TRI](../chuleta-tct-tri/index.html).
+
+## Referencias
+
+Abad, F. J., Olea, J., Ponsoda, V. y García, C. (2011). *Medición en ciencias sociales y de la salud*. Síntesis.
+
+Embretson, S. E. y Reise, S. P. (2000). *Item response theory for psychologists*. Lawrence Erlbaum.
+
+Macmillan, N. A. y Creelman, C. D. (2005). *Detection theory: A user's guide* (2.ª ed.). Lawrence Erlbaum.
+
+Muñiz, J. (2018). *Introducción a la psicometría: teoría clásica y TRI*. Pirámide.
+
+Muñiz, J. y Fonseca-Pedrero, E. (2019). Diez pasos para la construcción de un test. *Psicothema, 31*(1), 7–16.
