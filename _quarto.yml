@@ -47,8 +47,12 @@ website:
         href: recursos/index.qmd
       - text: "Ciencia de datos"
         href: ciencia-datos/index.qmd
-      - text: "Libro"
-        href: analisis-factorial/index.qmd
+      - text: "Libros"
+        menu:
+          - text: "Teoría de Respuesta al Ítem"
+            href: libro-tri/index.qmd
+          - text: "Análisis factorial"
+            href: analisis-factorial/index.qmd
       - text: "Blog"
         href: blog/index.qmd
       - text: "Novedades"

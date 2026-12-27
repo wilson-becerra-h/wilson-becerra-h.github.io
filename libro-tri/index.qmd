@@ -1,0 +1,73 @@
+---
+pagetitle: "Teoría de Respuesta al Ítem: el libro"
+title-block-style: none
+description: "Lanzamiento en 2027: libro de Teoría de Respuesta al Ítem en español, con talleres prácticos, datos y recursos."
+image: portada.png
+image-alt: "Portada del libro Teoría de Respuesta al Ítem, de Wilson Becerra"
+page-layout: custom
+section-divs: false
+---
+
+```{=html}
+<section class="wb-hero wb-libro">
+  <div class="wb-wrap">
+    <h1>Teoría de Respuesta <em>al Ítem</em></h1>
+    <div class="wb-lanzamiento">
+      <p class="wb-lanzamiento-fecha">Lanzamiento en 2027</p>
+      <p>Un libro en español que se irá publicando y actualizando durante el año, con talleres prácticos, datos, recursos y fuentes.</p>
+    </div>
+  </div>
+</section>
+<section class="wb-section" id="indice">
+  <div class="wb-wrap">
+    <div class="wb-indice">
+      <h2>Índice</h2>
+      <section class="wb-tema">
+        <h3><span>Tema 1</span>Introducción a los modelos de la Teoría de la Respuesta al Ítem</h3>
+        <ul>
+          <li><span>1.1</span>Fundamentos de la TRI</li>
+          <li><span>1.2</span>Supuestos básicos</li>
+          <li><span>1.3</span>Clasificación de los modelos de TRI</li>
+          <li><span>1.4</span>Modelos dicotómicos</li>
+        </ul>
+      </section>
+      <section class="wb-tema">
+        <h3><span>Tema 2</span>Métodos de estimación de parámetros</h3>
+        <ul>
+          <li><span>2.1</span>Identificabilidad</li>
+          <li><span>2.2</span>Estimación separada y simultánea</li>
+          <li><span>2.3</span>Estimación máximo-verosímil (JML, MML, CML)</li>
+          <li><span>2.4</span>Estimación bayesiana (MAP, EAP)</li>
+        </ul>
+      </section>
+      <section class="wb-tema">
+        <h3><span>Tema 3</span>Métodos de evaluación del ajuste del modelo a los datos</h3>
+        <ul>
+          <li><span>3.1</span>Evaluación de supuestos</li>
+          <li><span>3.2</span>Ajuste a nivel de ítem</li>
+          <li><span>3.3</span>Ajuste a nivel de test</li>
+          <li><span>3.4</span>Ajuste de la persona</li>
+        </ul>
+      </section>
+      <section class="wb-tema">
+        <h3><span>Tema 4</span>Modelos politómicos</h3>
+        <ul>
+          <li><span>4.1</span>Lógica de los modelos politómicos</li>
+          <li><span>4.2</span>Clasificación de los modelos politómicos</li>
+          <li><span>4.3</span>Modelos de respuesta ordinal</li>
+          <li><span>4.4</span>Modelos de respuesta nominal</li>
+        </ul>
+      </section>
+      <section class="wb-tema">
+        <h3><span>Tema 5</span>Modelos multidimensionales</h3>
+        <ul>
+          <li><span>5.1</span>Lógica de la TRI multidimensional</li>
+          <li><span>5.2</span>Parámetros de localización y discriminación multidimensional</li>
+          <li><span>5.3</span>Modelos multidimensionales para ítems dicotómicos</li>
+          <li><span>5.4</span>Modelos multidimensionales para ítems politómicos</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+```
