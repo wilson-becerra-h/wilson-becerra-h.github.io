@@ -1,0 +1,67 @@
+---
+title: "Laboratorio de estimación: de la media al metaanálisis"
+description: "Laboratorio interactivo de estadística con 17 módulos: muestreo, intervalos de confianza, valor p, d de Cohen, metaanálisis, regresión, ANOVA y ciencia abierta, con simuladores, retos y examen."
+date: 2026-12-27T19:00:00
+categories: [estadística, tamaño del efecto, intervalos de confianza, metaanálisis]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Sesenta intervalos de confianza de estudios sucesivos alrededor del valor verdadero; en rojo, los que no lo contienen"
+resources:
+  - laboratorio.html
+  - app/
+---
+
+«¿Funciona?» es una pregunta de sí o no. «¿**Cuánto** funciona, y con qué seguridad lo sabemos?» es mucho más útil. Este laboratorio, elaborado por Wilson Becerra, enseña estadística desde esa segunda pregunta: **mueves** los datos, **repites** mil estudios en un segundo y ves qué parte del resultado es efecto y qué parte es azar.
+
+```{=html}
+<style>
+.wb-lab-frame{width:100%;height:max(640px,88vh);border:1px solid #26262B;border-radius:16px;background:#000;display:block;margin:1.2rem 0 .6rem}
+.wb-lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.6rem}
+</style>
+<iframe class="wb-lab-frame" src="laboratorio.html" title="Laboratorio interactivo de estimación" loading="lazy"></iframe>
+<div class="wb-lab-actions">
+  <a class="wb-colab" href="laboratorio.html" target="_blank" rel="noopener">⤢ Abrir a pantalla completa</a>
+</div>
+```
+
+## Qué vas a encontrar
+
+| Bloque | Qué practicas |
+|:--|:--|
+| Las bases | Variables y diseño, descriptivos con datos que se arrastran, curva normal, muestreo y error típico |
+| Estimar | Intervalos de confianza y valor $p$, con miles de estudios simulados |
+| Comparar | Dos grupos, diseño pareado y $d$ de Cohen, con calculadoras para tus propios datos |
+| Acumular | Metaanálisis editable, sesgo de publicación, precisión y potencia |
+| Relacionar | Correlación, regresión, proporciones, riesgo y $\chi^2$ |
+| Diseños amplios | Contrastes, ANOVA, interacción y ciencia abierta |
+| Practicar | Guía para elegir análisis, 14 tipos de reto, examen mezclado, glosario, fórmulas y tablas |
+
+Cada módulo se explica en **tres niveles** (sencillo, intermedio y avanzado) e incluye errores frecuentes, código en R y preguntas con explicación.
+
+## Las fórmulas clave
+
+$$
+M \pm t_{.95}(N-1)\,\frac{s}{\sqrt{N}}, \qquad d = \frac{M_2 - M_1}{s_p}
+$$
+
+$$
+\hat\mu = \frac{\sum w_i d_i}{\sum w_i}, \qquad w_i = \frac{1}{v_i + \tau^2}
+$$
+
+## Cómo se calcula
+
+Todo funciona en el navegador, sin instalar nada, y los datos que pegues no salen de tu equipo. Las funciones estadísticas se han comprobado con R. Los métodos: Welch o varianza conjunta para dos medias, $t$ no central para el intervalo de $\delta$ con dos grupos, aproximación de Bonett (2008) en el diseño pareado, Fisher para $r$, Wilson y Newcombe para proporciones, y DerSimonian y Laird para efectos aleatorios.
+
+## Para seguir
+
+- Si la puntuación $z$ te suena lejana, empieza por el [laboratorio de la curva normal](../laboratorio-curva-normal/index.html).
+- Si estás con el TFM o la tesis, sigue con el [laboratorio de tesis](../laboratorio-tesis/index.html).
+- El temario sigue el enfoque del manual de Cumming y Calin-Jageman. Los textos, ejemplos y simuladores son propios; este recurso no está afiliado a los autores ni a la editorial.
+
+## Referencias
+
+Bonett, D. G. (2008). Confidence intervals for standardized linear contrasts of means. *Psychological Methods, 13*(2), 99-109. <https://doi.org/10.1037/1082-989X.13.2.99>
+
+Cumming, G., y Calin-Jageman, R. (2024). *Introduction to the new statistics: Estimation, open science, and beyond* (2.ª ed.). Routledge.
+
+Zou, G. Y. (2007). Toward using confidence intervals to compare correlations. *Psychological Methods, 12*(4), 399-413. <https://doi.org/10.1037/1082-989X.12.4.399>

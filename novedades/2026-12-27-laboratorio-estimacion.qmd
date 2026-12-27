@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de estimación"
+description: "17 módulos interactivos de estadística: intervalos de confianza, valor p, tamaño del efecto, metaanálisis, regresión, ANOVA y ciencia abierta."
+date: 2026-12-27T19:00:00
+categories: [recurso]
+destacada: false
+---
+
+He publicado el **Laboratorio de estimación**, para aprender estadística moviendo los datos: simuladores de muestreo, intervalos y valores *p*, calculadoras para tus propios datos, metaanálisis editable y planificación del tamaño de la muestra. Cada tema se explica en tres niveles, de sencillo a avanzado, y hay retos, examen y glosario para practicar.
+
+[Ver el recurso →](../recursos/laboratorio-estimacion/index.html)
