@@ -1,6 +1,6 @@
 ---
 title: "Laboratorio lavaan: ecuaciones estructurales que puedes tocar"
-description: "Escribe modelos en sintaxis lavaan, estímalos en el navegador y aprende con quince módulos de gráficas, fórmulas y código R de la versión 0.7-4."
+description: "Mueve, conecta y corta flechas de un modelo SEM y míralo reestimarse en vivo. Con ocho retos, quince módulos, fórmulas y código R de la versión 0.7-4."
 date: 2026-12-27T18:00:00
 categories: [SEM, AFC, lavaan, psicometría]
 lenguaje: Interactivo + R
@@ -14,12 +14,13 @@ resources:
 ```{=html}
 <p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
   <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#retos">Ir a los retos</a>
   <a class="wb-btn wb-btn-ghost" href="laboratorio.html#sintaxis">Empezar por la sintaxis</a>
   <a class="wb-btn wb-btn-ghost" href="laboratorio.html#novedades">Convertir código de la 0.6</a>
 </p>
 ```
 
-¿Qué pasa si liberas esa covarianza residual? ¿Y si fijas la carga en 0,80? Con lavaan la respuesta está a una línea de código. Este laboratorio la pone a un toque: cambias el modelo y ves moverse el diagrama, los parámetros, el ajuste y los residuos.
+¿Qué pasa si liberas esa covarianza residual? ¿Y si fijas la carga en 0,80? Con lavaan la respuesta está a una línea de código. Este laboratorio la pone a un toque: arrastras el valor de una flecha y todo el modelo se reajusta delante de ti.
 
 [![Escribe el modelo, estímalo y mira qué cambia.](thumbnail.png){fig-alt="Diagrama de senderos de tres factores junto a su sintaxis"}](laboratorio.html)
 
@@ -27,13 +28,15 @@ resources:
 
 | Parte | Qué haces |
 |:--|:--|
-| Banco de trabajo | Escribir y estimar modelos, añadir índices de modificación, comparar dos modelos y cargar tu propio CSV |
+| Diagrama vivo | Mover, conectar y cortar flechas, crear factores, cambiar un valor en directo y seguir las rutas que unen dos variables |
+| Banco de trabajo | Escribir sintaxis, ver la estimación paso a paso, hacer bootstrap en directo, comparar modelos y cargar tu propio CSV |
+| Retos | Ocho misiones que se comprueban solas, incluido un modelo oculto que hay que descubrir |
 | Fundamentos | Sintaxis, matrices, estimación, errores robustos y ajuste |
 | Modelos | Invarianza, mediación, crecimiento, ordinales, multinivel, AFE y ESEM |
 | En la práctica | Datos perdidos, puntuaciones y SAM, simulación en directo |
 | Novedades 0.7 | Qué ha cambiado y un conversor de código antiguo |
 
-Cada módulo tiene una gráfica con controles, las fórmulas, código para copiar, una salida real de R y dos preguntas.
+Cada módulo tiene una gráfica animada con controles, las fórmulas, código para copiar, una salida real de R y dos preguntas.
 
 ## La idea que lo une todo
 

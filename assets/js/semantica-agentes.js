@@ -129,7 +129,7 @@
   ["pointerup", "pointercancel"].forEach(function (n) { window.addEventListener(n, function () { arrastre = null; }); });
   cv.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !arrastre) sel = null; });
   if ("ResizeObserver" in window) new ResizeObserver(mide).observe(cv); else window.addEventListener("resize", mide);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; arranca(); }).observe(cv);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; arranca(); }).observe(cv);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dibuja(last / 1000); });
   fig._ir = function (f, s) { activo = false; boton(); fase = f; t = s; marca(); dibuja(1); }; // para capturas
   boton(); marca(); mide(); arranca();
