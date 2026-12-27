@@ -38,6 +38,8 @@ resources:
 
 Cada módulo se explica en **tres niveles** (sencillo, intermedio y avanzado) e incluye errores frecuentes, código en R y preguntas con explicación.
 
+Debajo de cada simulador hay un apartado de **análisis en detalle**, con gráficos que responden a lo que cambias arriba: curvas de compatibilidad, mapas de potencia, diagnóstico de residuos, influencia de cada dato o cada estudio, sesgo y precisión según el tamaño de la muestra. Pasa el cursor por encima para leer los valores exactos.
+
 ## Las fórmulas clave
 
 $$

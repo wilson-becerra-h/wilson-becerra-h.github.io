@@ -43,7 +43,7 @@ function fig(host, h, draw, o = {}) {
   const d = div(host, 'fig'), H = () => typeof h === 'function' ? h() : h;
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('role', o.drag ? 'group' : 'img'); s.setAttribute('aria-label', o.alt || 'Gráfico interactivo'); d.append(s);
   let act = null, foc = null;
-  const r = () => { const w = d.clientWidth; if (!w) return; const hh = H(); s.setAttribute('viewBox', `0 0 ${w} ${hh}`); s.setAttribute('height', hh); s.innerHTML = draw(w, hh); if (foc) $(`[data-d="${foc}"][tabindex]`, s)?.focus({ preventScroll: true }); };
+  const r = () => { const w = d.clientWidth; if (!w) return; const hh = H(); s.setAttribute('viewBox', `0 0 ${w} ${hh}`); s.setAttribute('height', hh); s.innerHTML = draw(w, hh); if (host._main === r) host._ex?.forEach(q => q()); if (foc) $(`[data-d="${foc}"][tabindex]`, s)?.focus({ preventScroll: true }); };
   if (o.drag) {
     const xy = e => { const b = s.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     s.addEventListener('pointerdown', e => { const t = e.target.closest('[data-d]'); if (!t) return; act = t.dataset.d; s.setPointerCapture(e.pointerId); e.preventDefault(); });
@@ -51,7 +51,7 @@ function fig(host, h, draw, o = {}) {
     ['pointerup', 'pointercancel'].forEach(k => s.addEventListener(k, () => act = null));
     s.addEventListener('keydown', e => { const t = e.target.closest('[data-d]'), m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!t || !m || !o.key) return; e.preventDefault(); foc = t.dataset.d; o.key(foc, ...m); foc = null; });
   }
-  d._r = r; obs.observe(d); return r; // el primer dibujo lo lanza el observador, ya con los datos listos
+  host._main ??= r; d._r = r; obs.observe(d); return r; // el primer dibujo lo lanza el observador, ya con los datos listos
 }
 // Escalas y ejes
 function ejes(w, h, [x0, x1], [y0, y1], m = {}) {
@@ -89,7 +89,7 @@ function pregunta(host, q, id, done) {
 }
 // Globo de información y botón de copiar
 const tip = document.createElement('div'); tip.className = 'tip'; document.body.append(tip);
-document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-t]'); if (!t || !t.dataset.t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.t; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = clamp(e.clientX + 14, 6, innerWidth - w - 6) + 'px'; tip.style.top = Math.max(6, e.clientY - 44) + 'px'; });
+document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-t]'); if (!t || !t.dataset.t) { if (!e.target.closest?.('[data-hov]')) tip.style.opacity = 0; return; } tip.textContent = t.dataset.t; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = clamp(e.clientX + 14, 6, innerWidth - w - 6) + 'px'; tip.style.top = Math.max(6, e.clientY - 44) + 'px'; });
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = b.previousElementSibling.innerText; navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); }, () => b.textContent = 'Selecciona el texto'); });
 // Registro de módulos
 const MOD = []; const modulo = (g, id, t, d, o) => MOD.push({ g, id, t, d, ...o });
