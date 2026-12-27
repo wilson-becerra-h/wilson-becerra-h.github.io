@@ -1,0 +1,109 @@
+---
+title: "De contar palabras a ChatGPT: cómo aprendieron las máquinas a leer"
+description: "Bolsa de palabras, embeddings, atención, BERT y GPT explicados con tres ítems de un cuestionario. Primera entrega de una serie sobre modelos de lenguaje."
+date: 2026-12-27
+categories: [LLM, lenguaje, psicometría]
+image: portada.png
+image-alt: "Tabla que cuenta las palabras de tres ítems: los dos que dicen lo contrario se parecen 0,80 y los dos que dicen casi lo mismo se parecen 0"
+---
+
+Lee estos tres ítems, inventados para esta entrada:
+
+- **A.** Me siento triste a menudo.
+- **B.** Me siento alegre a menudo.
+- **C.** Con frecuencia estoy decaído.
+
+Cualquier persona ve que A y C preguntan casi lo mismo y que B va en sentido contrario. Para un ordenador no es tan fácil. La historia de los modelos de lenguaje se puede contar como una serie de intentos de resolver este problema.
+
+Con esta entrada empiezo una serie de doce, una por semana, que sigue los capítulos de *Hands-On Large Language Models*, de Jay Alammar y Maarten Grootendorst (2024). El recorrido es el del libro. Las explicaciones, los ejemplos y las figuras son míos.
+
+## Primer intento: contar palabras
+
+La **bolsa de palabras** convierte cada frase en una lista de números. Se reúnen todas las palabras distintas y se cuenta cuántas veces aparece cada una. Después se comparan las listas, por ejemplo con el coseno del ángulo que forman, que aquí va de 0 (ninguna palabra en común) a 1 (las mismas palabras en la misma proporción).
+
+![Cada fila es un ítem y cada columna, una palabra. Abajo, el parecido según el coseno.](portada.png){fig-alt="Tabla de recuento de palabras de los ítems A, B y C. A y B comparten cuatro palabras y su parecido es 0,80. A y C no comparten ninguna y su parecido es 0"}
+
+El resultado es justo el contrario del que buscamos. A y B comparten cuatro de sus cinco palabras y obtienen un 0,80. A y C no comparten ninguna y obtienen un 0. Puedes comprobarlo en Python sin instalar nada:
+
+```python
+from collections import Counter
+from math import sqrt
+
+def coseno(x, y):
+    x, y = Counter(x.lower().split()), Counter(y.lower().split())
+    producto = sum(x[p] * y[p] for p in x)
+    largo = lambda v: sqrt(sum(n**2 for n in v.values()))
+    return producto / (largo(x) * largo(y))
+
+a = "Me siento triste a menudo"
+b = "Me siento alegre a menudo"
+c = "Con frecuencia estoy decaído"
+
+print(round(coseno(a, b), 2))  # 0.8
+print(round(coseno(a, c), 2))  # 0.0
+```
+
+Contar palabras sigue siendo útil, por ejemplo, para describir de qué trata un grupo de textos. Lo que no recoge es el significado.
+
+## Segundo intento: aprender de las compañías
+
+En 2013, **word2vec** cambió de estrategia: en lugar de contar palabras, aprende de sus vecinas (Mikolov et al., 2013). El modelo lee muchísimo texto y practica una tarea sencilla, decidir qué palabras suelen aparecer cerca de otras. Al terminar, cada palabra queda representada por una lista de números, su ***embedding***, y las palabras que se usan en contextos parecidos acaban con números parecidos.
+
+Así, «triste» y «decaído» pueden quedar cerca aunque se escriban de forma muy distinta. Quedan dos problemas:
+
+1. **Los contrarios también se parecen.** «Triste» y «alegre» aparecen en frases casi idénticas, así que sus *embeddings* pueden estar muy próximos. Si trabajas con ítems inversos, conviene recordarlo.
+2. **Cada palabra tiene un único *embedding*.** El «banco» del parque y el «banco» que concede hipotecas reciben los mismos números.
+
+## Tercer intento: mirar el contexto
+
+La **atención** resuelve el segundo problema. Al procesar una palabra, el modelo calcula cuánto le importa cada una de las demás y ajusta su representación. Nació como ayuda para la traducción automática (Bahdanau et al., 2015). Dos años después, el **Transformer** prescindió de la lectura palabra por palabra y se construyó en torno a ella (Vaswani et al., 2017). Como puede procesar toda la frase a la vez, se entrena mucho más rápido, y eso abrió la puerta a modelos enormes.
+
+De ahí salieron dos familias, que se distinguen por lo que cada palabra puede mirar:
+
+![Cada fila muestra qué palabras puede consultar el modelo al procesar la de la izquierda. En claro, las que consulta «banco».](atencion.png){fig-alt="Dos cuadrículas con la frase «El banco del parque está roto». En BERT, la palabra banco consulta las seis palabras. En GPT, solo consulta «El» y «banco»"}
+
+| | Representan | Generan |
+|:--|:--|:--|
+| **Ejemplo** | BERT (Devlin et al., 2019) | GPT |
+| **Qué miran** | Toda la frase | Solo lo anterior |
+| **Cómo aprenden** | Adivinan palabras tapadas | Adivinan la palabra siguiente |
+| **Para qué sirven** | Clasificar, agrupar, buscar | Redactar, resumir, conversar |
+
+En «El banco del parque está roto», BERT puede usar «parque» para saber de qué banco se trata. GPT, cuando llega a «banco», todavía no ha visto esa palabra. No es un defecto: si tu trabajo es escribir la palabra siguiente, no puedes hacer trampa mirándola.
+
+## De adivinar palabras a conversar
+
+La familia GPT creció muy deprisa: de los 117 millones de parámetros de la primera versión a los 175.000 millones de GPT-3 (Brown et al., 2020). Pero un modelo que solo completa texto todavía no es un asistente. Hacen falta al menos dos fases:
+
+1. **Preentrenamiento.** Aprende a predecir la palabra siguiente con cantidades inmensas de texto. Es la parte más cara.
+2. **Ajuste fino** (*fine-tuning*). Se sigue entrenando con una tarea más concreta, como seguir instrucciones. Es lo que convierte un modelo que completa frases en uno que responde preguntas.
+
+Alammar y Grootendorst llaman «modelos de lenguaje grandes» a las dos familias, también a las que no generan texto. Me parece buena idea: para muchas tareas de investigación, un modelo pequeño que represente bien los textos encaja mejor que un chatbot.
+
+## Qué cambia para quien trabaja con cuestionarios
+
+Volvamos a los tres ítems. Un buen modelo de *embeddings* de frases puede ayudarte a detectar ítems redundantes, comparar los de dos escalas o agrupar respuestas abiertas. Tres cautelas antes de lanzarse:
+
+- **Parecido semántico no es correlación empírica.** Que dos ítems digan algo similar no demuestra que las personas los respondan igual. Para eso siguen haciendo falta datos.
+- **Los modelos heredan sesgos** de los textos con los que se entrenan, y muchas veces no sabemos cuáles son esos textos.
+- **Los datos de participantes no se pegan en cualquier sitio.** Con un modelo cerrado, el texto viaja a los servidores del proveedor. Un modelo abierto puede ejecutarse en tu propio equipo.
+
+## Conclusión
+
+Primero contamos palabras, luego aprendimos de sus vecinas y después miramos la frase entera. Cada paso acercó un poco más los números al significado, y ninguno sustituye a comprobar con datos qué mide un cuestionario.
+
+En la próxima entrega: **cómo se trocea un texto**. Veremos qué es un *token* y por qué los modelos no leen exactamente palabras.
+
+## Referencias
+
+Alammar, J., y Grootendorst, M. (2024). *Hands-on large language models: Language understanding and generation*. O'Reilly Media.
+
+Bahdanau, D., Cho, K., y Bengio, Y. (2015). *Neural machine translation by jointly learning to align and translate*. arXiv. https://doi.org/10.48550/arXiv.1409.0473
+
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., et al. (2020). *Language models are few-shot learners*. arXiv. https://doi.org/10.48550/arXiv.2005.14165
+
+Devlin, J., Chang, M.-W., Lee, K., y Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. En *Proceedings of NAACL-HLT 2019* (pp. 4171-4186). Association for Computational Linguistics. https://doi.org/10.18653/v1/N19-1423
+
+Mikolov, T., Chen, K., Corrado, G., y Dean, J. (2013). *Efficient estimation of word representations in vector space*. arXiv. https://doi.org/10.48550/arXiv.1301.3781
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., y Polosukhin, I. (2017). *Attention is all you need*. arXiv. https://doi.org/10.48550/arXiv.1706.03762

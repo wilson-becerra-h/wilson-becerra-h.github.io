@@ -1,0 +1,11 @@
+---
+title: "Nueva serie en el blog: modelos de lenguaje, semana a semana"
+description: "Doce entradas para entender los modelos de lenguaje desde la psicometría. La primera va de contar palabras a ChatGPT."
+date: 2026-12-27T18:20:00
+categories: [blog]
+destacada: false
+---
+
+Empiezo una serie de doce entradas sobre modelos de lenguaje, una por semana, siguiendo los capítulos del libro de Alammar y Grootendorst (2024). La primera explica, con tres ítems de un cuestionario, cómo pasamos de contar palabras a modelos como BERT y GPT.
+
+[Leer la entrada →](../blog/posts/de-contar-palabras-a-chatgpt/index.html)
