@@ -45,6 +45,8 @@ website:
         href: index.qmd
       - text: "Psicometría"
         href: recursos/index.qmd
+      - text: "Libro TRI"
+        href: libro-tri/index.qmd
       - text: "Ciencia de datos"
         href: ciencia-datos/index.qmd
       - text: "Blog"

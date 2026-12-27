@@ -374,3 +374,22 @@ body.wb-datos {
 .wb-about-text > p > a { text-decoration: underline; text-underline-offset: .18em; }
 main :is(p, li, td, figcaption) a:not(.wb-btn, .wb-card, .wb-colab, .wb-pill, .wb-more, .listing-title, .no-external) { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .quarto-category, .quarto-category a, .quarto-categories, .listing-category { opacity: 1 !important; }
+
+// ---------- Libro de TRI: página de lanzamiento ----------
+.wb-libro { text-align: center;
+  &::before { display: none; }
+  h1 em { white-space: nowrap; }
+}
+.wb-lanzamiento { margin-top: 2.6rem;
+  p { margin: 0 auto; max-width: 520px; color: var(--wb-soft); }
+  .wb-lanzamiento-fecha { max-width: none; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.2; color: var(--wb-text); margin-bottom: .8rem; }
+}
+.wb-indice { max-width: 720px; margin: 0 auto; h2 { text-align: center; margin: 0 0 2.6rem; } }
+.wb-tema + .wb-tema { margin-top: 3rem; }
+.wb-tema {
+  h3 { font-size: 1.35rem; margin: 0 0 .8rem; span { display: block; font-size: .95rem; font-weight: 500; color: var(--wb-gold); margin-bottom: .2rem; } }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--wb-line); }
+  li { display: flex; gap: .9rem; border-bottom: 1px solid var(--wb-line); padding: .7rem 0; margin: 0; color: var(--wb-soft); span { color: var(--wb-muted); } }
+}
+// Con ocho enlaces en el menú, en pantallas justas queda el logo sin el nombre
+@media (min-width: 992px) and (max-width: 1099px) { .navbar-brand .navbar-title { display: none; } }
