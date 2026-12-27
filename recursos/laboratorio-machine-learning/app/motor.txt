@@ -1,0 +1,51 @@
+# Motor de los cuadernos: ejecuta una celda y devuelve las salidas en formato nbformat
+import os; os.environ['MPLBACKEND'] = 'agg'
+import json, io, ast, base64, contextlib, logging, traceback, warnings
+logging.getLogger('matplotlib').setLevel(logging.ERROR)
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use('agg')
+import matplotlib.pyplot as plt
+pd.set_option('display.width', 90, 'display.max_columns', 14, 'display.max_rows', 24)
+_ns, _sal = {}, []
+
+class _Txt(io.TextIOBase):
+    def write(self, t):
+        if t:
+            if _sal and _sal[-1]['output_type'] == 'stream': _sal[-1]['text'] += t
+            else: _sal.append({'output_type': 'stream', 'name': 'stdout', 'text': t})
+        return len(t)
+
+def _figuras(*a, **k):
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        for n in plt.get_fignums():
+            f = plt.figure(n)
+            if f.axes:
+                b = io.BytesIO(); f.savefig(b, dpi=110, bbox_inches='tight')
+                _sal.append({'output_type': 'display_data', 'metadata': {}, 'data': {'image/png': base64.b64encode(b.getvalue()).decode(), 'text/plain': 'Figura'}})
+        plt.close('all')
+plt.show = _figuras
+
+def _corre(code, nuevo, num):
+    global _ns
+    if nuevo: _ns = {'__name__': '__main__'}
+    _sal.clear(); plt.close('all'); t = _Txt()
+    with contextlib.redirect_stdout(t), contextlib.redirect_stderr(t), warnings.catch_warnings():
+        warnings.showwarning = lambda m, c, *a, **k: print('Aviso:', m)
+        warnings.filterwarnings('ignore', message='.*JsProxy')
+        try:
+            arbol = ast.parse(code, 'celda'); fin = None
+            if arbol.body and isinstance(arbol.body[-1], ast.Expr): fin = ast.Expression(arbol.body.pop().value)
+            exec(compile(arbol, 'celda', 'exec'), _ns)
+            if fin is not None:
+                v = eval(compile(fin, 'celda', 'eval'), _ns)
+                mpl = type(v[0] if isinstance(v, (list, tuple)) and v else v).__module__.startswith('matplotlib')
+                if v is not None and not mpl:
+                    d = {'text/plain': str(v) if isinstance(v, (pd.DataFrame, pd.Series)) else repr(v)}
+                    if isinstance(v, pd.DataFrame): d['text/html'] = v.to_html(border=0)
+                    _sal.append({'output_type': 'execute_result', 'execution_count': num, 'metadata': {}, 'data': d})
+        except BaseException as e:
+            ln = e.lineno if isinstance(e, SyntaxError) else next((f.lineno for f in reversed(traceback.extract_tb(e.__traceback__)) if f.filename == 'celda'), None)
+            _sal.append({'output_type': 'error', 'ename': type(e).__name__, 'evalue': (f'(línea {ln}) ' if ln else '') + str(e), 'traceback': []})
+        _figuras()
+    return json.dumps(_sal)

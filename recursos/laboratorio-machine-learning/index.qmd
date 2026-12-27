@@ -1,15 +1,17 @@
 ---
 title: "Laboratorio de machine learning: diez algoritmos que se entrenan delante de ti"
-description: "Laboratorio interactivo con simuladores, metodología y código en Python paso a paso: regresión, Ridge y LASSO, boosting, logística, KNN, árboles, bosques, SVM y K-means."
+description: "Doce cuadernos de Python que se ejecutan en el navegador, con simuladores, fórmulas y código paso a paso: regresión, Ridge y LASSO, boosting, logística, KNN, árboles, bosques, SVM y K-means."
 date: 2026-12-26T15:00:00
 categories: [machine learning, aprendizaje, ciencia de datos]
 body-classes: wb-datos
 include-before-body: ../../assets/datos-nav.html
 lenguaje: Python
 image: thumbnail.png
-image-alt: "Simulador de máquinas de soporte vectorial: una frontera curva rodea a un grupo de puntos y deja fuera al otro, con los controles al lado"
+image-alt: "Simulador de regresión logística: una recta separa dos grupos de puntos, con los controles al lado"
 resources:
   - laboratorio.html
+  - app/**
+  - notebooks/**
 ---
 
 ```{=html}
@@ -19,33 +21,34 @@ resources:
 </p>
 ```
 
-Un algoritmo se entiende mejor cuando lo ves equivocarse y corregirse. En este laboratorio, elaborado por Wilson Becerra, cada modelo se entrena **paso a paso en un gráfico**: puedes arrastrar los datos, añadir otros y mover los parámetros para ver qué cambia.
+Un algoritmo se entiende mejor cuando lo ves equivocarse y corregirse. En este laboratorio, elaborado por Wilson Becerra, cada algoritmo es un **cuaderno que se ejecuta en tu navegador**, sin instalar nada. Arriba, un simulador donde arrastras los datos y mueves los parámetros. Debajo, las fórmulas y el código en Python, que puedes editar y volver a ejecutar.
 
-[![El simulador de SVM con kernel RBF.](thumbnail.png){fig-alt="Simulador de SVM con una frontera curva que rodea a un grupo de puntos"}](laboratorio.html#svm)
+[![El simulador de regresión logística.](thumbnail.png){fig-alt="Simulador de regresión logística con la frontera entre dos grupos de puntos"}](laboratorio.html#logistica)
 
 ## Qué vas a encontrar
 
 | Algoritmo | Para qué sirve | Qué ves en el gráfico |
 |:--|:--|:--|
-| [Regresión lineal](laboratorio.html#lineal) | Predecir un número | La recta busca el menor error |
-| [Regresión polinómica](laboratorio.html#polinomica) | Predecir con curvas | El sobreajuste, grado a grado |
-| [Ridge y LASSO](laboratorio.html#regularizacion) | Frenar un modelo con muchas variables | Los coeficientes se encogen o desaparecen |
-| [Gradient boosting](laboratorio.html#boosting) | Predecir con tablas de datos | Cada árbol corrige al anterior |
-| [Regresión logística](laboratorio.html#logistica) | Clasificar con probabilidades | La frontera y el efecto del umbral |
-| [KNN](laboratorio.html#knn) | Clasificar por parecido | La votación de los vecinos |
-| [Árbol de decisión](laboratorio.html#arbol) | Clasificar con reglas | Cada pregunta parte el espacio |
-| [Bosque aleatorio](laboratorio.html#bosque) | Clasificar con muchos árboles | El voto conjunto suaviza los errores |
-| [SVM](laboratorio.html#svm) | Clasificar con el mayor margen | La calle, los vectores de soporte y el kernel |
-| [K-means](laboratorio.html#kmeans) | Encontrar grupos | Los centros se mueven hasta estabilizarse |
+| [Regresión lineal](laboratorio.html#lineal) | Predecir un número | La recta y el cuenco del error por el que baja |
+| [Regresión polinómica](laboratorio.html#polinomica) | Predecir con curvas | El sobreajuste, grado a grado, y su curva en U |
+| [Ridge y LASSO](laboratorio.html#regularizacion) | Frenar un modelo con muchas variables | El camino de los coeficientes hasta el cero |
+| [Gradient boosting](laboratorio.html#boosting) | Predecir con tablas de datos | Los errores que aprende cada árbol nuevo |
+| [Regresión logística](laboratorio.html#logistica) | Clasificar con probabilidades | La curva en S, la frontera y el umbral |
+| [KNN](laboratorio.html#knn) | Clasificar por parecido | La votación de los vecinos y qué k conviene |
+| [Árbol de decisión](laboratorio.html#arbol) | Clasificar con reglas | Cada pregunta, el árbol y cómo elige el corte |
+| [Bosque aleatorio](laboratorio.html#bosque) | Clasificar con muchos árboles | Los árboles por separado y su promedio |
+| [SVM](laboratorio.html#svm) | Clasificar con el mayor margen | La calle, los vectores de soporte y quién paga error |
+| [K-means](laboratorio.html#kmeans) | Encontrar grupos | Los centros en movimiento, el codo y la silueta |
 
 Además hay una sección de [metodología](laboratorio.html#metodologia), con los ocho pasos de un proyecto, la validación cruzada y las métricas, y otra para [comparar modelos](laboratorio.html#comparar) con los mismos datos.
 
 ## Cómo usarlo
 
-1. **Avanza paso a paso** con el botón principal y lee la frase que explica cada movimiento.
-2. **Haz los tres experimentos** de cada algoritmo. Están pensados para que el modelo falle.
-3. **Copia el código** en Colab o Jupyter y ejecútalo por orden. Debajo de cada bloque está su resultado.
-4. **Responde la pregunta final.** Tu progreso se guarda solo en tu navegador.
+1. **Juega con el simulador.** Se abre ya entrenado. Pulsa el botón principal para verlo aprender desde cero.
+2. **Haz los experimentos.** Muchos están pensados para que el modelo falle.
+3. **Ejecuta el código** con ▶. La primera vez Python tarda en arrancar, porque se descarga entero en tu navegador. También puedes abrir cada cuaderno en Colab o descargarlo.
+4. **Mueve los controles del código.** Algunas celdas tienen deslizadores que cambian la línea y la vuelven a ejecutar.
+5. **Responde la pregunta final.** Tu progreso se guarda solo en tu navegador.
 
 ## Dos ideas para no perderse
 
@@ -64,7 +67,8 @@ $$
 ## Antes de empezar
 
 - Los datos de los simuladores son inventados. Los del código son conjuntos abiertos incluidos en scikit-learn, salvo dos ejemplos con datos simulados que se indican.
-- El código se ha ejecutado con scikit-learn 1.10. Con otra versión los números pueden variar un poco.
+- El código se ejecuta con scikit-learn 1.8. En Colab, con otra versión, los números pueden variar un poco.
+- Los algoritmos de los simuladores se han comparado con los de scikit-learn con los mismos datos.
 
 ## Para seguir
 
