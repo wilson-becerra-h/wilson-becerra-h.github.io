@@ -19,46 +19,6 @@ C = E - E.mean(axis=0)
 C = C / np.linalg.norm(C, axis=1, keepdims=True)
 print("Sin la parte común, A-B:", (C[0] @ C[1]).round(2))
 print("Sin la parte común, A-C:", (C[0] @ C[2]).round(2))` },
-estructura: { t: 'Dentro del rasgo y fuera de él', usa: ['E_bf', 'rasgo_bf'], p: 'Una comprobación rápida de estructura, sin estimar ninguna red. Cambia <code>centrar</code> a <code>False</code> y compara.', py: `import numpy as np
-
-centrar = True                          # True es SQuID, False es coseno
-r = np.array(rasgo_bf)
-
-E = E_bf - E_bf.mean(axis=0) if centrar else E_bf
-U = E / np.linalg.norm(E, axis=1, keepdims=True)
-S = U @ U.T
-
-mismo = r[:, None] == r[None, :]        # parejas del mismo rasgo
-fuera_diag = ~np.eye(50, dtype=bool)    # sin comparar un ítem consigo mismo
-
-dentro = S[mismo & fuera_diag].mean()
-entre = S[~mismo].mean()
-print(f"media dentro del rasgo: {dentro:.3f}")
-print(f"media entre rasgos:     {entre:.3f}")
-
-# ¿El vecino más cercano de cada ítem es de su rasgo?
-np.fill_diagonal(S, -9)
-print(f"vecino del mismo rasgo: {(r[S.argmax(axis=1)] == r).mean():.0%} (al azar, 18 %)")` },
-jueces: { t: 'Alfa de Krippendorff con votos reales', usa: ['votos', 'rasgo'], p: '<code>votos</code> tiene 180 filas, una por ítem, y 5 columnas, una por rasgo. Cambia la última parte para ver el acuerdo de otro rasgo.', py: `import numpy as np
-
-V = np.array(votos)                     # 180 ítems x 5 rasgos
-r = np.array(rasgo)
-nombres = ["Neuroticismo", "Extraversión", "Apertura", "Cordialidad", "Responsabilidad"]
-
-def alfa(V):
-    m = V.sum(axis=1)                   # votos de cada ítem
-    N = m.sum()
-    observado = ((m**2 - (V**2).sum(axis=1)) / (m - 1)).sum() / N
-    total = V.sum(axis=0)
-    esperado = (N**2 - (total**2).sum()) / (N * (N - 1))
-    return 1 - observado / esperado
-
-print(f"alfa con los 180 ítems: {alfa(V):.3f}")
-
-# Votos que recibió el rasgo para el que se escribió cada ítem
-aciertos = V[np.arange(180), r] / 7
-for k, n in enumerate(nombres):
-    print(f"{n:16s} {aciertos[r == k].mean():.0%} de los votos")` },
 personas: { t: '¿Es casualidad? Compruébalo barajando', p: 'Baraja las etiquetas de rasgo muchas veces y mira si la diferencia real podría salir por azar. Es una prueba de permutación.', usa: ['E_bf', 'rasgo_bf'], py: `import numpy as np
 rng = np.random.default_rng(1)
 

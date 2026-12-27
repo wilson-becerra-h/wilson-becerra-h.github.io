@@ -66,13 +66,13 @@
     dibujar(s) { const a = I[s.q], por = C5.map(r => I.r.filter((x, i) => x === r && a[i] === r).length / 36), t = a.filter((x, i) => x === I.r[i]).length / 180; return { h: nums([['Acierto', pct(t)], ['Al azar', pct(.2)]]) + `<div class="barras" style="margin-top:18px">${por.map((v, r) => barra(RASGO[r], v)).join('')}</div>`, say: s.q === 'con' ? 'Parece un buen resultado. Ahora deja fuera el ítem que vas a clasificar.' : 'El acierto baja <b>del 82 % al 61 %</b>. Esta cifra describe mejor lo que pasará con un ítem nuevo.' }; }
   };
   CAPS.push({
-    id: 'jueces', nav: 'Jueces', parte: 'Del banco al test', titulo: 'Comparar a los modelos con jueces humanos', lead: 'La validez de contenido se pregunta a expertos. Aquí ves en qué coinciden siete jueces, tres modelos de lenguaje y dos métodos con vectores.', figs: [votos, acuerdo, confusion, circular], celda: 'jueces',
+    id: 'jueces', nav: 'Jueces', parte: 'Del banco al test', titulo: 'Comparar a los modelos con jueces humanos', lead: 'La validez de contenido se pregunta a expertos. Aquí ves en qué coinciden siete jueces, tres modelos de lenguaje y dos métodos con vectores.', figs: [votos, acuerdo, confusion, circular],
     formula: [['α = 1 − Dₒ / Dₑ', 'Alfa de Krippendorff: uno menos el desacuerdo observado entre el que saldría al azar. En estos votos da .58, un acuerdo moderado.']],
     clave: 'La mayoría de los jueces es una referencia, no la verdad. Con un acuerdo de .58, una parte del «error» del modelo es duda humana.',
     usado: [['Validez de contenido', 'Que los ítems representen el constructo. Se suele evaluar con jueces expertos.'], ['Alfa de Krippendorff', 'Acuerdo entre varios jueces, corregido por azar. Admite datos ausentes.'], ['Certidumbre', 'Proporción de réplicas en las que el método repite la misma respuesta. No garantiza que acierte.'], ['Circularidad', 'Evaluar con los mismos datos que se usaron para construir. Infla el resultado.']],
     ojo: 'Cien respuestas de un mismo modelo no son cien jueces. Repetir mide estabilidad, y un modelo puede equivocarse siempre igual.',
     quiz: [{ p: 'Un modelo clasifica un ítem igual en 100 de 100 réplicas. ¿Qué sabes?', o: ['Que es correcto', 'Que es estable', 'Que hay 100 jueces de acuerdo'], ok: 1, w: 'La estabilidad es una condición útil, pero el modelo puede repetir el mismo error.' }, { p: '¿Por qué baja el acierto al dejar fuera el ítem que se clasifica?', o: ['Porque hay menos datos y todo empeora', 'Porque el centro ya no contiene al propio ítem', 'Porque cambia el modelo de vectores'], ok: 1, w: 'Con 36 ítems por rasgo, cada uno pesa bastante en su centro y tira de él hacia sí mismo.' }],
-    fuentes: ['abad', 'std']
+    fuentes: ['abad', 'std', 'kri']
   });
 
   // ---------- 7. Deseabilidad ----------

@@ -98,7 +98,7 @@
     usado: [['Embedding', 'Lista de números que representa el significado de un texto. Una coordenada suelta no se interpreta.'], ['Coseno', 'Medida del ángulo entre dos vectores. Es la semejanza más usada con texto.'], ['Modelo de embeddings', 'El que produce los vectores. No se mezclan vectores de modelos distintos.'], ['t-SNE', 'Dibuja en un plano datos con muchas dimensiones. Conserva los vecinos, no las distancias grandes.']],
     ojo: 'Un coseno de .76 no es una correlación de .76 entre respuestas. Aquí sale entre estar calmado y estar tenso, y en las personas esa relación es de −.33.',
     quiz: [{ p: 'Dos ítems tienen un coseno de .90. ¿Qué puedes afirmar?', o: ['Que las personas responderán igual a los dos', 'Que el modelo los ve muy parecidos en significado', 'Que miden el mismo constructo'], ok: 1, w: 'Es una propiedad de los textos según un modelo. Lo que hagan las personas hay que comprobarlo con respuestas.' }, { p: '¿Cuántas filas tiene la matriz de vectores de 50 ítems contestados por 688 personas?', o: ['688', '50', '1.536'], ok: 1, w: 'Cada fila es un ítem. Las personas no intervienen en los vectores.' }],
-    fuentes: ['mez', 'abad']
+    fuentes: ['mez', 'abad', 'sem', 'bert']
   });
 
   // ---------- 3. Redundancia ----------
@@ -119,7 +119,7 @@
     usado: [['UVA', 'Análisis de variables únicas (Christensen et al., 2023). Detecta ítems redundantes con el solapamiento de sus conexiones.'], ['wTO', 'Solapamiento topológico ponderado: cuánto comparten dos ítems a sus vecinos.'], ['EBICglasso', 'Estima correlaciones parciales y pone a cero las débiles.'], ['bootEGA', 'Repite el análisis de redes muchas veces y mide si cada ítem cae siempre en el mismo grupo.']],
     ojo: 'Con vectores, el número de «casos» son coordenadas, no personas. Los errores típicos y los contrastes de esa red no significan lo habitual.',
     quiz: [{ p: 'Bajas mucho el umbral y desaparecen casi todos los ítems de una faceta. ¿Qué ha pasado?', o: ['Que el banco ya está limpio', 'Que has quitado contenido, no solo repeticiones', 'Que la faceta no existe'], ok: 1, w: 'Un umbral muy bajo trata como repetidos a ítems que solo son parecidos. Comprueba la cobertura después de cada filtro.' }, { p: '¿Por qué se usa .20 y no .25 con vectores?', o: ['Porque .25 deja pasar redundancias semánticas', 'Porque hay menos personas', 'Porque el coseno es siempre menor que .20'], ok: 0, w: 'Es la recomendación que sigue el artículo: con vectores, .25 resulta demasiado conservador para detectar repetidos.' }],
-    fuentes: ['uva', 'abad', 'mez']
+    fuentes: ['uva', 'abad', 'mez', 'egp']
   });
 
   // ---------- 4. Estructura ----------
@@ -145,12 +145,12 @@
     }
   };
   CAPS.push({
-    id: 'estructura', nav: 'Estructura', parte: 'Del texto a la estructura', titulo: 'Buscar los rasgos solo con el texto', lead: 'Con las semejanzas entre frases se puede hacer algo parecido a un factorial. Esto es lo que encuentra y esto es lo que no.', figs: [matriz, comu], celda: 'estructura',
+    id: 'estructura', nav: 'Estructura', parte: 'Del texto a la estructura', titulo: 'Buscar los rasgos solo con el texto', lead: 'Con las semejanzas entre frases se puede hacer algo parecido a un factorial. Esto es lo que encuentra y esto es lo que no.', figs: [matriz, comu],
     formula: [['SQuID: cos(a − m, b − m)', 'm es la media de todos los vectores del banco. Al restarla desaparece lo que comparten por ser frases del mismo tipo.'], ['NMI = 2 I(G, R) / (H(G) + H(R))', 'Información que comparten los grupos y los rasgos. Va de 0, ninguna relación, a 1, coincidencia completa.']],
     clave: 'La estructura del texto es una hipótesis barata. La estructura del test la deciden las respuestas.',
     usado: [['EGA', 'Análisis gráfico exploratorio (Golino et al., 2020). Estima una red y busca comunidades: hace el papel del factorial exploratorio.'], ['Walktrap', 'Algoritmo de comunidades. Un paseo al azar por la red se queda dentro de los grupos bien conectados.'], ['NMI', 'Información mutua normalizada. Compara dos maneras de agrupar.'], ['SQuID', 'Quita la media común del banco antes de comparar.'], ['CFA', 'Factorial confirmatorio con respuestas. En el cuaderno de R: CFI .911, RMSEA .064 con 15 ítems.']],
     ojo: 'Elegir la medida que mejor reproduce tu teoría y presentar ese resultado como prueba es un razonamiento circular. Decídela antes o compruébala con otros ítems.',
     quiz: [{ p: 'El EGA con vectores encuentra tus cinco rasgos. ¿Ya tienes evidencia de estructura interna?', o: ['Sí, equivale a un factorial', 'No, falta comprobarla con respuestas de personas', 'Solo si el NMI es 1'], ok: 1, w: 'La estructura interna, según los Standards, se refiere a las relaciones entre respuestas. El texto da una expectativa.' }, { p: '¿Qué hace SQuID?', o: ['Resta la media común a todos los ítems', 'Elimina los ítems inversos', 'Rota los factores'], ok: 0, w: 'Al quitar lo común, los contrastes entre ítems se ven mejor y aparecen relaciones negativas.' }],
-    fuentes: ['ega', 'mez', 'sem', 'std']
+    fuentes: ['ega', 'mez', 'sem', 'std', 'egp', 'lav']
   });
 }

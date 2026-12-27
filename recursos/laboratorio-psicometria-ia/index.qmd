@@ -41,11 +41,11 @@ Un modelo de lenguaje puede escribir miles de ítems en una tarde. ¿Cuántos si
 | 11. [Calibrar](laboratorio.html#calibrar) | Cuántas personas ahorra una predicción previa |
 | 12. [Con API](laboratorio.html#api) | El sitio para tu clave, con generación y clasificación de ítems |
 
-Cada capítulo explica el mismo análisis en R y en Python, paso a paso y con sus salidas. También hay [chuletas](laboratorio.html#chuletas) para imprimir y un [repaso](laboratorio.html#repaso) con preguntas, tarjetas y glosario.
+Cada capítulo empieza con los conceptos previos y sigue con el código explicado paso a paso. Python se usa para los modelos de lenguaje y R para la psicometría. También hay [chuletas](laboratorio.html#chuletas) para imprimir y un [repaso](laboratorio.html#repaso) con preguntas, tarjetas y glosario.
 
 ## Llévatelo
 
-- [Cuadernos y datos](laboratorio.html#cuadernos): cuatro cuadernos en R, cuatro en Python y uno mixto.
+- [Cuadernos y datos](laboratorio.html#cuadernos): tres cuadernos en R, dos en Python y uno mixto.
 - [Todo en un .zip](cuadernos/laboratorio-psicometria-ia.zip), con la versión para RStudio.
 
 ## ¿Hace falta una API?

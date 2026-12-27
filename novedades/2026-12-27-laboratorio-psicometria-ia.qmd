@@ -6,6 +6,6 @@ categories: [recurso]
 destacada: false
 ---
 
-Nuevo laboratorio interactivo para construir un test con ayuda de la IA y comprobar si funciona: filtras miles de ítems, los comparas con jueces y ves la fiabilidad y la validez de tu selección al momento. Cada análisis está explicado paso a paso en R y en Python, con cuadernos para descargar.
+Nuevo laboratorio interactivo para construir un test con ayuda de la IA y comprobar si funciona: filtras miles de ítems, los comparas con jueces y ves la fiabilidad y la validez de tu selección al momento. Cada capítulo empieza con los conceptos previos y explica el código paso a paso, con cuadernos en R y Python para descargar.
 
 [Ver el recurso →](../recursos/laboratorio-psicometria-ia/index.html)

@@ -46,7 +46,7 @@
     usado: [['R²p', 'R² calculado con predicciones fuera de muestra. Puede ser negativo.'], ['Ridge', 'Regresión que encoge los pesos para no aprenderse los datos de memoria.'], ['Validación cruzada anidada', 'Un bucle interior elige los ajustes y otro exterior mide el error con ítems apartados.'], ['Fuga de información', 'Que algo de los ítems de prueba se cuele en el entrenamiento. Por ejemplo, estandarizar antes de partir.']],
     ojo: 'Con 180 ítems, R²p cambia si cambias la semilla. En Python la relación con la escala sale .13 y en R .07. Repite con varias particiones antes de presumir de un número.',
     quiz: [{ p: 'Tu modelo tiene r = .60 y R²p = −.20. ¿Qué pasa?', o: ['Es imposible', 'Ordena bien, pero el tamaño de las predicciones está mal', 'El modelo es perfecto'], ok: 1, w: 'La correlación ignora la escala. R²p castiga predicciones desplazadas o exageradas. Pruébalo con el deslizador.' }, { p: 'Eliges el mejor λ mirando el error en el conjunto de prueba. ¿Qué cifra obtienes?', o: ['Una demasiado optimista', 'La correcta', 'Una demasiado pesimista'], ok: 0, w: 'La prueba ya ha intervenido en una decisión. Para eso sirve el bucle interior.' }],
-    fuentes: ['abad']
+    fuentes: ['abad', 'glm']
   });
 
   // ---------- 11. Calibrar ----------
