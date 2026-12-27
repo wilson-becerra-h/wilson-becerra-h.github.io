@@ -1,0 +1,217 @@
+---
+title: "«El 56 % está a favor»: qué te dice de verdad una encuesta"
+description: "Muestra, estimación, margen de error e intervalo de confianza explicados con una encuesta, un simulador y unas líneas de R. Capítulo 1 de la serie Nueva estadística."
+date: 2026-12-27T18:26:00
+categories: [nueva estadística, intervalos de confianza, estadística]
+image: portada.png
+image-alt: "Tres encuestas con sus intervalos de confianza y, debajo, un rombo más estrecho que las combina"
+---
+
+::: {.callout-note appearance="simple"}
+**Serie Nueva estadística, 1 de 16.** Cada semana, una idea de *Introduction to the New Statistics*, de Cumming y Calin-Jageman (2024), contada con mis palabras y con ejemplos propios.
+:::
+
+Una universidad se plantea abrir la biblioteca toda la noche. Pregunta a 600 estudiantes y publica el titular: **«El 56 % está a favor»**. ¿Significa eso que la mayoría del campus quiere el cambio?
+
+Nadie ha hablado con los miles de estudiantes que faltan. Aun así, esos 600 permiten decir algo útil sobre todos, siempre que digamos también cuánto podríamos equivocarnos.
+
+## 1. Pregunta «cuánto», no «sí o no»
+
+«¿Hay mayoría a favor?» solo admite dos respuestas, y las dos esconden información: un 51 % y un 90 % darían el mismo «sí». «**¿Qué porcentaje está a favor?**» obliga a dar una cantidad y permite añadir su incertidumbre. Ese cambio de pregunta es el punto de partida de la estadística basada en la estimación.
+
+## 2. Cuatro piezas para leer el titular
+
+- **Población:** todas las personas sobre las que queremos saber algo. Aquí, el alumnado de la universidad.
+- **Muestra:** las personas a las que hemos preguntado. Aquí, 600.
+- **Estimación puntual:** el mejor valor único que dan los datos. Aquí, 56 %.
+- **Margen de error:** el mayor error que cabe esperar razonablemente en esa estimación, con un 95 % de confianza.
+
+Para una proporción $p$ y una muestra aleatoria de tamaño $n$, el margen de error es aproximadamente:
+
+$$
+ME = 1{,}96\sqrt{\frac{p(1-p)}{n}} = 1{,}96\sqrt{\frac{0{,}56 \times 0{,}44}{600}} \approx 0{,}04
+$$
+
+Son 4 puntos. Si los restamos y los sumamos al 56 %, obtenemos el **intervalo de confianza del 95 %**: **[52, 60]**.
+
+El titular completo sería: «El 56 % está a favor, IC del 95 % [52, 60]». Todo el intervalo queda por encima del 50 %, así que los datos apuntan a una mayoría. Lo que no aclaran es si es ajustada o holgada.
+
+::: {.callout-tip}
+## No todo el intervalo pesa igual
+Los valores cercanos al centro son los más compatibles con los datos, y esa compatibilidad baja poco a poco hacia los extremos. El 60 % no es una frontera: un 60,5 % es casi tan plausible como un 59,5 %.
+:::
+
+## 3. ¿Y si repetimos la encuesta?
+
+Con otros 600 estudiantes, el resultado no sería exactamente 56 %. Esa diferencia entre muestras se llama **variabilidad muestral**, y se entiende mejor viéndola.
+
+En el simulador, tú decides el porcentaje real de la población, algo que en la vida real nunca se conoce. Cada línea es una encuesta nueva con su intervalo. En dorado, las que capturan el valor real; en rojo, las que no.
+
+```{=html}
+<style>
+.wb-ic{background:#0F0F11;border:1px solid #26262B;border-radius:16px;padding:1.2rem;margin:1.2rem 0;font-family:'Space Grotesk',system-ui,sans-serif;color:#EDEDEF}
+.wb-ic label{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;gap:.7rem;align-items:center;font-size:.9rem;margin:.3rem 0}
+.wb-ic input{width:100%;height:32px;accent-color:#E3B95F}.wb-ic output{color:#E3B95F;font-weight:600;text-align:right}
+.wb-ic-b{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.wb-ic button{background:#E3B95F;color:#0F0F11;border:1px solid #E3B95F;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.wb-ic button.sec{background:transparent;color:#E8E2D4;border-color:#55555E}
+.wb-ic button:focus-visible{outline:3px solid #8FB8A8;outline-offset:2px}
+.wb-ic svg{display:block;width:100%}
+.wb-ic p{font-size:.95rem;margin:.8rem 0 0;color:#C8C8CE}
+@media(max-width:500px){.wb-ic label{grid-template-columns:6.4rem 1fr 3.2rem}}
+</style>
+<div class="wb-ic" id="wbic">
+<label>Apoyo real <input type="range" data-k="p" min="10" max="90" value="54"><output></output></label>
+<label>Personas por encuesta <input type="range" data-k="n" min="100" max="2400" step="50" value="600"><output></output></label>
+<div class="wb-ic-b"><button type="button" data-add="1">Hacer 1 encuesta</button><button type="button" data-add="20">Hacer 20</button><button type="button" class="sec" data-add="0">Empezar de cero</button></div>
+<svg viewBox="0 0 600 350" role="img" aria-label="Intervalos de confianza de las últimas 20 encuestas simuladas"></svg>
+<p aria-live="polite"></p>
+</div>
+<script>
+(function(){
+var r=document.getElementById('wbic'),q=r.querySelectorAll('input'),svg=r.querySelector('svg'),msg=r.querySelector('p'),v={},enc=[],tot=0,ok=0;
+function f(x,d){return x.toFixed(d).replace('.',',')}
+function leer(){q.forEach(function(e){v[e.dataset.k]=+e.value;e.parentNode.querySelector('output').textContent=e.value+(e.dataset.k==='p'?' %':'')})}
+function encuesta(){var k=0;for(var i=0;i<v.n;i++)if(Math.random()*100<v.p)k++;
+  var p=k/v.n,m=196*Math.sqrt(p*(1-p)/v.n),e={p:100*p,m:m,ok:Math.abs(100*p-v.p)<=m};
+  enc.push(e);if(enc.length>20)enc.shift();tot++;if(e.ok)ok++}
+function X(x){return 300+(x-v.p)/16*280}
+function pinta(){var g='',i,x;
+  for(i=-15;i<=15;i+=5){x=X(v.p+i);if(v.p+i<0||v.p+i>100)continue;
+    g+='<path d="M'+x+' 10V318" stroke="#26262B"/><text x="'+x+'" y="342" fill="#C8C8CE" font-size="16" text-anchor="middle">'+(v.p+i)+' %</text>'}
+  g+='<path d="M300 10V318" stroke="#8FB8A8" stroke-width="2.5" stroke-dasharray="6 5"/>';
+  enc.forEach(function(e,j){var y=20+j*15.3,c=e.ok?'#E3B95F':'#F07A6A',a=Math.max(4,X(e.p-e.m)),b=Math.min(596,X(e.p+e.m));
+    g+='<path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="'+(e.ok?2.5:4)+'"/><circle cx="'+X(e.p)+'" cy="'+y+'" r="4.5" fill="'+c+'"/>'});
+  svg.innerHTML=g;
+  if(!tot){msg.textContent='La línea discontinua es el apoyo real. Pulsa un botón para encuestar.';return}
+  var u=enc[enc.length-1];
+  msg.textContent='Última encuesta: '+f(u.p,1)+' % ± '+f(u.m,1)+'. '+(tot===1?(ok?'Captura':'No captura')+' el valor real.':'Llevas '+tot+' encuestas y '+ok+' capturan el valor real ('+f(100*ok/tot,0)+' %).')}
+function reset(){enc=[];tot=0;ok=0;leer();pinta()}
+q.forEach(function(e){e.addEventListener('input',reset)});
+r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.add;if(!k)return reset();while(k--)encuesta();pinta()})});
+leer();for(var i=0;i<20;i++)encuesta();pinta();
+})();
+</script>
+```
+
+Prueba dos cosas:
+
+1. **Pulsa «Hacer 20» varias veces.** A la larga, alrededor del 95 % de los intervalos captura el valor real. Eso es lo que significa el 95 %: describe lo que hace el método cuando se repite muchas veces.
+2. **Pasa de 600 a 2400 personas.** Los intervalos se quedan en la mitad. Para reducir el margen de error a la mitad hace falta **cuatro veces** más muestra, porque $n$ está dentro de una raíz cuadrada.
+
+En la vida real solo tienes una de esas líneas y no sabes de qué color es.
+
+## 4. Lo que el margen de error no cuenta
+
+El margen de error solo mide la variabilidad muestral. No avisa de otros problemas:
+
+- **Quién contesta.** Si la encuesta se hizo a las once de la noche en la puerta de la biblioteca, la muestra está sesgada, y ampliarla no lo arregla.
+- **Cómo se pregunta.** «¿Apoyas mejorar los servicios?» y «¿Apoyas gastar más en vigilancia nocturna?» no miden lo mismo.
+- **Qué no se publica.** Si hubo cinco encuestas y solo se difundió la más favorable, su intervalo ya no merece la misma confianza.
+
+De ahí salen dos hábitos de la **ciencia abierta**: preguntar si tenemos la historia completa y buscar **replicaciones**, es decir, estudios que repitan el original con una muestra nueva. No es una precaución teórica: Begley y Ellis (2012) contaron que solo se pudieron confirmar 6 de 53 hallazgos destacados de la investigación sobre el cáncer.
+
+## 5. Mejor varias encuestas que una
+
+Imagina que otras dos encuestas hacen la misma pregunta. En lugar de elegir la que más nos guste, podemos combinarlas con un **metaanálisis**, que da más peso a las más precisas:
+
+```{r}
+#| label: metaanalisis
+encuestas <- data.frame(
+  nombre = c("Encuesta 1", "Encuesta 2", "Encuesta 3"),
+  p = c(0.56, 0.52, 0.55),
+  n = c(600, 450, 800)
+)
+
+# Error típico y peso de cada encuesta (modelo de efecto fijo)
+encuestas$et <- with(encuestas, sqrt(p * (1 - p) / n))
+peso <- 1 / encuestas$et^2
+
+combinada <- sum(peso * encuestas$p) / sum(peso)
+et_comb   <- sqrt(1 / sum(peso))
+
+resumen <- rbind(
+  encuestas[, c("nombre", "p", "et")],
+  data.frame(nombre = "Combinación", p = combinada, et = et_comb)
+)
+resumen$inf <- resumen$p - 1.96 * resumen$et
+resumen$sup <- resumen$p + 1.96 * resumen$et
+
+data.frame(
+  encuesta = resumen$nombre,
+  round(100 * resumen[, c("p", "inf", "sup")], 1)
+)
+```
+
+```{r}
+#| label: fig-bosque
+#| code-fold: true
+#| code-summary: "Ver el código del gráfico"
+#| fig-cap: "Gráfico de bosque: cada punto es una encuesta con su IC del 95 % y el rombo es la combinación. Datos inventados."
+#| fig-alt: "Tres intervalos de confianza y un rombo más estrecho, centrado cerca del 54,6 %, que resume los tres"
+#| fig-width: 8
+#| fig-height: 4.5
+library(ggplot2)
+
+resumen$y <- 4:1
+rombo <- with(resumen[4, ], data.frame(
+  x = 100 * c(inf, p, sup, p),
+  y = c(1, 1.22, 1, 0.78)
+))
+
+g <- ggplot(resumen[1:3, ]) +
+  geom_vline(xintercept = 50, colour = "#8FB8A8", linetype = "dashed") +
+  geom_segment(aes(x = 100 * inf, xend = 100 * sup, y = y, yend = y),
+               colour = "#E8E2D4", linewidth = 1.1) +
+  geom_point(aes(100 * p, y), colour = "#E8E2D4", size = 4) +
+  geom_polygon(data = rombo, aes(x, y), fill = "#E3B95F") +
+  scale_y_continuous(breaks = 4:1, labels = resumen$nombre, limits = c(0.5, 4.4)) +
+  labs(x = "Estudiantes a favor (%)", y = NULL) +
+  theme_minimal(base_size = 15) +
+  theme(
+    plot.background    = element_rect(fill = "#0F0F11", colour = NA),
+    panel.background   = element_rect(fill = "#0F0F11", colour = NA),
+    panel.grid.major   = element_line(colour = "#26262B"),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.y = element_blank(),
+    text               = element_text(colour = "#C8C8CE"),
+    axis.text          = element_text(colour = "#C8C8CE"),
+    plot.margin        = margin(14, 20, 10, 10)
+  )
+
+ggsave("portada.png", g, width = 8, height = 4.5, dpi = 150)
+g
+```
+
+Fíjate en la encuesta 2: por sí sola incluye valores por debajo del 50 %. No contradice a las demás, solo es menos precisa. El rombo es más estrecho que cualquiera de las tres líneas porque reúne la información de 1850 personas.
+
+## Ponte a prueba
+
+Un titular dice: «El 48 % aprueba la medida, con un margen de error de 3 puntos». Piensa tu respuesta antes de abrir cada una.
+
+<details><summary>¿Cuál es el intervalo de confianza?</summary>
+
+De 45 % a 51 %: la estimación puntual menos y más el margen de error.
+</details>
+
+<details><summary>¿Se puede afirmar que la mayoría la rechaza?</summary>
+
+No con seguridad. El intervalo incluye valores por encima del 50 %, así que una mayoría a favor sigue siendo compatible con los datos. Además, no aprobar no es lo mismo que rechazar: puede haber personas indecisas.
+</details>
+
+<details><summary>¿Cuánta muestra haría falta para bajar a 1,5 puntos?</summary>
+
+Unas cuatro veces la actual, porque el margen se reduce a la mitad.
+</details>
+
+## Conclusión
+
+La próxima vez que leas un porcentaje, hazle tres preguntas: **¿cuál es su intervalo?, ¿de dónde sale la muestra? y ¿hay otros estudios que digan lo mismo?**
+
+En la próxima entrada: cómo evitar engañarnos al diseñar un estudio, con el capítulo 2 del libro.
+
+## Referencias
+
+Begley, C. G., y Ellis, L. M. (2012). Raise standards for preclinical cancer research. *Nature*, *483*(7391), 531-533. <https://doi.org/10.1038/483531a>
+
+Cumming, G., y Calin-Jageman, R. (2024). *Introduction to the new statistics: Estimation, open science, and beyond* (2.ª ed.). Routledge. <https://doi.org/10.4324/9781032689470>

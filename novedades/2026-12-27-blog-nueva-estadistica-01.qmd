@@ -1,0 +1,11 @@
+---
+title: "Empieza la serie Nueva estadística: qué te dice una encuesta"
+description: "Una entrada a la semana, 16 capítulos. La primera: margen de error e intervalos de confianza, con simulador."
+date: 2026-12-27T18:26:00
+categories: [blog]
+destacada: false
+---
+
+Empieza en el blog la serie **Nueva estadística**: una entrada a la semana inspirada en cada capítulo de *Introduction to the New Statistics*. La primera explica cómo leer una encuesta y trae un simulador para ver qué significa el 95 % de confianza.
+
+[Leer la entrada →](../blog/posts/nueva-estadistica-01-preguntas/index.html)
