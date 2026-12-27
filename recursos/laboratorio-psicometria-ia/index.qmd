@@ -20,7 +20,7 @@ resources:
 </p>
 ```
 
-Un modelo de lenguaje puede escribir miles de ítems en una tarde. ¿Cuántos sirven? Este laboratorio, elaborado por Wilson Becerra, recorre el camino completo con los datos agregados de un estudio real: 3.030 ítems generados, siete jueces, tres modelos y las respuestas de 263 personas.
+Un modelo de lenguaje puede escribir miles de ítems en una tarde. ¿Cuántos sirven? Este laboratorio recorre el camino completo con los datos agregados de un estudio real: 3.030 ítems generados, siete jueces, tres modelos y las respuestas de 263 personas.
 
 [![Monta un test con cada filtro y compáralo con doscientos tests al azar.](thumbnail.png){fig-alt="Simulador de construcción de un test con fiabilidad, PAC y validez"}](laboratorio.html#construir)
 
