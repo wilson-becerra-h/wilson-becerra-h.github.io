@@ -47,6 +47,8 @@ website:
         href: recursos/index.qmd
       - text: "Ciencia de datos"
         href: ciencia-datos/index.qmd
+      - text: "Libro"
+        href: analisis-factorial/index.qmd
       - text: "Blog"
         href: blog/index.qmd
       - text: "Novedades"
@@ -55,6 +57,38 @@ website:
         href: sobre-mi.qmd
       - text: "Contacto"
         href: contacto.qmd
+  page-navigation: true
+  sidebar:
+    - id: analisis-factorial
+      title: "Análisis factorial 2027"
+      style: docked
+      collapse-level: 1
+      contents:
+        - text: "Portada del libro"
+          href: analisis-factorial/index.qmd
+        - analisis-factorial/01-introduccion.qmd
+        - section: "2 · Conceptos previos"
+          contents:
+            - analisis-factorial/02-1-algebra-matrices.qmd
+            - analisis-factorial/02-2-normal-multivariante.qmd
+            - analisis-factorial/02-3-componentes-principales.qmd
+        - section: "3 · Análisis factorial exploratorio"
+          contents:
+            - analisis-factorial/03-1-modelo-afe.qmd
+            - analisis-factorial/03-2-extraccion.qmd
+            - analisis-factorial/03-3-numero-factores.qmd
+            - analisis-factorial/03-4-rotacion.qmd
+        - section: "4 · Análisis factorial confirmatorio"
+          contents:
+            - analisis-factorial/04-1-modelo-afc.qmd
+            - analisis-factorial/04-2-fases-modelo.qmd
+            - analisis-factorial/04-3-invarianza.qmd
+            - analisis-factorial/04-4-otros-modelos.qmd
+        - analisis-factorial/05-software.qmd
+        - analisis-factorial/talleres.qmd
+        - analisis-factorial/datos.qmd
+        - analisis-factorial/recursos.qmd
+        - analisis-factorial/fuentes.qmd
   page-footer:
     left: "© 2026 Wilson Alexis Becerra Herrera · Madrid · Hecho con [Quarto](https://quarto.org)"
     center: "[Aviso legal](/aviso-legal.qmd) · [Privacidad](/privacidad.qmd) · [Cookies](/cookies.qmd)"

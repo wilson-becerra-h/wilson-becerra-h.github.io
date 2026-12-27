@@ -1,0 +1,5 @@
+---
+title: "3.3 · Reglas para la selección de factores"
+---
+
+{{< include _lanzamiento.qmd >}}

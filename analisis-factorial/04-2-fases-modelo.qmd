@@ -1,0 +1,5 @@
+---
+title: "4.2 · Fases en la elaboración del modelo"
+---
+
+{{< include _lanzamiento.qmd >}}

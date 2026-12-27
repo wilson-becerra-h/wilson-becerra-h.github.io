@@ -1,0 +1,5 @@
+---
+title: "4.1 · El modelo AFC"
+---
+
+{{< include _lanzamiento.qmd >}}

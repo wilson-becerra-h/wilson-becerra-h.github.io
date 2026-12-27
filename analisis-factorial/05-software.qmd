@@ -1,0 +1,5 @@
+---
+title: "5 · Software para análisis factorial"
+---
+
+{{< include _lanzamiento.qmd >}}
