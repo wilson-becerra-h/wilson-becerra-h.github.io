@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de psicometría con IA"
+description: "De 3.064 ítems escritos por modelos de lenguaje a un test que se comprueba con personas. Doce capítulos con código en R y Python."
+date: 2026-12-27T20:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para construir un test con ayuda de la IA y comprobar si funciona: filtras miles de ítems, los comparas con jueces y ves la fiabilidad y la validez de tu selección al momento. Cada análisis está explicado paso a paso en R y en Python, con cuadernos para descargar.
+
+[Ver el recurso →](../recursos/laboratorio-psicometria-ia/index.html)

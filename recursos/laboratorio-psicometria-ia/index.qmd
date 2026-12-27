@@ -1,0 +1,78 @@
+---
+title: "Laboratorio de psicometría con IA: del ítem generado al test validado"
+description: "Genera ítems, filtra 3.030 escritos por modelos de lenguaje, monta tu escala y compruébala con respuestas reales. Doce capítulos con código en R y Python explicado paso a paso."
+date: 2026-12-27T20:00:00
+categories: [inteligencia artificial, construcción de tests, validez, psicometría]
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Simulador que monta un test con ítems generados por IA y muestra su fiabilidad y su validez frente a doscientos tests al azar"
+resources:
+  - laboratorio.html
+  - app/**
+  - cuadernos/**
+  - datos/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#construir">Montar un test</a>
+</p>
+```
+
+Un modelo de lenguaje puede escribir miles de ítems en una tarde. ¿Cuántos sirven? Este laboratorio, elaborado por Wilson Becerra, recorre el camino completo con los datos agregados de un estudio real: 3.030 ítems generados, siete jueces, tres modelos y las respuestas de 263 personas.
+
+[![Monta un test con cada filtro y compáralo con doscientos tests al azar.](thumbnail.png){fig-alt="Simulador de construcción de un test con fiabilidad, PAC y validez"}](laboratorio.html#construir)
+
+## Qué vas a encontrar
+
+| Capítulo | Qué puedes tocar |
+|:--|:--|
+| 1. [Generar](laboratorio.html#generar) | Un prompt por piezas y los ítems reales que escribieron los modelos |
+| 2. [Significado](laboratorio.html#semantica) | El parecido entre frases y un mapa de 3.030 ítems |
+| 3. [Redundancia](laboratorio.html#redundancia) | Una red que marca los ítems repetidos según tu umbral |
+| 4. [Estructura](laboratorio.html#estructura) | Una matriz de 50 ítems medida de cuatro formas |
+| 5. [Filtrar](laboratorio.html#filtrar) | Los cortes de deseabilidad y las facetas que se vacían |
+| 6. [Jueces](laboratorio.html#jueces) | Los votos de siete jueces frente a seis métodos automáticos |
+| 7. [Deseabilidad](laboratorio.html#deseabilidad) | Las notas de los modelos y un revisor para tus propios ítems |
+| 8. [Construir](laboratorio.html#construir) | Tu test, con fiabilidad y validez al momento |
+| 9. [Personas](laboratorio.html#personas) | Lo que predice el texto frente a 688 respuestas |
+| 10. [Predecir](laboratorio.html#predecir) | Un R² que baja de cero cuando exageras |
+| 11. [Calibrar](laboratorio.html#calibrar) | Cuántas personas ahorra una predicción previa |
+| 12. [Con API](laboratorio.html#api) | El sitio para tu clave, con generación y clasificación de ítems |
+
+Cada capítulo explica el mismo análisis en R y en Python, paso a paso y con sus salidas. También hay [chuletas](laboratorio.html#chuletas) para imprimir y un [repaso](laboratorio.html#repaso) con preguntas, tarjetas y glosario.
+
+## Llévatelo
+
+- [Cuadernos y datos](laboratorio.html#cuadernos): cuatro cuadernos en R, cuatro en Python y uno mixto.
+- [Todo en un .zip](cuadernos/laboratorio-psicometria-ia.zip), con la versión para RStudio.
+
+## ¿Hace falta una API?
+
+No para aprender. Solo se necesita una clave, o un modelo local gratuito, para generar ítems nuevos y clasificarlos. La clave se escribe en tu navegador, se envía solo al servicio que elijas y no se guarda.
+
+## Antes de empezar
+
+- Los datos son valores por ítem y matrices agregadas. No hay respuestas individuales de participantes ni de jueces.
+- Es material para aprender. No sirve para evaluar a personas.
+- Los ítems y datos del estudio principal se usan con licencia CC BY-NC 4.0, con cambios: se han resumido y reorganizado. Los autores no han revisado este material.
+
+## Para seguir
+
+- Si los vectores y los modelos de lenguaje te suenan a nuevo, empieza por el [laboratorio de modelos de lenguaje](../laboratorio-llm/index.qmd).
+- Para trabajar con jueces humanos, el [laboratorio de juicio de expertos](../laboratorio-juicio-expertos/index.qmd).
+
+## Referencias
+
+Abad, F. J., Zarzuelo, M., Sorrel, M. A., y Garrido, L. E. (2026). Inteligencia artificial generativa aplicada a la evaluación psicológica de la personalidad. *Acción Psicológica, 23*(1), 113-127. https://doi.org/10.5944/ap.48930
+
+Christensen, A. P., Garrido, L. E., y Golino, H. (2023). Unique variable analysis: A network psychometrics method to detect local dependence. *Multivariate Behavioral Research, 58*(6), 1165-1182. https://doi.org/10.1080/00273171.2023.2194606
+
+Hommel, B. E., y Arslan, R. C. (2025). Language models accurately infer correlations between psychological items and scales from text alone. *Advances in Methods and Practices in Psychological Science, 8*(4). https://doi.org/10.1177/25152459251377093
+
+Mezquita, L., Bravo, A. J., Morizot, J., Pilatti, A., Pearson, M. R., Ibáñez, M. I., Ortet, G., y Cross-Cultural Addictions Study Team. (2019). Cross-cultural examination of the Big Five Personality Trait Short Questionnaire: Measurement invariance testing and associations with mental health. *PLOS ONE, 14*(12), e0226223. https://doi.org/10.1371/journal.pone.0226223
+
+Ulitzsch, E., Belov, D., Lüdtke, O., y Robitzsch, A. (2026). Using item parameter predictions for reducing calibration sample requirements: A case study based on a high-stakes admission test. *Journal of Educational Measurement, 63*(1), e12426. https://doi.org/10.1111/jedm.12426
+
+La lista completa está en las [referencias del laboratorio](laboratorio.html#referencias).

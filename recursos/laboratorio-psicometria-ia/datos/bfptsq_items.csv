@@ -1,0 +1,51 @@
+item,texto,rasgo,clave
+bfptsq_01,"es original, a menudo tiene ideas nuevas",Apertura a la Experiencia,1
+bfptsq_02,"Le gusta hablar, expresa sus opiniones",Extraversión,1
+bfptsq_03,tiende a criticar a los demás,Amabilidad,-1
+bfptsq_04,"trabaja a conciencia, hace bien las cosas que debe hacer",Responsabilidad,1
+bfptsq_05,"tiende a estar deprimido/a con facilidad, triste",Estabilidad Emocional,-1
+bfptsq_06,es curioso/a acerca de muchas cosas diferentes,Apertura a la Experiencia,1
+bfptsq_07,"Es reservado/a o tímido/a, tiene dificultad para acercarse a los demás",Extraversión,-1
+bfptsq_08,ayuda y es generoso/a con los demás,Amabilidad,1
+bfptsq_09,puede ser un poco descuidado/a y poco aplicado/a,Responsabilidad,-1
+bfptsq_10,"generalmente está relajado/a, maneja bien el estrés",Estabilidad Emocional,1
+bfptsq_11,"es ingenioso/a, reflexiona mucho",Apertura a la Experiencia,1
+bfptsq_12,"está lleno/a de energía, le gusta estar siempre activo/a",Extraversión,1
+bfptsq_13,provoca riñas o discusiones con los demás,Amabilidad,-1
+bfptsq_14,"es un/a estudiante – trabajador/a fiable, con quien se puede contar",Responsabilidad,1
+bfptsq_15,"puede estar tenso/a, estresado/a",Estabilidad Emocional,-1
+bfptsq_16,tiene mucha imaginación,Apertura a la Experiencia,1
+bfptsq_17,"es un/a líder, capaz de convencer a los demás",Extraversión,1
+bfptsq_18,"es benévolo/a, perdona fácilmente",Amabilidad,1
+bfptsq_19,"tiende a se desorganizado/a, descuidado/a",Responsabilidad,-1
+bfptsq_20,se preocupa mucho por la mayoría de las cosas,Estabilidad Emocional,-1
+bfptsq_21,"tiene imaginación, creative/a",Apertura a la Experiencia,1
+bfptsq_22,"es más bien reservado/a, no habla mucho",Extraversión,-1
+bfptsq_23,generalmente confía en los demás,Amabilidad,1
+bfptsq_24,tiende a ser perezoso/a,Responsabilidad,-1
+bfptsq_25,"es estable emocionalmente, no se disgusta fácilmente",Estabilidad Emocional,1
+bfptsq_26,le gustan las experiencias artísticas o estéticas,Apertura a la Experiencia,1
+bfptsq_27,"muestra autoconfianza, es capaz de actuar decisivamente",Extraversión,1
+bfptsq_28,puede ser distante y frío/a con los demás,Amabilidad,-1
+bfptsq_29,no deja una tarea hasta que está acabada,Responsabilidad,1
+bfptsq_30,puede tener cambios frecuentes de humor,Estabilidad Emocional,-1
+bfptsq_31,"no está muy interesado/a en otras culturas, sus costumbre y valores",Apertura a la Experiencia,-1
+bfptsq_32,es tímido/a,Extraversión,-1
+bfptsq_33,es considerado/a y amable con casi todo el mundo,Amabilidad,1
+bfptsq_34,"hace las cosas eficientemente, trabaja bien y con rapidez",Responsabilidad,1
+bfptsq_35,permanece calmado/a en situaciones tensas o estresante,Estabilidad Emocional,1
+bfptsq_36,"le gusta reflexionar, intenta entender cosas complicadas",Apertura a la Experiencia,1
+bfptsq_37,"es extravertido/a, sociable",Extraversión,1
+bfptsq_38,puede ser grosero/a o desagradable con los demás,Amabilidad,-1
+bfptsq_39,planea las cosas que hay que hacer y las realiza de principio a fin,Responsabilidad,1
+bfptsq_40,puede ponerse nervioso/a fácilmente,Estabilidad Emocional,-1
+bfptsq_41,tiene pocos intereses artísticos,Apertura a la Experiencia,-1
+bfptsq_42,"le gustan las actividades estimulantes, que proporcionen sensaciones fuertes",Extraversión,1
+bfptsq_43,le gusta colaborar con los demás,Amabilidad,1
+bfptsq_44,"se distrae con facilidad, le cuesta mantener la atención",Responsabilidad,-1
+bfptsq_45,tiende a sentirse inferior a los demás,Estabilidad Emocional,-1
+bfptsq_46,"es sofisticado/a cuando se trata de arte, música o literatura",Apertura a la Experiencia,1
+bfptsq_47,tiende a reír y divertirse con facilidad,Extraversión,1
+bfptsq_48,puede engañar y manipular a la gente para conseguir lo que quiere,Amabilidad,-1
+bfptsq_49,puede hacer cosas impulsivamente sin pensar en las consecuencias,Responsabilidad,-1
+bfptsq_50,tiende a irritarse fácilmente,Estabilidad Emocional,-1
