@@ -37,7 +37,7 @@ website:
     type: overlay
   navbar:
     logo: assets/img/logo.svg
-    logo-alt: "Logotipo: dos curvas características del ítem"
+    logo-alt: "Logotipo: un robot con dos curvas características del ítem en la pantalla"
     title: "Wilson Becerra"
     left: []
     right:

@@ -84,7 +84,7 @@ body.nav-fixed { padding-top: 0 !important; }
 .navbar { padding-top: .6rem; padding-bottom: .6rem; transition: padding .25s ease; }
 body.wb-scrolled .navbar { padding-top: .25rem; padding-bottom: .25rem; }
 .navbar-brand .navbar-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--wb-text); }
-.navbar-logo { max-height: 26px; }
+.navbar-logo { height: 38px; max-height: 38px; width: auto; }
 .navbar .nav-link { font-family: 'Space Grotesk', sans-serif; font-size: .9rem; padding: .55rem .8rem !important; }
 .navbar .nav-link.active { color: var(--wb-text) !important; box-shadow: inset 0 -2px 0 var(--wb-gold); }
 .navbar .nav-item:last-child .nav-link {

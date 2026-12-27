@@ -29,6 +29,15 @@
   var header = document.getElementById("quarto-header");
   if (subnav && header) header.insertAdjacentElement("afterend", subnav);
 
+  // 1c. Logo dentro de la página (no como imagen): sigue los temas y «Parar animaciones»
+  var logo = document.querySelector("img.navbar-logo");
+  if (logo && window.fetch) fetch(logo.src).then(function (r) { return r.ok ? r.text() : ""; }).then(function (x) {
+    var svg = x && new DOMParser().parseFromString(x, "image/svg+xml").documentElement;
+    if (!svg || svg.nodeName !== "svg") return;
+    svg.setAttribute("class", logo.className); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", logo.alt);
+    logo.replaceWith(document.importNode(svg, true));
+  }).catch(function () {});
+
   // 2. Barra superior más compacta al hacer scroll
   function onScroll() {
     var y = window.scrollY || 0;
