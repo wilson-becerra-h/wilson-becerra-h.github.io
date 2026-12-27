@@ -1691,4 +1691,4 @@ const carga=()=>new Promise((ok,no)=>{const s=document.createElement('script');s
 carga().then(Q=>{boot(Q);MOTOR=Q;reinicia('co');reinicia('es');listo=true}).catch(()=>{fallo=true}).then(()=>{paso();const a=auto;auto=[];if($('#chips'))chips();a.forEach(f=>f());if(fallo)$$('.ed .out').forEach(o=>{if(o.textContent)o.innerHTML=espera()})});
 }
 
-</script></body></html>
+</script><script src="/assets/js/volver.js"></script></body></html>

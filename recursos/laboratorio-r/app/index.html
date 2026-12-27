@@ -130,7 +130,7 @@ nav.caps button{flex:none;width:auto;grid-template-columns:30px auto;padding:6px
 </head>
 <body>
 <header class="top">
-  <div class="brand"><a class="back" href="../index.html" aria-label="Volver a la página del recurso">← Volver</a><h1>Laboratorio de <span>R</span></h1></div>
+  <div class="brand"><h1>Laboratorio de <span>R</span></h1></div>
   <div class="prog"><div class="bar"><i id="pbar" style="width:0%"></i></div><small id="ptxt">Cargando…</small></div>
   <div class="row">
     <span class="pill" id="rstat" title="R se ejecuta en tu navegador con webR">R: se carga al ejecutar</span>
@@ -491,5 +491,5 @@ window.addEventListener("hashchange", () => { const m = location.hash.match(/^#c
 if (!CAPS.length) $("#main").innerHTML = "<p>No se ha podido cargar el contenido.</p>"; else { renderNav(); render(); updateTop(); }
 }
 </script>
-</body>
+<script src="/assets/js/volver.js"></script></body>
 </html>

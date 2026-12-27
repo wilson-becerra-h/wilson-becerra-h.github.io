@@ -511,5 +511,5 @@ function buildQuiz(){score=0;answered=0;$('quiz').innerHTML='';Q.forEach((q,qi)=
 function updScore(){$('score').textContent=`Puntuación: ${score} / ${answered}`+(answered===Q.length?(score>=17?' · 🏆 ¡Listo para el examen!':score>=12?' · 👍 Bien, repasa los fallos':' · 📚 Vuelve a los pasos 3–5'):'')}
 $('qReset').onclick=buildQuiz;buildQuiz();
 </script>
-</body>
+<script src="/assets/js/volver.js"></script></body>
 </html>

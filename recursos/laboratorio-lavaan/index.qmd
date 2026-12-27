@@ -40,7 +40,10 @@ Cada módulo tiene una gráfica con controles, las fórmulas, código para copia
 Un modelo de ecuaciones estructurales es una hipótesis sobre cómo se generan las covarianzas:
 
 $$
-\boldsymbol\Sigma(\boldsymbol\theta)=\boldsymbol\Lambda(\mathbf I-\mathbf B)^{-1}\boldsymbol\Psi(\mathbf I-\mathbf B)^{-\top}\boldsymbol\Lambda^{\top}+\boldsymbol\Theta
+\begin{aligned}
+\boldsymbol\Sigma(\boldsymbol\theta)&=\boldsymbol\Lambda\mathbf A\boldsymbol\Psi\mathbf A^{\top}\boldsymbol\Lambda^{\top}+\boldsymbol\Theta\\
+\mathbf A&=(\mathbf I-\mathbf B)^{-1}
+\end{aligned}
 $$
 
 Estimar es buscar los parámetros $\boldsymbol\theta$ que acercan $\boldsymbol\Sigma(\boldsymbol\theta)$ a la matriz observada $\mathbf S$. En R:
