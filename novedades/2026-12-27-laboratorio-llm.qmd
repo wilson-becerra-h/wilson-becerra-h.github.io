@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de modelos de lenguaje"
+description: "De una neurona a un GPT por dentro: quince capítulos con redes que entrenas y código que se ejecuta en la página."
+date: 2026-12-27T17:30:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo sobre modelos de lenguaje: entrenas una red neuronal, abres un GPT capa a capa, apagas sus cabezas de atención y ejecutas el código de cada capítulo sin instalar nada. Casi todos los ejemplos son de psicología y medición.
+
+[Ver el recurso →](../recursos/laboratorio-llm/index.html)

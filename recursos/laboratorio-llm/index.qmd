@@ -1,0 +1,90 @@
+---
+title: "Laboratorio de modelos de lenguaje: de una neurona a un GPT por dentro"
+description: "Entrena una red neuronal, abre un GPT capa a capa y ejecuta código en la página. Quince capítulos sobre tokens, atención, prompts, agentes, RAG y LoRA."
+date: 2026-12-27T17:30:00
+categories: [modelos de lenguaje, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Un modelo de lenguaje completa la frase «Un test es válido si mide lo que pretende» pasando por tokens, vectores, Transformer y probabilidades"
+resources:
+  - laboratorio.html
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#minigpt">Ver un GPT por dentro</a>
+</p>
+```
+
+Un modelo de lenguaje parece magia hasta que ves sus piezas moverse. Este laboratorio, elaborado por Wilson Becerra, las separa en quince capítulos. Cada uno tiene figuras que puedes tocar, la idea que conviene recordar, las fórmulas explicadas y un programa en Python que se ejecuta y se cambia en la propia página. Casi todos los ejemplos son de psicología y medición.
+
+[![Un modelo de lenguaje, paso a paso.](thumbnail.png){fig-alt="Recorrido de una frase por tokens, vectores, Transformer y probabilidades"}](laboratorio.html)
+
+## Qué vas a encontrar
+
+| Capítulo | Qué puedes tocar |
+|:--|:--|
+| [Una neurona](laboratorio.html#neurona) | Los pesos, la bajada del gradiente y la retropropagación con números |
+| [Red y capas](laboratorio.html#red) | Una red que construyes y entrenas, neurona a neurona |
+| 1. [Dos familias](laboratorio.html#familias) | Qué palabras ve un modelo que lee y uno que escribe |
+| 2. [Tokens y vectores](laboratorio.html#tokens) | Un tokenizador que se entrena con tu texto y el ángulo entre dos palabras |
+| 3. [Transformer](laboratorio.html#transformer) | La generación token a token, la atención en tres pasos y los parámetros de cinco modelos |
+| [Mini-GPT](laboratorio.html#minigpt) | Un Transformer entrenado de verdad: vectores, doce cabezas de atención y 576 neuronas |
+| 4. [Clasificar](laboratorio.html#clasificar) | Qué método elegir según tus etiquetas y tus datos |
+| 5. [Agrupar](laboratorio.html#temas) | Treinta comentarios que se convierten en temas |
+| 6. [Prompts](laboratorio.html#prompts) | Temperatura, top_p y un constructor de prompts por piezas |
+| 7. [Agentes](laboratorio.html#agentes) | El ciclo pensar, actuar y observar, y tres tipos de memoria |
+| 8. [Búsqueda y RAG](laboratorio.html#rag) | Un buscador al que añades etapas hasta que responde con citas |
+| 9. [Imagen y texto](laboratorio.html#multimodal) | Imágenes partidas en parches y emparejadas con frases |
+| 10. [Entrenar vectores](laboratorio.html#contraste) | Preguntas y respuestas que se acercan al entrenar |
+| 11. [Ajustar BERT](laboratorio.html#bert) | Cuántos parámetros aprendes al congelar capas |
+| 12. [Ajustar un LLM](laboratorio.html#llm) | LoRA, cuantización y preferencias que cambian el modelo |
+
+## Cómo usarlo
+
+1. **Si empiezas de cero**, sigue el orden. Las redes neuronales y los tres primeros capítulos del libro son la base.
+2. **Si tienes una tarea concreta**, ve a «¿Qué quieres hacer?» en el mapa.
+3. **Si tienes poco tiempo**, lee los capítulos 2, 6 y 8.
+4. **Al terminar**, haz el [repaso](laboratorio.html#repaso): 30 preguntas y un glosario.
+
+## La fórmula que está en todas partes
+
+Buscar, clasificar, agrupar y emparejar imágenes con frases se apoyan en la misma cuenta, el coseno del ángulo entre dos vectores:
+
+$$
+\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}
+$$
+
+Dentro del modelo, la atención puntúa con un producto parecido y reparte el peso con un softmax:
+
+$$
+\text{Atención}(Q, K, V) = \text{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+$$
+
+## Antes de empezar
+
+- El laboratorio sigue la estructura del libro de Alammar y Grootendorst. Los textos, los esquemas y los simuladores son propios, y no sustituyen a su lectura.
+- Los simuladores son versiones reducidas. Cada figura indica qué se calcula de verdad y qué valores son inventados.
+- El mini-GPT tiene 86.880 parámetros y aprendió con frases inventadas. Sirve para ver el mecanismo, no para conversar. El [programa de entrenamiento](app/entrenar_minigpt.py) está disponible.
+- Cada capítulo tiene un programa con NumPy que se ejecuta en tu navegador. La primera vez descarga Python. Los ejemplos con librerías grandes, como Transformers, son para tu equipo o Colab.
+
+## Para seguir
+
+- El código original del libro está en el [repositorio de sus autores](https://github.com/HandsOnLLM/Hands-On-Large-Language-Models).
+- Para la base de aprendizaje automático, el [laboratorio de machine learning](../laboratorio-machine-learning/index.qmd).
+
+## Referencias
+
+Alammar, J., y Grootendorst, M. (2024). *Hands-On Large Language Models: Language understanding and generation*. O'Reilly Media.
+
+Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., y Chen, W. (2021). *LoRA: Low-rank adaptation of large language models*. arXiv. https://doi.org/10.48550/arXiv.2106.09685
+
+Olsson, C., Elhage, N., Nanda, N., Joseph, N., DasSarma, N., Henighan, T., Mann, B., Askell, A., Bai, Y., Chen, A., Conerly, T., Drain, D., Ganguli, D., Hatfield-Dodds, Z., Hernandez, D., Johnston, S., Jones, A., Kernion, J., Lovitt, L., … Olah, C. (2022). *In-context learning and induction heads*. arXiv. https://doi.org/10.48550/arXiv.2209.11895
+
+Reimers, N., y Gurevych, I. (2019). *Sentence-BERT: Sentence embeddings using Siamese BERT-networks*. arXiv. https://doi.org/10.48550/arXiv.1908.10084
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., y Polosukhin, I. (2017). *Attention is all you need*. arXiv. https://doi.org/10.48550/arXiv.1706.03762
