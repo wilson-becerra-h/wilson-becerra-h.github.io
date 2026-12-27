@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de análisis factorial"
+description: "AFE, AFC, fiabilidad e invarianza con R: modelos animados, ejercicios que se corrigen solos y salidas explicadas línea a línea."
+date: 2026-12-27T17:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para aprender análisis factorial con R: diagramas animados enlazados con sus matrices, 72 ejercicios de código y tablas, siete casos prácticos con rúbrica, 87 salidas reales explicadas y chuletas de colores.
+
+[Ver el recurso →](../recursos/laboratorio-analisis-factorial/index.html)

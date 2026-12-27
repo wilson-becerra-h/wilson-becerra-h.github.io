@@ -1,0 +1,80 @@
+---
+title: "Laboratorio de análisis factorial: AFE, AFC, fiabilidad e invarianza"
+description: "Modelos animados con sus matrices, 72 ejercicios de R que se corrigen solos, siete casos prácticos, 87 salidas de R explicadas línea a línea y chuletas."
+date: 2026-12-27T17:00:00
+categories: [AFE, AFC, invarianza, psicometría]
+lenguaje: Interactivo + R
+image: thumbnail.png
+image-alt: "Diagrama de tres factores correlacionados con la ruta entre dos ítems iluminada"
+resources:
+  - laboratorio.html
+  - laboratorio-analisis-factorial.R
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#modelos">Ver los modelos animados</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#taller">Practicar con R</a>
+</p>
+```
+
+El análisis paralelo dice un factor, la regla de Kaiser dice tres y el modelo ajusta «regular». ¿Qué decides? Este laboratorio sirve para practicar justo eso: leer una salida de R, entender de dónde sale cada número y justificar una decisión.
+
+[![Pulsa una correlación y se ilumina la ruta que la produce.](thumbnail.png){fig-alt="Diagrama de senderos con tres factores y nueve ítems"}](laboratorio.html#modelos)
+
+## Qué vas a encontrar
+
+| Sección | Qué haces |
+|:--|:--|
+| Exámenes | Siete casos prácticos con reloj, solución y rúbrica para puntuarte |
+| Taller | 72 ejercicios cortos: completar código, predecir salidas, ordenar líneas y rellenar tablas |
+| Preguntas y cálculo | 123 preguntas explicadas y 11 tipos de ejercicios con números nuevos cada vez |
+| Modelos | Siete diagramas que se construyen paso a paso, enlazados con sus matrices, más animaciones de invarianza, rotación y umbrales |
+| Atlas de salidas | 87 salidas reales de `psych`, `lavaan`, `semTools` y `EGAnet`, línea a línea |
+| Chuletas | Fórmulas, puntos de corte y un semáforo que interpreta tus índices de ajuste |
+| Errores frecuentes | Confusiones habituales y cómo evitarlas |
+
+## La idea que lo une todo
+
+Un modelo factorial es una forma de reproducir las correlaciones entre los ítems:
+
+$$
+\boldsymbol\Sigma = \boldsymbol\Lambda\,\boldsymbol\Phi\,\boldsymbol\Lambda' + \boldsymbol\Theta
+$$
+
+Si dos ítems están en factores distintos, su correlación esperada es el producto de lo que hay en el camino: $\lambda_i\,\phi\,\lambda_j$. Con pesos de 0,80 y una correlación entre factores de 0,60:
+
+```r
+L   <- rbind(c(.80, 0), c(0, .80))      # un ítem de cada factor
+Phi <- matrix(c(1, .60, .60, 1), 2)     # correlación entre factores
+(L %*% Phi %*% t(L))[1, 2]
+#> [1] 0.384
+```
+
+En la sección de modelos puedes mover esos valores y ver cómo cambia toda la matriz.
+
+## Para llevar
+
+- [Script de R](laboratorio-analisis-factorial.R) con el código que genera las salidas del atlas.
+
+Los datos de los casos son **simulados**. Los puntos de corte son orientativos: cita siempre el que uses. Lo que escribas se queda en tu navegador.
+
+## Para seguir
+
+- Si dudas entre ML, MLR o WLSMV, consulta la [guía de estimadores para el AFC](../guia-estimadores-afc/index.qmd).
+- Antes de la estructura viene el contenido: [laboratorio de juicio de expertos](../laboratorio-juicio-expertos/index.qmd).
+
+## Referencias
+
+Chen, F. F. (2007). Sensitivity of goodness of fit indexes to lack of measurement invariance. *Structural Equation Modeling*, *14*(3), 464–504.
+
+Hu, L., y Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis. *Structural Equation Modeling*, *6*(1), 1–55.
+
+Rogers, P. (2024). Best practices for your confirmatory factor analysis: A JASP and lavaan tutorial. *Behavior Research Methods*, *56*, 6634–6654. <https://doi.org/10.3758/s13428-024-02375-7>
+
+Romero-Suárez, M., Delgado-García, C. M., Ondé, D., et al. (2026). Assessing the latent structure of psychometric measures: A multimethod tutorial with psychometric networks, factor analysis, and resampling-based techniques. *Quality & Quantity*, *60*, 8787–8837. <https://doi.org/10.1007/s11135-025-02557-1>
+
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software*, *48*(2), 1–36.
+
+La lista completa está dentro del laboratorio.
