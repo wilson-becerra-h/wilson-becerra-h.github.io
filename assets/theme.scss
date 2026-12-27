@@ -347,7 +347,8 @@ body.wb-datos {
   #quarto-content > section.wb-hero { padding-top: 64px; }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
-  .navbar .nav-link { white-space: nowrap; font-size: .82rem; padding: .55rem .5rem !important; }
+  .navbar .nav-link { white-space: nowrap; font-size: .8rem; padding: .55rem .4rem !important; }
+  .navbar-brand .navbar-title { font-size: 1rem; }
 }
 @media (max-width: 600px) {
   .wb-subnav { font-size: .8rem; }
@@ -375,6 +376,25 @@ body.wb-datos {
 main :is(p, li, td, figcaption) a:not(.wb-btn, .wb-card, .wb-colab, .wb-pill, .wb-more, .listing-title, .no-external) { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .quarto-category, .quarto-category a, .quarto-categories, .listing-category { opacity: 1 !important; }
 
+// ---------- Libro de análisis factorial ----------
+.af-lanzamiento { display: grid; place-content: center; gap: .4rem; min-height: 46vh; text-align: center; font-family: 'Space Grotesk', sans-serif;
+  p { margin: 0; font-size: 1.3rem; color: var(--wb-gold); }
+  strong { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 600; line-height: 1.15; color: var(--wb-text); }
+}
+.af-indice {
+  ul { list-style: none; padding: 0; margin: 0; }
+  > ul > li { padding: .8rem 0; border-bottom: 1px solid var(--wb-line); font-family: 'Space Grotesk', sans-serif; color: var(--wb-text); }
+  ul ul { padding: .4rem 0 0 1.4rem; }
+  ul ul li { padding: .3rem 0; font-size: .95rem; }
+  a { color: inherit; text-decoration: none !important; &:hover { color: var(--wb-gold); } }
+  ul ul a { color: var(--wb-soft); }
+}
+#quarto-sidebar.sidebar { background: var(--wb-alt); border-right: 1px solid var(--wb-line-2); font-family: 'Space Grotesk', sans-serif;
+  .sidebar-item-text, .sidebar-title a { color: var(--wb-soft); }
+  .sidebar-item-text:hover, .sidebar-link.active, .sidebar-link.active .menu-text { color: var(--wb-gold) !important; }
+}
+.quarto-secondary-nav { background: var(--wb-alt); border-bottom: 1px solid var(--wb-line-2); }
+.nav-page a { color: var(--wb-gold); }
 // ---------- Libro de TRI: página de lanzamiento ----------
 .wb-libro { text-align: center;
   &::before { display: none; }
@@ -393,3 +413,6 @@ main :is(p, li, td, figcaption) a:not(.wb-btn, .wb-card, .wb-colab, .wb-pill, .w
 }
 // Con ocho enlaces en el menú, en pantallas justas queda el logo sin el nombre
 @media (min-width: 992px) and (max-width: 1099px) { .navbar-brand .navbar-title { display: none; } }
+.navbar .dropdown-menu { background: var(--wb-card); border: 1px solid var(--wb-line); border-radius: 10px;
+  .dropdown-item { color: var(--wb-soft); font-family: 'Space Grotesk', sans-serif; font-size: .9rem; padding: .55rem 1rem; &:hover, &:focus { background: var(--wb-card-2); color: var(--wb-gold); } }
+}

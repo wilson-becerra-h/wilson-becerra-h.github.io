@@ -1,0 +1,31 @@
+---
+title: "Análisis factorial 2027"
+description-meta: "Libro en línea de análisis factorial, con talleres, datos y recursos. Próximo lanzamiento en 2027."
+---
+
+{{< include _lanzamiento.qmd >}}
+
+## Índice
+
+::: {.af-indice}
+- [1 · Introducción al análisis factorial](01-introduccion.qmd)
+- 2 · Conceptos previos
+    - [2.1 · Álgebra de matrices](02-1-algebra-matrices.qmd)
+    - [2.2 · Distribución normal multivariante](02-2-normal-multivariante.qmd)
+    - [2.3 · Análisis de componentes principales](02-3-componentes-principales.qmd)
+- 3 · Análisis factorial exploratorio
+    - [3.1 · El modelo AFE y sus supuestos](03-1-modelo-afe.qmd)
+    - [3.2 · Métodos de extracción de factores](03-2-extraccion.qmd)
+    - [3.3 · Reglas para la selección de factores](03-3-numero-factores.qmd)
+    - [3.4 · La rotación de factores](03-4-rotacion.qmd)
+- 4 · Análisis factorial confirmatorio
+    - [4.1 · El modelo AFC](04-1-modelo-afc.qmd)
+    - [4.2 · Fases en la elaboración del modelo](04-2-fases-modelo.qmd)
+    - [4.3 · Invarianza factorial](04-3-invarianza.qmd)
+    - [4.4 · Otros modelos AFC](04-4-otros-modelos.qmd)
+- [5 · Software para análisis factorial](05-software.qmd)
+- [Talleres prácticos](talleres.qmd)
+- [Datos](datos.qmd)
+- [Recursos](recursos.qmd)
+- [Fuentes y bibliografía](fuentes.qmd)
+:::

@@ -1,0 +1,5 @@
+---
+title: "2.2 · Distribución normal multivariante"
+---
+
+{{< include _lanzamiento.qmd >}}

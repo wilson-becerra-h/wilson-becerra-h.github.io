@@ -57,6 +57,7 @@ contacto.qmd         página de contacto
 ciencia-datos/       subweb de ciencia de datos (muestra los recursos con la categoría "ciencia de datos")
 novedades/           una novedad = un archivo AAAA-MM-DD-titulo.qmd (la última sale en el banner)
 recursos/            una carpeta por recurso, con index.qmd (R) o index.ipynb (Python)
+analisis-factorial/  libro «Análisis factorial 2027» (un archivo por página)
 blog/posts/          una carpeta por entrada, con index.qmd
 _plantillas/         plantillas de novedad, recurso y entrada
 _freeze/             resultados guardados de R y Python (no se toca a mano)

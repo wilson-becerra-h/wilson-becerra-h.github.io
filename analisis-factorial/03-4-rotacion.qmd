@@ -1,0 +1,5 @@
+---
+title: "3.4 · La rotación de factores"
+---
+
+{{< include _lanzamiento.qmd >}}

@@ -1,0 +1,5 @@
+---
+title: "3.2 · Métodos de extracción de factores"
+---
+
+{{< include _lanzamiento.qmd >}}
