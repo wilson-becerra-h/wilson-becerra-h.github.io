@@ -1,0 +1,80 @@
+---
+title: "Laboratorio lavaan: ecuaciones estructurales que puedes tocar"
+description: "Escribe modelos en sintaxis lavaan, estímalos en el navegador y aprende con quince módulos de gráficas, fórmulas y código R de la versión 0.7-4."
+date: 2026-12-27T18:00:00
+categories: [SEM, AFC, lavaan, psicometría]
+lenguaje: Interactivo + R
+image: thumbnail.png
+image-alt: "Diagrama de senderos de un modelo de tres factores junto a su sintaxis lavaan"
+resources:
+  - laboratorio.html
+  - laboratorio-lavaan.R
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#sintaxis">Empezar por la sintaxis</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#novedades">Convertir código de la 0.6</a>
+</p>
+```
+
+¿Qué pasa si liberas esa covarianza residual? ¿Y si fijas la carga en 0,80? Con lavaan la respuesta está a una línea de código. Este laboratorio la pone a un toque: cambias el modelo y ves moverse el diagrama, los parámetros, el ajuste y los residuos.
+
+[![Escribe el modelo, estímalo y mira qué cambia.](thumbnail.png){fig-alt="Diagrama de senderos de tres factores junto a su sintaxis"}](laboratorio.html)
+
+## Qué vas a encontrar
+
+| Parte | Qué haces |
+|:--|:--|
+| Banco de trabajo | Escribir y estimar modelos, añadir índices de modificación, comparar dos modelos y cargar tu propio CSV |
+| Fundamentos | Sintaxis, matrices, estimación, errores robustos y ajuste |
+| Modelos | Invarianza, mediación, crecimiento, ordinales, multinivel, AFE y ESEM |
+| En la práctica | Datos perdidos, puntuaciones y SAM, simulación en directo |
+| Novedades 0.7 | Qué ha cambiado y un conversor de código antiguo |
+
+Cada módulo tiene una gráfica con controles, las fórmulas, código para copiar, una salida real de R y dos preguntas.
+
+## La idea que lo une todo
+
+Un modelo de ecuaciones estructurales es una hipótesis sobre cómo se generan las covarianzas:
+
+$$
+\boldsymbol\Sigma(\boldsymbol\theta)=\boldsymbol\Lambda(\mathbf I-\mathbf B)^{-1}\boldsymbol\Psi(\mathbf I-\mathbf B)^{-\top}\boldsymbol\Lambda^{\top}+\boldsymbol\Theta
+$$
+
+Estimar es buscar los parámetros $\boldsymbol\theta$ que acercan $\boldsymbol\Sigma(\boldsymbol\theta)$ a la matriz observada $\mathbf S$. En R:
+
+```r
+library(lavaan)
+modelo <- '
+  visual  =~ x1 + x2 + x3
+  textual =~ x4 + x5 + x6
+  speed   =~ x7 + x8 + x9
+'
+fit <- cfa(modelo, data = HolzingerSwineford1939)
+fitMeasures(fit, c("chisq", "df", "cfi", "rmsea", "srmr"))
+#>  chisq     df    cfi  rmsea   srmr
+#> 85.306 24.000  0.931  0.092  0.065
+```
+
+## Cómo interpretarlo
+
+El banco usa un motor propio en JavaScript, contrastado con lavaan 0.7-4. Sirve para aprender, no para un informe: cubre un grupo, un nivel y datos continuos completos. Para el análisis definitivo, copia el código R que genera cada modelo. Si cargas un CSV, tus datos no salen del navegador.
+
+## Para llevar
+
+- [Script de R](laboratorio-lavaan.R) con los análisis principales. Necesita lavaan 0.7-4 o posterior.
+
+## Para seguir
+
+- Más práctica con AFE, AFC e invarianza: [laboratorio de análisis factorial](../laboratorio-analisis-factorial/index.qmd).
+- Si dudas entre ML, MLR o WLSMV: [guía de estimadores para el AFC](../guia-estimadores-afc/index.qmd).
+
+## Referencias
+
+Hu, L., y Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis. *Structural Equation Modeling*, *6*(1), 1–55.
+
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software*, *48*(2), 1–36.
+
+Rosseel, Y. (2026). *The lavaan book*. <https://book.lavaan.org/>

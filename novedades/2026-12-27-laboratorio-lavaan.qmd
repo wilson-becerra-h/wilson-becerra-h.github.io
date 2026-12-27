@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio lavaan"
+description: "Escribe modelos de ecuaciones estructurales, estímalos en el navegador y aprende la versión 0.7-4 con gráficas, fórmulas y código R."
+date: 2026-12-27T18:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo de lavaan: un banco de trabajo que estima tus modelos en el navegador y quince módulos, de la sintaxis a la simulación, con gráficas que se mueven, fórmulas, salidas reales de R y un conversor de código antiguo.
+
+[Ver el recurso →](../recursos/laboratorio-lavaan/index.html)
