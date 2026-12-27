@@ -1,6 +1,6 @@
 ---
-title: "«El 56 % está a favor»: qué te dice de verdad una encuesta"
-description: "Muestra, estimación, margen de error e intervalo de confianza explicados con una encuesta, un simulador y unas líneas de R. Capítulo 1 de la serie Nueva estadística."
+title: "«El 56 % está a favor»: qué te dice de verdad una encuesta"
+description: "Muestra, estimación, margen de error e intervalo de confianza explicados con una encuesta, gráficos interactivos y unas líneas de R. Capítulo 1 de la serie Nueva estadística."
 date: 2026-12-27T18:26:00
 categories: [nueva estadística, intervalos de confianza, estadística]
 image: portada.png
@@ -11,20 +11,20 @@ image-alt: "Tres encuestas con sus intervalos de confianza y, debajo, un rombo m
 **Serie Nueva estadística, 1 de 16.** Cada semana, una idea de *Introduction to the New Statistics*, de Cumming y Calin-Jageman (2024), contada con mis palabras y con ejemplos propios.
 :::
 
-Una universidad se plantea abrir la biblioteca toda la noche. Pregunta a 600 estudiantes y publica el titular: **«El 56 % está a favor»**. ¿Significa eso que la mayoría del campus quiere el cambio?
+Una universidad se plantea abrir la biblioteca toda la noche. Pregunta a 600 estudiantes y publica el titular: **«El 56 % está a favor»**. ¿Significa eso que la mayoría del campus quiere el cambio?
 
 Nadie ha hablado con los miles de estudiantes que faltan. Aun así, esos 600 permiten decir algo útil sobre todos, siempre que digamos también cuánto podríamos equivocarnos.
 
 ## 1. Pregunta «cuánto», no «sí o no»
 
-«¿Hay mayoría a favor?» solo admite dos respuestas, y las dos esconden información: un 51 % y un 90 % darían el mismo «sí». «**¿Qué porcentaje está a favor?**» obliga a dar una cantidad y permite añadir su incertidumbre. Ese cambio de pregunta es el punto de partida de la estadística basada en la estimación.
+«¿Hay mayoría a favor?» solo admite dos respuestas, y las dos esconden información: un 51 % y un 90 % darían el mismo «sí». «**¿Qué porcentaje está a favor?**» obliga a dar una cantidad y permite añadir su incertidumbre. Ese cambio de pregunta es el punto de partida de la estadística basada en la estimación.
 
 ## 2. Cuatro piezas para leer el titular
 
 - **Población:** todas las personas sobre las que queremos saber algo. Aquí, el alumnado de la universidad.
 - **Muestra:** las personas a las que hemos preguntado. Aquí, 600.
-- **Estimación puntual:** el mejor valor único que dan los datos. Aquí, 56 %.
-- **Margen de error:** el mayor error que cabe esperar razonablemente en esa estimación, con un 95 % de confianza.
+- **Estimación puntual:** el mejor valor único que dan los datos. Aquí, 56 %.
+- **Margen de error:** el mayor error que cabe esperar razonablemente en esa estimación, con un 95 % de confianza.
 
 Para una proporción $p$ y una muestra aleatoria de tamaño $n$, el margen de error es aproximadamente:
 
@@ -32,84 +32,244 @@ $$
 ME = 1{,}96\sqrt{\frac{p(1-p)}{n}} = 1{,}96\sqrt{\frac{0{,}56 \times 0{,}44}{600}} \approx 0{,}04
 $$
 
-Son 4 puntos. Si los restamos y los sumamos al 56 %, obtenemos el **intervalo de confianza del 95 %**: **[52, 60]**.
+Son 4 puntos. Si los restamos y los sumamos al 56 %, obtenemos el **intervalo de confianza del 95 %**: **[52, 60]**.
 
-El titular completo sería: «El 56 % está a favor, IC del 95 % [52, 60]». Todo el intervalo queda por encima del 50 %, así que los datos apuntan a una mayoría. Lo que no aclaran es si es ajustada o holgada.
+El titular completo sería: «El 56 % está a favor, IC del 95 % [52, 60]». Todo el intervalo queda por encima del 50 %, así que los datos apuntan a una mayoría. Lo que no aclaran es si es ajustada o holgada.
 
-::: {.callout-tip}
-## No todo el intervalo pesa igual
-Los valores cercanos al centro son los más compatibles con los datos, y esa compatibilidad baja poco a poco hacia los extremos. El 60 % no es una frontera: un 60,5 % es casi tan plausible como un 59,5 %.
-:::
+No todo el intervalo pesa igual. Los valores cercanos al centro son los más compatibles con los datos, y esa compatibilidad baja poco a poco hacia los extremos. La curva lo muestra:
+
+```{r}
+#| label: fig-plausibilidad
+#| code-fold: true
+#| code-summary: "Ver el código del gráfico"
+#| fig-cap: "Plausibilidad de cada valor de la población según la encuesta, en relación con el valor más plausible. La zona dorada es el IC del 95 %."
+#| fig-alt: "Curva en forma de campana centrada en 56 %. La zona entre 52 y 60 está sombreada. En los extremos la altura es 7 veces menor que en el centro, y en 50 % es unas 80 veces menor"
+#| fig-width: 8
+#| fig-height: 5
+library(ggplot2)
+
+oro <- "#E3B95F"; marfil <- "#E8E2D4"; salvia <- "#8FB8A8"; coral <- "#F07A6A"
+coma <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",")
+
+tema <- theme_minimal(base_size = 17) +
+  theme(
+    plot.background    = element_rect(fill = "#0F0F11", colour = NA),
+    panel.background   = element_rect(fill = "#0F0F11", colour = NA),
+    panel.grid.major   = element_line(colour = "#26262B"),
+    panel.grid.minor   = element_blank(),
+    text               = element_text(colour = "#C8C8CE"),
+    axis.text          = element_text(colour = "#C8C8CE"),
+    plot.margin        = margin(16, 20, 10, 12)
+  )
+
+p  <- 56
+et <- 100 * sqrt(0.56 * 0.44 / 600)
+altura <- function(x) exp(-((x - p) / et)^2 / 2)   # 1 = el valor más plausible
+
+curva  <- data.frame(x = seq(48, 64, 0.05))
+curva$y <- altura(curva$x)
+lim    <- p + c(-1.96, 1.96) * et
+marcas <- data.frame(x = c(50, lim[1], p, lim[2]))
+marcas$y <- altura(marcas$x)
+
+ggplot(curva, aes(x, y)) +
+  geom_area(data = subset(curva, x >= lim[1] & x <= lim[2]), fill = oro, alpha = 0.28) +
+  geom_line(colour = marfil, linewidth = 1) +
+  geom_segment(data = marcas, aes(xend = x, yend = 0), colour = oro, linetype = "dotted") +
+  annotate("segment", x = lim[1], xend = lim[2], y = -0.06, yend = -0.06, colour = oro, linewidth = 1.4) +
+  annotate("point", x = p, y = -0.06, colour = oro, size = 4) +
+  geom_point(data = marcas, colour = "#0F0F11", fill = oro, shape = 21, size = 4.5, stroke = 1.2) +
+  annotate("text", x = 57.3, y = 1.03, label = "56 %: el más plausible", hjust = 0, colour = marfil, size = 5) +
+  annotate("text", x = lim[2] + 0.35, y = 0.25, label = "Extremo del IC:\n7 veces menos", hjust = 0,
+           colour = marfil, size = 5, lineheight = 0.95) +
+  annotate("text", x = 49.6, y = 0.2, label = "50 %: unas 80\nveces menos", colour = marfil,
+           size = 5, lineheight = 0.95) +
+  scale_x_continuous(breaks = seq(48, 64, 2)) +
+  scale_y_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0,5", "1")) +
+  coord_cartesian(xlim = c(48, 64), ylim = c(-0.08, 1.08)) +
+  labs(x = "Porcentaje real de estudiantes a favor", y = "Plausibilidad relativa") +
+  tema
+```
+
+Tres lecturas:
+
+- El 60 % no es una frontera: un 60,5 % es casi tan plausible como un 59,5 %.
+- Los extremos del intervalo son unas 7 veces menos plausibles que el centro.
+- El empate, 50 %, es unas 80 veces menos plausible que el 56 %. Decir solo «hay mayoría» deja fuera todo esto.
 
 ## 3. ¿Y si repetimos la encuesta?
 
-Con otros 600 estudiantes, el resultado no sería exactamente 56 %. Esa diferencia entre muestras se llama **variabilidad muestral**, y se entiende mejor viéndola.
+Con otros 600 estudiantes, el resultado no sería exactamente 56 %. Esa diferencia entre muestras se llama **variabilidad muestral**, y se entiende mejor viéndola.
 
-En el simulador, tú decides el porcentaje real de la población, algo que en la vida real nunca se conoce. Cada línea es una encuesta nueva con su intervalo. En dorado, las que capturan el valor real; en rojo, las que no.
+En el simulador, tú decides el porcentaje real de la población, algo que en la vida real nunca se conoce. Arriba ves las últimas 20 encuestas, cada una con su intervalo: en dorado, las que capturan el valor real; en rojo y con trazo grueso, las que no. En el centro se acumulan todos los resultados. Abajo, el porcentaje de aciertos según haces más encuestas. Pasa el cursor o el dedo por los gráficos para ver los datos.
 
 ```{=html}
 <style>
-.wb-ic{background:#0F0F11;border:1px solid #26262B;border-radius:16px;padding:1.2rem;margin:1.2rem 0;font-family:'Space Grotesk',system-ui,sans-serif;color:#EDEDEF}
+.wb-ic{position:relative;background:#0F0F11;border:1px solid #26262B;border-radius:16px;padding:1.2rem;margin:1.2rem 0;font-family:'Space Grotesk',system-ui,sans-serif;color:#EDEDEF}
 .wb-ic label{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;gap:.7rem;align-items:center;font-size:.9rem;margin:.3rem 0}
-.wb-ic input{width:100%;height:32px;accent-color:#E3B95F}.wb-ic output{color:#E3B95F;font-weight:600;text-align:right}
+.wb-ic input{width:100%;height:32px;accent-color:#E3B95F}.wb-ic output{color:#EDEDEF;font-weight:600;text-align:right}
 .wb-ic-b{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
 .wb-ic button{background:#E3B95F;color:#0F0F11;border:1px solid #E3B95F;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
 .wb-ic button.sec{background:transparent;color:#E8E2D4;border-color:#55555E}
 .wb-ic button:focus-visible{outline:3px solid #8FB8A8;outline-offset:2px}
-.wb-ic svg{display:block;width:100%}
+.wb-ic svg{display:block;width:100%;touch-action:pan-y}
+.wb-ic svg text{font-size:13px;fill:#C8C8CE;font-family:inherit}
+.wb-ic .wb-t{font-size:.95rem;margin:1.1rem 0 .3rem;color:#EDEDEF;font-weight:600}
 .wb-ic p{font-size:.95rem;margin:.8rem 0 0;color:#C8C8CE}
-@media(max-width:500px){.wb-ic label{grid-template-columns:6.4rem 1fr 3.2rem}}
+.wb-ic-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:.9rem 0 0;font-size:.82rem;color:#A1A1AA}
+.wb-ic-n b{display:block;color:#EDEDEF;font-size:1.35rem;font-weight:600}
+.wb-tip{position:absolute;pointer-events:none;background:#1C1C21;border:1px solid #55555E;border-radius:8px;padding:.4rem .6rem;font-size:.82rem;color:#EDEDEF;max-width:210px;opacity:0;z-index:5}
+@media(max-width:560px){.wb-ic label{grid-template-columns:1fr auto;gap:0 .7rem}.wb-ic label input{grid-row:2;grid-column:1/-1}.wb-ic-n{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="wb-ic" id="wbic">
-<label>Apoyo real <input type="range" data-k="p" min="10" max="90" value="54"><output></output></label>
+<label>Apoyo real <input type="range" data-k="p" min="20" max="80" value="54"><output></output></label>
 <label>Personas por encuesta <input type="range" data-k="n" min="100" max="2400" step="50" value="600"><output></output></label>
-<div class="wb-ic-b"><button type="button" data-add="1">Hacer 1 encuesta</button><button type="button" data-add="20">Hacer 20</button><button type="button" class="sec" data-add="0">Empezar de cero</button></div>
-<svg viewBox="0 0 600 350" role="img" aria-label="Intervalos de confianza de las últimas 20 encuestas simuladas"></svg>
-<p aria-live="polite"></p>
+<div class="wb-ic-b"><button type="button" data-add="1">Hacer 1</button><button type="button" data-add="20">Hacer 20</button><button type="button" data-add="1000">Hacer 1000</button><button type="button" class="sec" data-add="0">Empezar de cero</button></div>
+<div class="wb-ic-n" aria-live="polite"></div>
+<div class="wb-t">Las últimas 20 encuestas</div>
+<svg data-g="ic" height="330" role="img" aria-label="Intervalos de confianza de las últimas 20 encuestas simuladas"></svg>
+<div class="wb-t">Todos los resultados, frente a lo que predice la teoría (línea clara)</div>
+<svg data-g="hist" height="190" role="img" aria-label="Histograma de los porcentajes obtenidos en todas las encuestas simuladas, con la curva teórica"></svg>
+<div class="wb-t">Porcentaje de intervalos que capturan el valor real</div>
+<svg data-g="cob" height="190" role="img" aria-label="Evolución del porcentaje de intervalos que capturan el valor real, con una referencia en 95 por ciento"></svg>
+<div class="wb-tip"></div>
 </div>
 <script>
 (function(){
-var r=document.getElementById('wbic'),q=r.querySelectorAll('input'),svg=r.querySelector('svg'),msg=r.querySelector('p'),v={},enc=[],tot=0,ok=0;
-function f(x,d){return x.toFixed(d).replace('.',',')}
-function leer(){q.forEach(function(e){v[e.dataset.k]=+e.value;e.parentNode.querySelector('output').textContent=e.value+(e.dataset.k==='p'?' %':'')})}
-function encuesta(){var k=0;for(var i=0;i<v.n;i++)if(Math.random()*100<v.p)k++;
+var r=document.getElementById('wbic'),q=r.querySelectorAll('input'),tip=r.querySelector('.wb-tip'),num=r.querySelector('.wb-ic-n'),S={},v={},enc=[],est=[],cob=[],ok=0,W=600;
+r.querySelectorAll('svg').forEach(function(s){S[s.dataset.g]=s});
+var L=44,R=14,D=16;
+function f(x,d){return x.toFixed(d).replace('.',',').replace('-','−')}
+function leer(){q.forEach(function(e){v[e.dataset.k]=+e.value;e.parentNode.querySelector('output').textContent=e.value+(e.dataset.k==='p'?' %':'')});v.et=100*Math.sqrt(v.p/100*(1-v.p/100)/v.n)}
+function encuesta(){var k=0,t=v.p/100;for(var i=0;i<v.n;i++)if(Math.random()<t)k++;
   var p=k/v.n,m=196*Math.sqrt(p*(1-p)/v.n),e={p:100*p,m:m,ok:Math.abs(100*p-v.p)<=m};
-  enc.push(e);if(enc.length>20)enc.shift();tot++;if(e.ok)ok++}
-function X(x){return 300+(x-v.p)/16*280}
-function pinta(){var g='',i,x;
-  for(i=-15;i<=15;i+=5){x=X(v.p+i);if(v.p+i<0||v.p+i>100)continue;
-    g+='<path d="M'+x+' 10V318" stroke="#26262B"/><text x="'+x+'" y="342" fill="#C8C8CE" font-size="16" text-anchor="middle">'+(v.p+i)+' %</text>'}
-  g+='<path d="M300 10V318" stroke="#8FB8A8" stroke-width="2.5" stroke-dasharray="6 5"/>';
-  enc.forEach(function(e,j){var y=20+j*15.3,c=e.ok?'#E3B95F':'#F07A6A',a=Math.max(4,X(e.p-e.m)),b=Math.min(596,X(e.p+e.m));
-    g+='<path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="'+(e.ok?2.5:4)+'"/><circle cx="'+X(e.p)+'" cy="'+y+'" r="4.5" fill="'+c+'"/>'});
-  svg.innerHTML=g;
-  if(!tot){msg.textContent='La línea discontinua es el apoyo real. Pulsa un botón para encuestar.';return}
-  var u=enc[enc.length-1];
-  msg.textContent='Última encuesta: '+f(u.p,1)+' % ± '+f(u.m,1)+'. '+(tot===1?(ok?'Captura':'No captura')+' el valor real.':'Llevas '+tot+' encuestas y '+ok+' capturan el valor real ('+f(100*ok/tot,0)+' %).')}
-function reset(){enc=[];tot=0;ok=0;leer();pinta()}
+  e.i=est.length+1;enc.push(e);if(enc.length>20)enc.shift();est.push(e.p);if(e.ok)ok++;cob.push(100*ok/est.length)}
+function X(x){return L+(x-v.p+D)/(2*D)*(W-L-R)}
+function ejeX(y0,y1){var g='',paso=W<480?8:4;for(var i=-16;i<=16;i+=paso){var x=X(v.p+i);g+='<path d="M'+x+' '+y0+'V'+y1+'" stroke="#26262B"/>';if(Math.abs(i)<16)g+='<text x="'+x+'" y="'+(y1+18)+'" text-anchor="middle">'+(v.p+i)+' %</text>'}return g}
+function real(y0,y1){return '<path d="M'+X(v.p)+' '+y0+'V'+y1+'" stroke="#8FB8A8" stroke-width="2" stroke-dasharray="6 5"/>'}
+function pIC(){var g=ejeX(18,304)+real(18,304)+'<text x="'+X(v.p)+'" y="12" text-anchor="middle">Valor real</text>';
+  enc.forEach(function(e,j){var y=30+j*14,c=e.ok?'#E3B95F':'#F07A6A',a=Math.max(L,X(e.p-e.m)),b=Math.min(W-2,X(e.p+e.m));
+    g+='<path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="'+(e.ok?2:4)+'"/><circle cx="'+X(e.p)+'" cy="'+y+'" r="4" fill="'+c+'" stroke="#0F0F11"/>'});
+  S.ic.innerHTML=g}
+var bins=[],an=1;
+function pHist(){an=v.et<1.4?0.5:1;var n=Math.round(2*D/an),i,y1=162,y0=12;bins=[];for(i=0;i<n;i++)bins.push(0);
+  est.forEach(function(e){var k=Math.floor((e-v.p+D)/an);if(k>=0&&k<n)bins[k]++});
+  var N=Math.max(1,est.length),teo=function(x){return N*an*Math.exp(-Math.pow((x-v.p)/v.et,2)/2)/(v.et*2.5066)},mx=Math.max(teo(v.p),Math.max.apply(0,bins))*1.08,Y=function(c){return y1-c/mx*(y1-y0)};
+  var g=ejeX(y0,y1);
+  bins.forEach(function(c,k){if(!c)return;var a=X(v.p-D+k*an)+1,b=X(v.p-D+(k+1)*an)-1;g+='<rect x="'+a+'" y="'+Y(c)+'" width="'+Math.max(1,b-a)+'" height="'+(y1-Y(c))+'" rx="2" fill="#E3B95F" fill-opacity=".8"/>'});
+  if(est.length){var d='';for(i=0;i<=160;i++){var x=v.p-D+i*2*D/160;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(teo(x)).toFixed(1)}g+='<path d="'+d+'" fill="none" stroke="#E8E2D4" stroke-width="2"/>'}
+  S.hist.innerHTML=g+real(y0,y1)}
+function CX(i){return L+(cob.length<2?0:(i/(cob.length-1))*(W-L-R))}
+function CY(c){return 12+(100-Math.max(70,c))/30*150}
+function pCob(){var g='',n=cob.length;[70,80,90,100].forEach(function(c){g+='<path d="M'+L+' '+CY(c)+'H'+(W-R)+'" stroke="#26262B"/><text x="'+(L-6)+'" y="'+(CY(c)+4)+'" text-anchor="end">'+c+' %</text>'});
+  g+='<path d="M'+L+' '+CY(95)+'H'+(W-R)+'" stroke="#8FB8A8" stroke-width="2" stroke-dasharray="6 5"/>';
+  g+='<text x="'+L+'" y="182">1</text><text x="'+(W-R)+'" y="182" text-anchor="end">'+(n>1?n+' encuestas':'encuestas')+'</text>';
+  if(n){var d='',paso=Math.max(1,Math.floor(n/400));for(var i=0;i<n;i+=paso)d+=(d?'L':'M')+CX(i).toFixed(1)+' '+CY(cob[i]).toFixed(1);d+='L'+CX(n-1)+' '+CY(cob[n-1]);
+    g+='<path d="'+d+'" fill="none" stroke="#E3B95F" stroke-width="2"/><circle cx="'+CX(n-1)+'" cy="'+CY(cob[n-1])+'" r="4.5" fill="#E3B95F" stroke="#0F0F11"/>'}
+  g+='<text x="'+(W-R)+'" y="'+(CY(95)+34)+'" text-anchor="end">Referencia: 95 %</text>';S.cob.innerHTML=g}
+function nums(){var n=est.length,m=0,s=0;est.forEach(function(e){m+=e/n});est.forEach(function(e){s+=(e-m)*(e-m)});s=n>1?Math.sqrt(s/(n-1)):NaN;
+  num.innerHTML='<span><b>'+n+'</b>encuestas</span><span><b>'+(n?f(100*ok/n,1)+' %':'–')+'</b>capturan el valor real</span><span><b>'+(n>1?f(s,2):'–')+'</b>desviación típica de los resultados</span><span><b>'+f(v.et,2)+'</b>desviación típica que predice la fórmula</span>'}
+function pinta(){W=S.ic.clientWidth||600;nums();pIC();pHist();pCob();tip.style.opacity=0}
+function reset(){enc=[];est=[];cob=[];ok=0;leer();pinta()}
+function muestra(ev,t){if(!t){tip.style.opacity=0;return}tip.textContent=t;tip.style.opacity=1;var b=r.getBoundingClientRect(),x=ev.clientX-b.left+14,y=ev.clientY-b.top-46;if(x+tip.offsetWidth>b.width-8)x=ev.clientX-b.left-tip.offsetWidth-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=y+'px'}
+function sobre(g,fn){['pointermove','pointerdown'].forEach(function(t){S[g].addEventListener(t,function(ev){var b=S[g].getBoundingClientRect();muestra(ev,fn(ev.clientX-b.left,ev.clientY-b.top))})});S[g].addEventListener('pointerleave',function(){tip.style.opacity=0})}
+sobre('ic',function(x,y){var e=enc[Math.round((y-30)/14)];return e&&'Encuesta '+e.i+': '+f(e.p,1)+' %, IC ['+f(e.p-e.m,1)+'; '+f(e.p+e.m,1)+']. '+(e.ok?'Captura':'No captura')+' el valor real.'});
+sobre('hist',function(x){var k=Math.floor((x-L)/(W-L-R)*2*D/an),c=bins[k],a=v.p-D+k*an;return c>=0&&est.length?'De '+f(a,an<1?1:0)+' a '+f(a+an,an<1?1:0)+' %: '+c+(c===1?' encuesta':' encuestas')+' ('+f(100*c/est.length,1)+' %)':''});
+sobre('cob',function(x){var n=cob.length;if(!n)return'';var i=Math.max(0,Math.min(n-1,Math.round((x-L)/(W-L-R)*(n-1))));return 'Tras '+(i+1)+(i?' encuestas: ':' encuesta: ')+f(cob[i],1)+' % capturan el valor real'});
 q.forEach(function(e){e.addEventListener('input',reset)});
 r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.add;if(!k)return reset();while(k--)encuesta();pinta()})});
-leer();for(var i=0;i<20;i++)encuesta();pinta();
+leer();for(var i=0;i<100;i++)encuesta();pinta();
+var ancho=W;new ResizeObserver(function(){if(S.ic.clientWidth&&S.ic.clientWidth!==ancho){ancho=S.ic.clientWidth;pinta()}}).observe(r);
 })();
 </script>
 ```
 
 Prueba dos cosas:
 
-1. **Pulsa «Hacer 20» varias veces.** A la larga, alrededor del 95 % de los intervalos captura el valor real. Eso es lo que significa el 95 %: describe lo que hace el método cuando se repite muchas veces.
-2. **Pasa de 600 a 2400 personas.** Los intervalos se quedan en la mitad. Para reducir el margen de error a la mitad hace falta **cuatro veces** más muestra, porque $n$ está dentro de una raíz cuadrada.
+1. **Pulsa «Hacer 1000».** El porcentaje de aciertos oscila mucho al principio y luego se estabiliza cerca del 95 %. Eso es lo que significa el 95 %: describe lo que hace el método cuando se repite muchas veces. Además, los resultados dibujan una campana, y su desviación típica se parece mucho a la que predice la fórmula.
+2. **Pasa de 600 a 2400 personas.** La campana se estrecha y los intervalos se quedan en la mitad, pero la captura sigue cerca del 95 %. Más muestra da más precisión, no más aciertos.
 
 En la vida real solo tienes una de esas líneas y no sabes de qué color es.
+
+### ¿Cuánta gente hay que encuestar?
+
+El tamaño de la muestra $n$ está dentro de una raíz cuadrada. Por eso, reducir el margen a la mitad exige **cuatro veces** más personas. Mueve el control para ver cuánto ganas en cada punto:
+
+```{=html}
+<div class="wb-ic" id="wbme">
+<label>Personas encuestadas <input type="range" min="50" max="3000" step="10" value="600"><output></output></label>
+<svg height="300" role="img" aria-label="Curva del margen de error según el número de personas: 7,9 puntos con 150, 4 con 600 y 2 con 2400"></svg>
+<p aria-live="polite"></p>
+</div>
+<script>
+(function(){
+var r=document.getElementById('wbme'),q=r.querySelector('input'),o=r.querySelector('output'),s=r.querySelector('svg'),t=r.querySelector('p'),W=600,L=44,R=22,A=16,B=246;
+function f(x,d){return x.toFixed(d).replace('.',',')}
+function me(n){return 196*Math.sqrt(.56*.44/n)}
+function X(n){return L+n/3000*(W-L-R)}function Y(m){return B-m/14*(B-A)}
+function pinta(){W=s.clientWidth||600;var n=+q.value,m=me(n),g='',i,d='';o.textContent=n;
+  for(i=0;i<=14;i+=2)g+='<path d="M'+L+' '+Y(i)+'H'+(W-R)+'" stroke="#26262B"/><text x="'+(L-8)+'" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>';
+  for(i=0;i<=3000;i+=(W<480?1000:500))g+='<text x="'+X(i)+'" y="'+(B+20)+'" text-anchor="middle">'+i+'</text>';
+  g+='<text x="'+(L+(W-L-R)/2)+'" y="'+(B+44)+'" text-anchor="middle">Personas encuestadas</text><text x="'+(L+6)+'" y="12">Margen de error (puntos)</text>';
+  for(i=50;i<=3000;i+=10)d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(me(i)).toFixed(1);
+  g+='<path d="'+d+'" fill="none" stroke="#E8E2D4" stroke-width="2"/>';
+  [150,600,2400].forEach(function(k){g+='<circle cx="'+X(k)+'" cy="'+Y(me(k))+'" r="4.5" fill="#E8E2D4" stroke="#0F0F11"/><text x="'+(X(k)+(k>2000?0:8))+'" y="'+(Y(me(k))-(k>2000?12:9))+'"'+(k>2000?' text-anchor="middle"':'')+'>'+k+': ±'+f(me(k),1)+'</text>'});
+  g+='<path d="M'+X(n)+' '+B+'V'+Y(m)+'H'+L+'" fill="none" stroke="#E3B95F" stroke-dasharray="4 4"/><circle cx="'+X(n)+'" cy="'+Y(m)+'" r="6.5" fill="#E3B95F" stroke="#0F0F11" stroke-width="2"/>';
+  s.innerHTML=g;
+  t.textContent='Con '+n+' personas, el margen es de ±'+f(m,1)+' puntos: IC ['+f(56-m,1)+'; '+f(56+m,1)+']. Cien personas más lo bajarían '+f(m-me(n+100),2)+' puntos. Para dejarlo en la mitad harían falta '+4*n+'.'}
+function mueve(e){if(e.type==='pointermove'&&e.pointerType!=='mouse'&&!e.buttons)return;var b=s.getBoundingClientRect();q.value=(e.clientX-b.left-L)/(W-L-R)*3000;pinta()}
+q.addEventListener('input',pinta);s.addEventListener('pointermove',mueve);s.addEventListener('pointerdown',mueve);
+pinta();new ResizeObserver(function(){if(s.clientWidth&&s.clientWidth!==W)pinta()}).observe(r);
+})();
+</script>
+```
+
+Al principio cada persona cuenta mucho. A partir de unas 1000, bajar una décima cuesta cada vez más.
 
 ## 4. Lo que el margen de error no cuenta
 
 El margen de error solo mide la variabilidad muestral. No avisa de otros problemas:
 
-- **Quién contesta.** Si la encuesta se hizo a las once de la noche en la puerta de la biblioteca, la muestra está sesgada, y ampliarla no lo arregla.
+- **Quién contesta.** Si la encuesta se hizo a las once de la noche en la puerta de la biblioteca, la muestra está sesgada: habrá más partidarios del cambio que en el resto del campus.
 - **Cómo se pregunta.** «¿Apoyas mejorar los servicios?» y «¿Apoyas gastar más en vigilancia nocturna?» no miden lo mismo.
 - **Qué no se publica.** Si hubo cinco encuestas y solo se difundió la más favorable, su intervalo ya no merece la misma confianza.
 
-De ahí salen dos hábitos de la **ciencia abierta**: preguntar si tenemos la historia completa y buscar **replicaciones**, es decir, estudios que repitan el original con una muestra nueva. No es una precaución teórica: Begley y Ellis (2012) contaron que solo se pudieron confirmar 6 de 53 hallazgos destacados de la investigación sobre el cáncer.
+El primer problema es el más traicionero. Supón que el apoyo real es del 54 %, pero en la puerta de la biblioteca, de noche, es del 62 %. Esto es lo que cabe esperar al ampliar cada tipo de muestra:
+
+```{r}
+#| label: fig-sesgo
+#| code-fold: true
+#| code-summary: "Ver el código del gráfico"
+#| fig-cap: "Intervalo de confianza del 95 % esperado según el tamaño y el tipo de muestra. Cálculo teórico con un apoyo real del 54 %."
+#| fig-alt: "Con muestra aleatoria, los intervalos se estrechan alrededor del 54 % real. Con muestra sesgada se estrechan alrededor del 62 %, y desde 400 personas ya no incluyen el valor real"
+#| fig-width: 8
+#| fig-height: 5.4
+sesgo <- expand.grid(n = c(100, 400, 1600, 6400), tipo = c("Muestra aleatoria", "Muestra sesgada"))
+sesgo$p  <- ifelse(sesgo$tipo == "Muestra aleatoria", 0.54, 0.62)
+sesgo$me <- 1.96 * sqrt(sesgo$p * (1 - sesgo$p) / sesgo$n)
+sesgo$inf <- 100 * (sesgo$p - sesgo$me)
+sesgo$sup <- 100 * (sesgo$p + sesgo$me)
+sesgo$captura <- sesgo$inf <= 54 & sesgo$sup >= 54
+
+ggplot(sesgo, aes(y = factor(n, levels = rev(unique(n))), colour = captura)) +
+  geom_vline(xintercept = 54, colour = salvia, linetype = "dashed", linewidth = 0.8) +
+  geom_segment(aes(x = inf, xend = sup, yend = after_stat(y), linewidth = captura)) +
+  geom_point(aes(x = 100 * p), size = 4) +
+  facet_wrap(~tipo) +
+  scale_colour_manual(values = c(`TRUE` = oro, `FALSE` = coral),
+                      labels = c(`TRUE` = "Incluye el valor real", `FALSE` = "No lo incluye"),
+                      breaks = c(TRUE, FALSE)) +
+  scale_linewidth_manual(values = c(`TRUE` = 1.1, `FALSE` = 2.2), guide = "none") +
+  scale_x_continuous(breaks = c(45, 54, 62, 70)) +
+  labs(x = "Estudiantes a favor (%). Línea discontinua: valor real", y = "Personas encuestadas", colour = NULL) +
+  tema +
+  theme(legend.position = "top", strip.text = element_text(colour = "#EDEDEF", size = 16),
+        panel.spacing = unit(1.6, "lines"), panel.grid.major.y = element_blank())
+```
+
+Con 100 personas, el intervalo de la muestra sesgada aún incluye el valor real, por ser tan ancho. Con 6400 es muy preciso y está equivocado. **Ampliar una muestra sesgada solo nos hace estar más seguros de un número incorrecto.**
+
+De todo esto salen dos hábitos de la **ciencia abierta**: preguntar si tenemos la historia completa y buscar **replicaciones**, es decir, estudios que repitan el original con una muestra nueva. No es una precaución teórica: Begley y Ellis (2012) contaron que solo se pudieron confirmar 6 de 53 hallazgos destacados de la investigación sobre el cáncer.
 
 ## 5. Mejor varias encuestas que una
 
@@ -147,56 +307,59 @@ data.frame(
 #| label: fig-bosque
 #| code-fold: true
 #| code-summary: "Ver el código del gráfico"
-#| fig-cap: "Gráfico de bosque: cada punto es una encuesta con su IC del 95 % y el rombo es la combinación. Datos inventados."
-#| fig-alt: "Tres intervalos de confianza y un rombo más estrecho, centrado cerca del 54,6 %, que resume los tres"
+#| fig-cap: "Gráfico de bosque. Cada fila muestra la estimación, su IC del 95 % y su curva de plausibilidad; el tamaño del punto indica cuánto pesa la encuesta en la combinación. Datos inventados."
+#| fig-alt: "Encuesta 1: 56,0 %, IC de 52,0 a 60,0. Encuesta 2: 52,0 %, de 47,4 a 56,6. Encuesta 3: 55,0 %, de 51,6 a 58,4. El rombo de la combinación está en 54,6 %, de 52,3 a 56,9, con la curva más alta y estrecha"
 #| fig-width: 8
-#| fig-height: 4.5
-library(ggplot2)
+#| fig-height: 5.4
+resumen$y    <- 4:1
+resumen$peso <- c(100 * peso / sum(peso), 100)
+resumen$texto <- with(resumen, paste0(coma(100 * p), " [", coma(100 * inf), "; ", coma(100 * sup), "]"))
 
-resumen$y <- 4:1
-rombo <- with(resumen[4, ], data.frame(
-  x = 100 * c(inf, p, sup, p),
-  y = c(1, 1.22, 1, 0.78)
-))
+# Curva de cada fila: altura proporcional a su precisión
+curvas <- do.call(rbind, lapply(1:4, function(i) with(resumen[i, ], {
+  x <- seq(100 * p - 330 * et, 100 * p + 330 * et, length.out = 200)
+  data.frame(nombre, x, y0 = y, y1 = y + 0.72 * min(resumen$et) / et * exp(-((x / 100 - p) / et)^2 / 2))
+})))
+rombo <- with(resumen[4, ], data.frame(x = 100 * c(inf, p, sup, p), y = 1 + c(0, 0.13, 0, -0.13)))
 
-g <- ggplot(resumen[1:3, ]) +
-  geom_vline(xintercept = 50, colour = "#8FB8A8", linetype = "dashed") +
-  geom_segment(aes(x = 100 * inf, xend = 100 * sup, y = y, yend = y),
-               colour = "#E8E2D4", linewidth = 1.1) +
-  geom_point(aes(100 * p, y), colour = "#E8E2D4", size = 4) +
-  geom_polygon(data = rombo, aes(x, y), fill = "#E3B95F") +
-  scale_y_continuous(breaks = 4:1, labels = resumen$nombre, limits = c(0.5, 4.4)) +
+g <- ggplot(resumen) +
+  annotate("segment", x = 50, xend = 50, y = 0.6, yend = 4.75, colour = salvia, linetype = "dashed") +
+  geom_ribbon(data = curvas, aes(x, ymin = y0, ymax = y1, group = nombre, fill = nombre == "Combinación"), alpha = 0.3) +
+  geom_segment(data = resumen[1:3, ], aes(x = 100 * inf, xend = 100 * sup, y = y, yend = y),
+               colour = marfil, linewidth = 1.1) +
+  geom_point(data = resumen[1:3, ], aes(100 * p, y, size = peso), colour = marfil) +
+  geom_polygon(data = rombo, aes(x, y), fill = oro) +
+  geom_text(aes(x = 63, y = y, label = texto), hjust = 0, colour = "#EDEDEF", size = 4.6) +
+  geom_text(aes(x = 73.5, y = y, label = paste(coma(peso, 0), "%")), hjust = 1, colour = "#EDEDEF", size = 4.6) +
+  annotate("text", x = 63, y = 4.75, label = "% e IC del 95 %", hjust = 0, colour = "#C8C8CE", size = 4.4) +
+  annotate("text", x = 73.5, y = 4.75, label = "Peso", hjust = 1, colour = "#C8C8CE", size = 4.4) +
+  scale_fill_manual(values = c(`TRUE` = oro, `FALSE` = marfil), guide = "none") +
+  scale_size_area(max_size = 6.5, guide = "none") +
+  scale_x_continuous(breaks = c(46, 50, 54, 58, 62)) +
+  scale_y_continuous(breaks = 4:1, labels = resumen$nombre) +
+  coord_cartesian(xlim = c(45, 73.5), ylim = c(0.7, 4.8)) +
   labs(x = "Estudiantes a favor (%)", y = NULL) +
-  theme_minimal(base_size = 15) +
-  theme(
-    plot.background    = element_rect(fill = "#0F0F11", colour = NA),
-    panel.background   = element_rect(fill = "#0F0F11", colour = NA),
-    panel.grid.major   = element_line(colour = "#26262B"),
-    panel.grid.minor   = element_blank(),
-    panel.grid.major.y = element_blank(),
-    text               = element_text(colour = "#C8C8CE"),
-    axis.text          = element_text(colour = "#C8C8CE"),
-    plot.margin        = margin(14, 20, 10, 10)
-  )
+  tema +
+  theme(panel.grid.major.y = element_blank(), axis.title.x = element_text(hjust = 0.28))
 
 ggsave("portada.png", g, width = 8, height = 4.5, dpi = 150)
 g
 ```
 
-Fíjate en la encuesta 2: por sí sola incluye valores por debajo del 50 %. No contradice a las demás, solo es menos precisa. El rombo es más estrecho que cualquiera de las tres líneas porque reúne la información de 1850 personas.
+Fíjate en la encuesta 2: por sí sola incluye valores por debajo del 50 %. No contradice a las demás, solo es menos precisa. La encuesta 3 es la que más pesa, porque tiene la muestra más grande. El rombo es más estrecho que cualquiera de las tres líneas, y su curva más alta, porque reúne la información de 1850 personas.
 
 ## Ponte a prueba
 
-Un titular dice: «El 48 % aprueba la medida, con un margen de error de 3 puntos». Piensa tu respuesta antes de abrir cada una.
+Un titular dice: «El 48 % aprueba la medida, con un margen de error de 3 puntos». Piensa tu respuesta antes de abrir cada una.
 
 <details><summary>¿Cuál es el intervalo de confianza?</summary>
 
-De 45 % a 51 %: la estimación puntual menos y más el margen de error.
+De 45 % a 51 %: la estimación puntual menos y más el margen de error.
 </details>
 
 <details><summary>¿Se puede afirmar que la mayoría la rechaza?</summary>
 
-No con seguridad. El intervalo incluye valores por encima del 50 %, así que una mayoría a favor sigue siendo compatible con los datos. Además, no aprobar no es lo mismo que rechazar: puede haber personas indecisas.
+No con seguridad. El intervalo incluye valores por encima del 50 %, así que una mayoría a favor sigue siendo compatible con los datos. Además, no aprobar no es lo mismo que rechazar: puede haber personas indecisas.
 </details>
 
 <details><summary>¿Cuánta muestra haría falta para bajar a 1,5 puntos?</summary>
