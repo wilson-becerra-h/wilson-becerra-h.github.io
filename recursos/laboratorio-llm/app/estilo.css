@@ -66,3 +66,14 @@ pre{margin:12px 0 0;background:var(--pan2);border:1px solid var(--line);border-r
 .gl{display:grid;gap:0;margin:16px 0 0}.gl div{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px 24px}@media(min-width:760px){.gl div{grid-template-columns:250px minmax(0,1fr) auto}}.gl dt{font-weight:700}.gl dd{margin:0;color:#C8C8CE}
 footer{color:var(--mut);font-size:15px}footer .w{padding-block:26px}footer p{max-width:88ch}
 @media(prefers-reduced-motion:no-preference){.barra i b{transition:width .3s}.paso{transition:opacity .25s}}
+.fm{font:500 clamp(17px,2.1vw,21px)/1.6 "Space Grotesk",system-ui,sans-serif;background:var(--pan2);border-radius:12px;padding:12px 16px;margin:10px 0 12px;max-width:none;overflow-x:auto;color:var(--marfil)}.fm sub,.fm sup{font-size:.7em;line-height:0}
+.fondo{display:grid;gap:26px 36px;margin-top:18px}@media(min-width:900px){.fondo{grid-template-columns:repeat(2,minmax(0,1fr))}.fondo>div:last-child:nth-child(odd){grid-column:1/-1}}.fondo p{color:#D6D6DB}.fondo h3{margin-bottom:8px}
+.formas{border-collapse:collapse;width:100%;font-size:15px}.formas th,.formas td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.formas th{color:var(--mut);font-weight:500}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--sal)}#fuente pre{max-height:460px;overflow:auto}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+.editor{margin-top:16px;background:#0a0a0c;border:1px solid var(--line);border-radius:12px}.editor>div{position:relative;width:max-content;min-width:100%}
+.editor pre,.editor textarea{margin:0;border:0;background:none;padding:14px 16px;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre;tab-size:4;font-variant-ligatures:none;letter-spacing:0;border-radius:0}.editor pre{overflow:visible;pointer-events:none}
+.editor textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;overflow:hidden;color:transparent;caret-color:var(--ink)}.editor:focus-within{border-color:var(--sal)}.editor textarea:focus{outline:0}.editor textarea::selection{background:#8FB8A855}
+pre .cc{color:#9a9aa5}pre .cs{color:var(--sal)}pre .ck{color:var(--oro)}pre .cn{color:#ef9db0}
+.botones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.botones .pri{width:auto;min-width:130px}.estado{color:var(--mut);font-size:15px}
+.tsal{margin:18px 0 0}.salida{max-height:460px;margin-top:8px;font-size:13.5px;line-height:1.5}.salida.mal{border-color:var(--rosa)}

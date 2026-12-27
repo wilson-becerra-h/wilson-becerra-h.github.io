@@ -23,9 +23,10 @@ const barra = (t, v, max = 1, txt = pct(v), cls = '') => `<div class="barra ${cl
 const nums = o => `<dl class="nums">${o.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const pasos = (l, act) => `<div class="flujo">${l.map(([b, t], i) => `<div class="paso ${act == null ? '' : i === act ? 'on' : i > act ? 'off' : ''}"><b>${b}</b>${t}</div>`).join('')}</div>`;
 
-let fid = 0, vivos = [];
-function limpiar() { vivos.forEach(f => f()); vivos = []; }
+let fid = 0, vivos = [], comunes = [];
+function limpiar() { vivos.forEach(f => f()); vivos = []; comunes = []; }
 
+// auto: clave que se anima sola la primera vez que la figura se ve; comun: clave que comparten las figuras de un capítulo
 // F: { t título, p intro, s estado inicial, ctl controles, lado, tween: [claves animadas], dibujar, nota, aria }
 function montar(caja, F) {
   const id = 'f' + (++fid), s = { ...F.s }, v = { ...F.s };
@@ -37,6 +38,7 @@ function montar(caja, F) {
   const plot = fig.querySelector('.plot'), say = fig.querySelector('.say'), ctl = fig.querySelector('.ctl');
   if (!F.ctl) fig.querySelector('.cuerpo').classList.remove('lado');
   const sync = [];
+  if (F.comun) comunes.push([F.comun, poner]);
   function pintar() {
     if (!ancho) return;
     const foco = plot.contains(document.activeElement) ? document.activeElement.dataset.set : null;
@@ -47,7 +49,8 @@ function montar(caja, F) {
     if (say.innerHTML !== r.say) say.innerHTML = r.say || '';
     say.hidden = !r.say;
   }
-  function poner(cambios, parar = true) {
+  function poner(cambios, parar = true, eco = false) {
+    if (!eco && F.comun && F.comun in cambios) comunes.forEach(([k, f]) => f !== poner && k === F.comun && f({ [k]: cambios[k] }, true, true));
     if (parar) { clearInterval(play); play = 0; }
     Object.assign(s, cambios); sync.forEach(f => f());
     cancelAnimationFrame(raf);
@@ -103,6 +106,10 @@ function montar(caja, F) {
   };
   plot.addEventListener('click', tocar); plot.addEventListener('keydown', tocar);
   sync.forEach(f => f());
+  if (F.auto && !quieto.matches && 'IntersectionObserver' in window) { // arranca al verse, una sola vez
+    const io = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; io.disconnect(); if (!play && s[F.auto] === F.s[F.auto]) { const i = F.ctl.findIndex(c => c.tipo === 'play' && c.k === F.auto); ctl.children[i]?.querySelector('button').click(); } }, { threshold: .45 });
+    io.observe(plot); vivos.push(() => io.disconnect());
+  }
   const ro = new ResizeObserver(() => { const w = Math.round(plot.clientWidth); if (w && w !== ancho) { ancho = w; pintar(); } });
   ro.observe(plot);
   vivos.push(() => { ro.disconnect(); clearInterval(play); cancelAnimationFrame(raf); });

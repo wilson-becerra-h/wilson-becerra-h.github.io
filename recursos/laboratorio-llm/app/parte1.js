@@ -187,10 +187,33 @@ print(modelo.similarity(v[0], v[1]))`,
       return { h: svg(W, 156, o), say: `La caché ocupa <b>${s.g === 8 ? 'el máximo' : s.g === 1 ? 'la octava parte' : s.g === 4 ? 'la mitad' : 'la cuarta parte'}</b>. ${s.g === 8 ? 'Es el diseño original de 2017.' : s.g === 1 ? 'Es lo más ligero, aunque en modelos grandes puede costar calidad.' : 'Es el punto medio que usan modelos como Llama 3.'}` };
     }
   };
+  // ---------- Anatomía: dónde están los parámetros ----------
+  const ARQ = { mini: ['Mini-GPT', { V: 60, d: 48, L: 3, h: 4, kv: 4, f: 192, glu: 0, at: 1, bias: 1 }], gpt2: ['GPT-2 pequeño', { V: 50257, d: 768, L: 12, h: 12, kv: 12, f: 3072, glu: 0, at: 1, bias: 2, pos: 1024 }], phi: ['Phi-3-mini', { V: 32064, d: 3072, L: 32, h: 32, kv: 32, f: 8192, glu: 1, at: 0 }], llama: ['Llama 3 8B', { V: 128256, d: 4096, L: 32, h: 32, kv: 8, f: 14336, glu: 1, at: 0 }], gpt3: ['GPT-3', { V: 50257, d: 12288, L: 96, h: 96, kv: 96, f: 49152, glu: 0, at: 1, bias: 2, pos: 2048 }] };
+  const grande = x => x >= 1e9 ? num(x / 1e9, x < 1e10 ? 2 : 0) + ' mil M' : x >= 1e6 ? num(x / 1e6, x < 1e7 ? 1 : 0) + ' M' : num(x);
+  const PIEZA = {
+    emb: ['Embeddings', m => `Una tabla de ${num(m.V)} filas por ${num(m.d)} columnas. Cada token toma su fila.`], at: ['Atención', m => `${m.h} cabezas de ${m.d / m.h} números. Cuatro matrices, Q, K, V y salida, mueven información entre palabras.${m.kv < m.h ? ` Claves y valores se comparten: ${m.kv} juegos.` : ''}`],
+    mlp: ['Red neuronal', m => `Cada palabra, por separado, se ensancha de ${num(m.d)} a ${num(m.f)} números, pasa por la activación y vuelve.${m.glu ? ' Usa tres matrices: una hace de compuerta.' : ''}`], sal: ['Salida', m => m.at ? 'Reutiliza la tabla de embeddings, así que no añade parámetros.' : `Otra matriz de ${num(m.d)} por ${num(m.V)} que puntúa cada token posible.`]
+  };
+  const anatomia = {
+    t: 'Abre el modelo: capas y parámetros', p: 'Elige un modelo y toca una pieza. El bloque central se repite tantas veces como capas tenga.',
+    s: { m: 'llama', z: 'mlp' }, ctl: [opciones('m', 'Modelo', Object.entries(ARQ).map(([k, v]) => [k, v[0]]))],
+    nota: 'Recuento hecho aquí a partir de la configuración pública de cada modelo. En Mini-GPT, Phi-3 y Llama 3 la posición se codifica girando los vectores y no gasta parámetros.', aria: 'Diagrama de un Transformer con sus piezas y parámetros',
+    dibujar(s, W) {
+      const m = ARQ[s.m][1], b = m.bias || 0, N = { emb: m.V * m.d + (m.pos || 0) * m.d, at: m.L * (2 * m.d * m.d + 2 * m.d * m.d * m.kv / m.h + (b === 2 ? 4 * m.d : 0) + m.d), mlp: m.L * ((m.glu ? 3 : 2) * m.d * m.f + (b ? m.f + m.d : 0) + m.d), sal: (m.at ? 0 : m.V * m.d) + m.d };
+      if (b === 2) { N.at += m.L * m.d; N.mlp += m.L * m.d; N.sal += m.d; } const T = suma(Object.values(N));
+      const w = Math.min(W, 460), pz = (k, y, h, x = 0, ww = w) => `<g data-set="z=${k}" aria-label="${PIEZA[k][0]}"><rect x="${x}" y="${y}" width="${ww}" height="${h}" rx="10" fill="${s.z === k ? 'var(--oro)' : '#2f473f'}"/><text x="${x + 16}" y="${y + h / 2 + 6}" style="font-weight:700;font-size:16px;${s.z === k ? 'fill:#14120b' : ''}">${PIEZA[k][0]}</text><text x="${x + ww - 14}" y="${y + h / 2 + 5}" text-anchor="end" style="${s.z === k ? 'fill:#14120b' : ''}">${N[k] ? pct(N[k] / T, N[k] / T < .01 ? 2 : 0) : '0'}</text></g>`;
+      const n = Math.min(m.L, 6), y0 = 62, bh = 150; let o = flecha + pz('sal', 0, 42);
+      for (let i = n - 1; i >= 0; i--) o += `<rect x="${i * 5}" y="${y0 + i * 5}" width="${w - (n - 1) * 5}" height="${bh}" rx="14" fill="var(--pan2)" stroke="#55555f"/>`;
+      const bw = w - (n - 1) * 5 - 60; o += `<text x="16" y="${y0 + 24}" style="font-weight:600">Bloque × ${m.L}</text>` + pz('mlp', y0 + 36, 42, 16, bw) + pz('at', y0 + 92, 42, 16, bw);
+      const rx = 16 + bw + 18; [[36, 78], [92, 134]].forEach(([a, c]) => o += `<path d="M${16 + bw / 2} ${y0 + c + 6}H${rx}V${y0 + a - 6}H${16 + bw / 2 + 8}" fill="none" stroke="var(--azul)" stroke-width="2.5" marker-end="url(#fl)"/>`);
+      const ye = y0 + bh + n * 5 + 14; o += pz('emb', ye, 42);
+      return { h: `<svg viewBox="0 0 ${w} ${ye + 44}" style="max-width:${w}px">${o}</svg><div style="margin-top:16px">${nums([['Parámetros', grande(T)], ['Capas', m.L], ['Tamaño del vector', num(m.d)], ['Vocabulario', num(m.V)]])}</div>`, say: `<b>${PIEZA[s.z][0]}</b>, ${grande(N[s.z])}. ${PIEZA[s.z][1](m)} La línea azul es la conexión residual: suma lo nuevo a lo que ya había.` };
+    }
+  };
   CAPS.push({
     id: 'transformer', nav: 'Transformer', n: 3, titulo: 'Por dentro: predecir, añadir y repetir',
     lead: 'Un LLM solo hace una cosa: calcular qué token viene después. La atención es lo que le permite hacerlo teniendo en cuenta todo lo anterior.',
-    figs: [bucle, atencion, grupos],
+    figs: [bucle, atencion, anatomia, grupos],
     clave: 'La atención puntúa qué palabras importan y mezcla su información. Todo lo demás son formas de hacerlo mejor o más rápido.',
     usado: [['Tres piezas', 'Tokenizador, pila de bloques Transformer y cabeza de lenguaje, que da una probabilidad a cada token del vocabulario.'], ['Dos partes por bloque', 'La atención trae contexto. La red neuronal guarda gran parte de lo aprendido.'], ['Consulta, clave y valor', 'Lo que busco, cómo se anuncia cada palabra y qué información aporta.'], ['Posición (RoPE)', 'Gira consultas y claves según su lugar, para que el modelo distinga el orden.']],
     probar: ['Genera los 4 tokens sin caché y apunta el total. Repite con caché.', 'En la atención, cambia «cansado» por «mojada» sin tocar nada más.', 'Pasa a la otra cabeza: ahora atiende a la palabra anterior, sea cual sea el final.'],
