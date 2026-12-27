@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   var C = window.WB_REGISTRO || {
-    formulario: "",          // https://docs.google.com/forms/d/e/XXXX/formResponse
-    nombre: "", correo: "", novedades: "", recurso: "",   // entry.123456 de cada pregunta
+    formulario: "https://docs.google.com/forms/d/e/1FAIpQLSewckb0gON_L3Vk6MGla14bdXYmYl1zHIN8BJagb5J_Hh1r5w/formResponse",          // https://docs.google.com/forms/d/e/XXXX/formResponse
+    nombre: "entry.1958537274", correo: "entry.413389848", novedades: "entry.938888972", recurso: "entry.271893714",   // entry.123456 de cada pregunta
     privacidad: "/privacidad.html"
   };
   if (!C.formulario || !/\/recursos\/[^/]+\//.test(location.pathname)) return;

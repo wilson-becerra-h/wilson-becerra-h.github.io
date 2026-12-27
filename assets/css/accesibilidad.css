@@ -162,3 +162,4 @@ html[data-wb-tema="claro"] main :is(.wb-fig, .wb-z) :is(p, figcaption, label, .w
 html[data-wb-tema] :is(.aa-DetachedContainer, .aa-Panel) .aa-Item :is(.search-item, .search-item *):not(mark, .search-match) { background-color: transparent !important; color: var(--wb-text) !important; }
 html[data-wb-tema] :is(.aa-DetachedContainer, .aa-Panel) .aa-Item .search-item { border-color: var(--wb-line) !important; }
 html[data-wb-tema="contraste"] .aa-Item[aria-selected="true"] { outline: 3px solid var(--wb-gold); outline-offset: -3px; }
+html[data-wb-tema] .wb-registro a:not(.wb-btn) { color: var(--wb-gold) !important; }

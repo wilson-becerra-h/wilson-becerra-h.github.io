@@ -3,13 +3,15 @@ title: "Política de privacidad"
 description: "Qué datos trata esta web, para qué y cómo ejercer tus derechos."
 ---
 
-Última actualización: 26 de diciembre de 2026.
+Última actualización: 27 de diciembre de 2026.
 
 ## Quién es el responsable
 
 Wilson Alexis Becerra Herrera, Madrid (España). Correo: [wilsonbe@ucm.es](mailto:wilsonbe@ucm.es).
 
 ## Qué datos se tratan y para qué
+
+**Si dejas tu nombre y tu correo para usar un recurso.** Guardo tu nombre, tu correo, el recurso que abres y si quieres recibir avisos. Sirve para darte acceso y saber qué recursos interesan. Solo te escribiré sobre recursos nuevos si marcas la casilla, que es opcional. La base legal es tu consentimiento al enviarlos. No se crea ninguna cuenta ni contraseña, y el resto de la web se lee sin dejar datos.
 
 **Si me escribes por correo o WhatsApp.** Trato tu nombre, tu dirección o teléfono y lo que me cuentes, para responderte. La base legal es tu consentimiento al escribirme.
 
@@ -21,12 +23,12 @@ No vendo tus datos ni tomo decisiones automatizadas con ellos.
 
 ## Lo que se queda en tu navegador
 
-Algunas funciones guardan información en tu propio dispositivo: las preferencias de accesibilidad, los avisos que has cerrado y tu progreso en los laboratorios. Los archivos que cargas en los laboratorios se procesan en tu navegador y no me llegan. Puedes borrar todo desde los ajustes del navegador.
+Algunas funciones guardan información en tu propio dispositivo: las preferencias de accesibilidad, los avisos que has cerrado, que ya has dejado tu nombre y tu correo, y tu progreso en los laboratorios. Los archivos que cargas en los laboratorios se procesan en tu navegador y no me llegan. Puedes borrar todo desde los ajustes del navegador.
 
 ## Quién más interviene
 
 - **GitHub** aloja la web y sirve la foto de perfil.
-- **Google** ofrece las estadísticas, solo si las aceptas.
+- **Google** guarda los nombres y correos en Formularios y Drive, y ofrece las estadísticas, solo si las aceptas.
 - **jsDelivr, Cloudflare y r-wasm** entregan programas que necesitan algunas páginas, como las que muestran fórmulas o ejecutan R.
 - **WhatsApp** interviene solo si decides escribirme por ahí.
 
@@ -34,6 +36,7 @@ Estos servicios pueden recibir tu dirección IP y tratar datos fuera del Espacio
 
 ## Cuánto tiempo se conservan
 
+- **Nombre y correo para usar los recursos:** 24 meses como máximo, o hasta que me pidas borrarlos. Puedes darte de baja de los avisos cuando quieras.
 - **Mensajes:** el tiempo necesario para atenderte y, como máximo, 12 meses desde el último contacto.
 - **Estadísticas:** los datos de cada visitante, 14 meses como máximo. Los informes con totales pueden conservarse más tiempo.
 
