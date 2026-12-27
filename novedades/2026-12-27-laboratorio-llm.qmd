@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de modelos de lenguaje"
+description: "Doce capítulos interactivos para entender los LLM, de los tokens a LoRA, con esquemas que se tocan."
+date: 2026-12-27T17:30:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo sobre modelos de lenguaje: entrenas un tokenizador, ves la atención en marcha, montas un prompt por piezas y sigues a un agente paso a paso, con ejemplos de psicología y medición.
+
+[Ver el recurso →](../recursos/laboratorio-llm/index.html)
