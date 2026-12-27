@@ -133,6 +133,22 @@ body.wb-scrolled .navbar { padding-top: .25rem; padding-bottom: .25rem; }
 .wb-hero .wb-lead { font-size: 1.15rem; color: var(--wb-soft); max-width: 560px; margin: 1.6rem 0 0; }
 .wb-hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2.2rem; }
 .wb-hero-figure { flex: 1 1 380px; min-width: 0; margin: 0; }
+
+// Portada: psicometría semántica con agentes
+.wb-agentes { flex: 1000 1 480px;
+  canvas { display: block; width: 100%; height: 520px; touch-action: pan-y; cursor: grab; }
+  figcaption { color: var(--wb-soft); font-size: .92rem; line-height: 1.5; margin-top: .7rem; b { color: var(--wb-text); } }
+}
+.wb-agentes-ctrl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  button { min-height: 44px; padding: 0 14px; border: 1px solid #3A3A42; border-radius: 10px; background: transparent; color: var(--wb-text); font: 600 .92rem 'Space Grotesk', sans-serif; }
+  button:hover { border-color: var(--wb-gold); }
+  button[aria-pressed="true"] { background: var(--wb-gold); border-color: var(--wb-gold); color: #000; }
+}
+.wb-senales-text { flex: 1 1 340px; min-width: 0; p:not(.wb-eyebrow) { color: var(--wb-soft); max-width: 480px; } }
+@media (max-width: 991px) {
+  .wb-hero-grid > .wb-agentes { order: -1; flex-basis: 100%; }
+  .wb-agentes canvas { height: 400px; }
+}
 .wb-tds {
   canvas { display: block; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 1 / 1.28; cursor: grab; touch-action: pan-y; &:active { cursor: grabbing; } }
   b { color: var(--wb-text); font-weight: 600; font-variant-numeric: tabular-nums; }

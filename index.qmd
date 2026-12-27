@@ -51,6 +51,32 @@ date-format: "D MMM YYYY"
         <a class="wb-btn wb-btn-ghost" href="blog/index.html">Leer el blog</a>
       </div>
     </div>
+    <figure class="wb-hero-figure wb-agentes" id="semantica-agentes">
+      <canvas role="img" aria-label="Animación de psicometría semántica con agentes. Cuatro agentes con forma de robot rodean un espacio semántico en 3D: el redactor escribe los ítems de un cuestionario, el semántico los agrupa por significado, el juez retira uno ambiguo y el psicómetra estima tres factores, ansiedad, ánimo bajo y afrontamiento, con sus cargas."></canvas>
+      <div class="wb-agentes-ctrl">
+        <button type="button" data-fase="0">Redactar</button><button type="button" data-fase="1">Situar</button><button type="button" data-fase="2">Depurar</button><button type="button" data-fase="3">Medir</button><button type="button" data-pausa>Pausar</button>
+      </div>
+      <figcaption><b>Psicometría semántica con agentes.</b> <span data-pie></span> Ilustración con ítems y cifras de ejemplo: toca un punto para leerlo o arrastra para girar.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wb-wrap" style="padding-bottom: 88px">
+  <div class="wb-grid-3">
+    <a class="wb-card wb-area wb-reveal" href="recursos/index.html"><h3>Psicometría</h3><p>Construcción y validación de escalas: TRI, análisis factorial exploratorio y confirmatorio, invarianza y fiabilidad.</p><span class="wb-more">Ver psicometría →</span></a>
+    <a class="wb-card wb-area wb-reveal" href="ciencia-datos/index.html"><h3>Ciencia de datos</h3><p>Limpieza, visualización y modelado: regresión, modelos mixtos y machine learning con R y Python.</p><span class="wb-more">Ver ciencia de datos →</span></a>
+    <div class="wb-card wb-area wb-reveal"><h3>Métodos cuantitativos</h3><p>Diseño de estudios, tamaño muestral, ecuaciones estructurales e investigación reproducible.</p></div>
+  </div>
+</section>
+
+<section class="wb-section wb-senales">
+  <div class="wb-wrap wb-hero-grid">
+    <div class="wb-senales-text">
+      <p class="wb-eyebrow">Pruébalo</p>
+      <h2>¿Señal o ruido?</h2>
+      <p>Toda decisión con un test tiene un punto de corte. Mueve la sensibilidad y el criterio, y mira cómo cambian los aciertos, las falsas alarmas y la curva ROC.</p>
+      <a class="wb-more" href="recursos/laboratorio-medicion/index.html">Practicar en el laboratorio de medición →</a>
+    </div>
     <figure class="wb-hero-figure wb-tds" id="tds-roc">
       <canvas role="img" aria-label="Animación en 3D de la teoría de detección de señales. Arriba, las distribuciones de ruido y señal con un criterio que se desplaza. Abajo, el punto de aciertos y falsas alarmas que recorre la curva ROC, dentro de la superficie que forman las curvas de cada valor de d prima."></canvas>
       <div class="wb-tds-nums"><span class="h">Aciertos <b data-out="h">0,73</b></span><span class="f">Falsas alarmas <b data-out="f">0,16</b></span><span>AUC <b data-out="auc">0,87</b></span></div>
@@ -61,14 +87,6 @@ date-format: "D MMM YYYY"
       </div>
       <figcaption>Detección de señales: al mover el criterio, los aciertos y las falsas alarmas dibujan la curva ROC.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="wb-wrap" style="padding-bottom: 88px">
-  <div class="wb-grid-3">
-    <a class="wb-card wb-area wb-reveal" href="recursos/index.html"><h3>Psicometría</h3><p>Construcción y validación de escalas: TRI, análisis factorial exploratorio y confirmatorio, invarianza y fiabilidad.</p><span class="wb-more">Ver psicometría →</span></a>
-    <a class="wb-card wb-area wb-reveal" href="ciencia-datos/index.html"><h3>Ciencia de datos</h3><p>Limpieza, visualización y modelado: regresión, modelos mixtos y machine learning con R y Python.</p><span class="wb-more">Ver ciencia de datos →</span></a>
-    <div class="wb-card wb-area wb-reveal"><h3>Métodos cuantitativos</h3><p>Diseño de estudios, tamaño muestral, ecuaciones estructurales e investigación reproducible.</p></div>
   </div>
 </section>
 
@@ -159,5 +177,6 @@ date-format: "D MMM YYYY"
     </div>
   </div>
 </section>
+<script src="assets/js/semantica-agentes.js" defer></script>
 <script src="assets/js/tds-roc.js" defer></script>
 ```
