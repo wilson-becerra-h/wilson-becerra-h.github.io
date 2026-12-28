@@ -60,40 +60,59 @@
   animation-delay: -1.2s;
 }
 
+/* Franja a todo el ancho. --m: margen lateral; --suelo: alto de la escala θ; --robot: ancho del robot.
+   El eje va del 7 % al 93 % del ancho: si se cambia, cambiar también EJE en presentador.js */
 .wb-pres {
+  --m: 16px;
+  --suelo: 46px;
+  --robot: 104px;
   position: relative;
-  height: 186px;
-  margin: 0 0 1.5rem;
+  overflow: hidden;
+  height: 500px;
+  background: radial-gradient(60% 75% at 50% 100%, color-mix(in srgb, var(--wb-gold) 13%, transparent), transparent 75%), var(--wb-black);
+  border-bottom: 1px solid var(--wb-line-2);
   font-family: "Space Grotesk", sans-serif;
+}
+#quarto-content > section.wb-pres { padding: 0; margin: 0; }
+#quarto-content > section.wb-hero-tras { padding-top: 72px; }
+
+.wb-pres-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
 }
 
 .wb-pres-eje {
   position: absolute;
   inset: auto 0 0 0;
-  height: 32px;
+  height: var(--suelo);
   border-top: 2px solid var(--wb-line);
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 92px 0 0;
-  font: 400 0.7rem "JetBrains Mono", monospace;
+  font: 400 0.75rem "JetBrains Mono", monospace;
   color: var(--wb-muted);
+  pointer-events: none;
 }
 .wb-pres-eje span {
-  position: relative;
-  width: 1.6em;
-  text-align: center;
+  position: absolute;
+  top: 11px;
+  left: calc(7% + 86% * var(--p));
+  transform: translateX(-50%);
 }
 .wb-pres-eje span::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: -11px;
+  top: -16px;
   height: 8px;
   border-left: 2px solid var(--wb-line);
 }
 .wb-pres-eje span:nth-of-type(4) {
   color: var(--wb-gold);
+  font-size: 0.95rem;
+  top: 8px;
 }
+.wb-pres-eje span:nth-of-type(4)::before { top: -13px; }
 .wb-pres-eje i {
   position: absolute;
   left: 0;
@@ -107,18 +126,19 @@
 
 .wb-pres-robot {
   position: absolute;
-  left: 0;
-  bottom: 31px;
-  width: 100px;
+  left: var(--m);
+  bottom: calc(var(--suelo) - 1px);
+  width: var(--robot);
   height: auto;
   overflow: visible;
   transform: translateX(var(--x, 0));
   will-change: transform;
+  pointer-events: none;
 }
 
 .wb-pres.is-fin:not(.is-listo) .wb-pres-robot {
   left: auto;
-  right: 0;
+  right: var(--m);
 }
 
 .wb-pierna-1 {
@@ -195,15 +215,15 @@
 
 .wb-pres-globo {
   position: absolute;
-  bottom: 62px;
+  bottom: calc(var(--suelo) + var(--robot) * .5);
   margin: 0;
-  max-width: min(350px, 100% - 122px);
-  padding: 0.7rem 0.95rem;
+  max-width: min(400px, 100% - var(--robot) - var(--m) * 2 - 18px);
+  padding: 0.8rem 1.05rem;
   border: 1px solid var(--wb-gold);
   border-radius: 14px;
   background: var(--wb-card);
   color: var(--wb-soft);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.35;
   opacity: 0;
   visibility: hidden;
@@ -226,7 +246,7 @@
 }
 
 .wb-pres.is-saluda .wb-pres-dice {
-  left: 114px;
+  left: calc(var(--m) + var(--robot) + 16px);
 }
 .wb-pres.is-saluda .wb-pres-dice::after {
   left: -6.5px;
@@ -234,7 +254,7 @@
 }
 
 .wb-pres.is-ensena .wb-pres-dice, .wb-pres-final {
-  right: 116px;
+  right: calc(var(--m) + var(--robot) + 16px);
 }
 .wb-pres.is-ensena .wb-pres-dice::after, .wb-pres-final::after {
   right: -6.5px;
@@ -251,7 +271,7 @@
 .wb-pres-final span {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0 1.1rem;
   margin-top: 0.15rem;
 }
 .wb-pres-final a {
@@ -265,40 +285,48 @@
   color: var(--wb-gold-hi);
 }
 
-.wb-pres-btn {
+.wb-pres-ctrl {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  min-width: 78px;
-  height: 26px;
-  padding: 0 0.5rem;
+  right: var(--m);
+  top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.wb-pres-ctrl button {
+  min-height: 32px;
+  padding: 0 0.8rem;
   border: 1px solid var(--wb-line);
   border-radius: 8px;
-  background: none;
+  background: var(--wb-black);
   color: var(--wb-soft);
-  font: 500 0.76rem "Space Grotesk", sans-serif;
+  font: 500 0.8rem "Space Grotesk", sans-serif;
 }
-.wb-pres-btn:hover {
+.wb-pres-ctrl button:hover {
   border-color: var(--wb-gold);
   color: var(--wb-text);
 }
 
-@media (min-width: 1200px) {
-  .wb-pres {
-    height: 236px;
-  }
-  .wb-pres-robot {
-    width: 134px;
-  }
+@media (max-width: 767px) {
   .wb-pres-globo {
-    bottom: 88px;
-    max-width: min(370px, 100% - 156px);
-    font-size: 1rem;
+    bottom: calc(var(--suelo) + 14px);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.88rem;
   }
-  .wb-pres.is-saluda .wb-pres-dice {
-    left: 148px;
-  }
-  .wb-pres.is-ensena .wb-pres-dice, .wb-pres-final {
-    right: 150px;
+  .wb-pres-globo::after { bottom: 48px; }
+}
+@media (min-width: 768px) {
+  .wb-pres {
+    --m: 32px;
+    --robot: 128px;
+    height: clamp(500px, 68vh, 620px);
   }
 }
+@media (min-width: 1200px) {
+  .wb-pres {
+    --m: 3.5vw;
+    --robot: 150px;
+  }
+}
+
+/* El aviso de novedad sube encima del menú: su hueco original no debe separar la franja de la cabecera */
+#banner-listing:not(:has(.wb-banner)) { display: none; }
