@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de detección de señales"
+description: "Mueve el criterio o la sensibilidad y verás cambiar a la vez las curvas, las tablas, el código R y la curva ROC."
+date: 2026-12-28T10:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo de la teoría de detección de señales: diez escenarios para entender qué separa distinguir bien de decir que sí a todo.
+
+[Ver el recurso →](../recursos/laboratorio-tds/index.html)

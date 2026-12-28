@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de detección de señales · Wilson Becerra</title>
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
+</head>
+<body>
+<script>
+// Escenarios con datos simulados. Para añadir uno, copia un bloque { ... } y cambia sus valores.
+const N1={A:1,E:-1,FA:-1,RC:1,p:0.5};
+const ESCENARIOS = [
+  { nombre:"Memoria", fuente:"Datos simulados", historia:"1000 palabras vistas y 1000 nuevas. ¿Reconoce cada palabra?", senal:"palabra vista", ruido:"palabra nueva", datos:{A:160,E:840,FA:25,RC:975}, pagos:N1 },
+  { nombre:"Corte más bajo", fuente:"Calculado con el modelo", historia:"Con d′ = 1 y un corte en Xc = 1 suben los aciertos, pero también las falsas alarmas.", senal:"señal", ruido:"solo ruido", datos:{d:1,Xc:1}, n:[1000,1000], pagos:N1 },
+  { nombre:"Observador ideal", fuente:"Calculado con el modelo", historia:"Corte en el punto medio, donde las dos curvas tienen la misma altura.", senal:"señal", ruido:"solo ruido", datos:{d:1,Xc:0.5}, n:[1000,1000], pagos:N1 },
+  { nombre:"Liberal", fuente:"Calculado con el modelo", historia:"Discrimina poco y, ante la duda, dice SÍ.", senal:"palabra vista", ruido:"palabra nueva", datos:{d:0.6,Xc:-0.8}, n:[1000,1000], pagos:N1 },
+  { nombre:"Audiometría", fuente:"Datos simulados", historia:"Aprieta el botón si cree oír el tono por los auriculares.", senal:"suena el tono", ruido:"no suena", datos:{A:42,E:8,FA:6,RC:44}, pagos:N1 },
+  { nombre:"Depredador", fuente:"Datos simulados", historia:"Una omisión puede costar la vida; una falsa alarma solo gasta energía.", senal:"hay depredador", ruido:"no lo hay", datos:{A:18,E:2,FA:12,RC:8}, pagos:{A:10,E:-100,FA:-5,RC:1,p:0.2} },
+  { nombre:"Filtro de spam", fuente:"Datos simulados", historia:"Aquí lo caro es la falsa alarma: un correo importante acaba en la basura.", senal:"es spam", ruido:"correo normal", datos:{A:60,E:40,FA:2,RC:98}, pagos:{A:1,E:-1,FA:-10,RC:1,p:0.4} },
+  { nombre:"Cribado, corte bajo", fuente:"Datos simulados", historia:"Un cuestionario de cribado con un corte poco exigente: detecta a la mayoría de los casos.", senal:"tiene el problema", ruido:"no lo tiene", datos:{A:85,E:15,FA:20,RC:80}, pagos:N1 },
+  { nombre:"Cribado, corte alto", fuente:"Datos simulados", historia:"El mismo cuestionario con un corte exigente: no hay falsas alarmas, pero se escapa casi la mitad de los casos.", senal:"tiene el problema", ruido:"no lo tiene", datos:{A:55,E:45,FA:0,RC:100}, pagos:N1 },
+  { nombre:"Al azar", fuente:"Datos simulados", historia:"Las dos curvas coinciden: dice SÍ igual de a menudo con señal que sin ella.", senal:"señal", ruido:"solo ruido", datos:{A:30,E:70,FA:30,RC:70}, pagos:N1 }
+];
+</script>
+<style>
+body{margin:0;background:#000}
+.tds{color-scheme:dark;--bg:#0F0F11;--soft:#1C1C20;--ink:#EDEDEF;--mut:#A9A9B2;--line:#34343B;--r:#9AA7C7;--s:#E3B95F;--id:#8FB8A8;--op:#E07A6B;--hot:#F0D9A0;
+ --mono:"JetBrains Mono","Fira Code","Cascadia Code",Consolas,Menlo,monospace;
+ font:14px/1.4 "Space Grotesk","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);
+ max-width:1560px;margin:0 auto;display:grid;grid-template-columns:292px minmax(0,1fr) 420px;
+ grid-template-areas:"h h h" "d g c" "d t c";grid-template-rows:auto auto 1fr;min-height:100vh}
+.tds *{box-sizing:border-box}
+.tds h1{font-size:19px;margin:0;font-weight:700}
+.tds h2{font-size:14px;margin:0 0 6px;font-weight:700}
+.tds p{margin:0}
+.tds .mut{color:var(--mut);font-size:12.5px}
+.tds header{grid-area:h;padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+.tds .chips{display:flex;flex-wrap:wrap;gap:5px}
+.tds button{font:inherit;font-size:13px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.tds button:hover{border-color:var(--mut)}
+.tds button[aria-pressed=true],.tds button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tds :focus-visible{outline:2px solid var(--r);outline-offset:1px}
+.tds .d{grid-area:d;border-right:1px solid var(--line);padding:14px 18px;display:flex;flex-direction:column;gap:16px}
+.tds .g{grid-area:g;padding:12px 18px 6px;min-width:0}
+.tds .t{grid-area:t;padding:10px 18px 16px;border-top:1px solid var(--line);min-width:0}
+.tds .c{grid-area:c;border-left:1px solid var(--line);padding:14px 18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tds input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 4px;min-width:0}
+.tds input:hover{border-color:var(--mut)}
+.tds input[type=range]{width:100%;padding:0;margin:4px 0 0;accent-color:var(--ink);display:block}
+.tds table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+.tds th{font-weight:600;text-align:left;color:var(--mut);font-size:12px;padding:3px 6px;border-bottom:1px solid var(--ink)}
+.tds td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.tds .wrap{overflow-x:auto}
+.tds tr.go{cursor:pointer}.tds tr.go:hover td{background:var(--soft)}
+.tds tr.me td{font-weight:700;background:var(--soft)}
+/* tabla 2x2 */
+.tds .q{display:grid;grid-template-columns:44px 1fr 1fr;gap:4px}
+.tds .q .hd{font-size:12px;line-height:1.25;color:var(--mut);align-self:end}
+.tds .q .hd b{display:block}.tds .hs b{color:var(--s)}.tds .hr b{color:var(--r)}
+.tds .q .rw{font-size:12px;font-weight:600;align-self:center}
+.tds .cell{border:1px solid var(--line);border-radius:6px;padding:6px 8px;border-left-width:4px}
+.tds .cell.s{border-left-color:var(--s)}.tds .cell.n{border-left-color:var(--r)}
+.tds .cell span{font-size:12px;color:var(--mut);display:block}
+.tds .cell input{width:100%;font-size:19px;font-weight:700;border-color:transparent;padding:0;background:transparent}
+.tds .cell input:hover,.tds .cell input:focus{border-color:var(--line)}
+.tds .tot{font-size:12px;color:var(--mut);padding:0 8px}
+/* parámetros */
+.tds .ps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tds .ps label{font-size:12.5px;color:var(--mut);display:block}
+.tds .ps .big{display:flex;align-items:baseline;gap:6px}
+.tds .ps .big b{font-size:19px}
+.tds .ps .big input{width:100%;font-size:21px;font-weight:700;border-color:transparent;font-variant-numeric:tabular-nums}
+.tds .ps .big input:hover,.tds .ps .big input:focus{border-color:var(--line)}
+.tds .ps>div{border-radius:6px;padding:2px 4px}
+.tds #chart{position:relative;margin-top:6px}
+.tds svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tds svg text{fill:var(--ink);font-size:13px;font-family:inherit}
+.tds svg text.m{fill:var(--mut);font-size:12px}
+.tds #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:5px;white-space:nowrap;display:none;font-variant-numeric:tabular-nums}
+.tds #exp{background:var(--soft);border-radius:6px;padding:7px 10px;min-height:52px;margin:4px 0 6px;font-size:13.5px}
+.tds .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.tds .pay{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12.5px}
+.tds .pay label{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tds .pay input{width:58px;text-align:right}
+.tds #opt{font-size:13px;margin:8px 0}
+.tds .aviso{border:1px solid var(--op);border-radius:6px;padding:6px 9px;font-size:12.5px}
+.tds .aviso:empty{display:none}
+/* código */
+.tds .code{font:12px/1.55 var(--mono);background:var(--soft);border-radius:6px;padding:8px 0;overflow-x:auto}
+.tds .ln{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:1px 10px;white-space:pre;cursor:default}
+.tds .ln .o{color:var(--mut);margin-left:auto}
+.tds .ln .o b{color:var(--ink)}
+.tds .ln.cm{color:var(--mut);white-space:pre-wrap}
+.tds .code input{font:inherit;font-weight:700;padding:0 4px;background:var(--bg)}
+.tds .fn{color:var(--r)}
+/* al iluminarse, el elemento cambia TODOS sus colores a la vez: texto, fondo de casillas y bordes */
+.tds .hot{--bg:#fffdf5;--soft:#fff3cf;--ink:#17212b;--mut:#4a4a3a;--line:#a08a45;--r:#3d4d78;--s:#7a5200;color-scheme:light;background:var(--hot)!important;color:var(--ink)}
+.tds tr.hot td{background:transparent}
+.tds .rocw{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center}
+.tds #roc{touch-action:none;cursor:crosshair}
+.tds .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+@media(max-width:1240px){.tds{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"h h" "d g" "d t" "c c"}
+.tds .c{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+@media(max-width:780px){.tds{display:block}.tds .c{display:flex}.tds .d{border-right:0;border-top:1px solid var(--line)}
+.tds{display:flex;flex-direction:column}.tds .g{order:1}.tds .d{order:2}.tds .t{order:3}.tds .c{order:4}
+.tds .ps{grid-template-columns:1fr 1fr}.tds .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.tds .chips button{flex:none}
+.tds input{font-size:16px}.tds .code input{font-size:16px}.tds .g,.tds .t,.tds .c,.tds .d,.tds header{padding-left:14px;padding-right:14px;width:100%}}
+@media print{@page{size:A4 landscape;margin:6mm}body{background:#fff}.tds{color-scheme:light;--bg:#fff;--soft:#f4f4f2;--ink:#17171A;--mut:#55555e;--line:#d5d5d5;--r:#4a5c8f;--s:#8a5f00;--id:#2f6b57;--op:#a83f30;zoom:.68;grid-template-columns:292px minmax(0,1fr) 420px;grid-template-areas:"h h h" "d g c" "d t c"}.tds .c{display:flex;border-top:0}}
+</style>
+
+<main class="tds" id="tds">
+<header>
+  <h1>Laboratorio de detección de señales</h1>
+  <div class="chips" id="chips" role="group" aria-label="Escenarios"></div>
+</header>
+
+<section class="d">
+  <div><h2 id="sn"></h2><p id="sh"></p><p class="mut" id="sf"></p></div>
+  <div>
+    <h2>Datos (escribe los tuyos)</h2>
+    <div class="q">
+      <i></i><div class="hd hs"><b>Señal</b><span id="ls"></span></div><div class="hd hr"><b>Ruido</b><span id="lr"></span></div>
+      <div class="rw">Dice SÍ</div>
+      <div class="cell s" data-k="Pa"><span>Acierto</span><input type="number" min="0" data-in="A" aria-label="Aciertos"><span>P(A) = <b data-v="Pa"></b></span></div>
+      <div class="cell n" data-k="Pfa"><span>Falsa alarma</span><input type="number" min="0" data-in="FA" aria-label="Falsas alarmas"><span>P(FA) = <b data-v="Pfa"></b></span></div>
+      <div class="rw">Dice NO</div>
+      <div class="cell s" data-k="Pe"><span>Omisión</span><input type="number" min="0" data-in="E" aria-label="Omisiones"><span>P(E) = <b data-v="Pe"></b></span></div>
+      <div class="cell n" data-k="Prc"><span>Rechazo correcto</span><input type="number" min="0" data-in="RC" aria-label="Rechazos correctos"><span>P(RC) = <b data-v="Prc"></b></span></div>
+      <i></i><div class="tot">total <b data-v="nS"></b></div><div class="tot">total <b data-v="nR"></b></div>
+    </div>
+  </div>
+  <div class="aviso" id="aviso" role="status"></div>
+  <div>
+    <h2>Matriz de pagos</h2>
+    <div class="pay">
+      <label>Acierto<input type="number" data-pay="A"></label><label>Falsa al.<input type="number" data-pay="FA"></label>
+      <label>Omisión<input type="number" data-pay="E"></label><label>Rechazo<input type="number" data-pay="RC"></label>
+    </div>
+    <label class="mut" style="display:block;margin-top:8px">P(señal) = <b data-v="p"></b><input type="range" min="0.02" max="0.98" step="0.01" data-pay="p" aria-label="Probabilidad de señal"></label>
+    <p id="opt"></p>
+    <button id="bopt">Llevar Xc al óptimo</button>
+  </div>
+</section>
+
+<section class="g">
+  <div class="ps">
+    <div data-k="d"><label for="i-d">Sensibilidad</label><div class="big"><b>d′</b><input id="i-d" data-in="d" inputmode="decimal"></div><input type="range" min="-1" max="4" step="0.05" data-sl="d" aria-label="d prima"></div>
+    <div data-k="Xc"><label for="i-xc">Regla de decisión</label><div class="big"><b>Xc</b><input id="i-xc" data-in="Xc" inputmode="decimal"></div><input type="range" min="-3" max="5" step="0.05" data-sl="Xc" aria-label="Criterio Xc"></div>
+    <div data-k="C"><label for="i-c">Criterio relativo</label><div class="big"><b>C</b><input id="i-c" data-in="C" inputmode="decimal"></div><input type="range" min="-3" max="3" step="0.05" data-sl="C" aria-label="Criterio C"></div>
+    <div data-k="beta"><label for="i-b">Razón de alturas</label><div class="big"><b>β</b><input id="i-b" data-in="beta" inputmode="decimal"></div><input type="range" min="-3" max="3" step="0.05" data-sl="beta" aria-label="Beta, escala logarítmica"></div>
+  </div>
+  <div id="chart"><svg id="svg" role="img" aria-label="Curvas de ruido y señal con el criterio Xc"></svg><div id="tip"></div></div>
+  <p id="exp" aria-live="polite"></p>
+</section>
+
+<section class="t">
+  <div class="tabs" id="ttabs" role="tablist"></div>
+  <div class="wrap" id="tab"></div>
+</section>
+
+<section class="c">
+  <div>
+    <div class="ch"><h2>Código R</h2><button id="copy">Copiar</button></div>
+    <div class="tabs" id="ctabs" role="tablist"></div>
+    <div class="code" id="code"></div>
+  </div>
+  <div>
+    <h2>Curva ROC</h2>
+    <div class="rocw"><svg id="roc" viewBox="0 0 200 200" role="img" aria-label="Curva ROC con el punto del sujeto"></svg><p class="mut" id="roct"></p></div>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector('#tds '+s), $$=s=>[...document.querySelectorAll('#tds '+s)];
+/* ---------- distribución normal ---------- */
+const dn=(z,m=0)=>Math.exp(-((z-m)**2)/2)/Math.sqrt(2*Math.PI);
+function pn(z){ // serie / fracción continua: precisión de doble
+  const a=Math.abs(z); let r;
+  if(a<6){let t=a,s=a;for(let i=1;i<200;i++){t*=a*a/(2*i+1);s+=t;if(t<1e-17*s)break} r=.5-s*dn(a)}
+  else {let f=0;for(let i=60;i>0;i--)f=i/(a+f);r=dn(a)/(a+f)}
+  return z>0?1-r:r;
+}
+function qn(p){ if(p<=0)return -Infinity; if(p>=1)return Infinity; let lo=-9,hi=9;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2; pn(m)<p?lo=m:hi=m} return (lo+hi)/2 }
+/* ---------- formato ---------- */
+const f=(x,n=3)=>{ if(Number.isNaN(x))return'NaN'; if(!isFinite(x))return x>0?'Inf':'-Inf';
+  const s=x.toFixed(n); return +s===0?(0).toFixed(n):s };
+const h=(x,n=2)=>f(x,n).replace('-','−'), pr=x=>f(x).replace(/^0\./,'.');
+const num=t=>{t=String(t).trim().replace(',','.').replace('−','-');return t===''?NaN:+t};
+const trim=(x,n)=>String(+x.toFixed(n));
+
+/* ---------- estado ---------- */
+let S={}, M={}, esc=0, hot=null, pin=null, tt='pasos', ct='datos', drag=null, X=[-4,5];
+function load(i){ const e=ESCENARIOS[i],D=e.datos; esc=i;
+  S={pagos:{...e.pagos}};
+  if('A'in D) Object.assign(S,{mode:'data',...D});
+  else Object.assign(S,{mode:'model',d:D.d,Xc:D.Xc,nS:e.n[0],nR:e.n[1]});
+  update(); }
+const toModel=(d,Xc)=>{S.mode='model';S.nS=M.nS;S.nR=M.nR;S.d=Math.max(-3,Math.min(7,d));S.Xc=Math.max(-5,Math.min(8,Xc))};
+function calc(){
+  const m={}; m.corr=false;
+  if(S.mode==='data'){ m.nS=S.A+S.E; m.nR=S.FA+S.RC; m.Pa=S.A/m.nS; m.Pfa=S.FA/m.nR;
+    if([0,1].includes(m.Pa)||[0,1].includes(m.Pfa)){m.corr=true;m.Pa=(S.A+.5)/(m.nS+1);m.Pfa=(S.FA+.5)/(m.nR+1)}
+    m.Za=qn(m.Pa);m.Zfa=qn(m.Pfa);m.d=m.Za-m.Zfa;m.Xc=-m.Zfa;
+    if(Math.abs(m.d)<1e-9)m.d=0;
+    ['A','E','FA','RC'].forEach(k=>m[k]=S[k]);
+  }else{ m.nS=S.nS;m.nR=S.nR;m.d=S.d;m.Xc=S.Xc;m.Za=m.d-m.Xc;m.Zfa=-m.Xc;m.Pa=pn(m.Za);m.Pfa=pn(m.Zfa);
+    m.A=Math.round(m.Pa*m.nS);m.E=m.nS-m.A;m.FA=Math.round(m.Pfa*m.nR);m.RC=m.nR-m.FA }
+  m.Pe=1-m.Pa;m.Prc=1-m.Pfa;m.Ze=-m.Za;m.Zrc=-m.Zfa;
+  m.C=-(m.Za+m.Zfa)/2;m.beta=Math.exp(m.d*m.C);m.ideal=m.d/2;
+  const g=S.pagos;m.p=g.p;m.bo=(1-g.p)/g.p*(g.RC-g.FA)/(g.A-g.E);
+  m.okPay=g.RC>g.FA&&g.A>g.E; m.xo=m.okPay&&m.d>=.1?Math.log(m.bo)/m.d+m.d/2:null;
+  m.ev=x=>{const a=1-pn(x-m.d),b=1-pn(x);return g.p*(a*g.A+(1-a)*g.E)+(1-g.p)*(b*g.FA+(1-b)*g.RC)};
+  return m; }
+const crit=C=>Math.abs(C)<.05?'Neutro (ideal)':C<=-1?'Muy liberal':C<0?'Liberal':C>=1?'Muy conservador':'Conservador';
+const sens=d=>d<-.1?'peor que el azar':d<.25?'casi no distingue':d<.75?'sensibilidad baja':d<1.75?'sensibilidad moderada':d<3?'sensibilidad alta':'sensibilidad muy alta';
+
+/* ---------- explicación del concepto señalado ---------- */
+function explain(k){ const m=M,e=ESCENARIOS[esc];
+  const t={
+  Pa:`<b>P(A) = ${pr(m.Pa)}</b>: área de la señal a la derecha de Xc. Había señal (${e.senal}) y dijo SÍ. En R: <code>1 - pnorm(Xc, mean=d)</code>.`,
+  Pe:`<b>P(E) = ${pr(m.Pe)}</b>: área de la señal a la izquierda de Xc. Había señal (${e.senal}) y dijo NO. P(A) + P(E) = 1.`,
+  Pfa:`<b>P(FA) = ${pr(m.Pfa)}</b>: área del ruido a la derecha de Xc. Era ruido (${e.ruido}) y dijo SÍ. En R: <code>1 - pnorm(Xc)</code>.`,
+  Prc:`<b>P(RC) = ${pr(m.Prc)}</b>: área del ruido a la izquierda de Xc. Era ruido (${e.ruido}) y dijo NO. P(FA) + P(RC) = 1.`,
+  d:`<b>d′ = ${h(m.d)}</b>: distancia entre las medias, Z<sub>A</sub> − Z<sub>FA</sub> = ${h(m.Za)} − (${h(m.Zfa)}). No cambia al mover Xc.`,
+  Xc:`<b>Xc = ${h(m.Xc)}</b>: dice SÍ cuando la evidencia supera este punto. Visto desde el ruido es Z<sub>RC</sub>; visto desde la señal, Z<sub>E</sub> = Xc − d′ = ${h(m.Ze)}.`,
+  C:`<b>C = ${h(m.C)}</b>: distancia desde el punto ideal (d′/2 = ${h(m.ideal)}) hasta Xc. ${Math.abs(m.C)<.05?'Está en el ideal.':m.C<0?'Xc queda a la izquierda: liberal.':'Xc queda a la derecha: conservador.'}`,
+  beta:`<b>β = ${h(m.beta)}</b>: altura de la señal entre altura del ruido en Xc = ${f(dn(m.Xc,m.d))} / ${f(dn(m.Xc))}. Alturas (<code>dnorm</code>), no áreas.`};
+  return t[k]||`<b>${crit(m.C)}, ${sens(m.d)}.</b> De cada 100 ensayos con señal dice SÍ en ${Math.round(100*m.Pa)}; de cada 100 con ruido, en ${Math.round(100*m.Pfa)}. <span class="mut">Arrastra Xc o la curva de la señal, o señala un valor para ver de dónde sale.</span>`;
+}
+const zk={Za:'Pa',Ze:'Pe',Zfa:'Pfa',Zrc:'Prc'};
+
+/* ---------- gráfico principal ---------- */
+let W=700; const H=318, T=58, B=244;
+const sx=z=>12+(z-X[0])/(X[1]-X[0])*(W-24), ix=px=>X[0]+(px-12)/(W-24)*(X[1]-X[0]);
+const sy=y=>B-y/.3989*(B-T);
+function curve(m,a,b){let p='';for(let i=0;i<=120;i++){const z=a+(b-a)*i/120;p+=(i?'L':'M')+sx(z).toFixed(1)+' '+sy(dn(z,m)).toFixed(1)}return p}
+const area=(m,a,b)=>b<=a?'':curve(m,a,b)+`L${sx(b)} ${B}L${sx(a)} ${B}Z`;
+function draw(){ const m=M,k=hot,e=ESCENARIOS[esc];
+  if(!drag) X=[Math.min(-4,Math.floor(Math.min(m.d-3,m.Xc-.6))),Math.max(5,Math.ceil(Math.max(m.d+3,m.Xc+.6)))];
+  const [a,b]=X,xc=sx(m.Xc),xi=sx(m.ideal); let s='';
+  s+=`<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="var(--ink)" stroke-width="1.5"/></marker></defs>`;
+  for(let z=a;z<=b;z++)s+=`<line x1="${sx(z)}" x2="${sx(z)}" y1="${T}" y2="${B}" stroke="var(--line)"/><text class="m" x="${sx(z)}" y="${B+16}" text-anchor="middle">${h(z,0)}</text>`;
+  const op=q=>({Pa:'Pfa',Pfa:'Pa',Pe:'Prc',Prc:'Pe'}[k]?(k===q?.65:.05):({Pa:.3,Pfa:.45,Pe:.07,Prc:.07}[q]));
+  s+=`<path d="${area(m.d,a,m.Xc)}" fill="var(--s)" opacity="${op('Pe')}"/><path d="${area(0,a,m.Xc)}" fill="var(--r)" opacity="${op('Prc')}"/>
+  <path d="${area(m.d,m.Xc,b)}" fill="var(--s)" opacity="${op('Pa')}"/><path d="${area(0,m.Xc,b)}" fill="var(--r)" opacity="${op('Pfa')}"/>`;
+  if(pin)s+=`<path d="${curve(pin.d,a,b)}" fill="none" stroke="var(--s)" stroke-width="1.5" stroke-dasharray="3 4"/><line x1="${sx(pin.Xc)}" x2="${sx(pin.Xc)}" y1="${T}" y2="${B}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  s+=`<path d="${curve(0,a,b)}" fill="none" stroke="var(--r)" stroke-width="2.5"/><path d="${curve(m.d,a,b)}" fill="none" stroke="var(--s)" stroke-width="2.5"/>`;
+  // nombres de las curvas
+  const L=Math.min(0,m.d)-1.15,R=Math.max(0,m.d)+1.15,nl=m.d>=0,tx=(z,an,c,n,l)=>`<text x="${sx(z)}" y="${T+42}" text-anchor="${an}"><tspan font-weight="700" fill="var(--${c})">${n}</tspan>${W>560?`<tspan class="m" x="${sx(z)}" dy="16" style="fill:var(--mut);font-size:12px">${l}</tspan>`:''}</text>`;
+  s+=tx(nl?L:R,nl?'end':'start','r','RUIDO',e.ruido)+tx(nl?R:L,nl?'start':'end','s','SEÑAL',e.senal);
+  // observador ideal, óptimo por pagos
+  s+=`<line x1="${xi}" x2="${xi}" y1="${T-8}" y2="${B}" stroke="var(--id)" stroke-width="2" stroke-dasharray="7 5"/>`;
+  const showO=m.xo!==null&&Math.abs(Math.log(m.bo))>.02&&m.xo>a&&m.xo<b, xo=showO?sx(m.xo):0;
+  if(showO)s+=`<line x1="${xo}" x2="${xo}" y1="${T}" y2="${B}" stroke="var(--op)" stroke-width="2" stroke-dasharray="2 4"/>`;
+  const near=showO&&Math.abs(xo-xi)<150, an=o=>!near?'middle':(o?xo<xi:xi<=xo)?'end':'start';
+  s+=`<text class="m" x="${xi+(near?(xi<=xo?4:-4):0)}" y="${B+62}" text-anchor="${an(0)}" style="fill:var(--id)">ideal ${h(m.ideal)}</text>`;
+  if(showO)s+=`<text class="m" x="${xo+(near?(xo<xi?4:-4):0)}" y="${B+62}" text-anchor="${an(1)}" style="fill:var(--op)">óptimo por pagos ${h(m.xo)}</text>`;
+  // beta: alturas en Xc
+  s+=`<line x1="${xc}" x2="${xc}" y1="${T-22}" y2="${B+24}" stroke="var(--ink)" stroke-width="3"/>`;
+  const big=k==='beta';
+  if(big)s+=`<line x1="${xc-5}" x2="${xc-5}" y1="${sy(dn(m.Xc))}" y2="${B}" stroke="var(--r)" stroke-width="5"/><line x1="${xc+5}" x2="${xc+5}" y1="${sy(dn(m.Xc,m.d))}" y2="${B}" stroke="var(--s)" stroke-width="5"/>`;
+  s+=`<circle cx="${xc}" cy="${sy(dn(m.Xc))}" r="${big?6:4.5}" fill="var(--r)" stroke="var(--bg)" stroke-width="2"/><circle cx="${xc}" cy="${sy(dn(m.Xc,m.d))}" r="${big?6:4.5}" fill="var(--s)" stroke="var(--bg)" stroke-width="2"/>`;
+  // flechas d' y C
+  const arrow=(p,q,y,t,on)=>{const l=Math.min(p,q),r=Math.max(p,q),w=r-l,mid=(l+r)/2,out=w<74;
+    return (w>12?`<line x1="${l}" x2="${r}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="${on?3:1.5}" marker-start="url(#ar)" marker-end="url(#ar)"/>`:'')+
+    `<text x="${out?(r+80>W?l-8:r+8):mid}" y="${out?y+4:y-5}" text-anchor="${out?(r+80>W?'end':'start'):'middle'}" font-weight="${on?700:600}">${t}</text>`};
+  s+=arrow(sx(0),sx(m.d),18,`d′ = ${h(m.d)}`,k==='d')+arrow(xi,xc,T-14,`C = ${h(m.C)}`,k==='C');
+  // asas
+  s+=`<circle cx="${sx(m.d)}" cy="${T}" r="8" fill="var(--s)" stroke="var(--bg)" stroke-width="2" style="cursor:grab"/>`;
+  s+=`<rect x="${xc-42}" y="${B+22}" width="84" height="22" rx="5" fill="var(--ink)" style="cursor:ew-resize"/><text x="${xc}" y="${B+37}" text-anchor="middle" style="fill:var(--bg);font-weight:700;pointer-events:none">Xc = ${h(m.Xc)}</text>
+  <text class="m" x="${xc-49}" y="${B+37}" text-anchor="end">◂ dice NO</text><text class="m" x="${xc+49}" y="${B+37}">dice SÍ ▸</text>`;
+  const v=$('#svg'); v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';v.innerHTML=s;
+}
+/* ---------- ROC ---------- */
+const R0=30,RS=155,RY=16;
+function roc(){ const m=M,px=x=>R0+x*RS,py=y=>RY+(1-y)*RS; let s='';
+  [0,.5,1].forEach(v=>s+=`<line x1="${px(v)}" x2="${px(v)}" y1="${py(0)}" y2="${py(1)}" stroke="var(--line)"/><line x1="${px(0)}" x2="${px(1)}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text class="m" x="${px(v)}" y="${py(0)+13}" text-anchor="middle" style="font-size:11px">${v}</text><text class="m" x="${R0-5}" y="${py(v)+4}" text-anchor="end" style="font-size:11px">${v}</text>`);
+  const c=d=>{let p='M'+px(0)+' '+py(0);for(let z=-5;z<=5+Math.max(0,d);z+=.1)p+=`L${px(pn(z-Math.max(0,d))).toFixed(1)} ${py(pn(z-Math.max(0,d)+d)).toFixed(1)}`;return p+`L${px(1)} ${py(1)}`};
+  s+=`<path d="M${px(0)} ${py(0)}L${px(1)} ${py(1)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
+  if(pin)s+=`<path d="${c(pin.d)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px(pin.Pfa)}" cy="${py(pin.Pa)}" r="4" fill="var(--mut)"/>`;
+  s+=`<path d="${c(m.d)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="${px(m.Pfa)}" x2="${px(m.Pfa)}" y1="${py(m.Pa)}" y2="${py(0)}" stroke="var(--r)" stroke-width="${hot==='Pfa'?4:1.5}"/><line x1="${px(0)}" x2="${px(m.Pfa)}" y1="${py(m.Pa)}" y2="${py(m.Pa)}" stroke="var(--s)" stroke-width="${hot==='Pa'?4:1.5}"/>
+  <circle cx="${px(m.Pfa)}" cy="${py(m.Pa)}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><text class="m" x="${px(.5)}" y="${py(0)+25}" text-anchor="middle" style="font-size:11px">P(FA)</text><text class="m" x="${px(0)-4}" y="${py(1)-6}" style="font-size:11px">P(A)</text>`;
+  $('#roc').innerHTML=s;
+  $('#roct').innerHTML=`Cada d′ es una curva; Xc es el punto dentro de ella. Mueve Xc y el punto recorre la curva; mueve d′ y cambia la curva.<br><br><b style="color:var(--ink)">Área = ${f(pn(m.d/Math.SQRT2))}</b> (0.5 = azar). También puedes arrastrar el punto.`;
+}
+/* ---------- tablas ---------- */
+const TT={pasos:'Paso a paso',crit:'Mismo d′, otro Xc',res1:'Tabla Z',comp:'Comparar',tramp:'Trampas'};
+const table=(hd,rows)=>`<table><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+const row=(c,o={})=>`<tr ${o.k?`data-k="${o.k}"`:''} ${o.x!==undefined?`data-x="${o.x}" tabindex="0"`:''} class="${o.x!==undefined?'go ':''}${o.me?'me':''}">${c.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+function tables(){ const m=M; let o='';
+  if(tt==='pasos'){ const r=(a,n)=>S.mode==='data'?(m.corr?`(${a} + 0.5)/(${n} + 1)`:`${a}/${n}`):'área de la curva';
+    o=table(['Paso','Qué se hace','Cálculo','Resultado'],[
+    row(['1','Recuentos → proporciones',`${r(m.A,m.nS)} · ${r(m.FA,m.nR)}`,`P(A) = ${pr(m.Pa)} · P(FA) = ${pr(m.Pfa)}`],{k:'Pa'}),
+    row(['2','Proporciones → Z',`qnorm(${f(m.Pa)}) · qnorm(${f(m.Pfa)})`,`Z<sub>A</sub> = ${h(m.Za)} · Z<sub>FA</sub> = ${h(m.Zfa)}`],{k:'Xc'}),
+    row(['3a','Sensibilidad',`Z<sub>A</sub> − Z<sub>FA</sub> = ${h(m.Za)} − (${h(m.Zfa)})`,`d′ = ${h(m.d)} · ${sens(m.d)}`],{k:'d'}),
+    row(['3b','Criterio relativo',`−½ (${h(m.Za)} + (${h(m.Zfa)}))`,`C = ${h(m.C)} · ${crit(m.C).toLowerCase()}`],{k:'C'}),
+    row(['3c','Criterio β',`e^(d′ · C) = e^(${h(m.d*m.C)})`,`β = ${h(m.beta)}`],{k:'beta'})]);
+  }
+  if(tt==='crit'){ const v=[[0],[m.ideal],[1],[2]].map(x=>({x:x[0]})); v.push({x:m.Xc,me:1});
+    v.sort((a,b)=>a.x-b.x); const u=v.filter(q=>q.me||(Math.abs(q.x-m.Xc)>.005&&!v.some(w=>w!==q&&w.x===q.x&&v.indexOf(w)<v.indexOf(q))));
+    o=table(['Xc','P(A)','P(FA)','C = Xc − d′/2','β','Criterio'],u.map(q=>{const C=q.x-m.d/2;return row([h(q.x)+(q.me?' (ahora)':''),pr(1-pn(q.x-m.d)),pr(1-pn(q.x)),h(C),h(Math.exp(m.d*C)),crit(C)],{x:q.x,me:q.me})}))+
+    `<p class="mut" style="margin-top:6px">d′ = ${h(m.d)} en todas las filas. Pulsa una para mover ahí el criterio.</p>`;
+  }
+  if(tt==='res1'){ const z0=Math.round(m.Xc*4)/4;
+    o=table(['Z','F(X) = pnorm','f(x/r) = dnorm','f(x/s) = dnorm','f(x/s) / f(x/r)'],[-2,-1,0,1,2].map(i=>{const z=z0+i*.25;return row([h(z),pn(z).toFixed(5),dn(z).toFixed(5),dn(z,m.d).toFixed(5),h(Math.exp(z*m.d-m.d*m.d/2),3)],{x:z,me:Math.abs(z-m.Xc)<1e-9})}))+
+    `<p class="mut" style="margin-top:6px">Las 5 filas más cercanas a Xc = ${h(m.Xc)} (la señal usa tu d′). El último cociente es β si Xc está en esa fila. Pulsa una fila para llevar ahí Xc.</p>`;
+  }
+  if(tt==='comp'){ const c=(n,q,me)=>row([n,h(q.d),h(q.C),h(q.beta),pr(q.Pa),pr(q.Pfa),crit(q.C)],{me});
+    o=table(['Sujeto','d′','C','β','P(A)','P(FA)','Criterio'],[...(pin?[c(pin.n+' (fijado)',pin)]:[]),c('Ahora',m,1)])+
+    `<p style="margin:8px 0">${pin?(Math.abs(pin.d-m.d)<.05?'Discriminan igual':m.d>pin.d?'El actual discrimina mejor':'El actual discrimina peor')+(Math.abs(pin.C-m.C)<.05?' y tienen el mismo criterio.':m.C<pin.C?' y el actual es más liberal.':' y el actual es más conservador.')+' En el gráfico, el fijado va en discontinua.':'Fija este sujeto y luego cambia de escenario o mueve algo: verás los dos a la vez.'}</p><button id="bpin">${pin?'Quitar el fijado':'Fijar este sujeto'}</button>`;
+  }
+  if(tt==='tramp') o=table(['Error','Da','Lo correcto','Da'],[
+    row(['Restar proporciones: Prc - Pe',h(m.Prc-m.Pe,3),'Zrc - Ze',`d′ = ${h(m.d,3)}`],{k:'d'}),
+    row(['Olvidar el signo: 1/2*(Za+Zfa)',h(-m.C,3),'-1/2*(Za+Zfa)',`C = ${h(m.C,3)}`],{k:'C'}),
+    row(['Invertir β: ruido / señal',h(1/m.beta,3),'señal / ruido',`β = ${h(m.beta,3)}`],{k:'beta'}),
+    row(['β con áreas: pnorm(Ze)/pnorm(Zrc)',h(pn(m.Ze)/pn(m.Zrc),3),'alturas con dnorm',`β = ${h(m.beta,3)}`],{k:'beta'}),
+    row([`pnorm(Pfa) para pasar a Z`,h(pn(m.Pfa),3),'qnorm(Pfa)',`Z<sub>FA</sub> = ${h(m.Zfa,3)}`],{k:'Pfa'})]);
+  $('#tab').innerHTML=o;
+}
+/* ---------- código R ---------- */
+const CT={datos:'Datos → d′, C, β',probs:'d′, Xc → probabilidades',graf:'Gráfico'};
+const inp=(k,w)=>`<input data-in="${k}" style="width:${w}ch" aria-label="${k}" inputmode="${k[0]==='t'?'text':'decimal'}">`;
+const ln=(k,c,o)=>`<div class="ln" ${k?`data-k="${k}"`:''}><span>${c.replace(/\b(pnorm|dnorm|qnorm|exp|log|seq|plot|lines|abline)\(/g,'<span class="fn">$1</span>(')}</span>${o?`<span class="o"># <b data-o="${o}"></b></span>`:''}</div>`;
+const cm=t=>`<div class="ln cm"># ${t}</div>`;
+const CODE={
+datos:()=>cm('Escribe una fracción (160/1000) o una proporción (0.16)')+ln('Pa',`Pa  &lt;- ${inp('tPa',12)}`)+ln('Pfa',`Pfa &lt;- ${inp('tPfa',12)}`)+
+ `<div id="corr" hidden>${cm('Corrección: una tasa de 0 o 1 daría Z infinita')}<div class="ln" id="c1"></div><div class="ln" id="c2"></div></div>`+
+ ln('Pe','Pe  &lt;- 1 - Pa','Pe')+ln('Prc','Prc &lt;- 1 - Pfa','Prc')+ln('Pa','Za  &lt;- qnorm(Pa,  mean=0, sd=1)','Za')+ln('Pe','Ze  &lt;- qnorm(Pe,  mean=0, sd=1)','Ze')+ln('Pfa','Zfa &lt;- qnorm(Pfa, mean=0, sd=1)','Zfa')+ln('Prc','Zrc &lt;- qnorm(Prc, mean=0, sd=1)','Zrc')+
+ ln('d','d2 &lt;- Za - Zfa','d')+ln('C','C &lt;- -1/2 * (Za + Zfa)','C')+ln('beta','beta2 &lt;- exp(d2 * C)','beta'),
+probs:()=>ln('d',`d  &lt;- ${inp('d',8)}`)+ln('Xc',`Xc &lt;- ${inp('Xc',8)}`)+cm('β = altura de la señal / altura del ruido')+ln('beta','beta &lt;- dnorm(Xc, mean=d) / dnorm(Xc, mean=0)','beta')+
+ cm('Camino inverso')+ln('Prc','Zrc &lt;- log(beta)/d + d/2','Zrc')+ln('Pe','Ze  &lt;- log(beta)/d - d/2','Ze')+cm('Áreas a la izquierda de Xc')+ln('Prc','Prc &lt;- pnorm(Zrc)','Prc')+ln('Pe','Pe  &lt;- pnorm(Ze)','Pe')+cm('Complementarias')+ln('Pfa','Pfa &lt;- 1 - Prc','Pfa')+ln('Pa','Pa  &lt;- 1 - Pe','Pa'),
+graf:()=>ln('d',`d2 &lt;- ${inp('d',8)}`)+ln('C',`C  &lt;- ${inp('C',8)}`)+ln('Xc','Xc &lt;- C + d2/2','Xc')+ln('','Z &lt;- seq(from=-6, to=6, by=0.001)')+ln('','ruido &lt;- dnorm(Z, mean=0, sd=1)')+ln('d','senal &lt;- dnorm(Z, mean=0 + d2, sd=1)')+
+ ln('','plot(x=Z, y=ruido, type="l", col="blue",\n     ylab="densidad")')+ln('d','lines(x=Z, y=senal, col="red")')+cm('Regla de decisión')+ln('Xc','abline(v=Xc, lwd=3)')+cm('Observador ideal')+ln('C','abline(v=Xc-C, col="green", lwd=3, lty=2)')
+};
+function codeVals(){ const m=M;
+  if(ct==='datos'){ const Pa=S.mode==='data'?m.Pa:+f(m.Pa,5),Pfa=S.mode==='data'?m.Pfa:+f(m.Pfa,5),Za=qn(Pa),Zfa=qn(Pfa),d=Za-Zfa,C=-(Za+Zfa)/2;
+    return{Pe:1-Pa,Prc:1-Pfa,Za,Zfa,Ze:-Za,Zrc:-Zfa,d,C,beta:Math.exp(d*C)} }
+  const d=+trim(m.d,3);
+  if(ct==='probs'){ const x=+trim(m.Xc,3),beta=dn(x,d)/dn(x),l=x*d-d*d/2,Zrc=d?l/d+d/2:NaN,Ze=d?l/d-d/2:NaN,q=z=>isNaN(z)?NaN:pn(z);
+    return{beta,Zrc,Ze,Prc:q(Zrc),Pe:q(Ze),Pfa:1-q(Zrc),Pa:1-q(Ze)} }
+  return{Xc:+trim(m.C,3)+d/2};
+}
+/* ---------- pintar todo ---------- */
+const act=()=>document.activeElement;
+function setIn(el,v){ if(el!==act()||el.type==='range') el.value=v; }
+const texto={tPa:()=>S.mode==='data'?`${M.A}/${M.nS}`:f(M.Pa,5),tPfa:()=>S.mode==='data'?`${M.FA}/${M.nR}`:f(M.Pfa,5)};
+function update(){ M=calc(); const m=M,e=ESCENARIOS[esc];
+  $('#sn').textContent=e.nombre;$('#sh').textContent=e.historia;$('#sf').textContent=e.fuente;$('#ls').textContent=e.senal;$('#lr').textContent=e.ruido;
+  $$('#chips button').forEach((b,i)=>b.setAttribute('aria-pressed',i===esc));
+  $$('[data-v]').forEach(el=>{const k=el.dataset.v;el.textContent=k[0]==='P'?pr(m[k]):k==='p'?f(m.p,2):m[k]});
+  $$('[data-in]').forEach(el=>{const k=el.dataset.in;setIn(el,texto[k]?texto[k]():el.type==='number'?m[k]:el.closest('.code')?trim(m[k],3):f(m[k],2))});
+  $$('[data-sl]').forEach(el=>{const k=el.dataset.sl;el.value=k==='beta'?Math.log(m.beta):m[k]});
+  $$('[data-pay]').forEach(el=>setIn(el,S.pagos[el.dataset.pay]));
+  const cv=codeVals();$$('[data-o]').forEach(el=>el.textContent=f(cv[el.dataset.o]));
+  const co=$('#corr');if(co){co.hidden=!m.corr;if(m.corr){$('#c1').textContent=`Pa  <- (${m.A} + 0.5)/(${m.nS} + 1)`;$('#c2').textContent=`Pfa <- (${m.FA} + 0.5)/(${m.nR} + 1)`}}
+  const av=[];
+  if(m.corr)av.push('Hay una tasa de 0 o 1 y su Z sería infinita. Se suma 0.5 a los recuentos y 1 a los totales. Es una corrección habitual cuando hay pocos ensayos.');
+  if(Math.abs(m.d)<.1)av.push('Con d′ ≈ 0, β vale casi 1 pongas donde pongas Xc. Para saber si es liberal o conservador, mira C.');
+  else if(m.d<0)av.push('d′ negativo: dice SÍ más a menudo con ruido que con señal. Quizá las respuestas están invertidas. β se lee al revés; usa C.');
+  if(cap)av.push(cap); $('#aviso').innerHTML=av.join('<br><br>');
+  const O=$('#opt'),bt=$('#bopt'); bt.disabled=m.xo===null;
+  O.innerHTML=!m.okPay?'Cada acierto debe valer más que su error para calcular un óptimo.':m.xo===null?'Sin sensibilidad (d′ ≤ 0) no hay un Xc óptimo útil.':
+   `β óptimo = <b>${h(m.bo)}</b>: conviene ser <b>${Math.abs(Math.log(m.bo))<.05?'neutro':m.bo<1?'liberal':'conservador'}</b> (Xc = ${h(m.xo)}).<br>Ganancia media por ensayo: ${h(m.ev(m.Xc))} ahora, ${h(m.ev(m.xo))} en el óptimo.`;
+  tables();draw();roc();mark(); }
+function mark(){ $$('[data-k]').forEach(el=>el.classList.toggle('hot',!!hot&&el.dataset.k===hot)); $('#exp').innerHTML=explain(hot); }
+function setHot(k){ if(k===hot)return; hot=k;draw();roc();mark(); }
+let cap='';
+/* ---------- entradas ---------- */
+function put(k,v){ cap='';
+  if(k==='d')toModel(v,M.Xc); if(k==='Xc')toModel(M.d,v); if(k==='C')toModel(M.d,v+M.d/2);
+  if(k==='beta'){ if(v<=0)return; if(Math.abs(M.d)<.1){cap='No se puede fijar β con d′ ≈ 0. Sube d′ primero.'}
+    else {const x=Math.log(v)/M.d+M.d/2; toModel(M.d,x); if(x<-5||x>8)cap='Ese β pide un Xc fuera de la escala; se ha dejado en el límite.'} }
+  update(); }
+function rate(k,t){ const q=t.split('/').map(num),cur={A:M.A,E:M.E,FA:M.FA,RC:M.RC};
+  const [y,n]=k==='tPa'?['A','E']:['FA','RC'];
+  if(q.length===2&&q[1]>0&&q[0]>=0&&q[0]<=q[1]&&q.every(Number.isInteger)){S={...S,mode:'data',...cur,[y]:q[0],[n]:q[1]-q[0]};cap='';return update()}
+  const p=q.length===2?q[0]/q[1]:q[0]; if(!(p>=0&&p<=1))return;
+  if(p===0||p===1){const N=cur[y]+cur[n];S={...S,mode:'data',...cur,[y]:p*N,[n]:N-p*N};cap='';return update()}
+  const Za=k==='tPa'?qn(p):M.Za,Zfa=k==='tPfa'?qn(p):M.Zfa; cap='';toModel(Za-Zfa,-Zfa);update(); }
+const root=document.getElementById('tds');
+root.addEventListener('input',ev=>{ const el=ev.target,D=el.dataset;
+  if(D.sl){put(D.sl,D.sl==='beta'?Math.exp(+el.value):+el.value);return}
+  if(D.pay){const v=num(el.value);if(!isNaN(v)){S.pagos[D.pay]=v;update()}return}
+  if(!D.in)return; const k=D.in;
+  if(k[0]==='t')return rate(k,el.value);
+  const v=num(el.value); if(isNaN(v))return;
+  if(el.type==='number'){ if(v<0||!Number.isInteger(v))return; const c={A:M.A,E:M.E,FA:M.FA,RC:M.RC,[k]:v}; if(!(c.A+c.E)||!(c.FA+c.RC))return; S={...S,mode:'data',...c};cap='';update() }
+  else put(k,v); });
+root.addEventListener('focusout',()=>setTimeout(update));
+root.addEventListener('pointerover',ev=>{ if(drag)return; const el=ev.target.closest('[data-k]'); if(el)setHot(el.dataset.k); else if(!ev.target.closest('#svg'))setHot(null) });
+root.addEventListener('focusin',ev=>{const el=ev.target.closest('[data-k]');if(el)setHot(el.dataset.k)});
+root.addEventListener('click',ev=>{ const r=ev.target.closest('tr[data-x]'); if(r)put('Xc',+r.dataset.x);
+  if(ev.target.id==='bpin'){pin=pin?null:{...M,n:ESCENARIOS[esc].nombre};update()} });
+root.addEventListener('keydown',ev=>{ const r=ev.target.closest('tr[data-x]'); if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();put('Xc',+r.dataset.x)} });
+$('#bopt').onclick=()=>M.xo!==null&&put('Xc',M.xo);
+/* arrastrar en el gráfico */
+const svg=$('#svg'),pos=ev=>{const r=svg.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,ev.clientY-r.top]};
+svg.addEventListener('pointerdown',ev=>{const[x,y]=pos(ev),nd=Math.hypot(x-sx(M.d),y-T)<22;
+  drag=nd?'d':'Xc';svg.setPointerCapture(ev.pointerId);hot=drag;$('#tip').style.display='none';put(drag,+ix(x).toFixed(2))});
+svg.addEventListener('pointermove',ev=>{const[x,y]=pos(ev),z=ix(x);
+  if(drag){put(drag,+Math.max(X[0],Math.min(X[1],z)).toFixed(2));return}
+  const m=M,nc=Math.abs(x-sx(m.Xc))<9; let k=null;
+  if(Math.hypot(x-sx(m.d),y-T)<16)k='d'; else if(nc)k=y<B&&y>T?'beta':'Xc';
+  else if(y<B&&y>T-4){const v=(B-y)/(B-T)*.3989,r=v<dn(z),s=v<dn(z,m.d),R=z>m.Xc; if(r||s){const useS=r&&s?dn(z,m.d)<dn(z):s; k=useS?(R?'Pa':'Pe'):(R?'Pfa':'Prc')}}
+  setHot(k);
+  const t=$('#tip'); if(y<B&&y>T){t.style.display='block';t.innerHTML=`Z = ${h(z)} · pnorm ${f(pn(z))}<br>ruido ${f(dn(z))} · señal ${f(dn(z,m.d))}`;const w=t.offsetWidth;t.style.left=(x+w+20>W?x-w-14:x+14)+'px';t.style.top=(y-10)+'px'}else t.style.display='none'});
+const end=()=>{if(drag){drag=null;hot=null;update()}};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);svg.addEventListener('pointerleave',()=>{if(!drag){$('#tip').style.display='none';setHot(null)}});
+const ro=$('#roc');let rd=false;
+const rm=ev=>{const r=ro.getBoundingClientRect(),u=200/r.width,c=v=>Math.max(.002,Math.min(.998,v)),x=c(((ev.clientX-r.left)*u-R0)/RS),y=c(1-((ev.clientY-r.top)*u-RY)/RS);cap='';toModel(qn(y)-qn(x),-qn(x));update()};
+ro.addEventListener('pointerdown',ev=>{rd=true;ro.setPointerCapture(ev.pointerId);rm(ev)});ro.addEventListener('pointermove',ev=>rd&&rm(ev));['pointerup','pointercancel'].forEach(t=>ro.addEventListener(t,()=>rd=false));
+/* pestañas, copiar, escenarios */
+function tabs(id,o,get,set){$(id).innerHTML=Object.entries(o).map(([k,v])=>`<button role="tab" data-t="${k}">${v}</button>`).join('');
+  const p=()=>$$(id+' button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===get()));
+  $(id).onclick=ev=>{const b=ev.target.closest('button');if(b){set(b.dataset.t);p();update()}};p()}
+tabs('#ttabs',TT,()=>tt,v=>tt=v);
+tabs('#ctabs',CT,()=>ct,v=>{ct=v;$('#code').innerHTML=CODE[v]()});
+$('#code').innerHTML=CODE.datos();
+const codeText=()=>$$('#code .ln').filter(l=>!l.closest('[hidden]')).map(l=>{const c=l.cloneNode(true),a=l.querySelectorAll('input');c.querySelectorAll('input').forEach((n,i)=>n.replaceWith(a[i].value));const o=c.querySelector('.o');const t=o?'  '+o.textContent:'';o&&o.remove();return c.textContent.trimEnd()+t}).join('\n');
+$('#copy').onclick=async()=>{const b=$('#copy'),t=codeText();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'Copiado':'No se pudo copiar';setTimeout(()=>b.textContent='Copiar',1500)};
+$('#chips').innerHTML=ESCENARIOS.map(e=>`<button>${e.nombre}</button>`).join('');
+$('#chips').onclick=ev=>{const b=ev.target.closest('button');if(b){cap='';load([...b.parentNode.children].indexOf(b))}};
+new ResizeObserver(()=>{const w=$('#chart').clientWidth;if(w&&w!==W){W=w;draw()}}).observe($('#chart'));
+W=$('#chart').clientWidth||700; load(0);
+})();
+</script>
+<script src="/assets/js/volver.js"></script>
+</body>
+</html>
