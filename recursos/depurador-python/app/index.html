@@ -262,8 +262,18 @@ $('btnEdit').onclick=()=>{from=P;$('src').value=P.code;editing(true);$('src').fo
 $('btnCancel').onclick=()=>editing(false);
 $('src').oninput=()=>{if(P===MINE)store.set('dbg-code',$('src').value)};
 $('src').onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end')}};
-const PV='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
-const load=()=>py??=new Promise((r,j)=>{const s=document.createElement('script');s.src=PV+'pyodide.js';s.onload=()=>loadPyodide({indexURL:PV}).then(p=>{p.runPython(TRACER);r(p)},j);s.onerror=()=>j(Error('no se pudo descargar'));document.head.append(s)}).catch(e=>{py=null;throw e});
+const PV=new URL('../../laboratorio-eda/app/py/',location.href).href;
+const crcT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return ~c>>>0};
+// Python espera su biblioteca estándar como un único paquete; se arma aquí a partir de los archivos de texto.
+function zip(files){const te=new TextEncoder,parts=[],dir=[];let off=0,n=0;
+ for(const [name,t] of Object.entries(files)){const nb=te.encode(name),d=te.encode(t),c=crc(d);
+  const h=(sig,extra)=>{const v=new DataView(new ArrayBuffer(extra?46:30));let p=0;const u2=x=>{v.setUint16(p,x,true);p+=2},u4=x=>{v.setUint32(p,x,true);p+=4};
+   u4(sig);if(extra)u2(20);u2(20);u2(0x800);u2(0);u2(0);u2(0x5821);u4(c);u4(d.length);u4(d.length);u2(nb.length);u2(0);if(extra){u2(0);u2(0);u2(0);u4(0);u4(off)}return new Uint8Array(v.buffer)};
+  dir.push(h(0x02014b50,true),nb);parts.push(h(0x04034b50,false),nb,d);off+=30+nb.length+d.length;n++}
+ const ds=dir.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,ds,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...dir,e.buffer])}
+const load=()=>py??=Promise.all([import(PV+'pyodide.mjs'),fetch(PV+'stdlib.json').then(r=>{if(!r.ok)throw Error('stdlib '+r.status);return r.json()})]).then(([m,std])=>m.loadPyodide({indexURL:PV,stdLibURL:URL.createObjectURL(zip(std))})).then(p=>{p.runPython(TRACER);return p}).catch(e=>{py=null;throw e});
 $('btnRun').onclick=async()=>{const b=$('btnRun'),src=$('src').value;b.disabled=true;$('note').textContent='Cargando Python en el navegador. La primera vez tarda un poco…';
  try{const p=await load(),f=p.globals.get('trace'),t=JSON.parse(f(src));f.destroy();
   if(!t.steps.length){$('note').textContent=t.err||'No hay ninguna línea que ejecutar.'}
