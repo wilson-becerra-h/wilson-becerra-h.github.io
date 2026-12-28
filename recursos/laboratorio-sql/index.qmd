@@ -52,7 +52,7 @@ Los datos son **inventados**. Tu código y tu avance se guardan **solo en tu nav
 
 ## Créditos y referencias
 
-La selección inicial de funciones se inspira en un post de Marcelo Castellani en LinkedIn. El orden de los temas avanzados toma como guía el índice público del curso [SQL Server para análisis de datos](https://menquisbi.com/curso/sql-server-para-analisis-de-datos), de Menquisbi. Las explicaciones, los datos y los ejercicios son propios.
+El orden de los temas avanzados toma como guía el índice público del curso [SQL Server para análisis de datos](https://menquisbi.com/curso/sql-server-para-analisis-de-datos), de Menquisbi. Las explicaciones, los datos y los ejercicios son propios.
 
 El laboratorio incluye software libre: [SQLite](https://www.sqlite.org/) con [sql.js](https://sql.js.org/).
 
