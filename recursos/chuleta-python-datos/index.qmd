@@ -1,0 +1,64 @@
+---
+title: "Chuleta interactiva de Python para datos"
+description: "578 entradas de VS Code, Python, NumPy, Pandas, SciPy, Matplotlib, Seaborn y Scikit-learn, con buscador, código que se copia con un toque, tarjetas de práctica y un laboratorio por tema."
+date: 2026-12-28
+categories: [Python, chuletas, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Captura de la chuleta: una matriz de NumPy de colores en la que se iluminan las celdas que devuelve la expresión a[1:4, ::2]"
+resources:
+  - chuleta.html
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="chuleta.html">Abrir la chuleta →</a>
+  <a class="wb-btn wb-btn-ghost" href="chuleta.html#pandas">Ir a Pandas</a>
+</p>
+```
+
+¿Cómo era el `merge` que conserva todas las filas? ¿`axis=0` va por filas o por columnas? Esta chuleta reúne lo que más se consulta al analizar datos con Python, **en español y en un solo sitio**. Buscas por lo que quieres hacer, tocas el código y ya lo tienes copiado.
+
+[![Cambia la expresión y mira qué celdas devuelve NumPy.](thumbnail.png){fig-alt="Captura de la chuleta: una matriz de NumPy con las celdas seleccionadas en color"}](chuleta.html)
+
+## Qué vas a encontrar
+
+Cada tema tiene su lista de comandos y un pequeño laboratorio para probar:
+
+| Tema | Qué pruebas en el laboratorio |
+|:--|:--|
+| [VS Code](chuleta.html#vscode) | Generar los comandos para montar un proyecto en Windows, macOS o Linux |
+| [Python](chuleta.html#python) | Cortar una lista con índices y tramos |
+| [NumPy](chuleta.html#numpy) | Seleccionar filas, columnas y condiciones en una matriz |
+| [Pandas](chuleta.html#pandas) | Unir dos tablas y ver dónde aparecen los `NaN` |
+| [SciPy](chuleta.html#scipy) | Mover una matriz 2 × 2 y ver su determinante, su inversa y sus autovalores |
+| [Matplotlib](chuleta.html#matplotlib) | Diseñar una línea y copiar el código exacto |
+| [Seaborn](chuleta.html#seaborn) | Elegir el gráfico según lo que quieres contar |
+| [Scikit-learn](chuleta.html#sklearn) | Leer una matriz de confusión: exactitud, precisión, *recall* y F1 |
+
+## Cómo sacarle partido
+
+- **Busca** en todos los temas a la vez, en español o por el nombre de la función.
+- **Guarda** con la estrella lo que más uses. Tus favoritas se quedan solo en tu navegador.
+- **Practica** con rondas de hasta diez tarjetas del tema que tengas abierto.
+- **Fíjate en las notas amarillas**: avisan de erratas frecuentes y de comandos que han cambiado, como `sns.factorplot`, que ahora es `sns.catplot`.
+
+Los laboratorios imitan el resultado de cada librería; no ejecutan Python. Los dibujos de Seaborn son esquemas ilustrativos.
+
+## Para seguir
+
+- Practica la limpieza de tablas en el [laboratorio de limpieza de datos](../laboratorio-limpieza/index.qmd).
+- Elige bien tus gráficos con el [catálogo visual de EDA](../catalogo-visual-eda/index.qmd).
+- Pasa a los modelos en el [laboratorio de machine learning](../laboratorio-machine-learning/index.qmd).
+
+## Fuentes
+
+Contenido traducido, resumido y actualizado a partir de estas chuletas:
+
+- Colton, A., y Chen, S. (2016). *Python cheat sheet: Just the basics*.
+- DataCamp. (s. f.). *Python for data science cheat sheets: NumPy, SciPy, Seaborn y Scikit-learn*.
+- Lustig, I. (s. f.). *Data wrangling with pandas cheat sheet*. <https://pandas.pydata.org>
+- Matplotlib Development Team. (2021). *Matplotlib cheatsheets* (versión 3.5.0). CC BY 4.0. <https://matplotlib.org/cheatsheets/>
+- Pointal, L. (2015). *Python 3 cheat sheet* (versión 2.0.6). CC BY 4.0. [Página del memento](https://perso.limsi.fr/pointal/python:memento)

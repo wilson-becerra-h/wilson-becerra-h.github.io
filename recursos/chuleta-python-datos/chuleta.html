@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuleta de Python para datos</title>
+<meta name="claude:search" content="Chuleta interactiva en español de VS Code, Python, NumPy, Pandas, SciPy, Matplotlib, Seaborn y Scikit-learn. Se busca en todos los temas, se copia el código con un toque, se guardan favoritas, se practica con tarjetas y cada tema trae un laboratorio para probar. Bandas de color tomadas del mapa viridis. También: cheat sheet, guía rápida, mementos de ciencia de datos.">
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<meta name="description" content="Chuleta interactiva de VS Code, Python, NumPy, Pandas, SciPy, Matplotlib, Seaborn y Scikit-learn, con buscador, favoritas y tarjetas de práctica.">
+<link rel="canonical" href="https://wilson-becerra-h.github.io/recursos/chuleta-python-datos/chuleta.html">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170a1f);--ink:light-dark(#2a0a35,#f3ecf6);--mut:light-dark(#66536f,#b9a6c3);--line:light-dark(#e6dfe9,#3a2547);--soft:light-dark(#f6f2f8,#231130);--key:light-dark(#7a1f8f,#e29cf2);--str:light-dark(#0b6b5b,#7fdcc0);--num:light-dark(#a3410b,#ffb27a);--fn:light-dark(#2f5597,#9dc1ff);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;font-variant-ligatures:no-contextual}html{scroll-padding-top:132px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #1fa187;outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{padding-block:22px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,5vw,44px)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 18px;font-weight:600}
+.acts button[aria-pressed=true],.acts #prac{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#q{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 16px;font-size:16px}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding-top:6px}
+#tabs button{flex:none;border:0;background:none;padding:0 12px;font-weight:600;color:var(--mut);border-bottom:5px solid var(--c);opacity:.85}
+#tabs button[aria-selected=true]{color:var(--ink);opacity:1;background:var(--soft);border-radius:10px 10px 0 0}
+</style>
+<header class="w top"><h1>Chuleta de Python para datos</h1><div class="acts"><button id="favs" aria-pressed="false">★ Favoritas</button><button id="prac">Practicar</button></div></header>
+<nav><div class="w"><input id="q" type="search" placeholder="Busca en todo: merge, media, atajo…" aria-label="Buscar en todos los temas" autocomplete="off"><div id="tabs" role="tablist" aria-label="Temas"></div></div></nav>
+<style>
+#lab{background:var(--c);color:var(--on);padding-block:clamp(26px,4vw,48px)}
+#lab .w{display:grid;gap:22px 48px}
+#lab h2{font-size:clamp(30px,4.6vw,46px)}#lab p{margin:10px 0 0;max-width:46ch}
+@media(min-width:860px){#lab .w{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center}}
+.box{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(14px,2.4vw,24px);display:grid;gap:14px}
+.box input[type=text]{width:100%;height:50px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font:600 17px var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:0 12px;font:500 14px var(--mono)}
+.chips.t button{font-family:inherit;font-weight:600}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;gap:3px}.grid button{border:0;border-radius:5px;min-height:40px;padding:0;font:600 clamp(12px,2vw,15px) var(--mono);transition:opacity .2s,transform .2s}
+.grid .off{opacity:.3;transform:scale(.9)}.grid small{font:13px var(--mono);color:var(--mut);place-self:center}
+.out{font:14px/1.5 var(--mono);background:var(--soft);border-radius:10px;padding:12px 14px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tri{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:start}.tri table{border-collapse:collapse;font:14px var(--mono)}.tri caption{font-weight:600;text-align:left;padding-bottom:4px}.tri td,.tri th{padding:5px 12px;border-bottom:1px solid var(--line);text-align:right}.tri .nan{color:var(--num)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nums label{display:grid;font-size:14px;gap:4px;background:var(--soft);padding:10px 12px;border-radius:10px}.nums b{font:600 20px var(--mono);float:right}
+input[type=range]{width:100%;height:28px;accent-color:#277f8e}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.kpi div{font-size:14px;color:var(--mut)}.kpi b{display:block;font:600 26px "Source Serif 4",serif;color:var(--ink)}
+.kpi i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:4px}.kpi i::before{content:"";display:block;height:6px;border-radius:3px;width:var(--p);background:#1fa187}
+.box svg{width:100%;display:block}.two{display:grid;gap:14px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.sel label{font-size:14px;color:var(--mut)}.sel select{width:100%;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 8px;font-size:16px}
+.cp{border:0;background:var(--ink);color:var(--bg);border-radius:10px;font-weight:600;padding:0 18px;justify-self:start}
+</style>
+<section id="lab" aria-label="Laboratorio"><div class="w"><div><h2 id="lt"></h2><p id="ld"></p></div><div class="box" id="lb"></div></div></section>
+<style>
+main{padding-block:34px 60px}#info{color:var(--mut);margin:0 0 18px}
+#jump{display:flex;overflow-x:auto;gap:18px;scrollbar-width:none;margin-bottom:22px}#jump a{flex:none;color:var(--ink);padding:10px 0;text-underline-offset:5px;text-decoration-color:var(--c);text-decoration-thickness:3px}
+#list{columns:2 400px;column-gap:48px}
+.g{break-inside:avoid-column;margin-bottom:36px}.g.big{break-inside:auto}
+.g h3{font-size:22px;padding-bottom:10px;border-bottom:3px solid var(--c)}.g h3 small{font:500 14px "Hanken Grotesk",sans-serif;color:var(--mut);margin-left:8px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid var(--line);break-inside:avoid}
+.r .c{all:unset;cursor:pointer;padding:11px 8px 11px 0;box-sizing:border-box;border-radius:6px}.r .c:focus-visible{outline:3px solid #1fa187}
+.r .c:hover code{background:var(--soft)}
+.r code{display:block;font:500 14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}
+.r span.d{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.r .n{grid-column:1/-1;margin:0 0 12px;padding:9px 12px;border-radius:9px;background:light-dark(#fdf6b8,#46400c);font-size:14px}.n code{display:inline;font-size:13px}
+.r .s{border:0;background:none;font-size:21px;color:var(--mut);padding:0}.r .s[aria-pressed=true]{color:light-dark(#8a6d00,#fde725)}
+kbd{display:inline-block;font:600 13px var(--mono);background:var(--soft);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 7px;margin:1px 0}
+.k{color:var(--key)}.st{color:var(--str)}.nu{color:var(--num)}.f{color:var(--fn)}.co{color:var(--mut);font-style:italic}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 90px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:600;transition:translate .2s;z-index:9}#toast.on{translate:-50% 0}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2a0a35cc}
+.fc{padding:24px;display:grid;gap:18px}.fc header{display:flex;justify-content:space-between;align-items:center}.fc header button{border:0;background:var(--soft);border-radius:99px;padding:0 16px}
+.fc .ask{font:600 24px/1.25 "Source Serif 4",serif;min-height:92px}.fc pre{margin:0;padding:16px;background:var(--soft);border-radius:12px;font:500 15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.fc .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fc .b button{border:0;border-radius:12px;font-weight:700;min-height:52px;background:var(--soft)}.fc .b .y{background:#1fa187;color:#10231e}.fc .b .full{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--line);padding-block:22px 48px;color:var(--mut);font-size:14px}
+</style>
+<main class="w"><div id="jump" aria-label="Apartados"></div><p id="info" aria-live="polite"></p><div id="list"></div></main>
+<footer class="w">Elaborada por Wilson Becerra a partir de chuletas de referencia: DataCamp (NumPy, SciPy, Seaborn y Scikit-learn), pandas de Irv Lustig, Matplotlib 3.5 (equipo de Matplotlib, CC BY 4.0), memento de Python 3 de Laurent Pointal (CC BY 4.0) y Python de Arianne Colton y Sean Chen. Textos traducidos, resumidos y actualizados. Las notas amarillas avisan de erratas frecuentes y de comandos que han cambiado.</footer>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Tarjetas de práctica"><div class="fc" id="fc"></div></dialog>
+<script type="text/plain" data-t="vscode">
+## Python en VS Code
+Ctrl+Shift+X :: Abrir Extensiones, buscar «Python» e instalar (macOS: Cmd+Shift+X)
+Select Python Interpreter :: Elegir el intérprete: clic en su nombre, abajo a la derecha. Escoge el que está dentro de tu venv
+Ctrl+` :: Abrir la terminal integrada (o Terminal → New Terminal) !! La tecla es el acento grave. En macOS también es Ctrl+`, no Cmd. En teclado español suele ser Ctrl+Ñ.
+## Entorno virtual
+cd ruta/a/mi/proyecto :: Ir a la carpeta del proyecto
+python -m venv venv :: Crear un entorno llamado venv
+.\venv\Scripts\activate :: Activarlo en Windows
+source venv/bin/activate :: Activarlo en macOS o Linux
+python script.py :: Ejecutar un script
+## Paquetes con pip
+pip install requests :: Instalar un paquete desde PyPI
+pip show requests :: Ver versión y detalles del paquete instalado
+## Git esencial
+git init :: Iniciar un repositorio en la carpeta
+git config --global user.name "Tu Nombre" :: Configurar tu nombre
+git config --global user.email "tu@email.com" :: Configurar tu correo
+git clone URL :: Copiar un repositorio con todo su historial
+git add archivo.py :: Pasar cambios al staging area
+git commit -m "mensaje" :: Guardar una instantánea de los cambios
+git branch :: Ver las ramas
+git checkout -b nueva_rama :: Crear una rama y cambiar a ella !! También puedes usar `git switch -c nueva_rama`, más moderno.
+git pull :: Traer los últimos cambios del remoto
+git push :: Enviar tus commits al remoto
+## Depuración
+F9 :: Poner o quitar un punto de interrupción (o clic a la izquierda de la línea)
+F5 :: Iniciar o continuar
+F10 :: Avanzar sin entrar en la función
+F11 :: Entrar en la función
+Shift+F11 :: Salir de la función
+Shift+F5 :: Detener la depuración
+Ctrl+K Ctrl+I :: Mostrar información al pasar el cursor
+## Atajos generales
+Ctrl+Shift+P :: Paleta de comandos (también F1)
+Ctrl+P :: Abrir archivo rápido
+Ctrl+, :: Ajustes
+Ctrl+K Ctrl+S :: Ver todos los atajos
+Ctrl+Shift+N :: Nueva ventana
+Ctrl+Shift+W :: Cerrar ventana
+## Edición
+Ctrl+X :: Cortar línea (sin selección)
+Ctrl+C :: Copiar línea (sin selección)
+Alt+↑ / Alt+↓ :: Mover la línea
+Shift+Alt+↑ / Shift+Alt+↓ :: Duplicar la línea
+Ctrl+Shift+K :: Borrar la línea
+Ctrl+Enter :: Insertar línea debajo
+Ctrl+Shift+Enter :: Insertar línea encima
+Ctrl+Shift+\ :: Saltar al paréntesis pareja
+Ctrl+] / Ctrl+[ :: Aumentar o reducir sangría
+Ctrl+Home / Ctrl+End :: Inicio o final del archivo
+Ctrl+/ :: Comentar o descomentar línea
+Shift+Alt+A :: Comentar bloque
+Ctrl+Shift+[ / Ctrl+Shift+] :: Plegar o desplegar región
+Alt+Z :: Ajuste de línea
+## Buscar y multicursor
+Ctrl+F / Ctrl+H :: Buscar / reemplazar
+F3 / Shift+F3 :: Coincidencia siguiente / anterior
+Ctrl+D :: Añadir la siguiente coincidencia a la selección
+Ctrl+Shift+L :: Seleccionar todas las coincidencias de la selección
+Ctrl+F2 :: Seleccionar todas las apariciones de la palabra
+Alt+Click :: Insertar otro cursor
+Ctrl+Alt+↑ / Ctrl+Alt+↓ :: Cursor encima o debajo
+Ctrl+U :: Deshacer el último cursor
+Ctrl+L :: Seleccionar la línea
+Shift+Alt+I :: Cursor al final de cada línea seleccionada
+## Código inteligente
+Ctrl+Space :: Mostrar sugerencias
+Ctrl+Shift+Space :: Ver parámetros de la función
+Shift+Alt+F :: Formatear el documento
+Ctrl+K Ctrl+F :: Formatear la selección
+F12 :: Ir a la definición
+Alt+F12 :: Ver la definición sin salir
+Shift+F12 :: Ver referencias
+F2 :: Renombrar símbolo
+Ctrl+. :: Corrección rápida
+## Navegar
+Ctrl+G :: Ir a una línea
+Ctrl+T :: Buscar símbolos del proyecto
+Ctrl+Shift+O :: Ir a un símbolo del archivo
+Ctrl+Shift+M :: Panel de problemas
+F8 / Shift+F8 :: Error siguiente / anterior
+Alt+← / Alt+→ :: Atrás / adelante
+## Archivos y paneles
+Ctrl+N / Ctrl+O :: Nuevo / abrir archivo
+Ctrl+S / Ctrl+Shift+S :: Guardar / guardar como
+Ctrl+K S :: Guardar todo
+Ctrl+F4 :: Cerrar el editor
+Ctrl+Shift+T :: Reabrir el editor cerrado
+Ctrl+Tab :: Abrir el siguiente
+Ctrl+\ :: Dividir el editor
+Ctrl+1 / Ctrl+2 / Ctrl+3 :: Ir a ese grupo de editores
+Ctrl+B :: Mostrar u ocultar la barra lateral
+Ctrl+Shift+E :: Explorador
+Ctrl+Shift+F :: Buscar en los archivos
+Ctrl+Shift+G :: Control de código (Git)
+Ctrl+Shift+D :: Ejecutar y depurar
+Ctrl+Shift+V :: Vista previa de Markdown
+Ctrl+K Z :: Modo Zen (Esc Esc para salir)
+F11 :: Pantalla completa
+</script>
+<script type="text/plain" data-t="python">
+## Tipos y conversiones
+type(x) :: Tipo de una variable
+int("15")⏎int("3f", 16) :: 15 y 63: el segundo argumento es la base
+int(15.56) :: 15, trunca los decimales
+round(15.56, 1) :: 15.6, redondea a 1 decimal
+bool(x) :: False si x es cero, vacío o None; True en lo demás
+str(x)⏎repr(x) :: Texto para mostrar / representación literal
+chr(64)⏎ord('@') :: '@' y 64: código ↔ carácter
+0b010, 0o642, 0xF3 :: Enteros en binario, octal y hexadecimal
+## Variables y operadores
+a = b = c = 0 :: Asignar el mismo valor
+a, b = b, a :: Intercambiar valores
+a, *b = seq :: Desempaquetar primer elemento y resto
+x += 3 :: Incrementar; igual con -= *= /= %=
+17 // 5, 17 % 5, 2 ** 3 :: División entera (3), resto (2) y potencia (8)
+a is b⏎a == b :: Mismo objeto / mismo valor
+a and b, a or b, not a :: Lógica. No existen &&, || ni !
+from math import sin, pi, sqrt, ceil, floor :: Funciones matemáticas; ángulos en radianes
+## Índices y slicing
+lst[0], lst[-1] :: Primero y último
+lst[inicio:fin:paso] :: Sublista; el fin no se incluye
+lst[:] :: Copia superficial
+lst[::-1] :: Invertido; también sirve con textos
+lst[1:4] = [15, 25] :: Sustituir un tramo
+del lst[3:5] :: Borrar un tramo
+## Listas
+lst.append(val) :: Añadir al final
+lst.extend(seq) :: Añadir varios; más eficiente que +
+lst.insert(idx, val) :: Insertar en una posición (más costoso que append)
+lst.pop(idx) :: Quitar y devolver; por defecto, el último
+lst.remove(val) :: Quitar la primera aparición
+lst.sort(key=len) :: Ordenar en el sitio, aquí por longitud
+lst.reverse() :: Invertir en el sitio
+bisect.insort(lst, val) :: Insertar en una lista ya ordenada; no comprueba el orden
+## Tuplas
+t = (4, 5, 6) :: Secuencia inmutable
+t = ("solo",) :: Tupla de un elemento: la coma es obligatoria
+a, b, c = t :: Desempaquetar
+tuple([1, 0, 2]) :: Convertir en tupla
+## Diccionarios
+d = {"clave": "valor"}⏎d = dict(a=3, b=4) :: Crear !! Desde Python 3.7 los diccionarios conservan el orden de inserción. En versiones antiguas no tenían orden.
+dict(zip(claves, valores)) :: Crear desde dos secuencias
+d["clave"] :: Leer; KeyError si no existe
+d.get("clave", defecto) :: Leer sin error
+"clave" in d :: ¿Existe la clave?
+d.update(d2) :: Añadir o reemplazar desde otro
+d.pop("clave", defecto)⏎del d["clave"] :: Eliminar
+d.setdefault("clave", defecto) :: Leer y, si falta, crearla
+d.keys(), d.values(), d.items() :: Vistas de claves, valores y pares
+## Conjuntos
+s = {3, 6, 3}⏎s = set() :: Elementos únicos; {} vacío es un diccionario
+a | b, a & b :: Unión e intersección
+a - b, a ^ b :: Diferencia y diferencia simétrica
+a <= b :: ¿a es subconjunto? Igual que a.issubset(b)
+s.add(x), s.discard(x) :: Añadir / quitar sin error si falta
+## Operaciones con contenedores
+len(c), min(c), max(c), sum(c) :: Tamaño, mínimo, máximo y suma
+sorted(c) :: Copia ordenada
+val in c :: Pertenencia: rápida en set y dict, lineal en listas
+any(c), all(c) :: ¿Alguno / todos son verdaderos?
+c.index(val), c.count(val) :: Posición / número de apariciones
+enumerate(c) :: Pares (índice, valor)
+zip(c1, c2) :: Emparejar; se detiene en la más corta
+list(reversed(c)) :: Recorrer al revés
+copy.deepcopy(c) :: Copia profunda (import copy)
+## Condiciones y bucles
+if edad <= 18:⏎    estado = "joven"⏎elif edad > 65:⏎    estado = "jubilado"⏎else:⏎    estado = "activo" :: Condicional: se ejecuta solo el primer bloque cierto
+x = "sí" if cond else "no" :: Expresión ternaria
+while i <= 100:⏎    s += i**2⏎    i += 1 :: Repetir mientras se cumpla
+for i, val in enumerate(lst):⏎    print(i, val) :: Recorrer con índice
+range(2, 12, 3) :: 2 5 8 11; el final no se incluye
+break⏎continue⏎pass :: Salir / siguiente vuelta / no hacer nada
+match valor:⏎    case 1: ...⏎    case _: ... :: Elegir entre casos !! Existe desde Python 3.10. Antes solo había if y elif.
+## Comprensiones
+[x * 2 for x in col if x > 0] :: Lista
+{k: v for k, v in pares if v} :: Diccionario
+{x for x in col} :: Conjunto
+[y for x in col for y in x] :: Anidada: aplana una lista de listas
+## Funciones y clases
+def f(x, y, *args, a=3, **kwargs):⏎    """Documentación"""⏎    return x + y :: args es una tupla; kwargs, un diccionario
+return v1, v2 :: Devolver varios valores en una tupla
+lambda x: x * 2 :: Función anónima
+class Persona:⏎    def __init__(self, nombre):⏎        self.nombre = nombre⏎    def saluda(self):⏎        return "Hola " + self.nombre :: Clase básica
+@staticmethod :: Método que no recibe self
+## Textos
+"1,4,8".split(",") :: ['1', '4', '8']
+", ".join(["a", "b"]) :: 'a, b'
+s.upper(), s.lower(), s.title() :: Mayúsculas, minúsculas, título
+s.strip() :: Quitar espacios de los extremos
+s.replace("a", "b") :: Reemplazar
+s.find("sub") :: Posición, o -1 si no está
+s.startswith("pre"), s.endswith("suf") :: ¿Empieza / termina por…?
+"5".zfill(2) :: '05'
+"{:+2.3f}".format(45.72793) :: '+45.728' !! Hoy es más cómodo con f-strings: `f"{45.72793:+2.3f}"`
+r"C:\nueva" :: Texto crudo: no interpreta \n
+s = input("Nombre: ") :: Leer del teclado; siempre devuelve texto
+print(a, b, sep=" ", end="\n") :: Mostrar en pantalla
+## Archivos
+with open("f.txt", encoding="utf8") as f:⏎    for linea in f:⏎        print(linea) :: Leer línea a línea con cierre automático
+open("f.txt", "w") :: Modos: r leer, w escribir, a añadir, x crear, b binario
+f.read(), f.readline(), f.readlines() :: Todo / una línea / lista de líneas
+f.write("hola") :: Escribir
+## Errores
+try:⏎    ...⏎except ValueError as e:⏎    print(e)⏎finally:⏎    ... :: Capturar; finally se ejecuta siempre !! `print e`, sin paréntesis, es de Python 2.
+raise RuntimeError("mensaje") :: Lanzar un error
+## Fechas
+from datetime import datetime⏎dt = datetime.strptime("20091031", "%Y%m%d") :: Texto → fecha
+dt.strftime("%d/%m/%Y %H:%M") :: Fecha → texto
+dt.date(), dt.time() :: Solo fecha / solo hora
+dt.replace(minute=0, second=30) :: Cambiar campos
+dt1 - dt2 :: Diferencia (timedelta)
+## Módulos y ayuda
+import modulo⏎from modulo import f as g :: Importar entero / con otro nombre
+help(str.replace) :: Ayuda de una función
+dir(objeto) :: Listar atributos y métodos
+</script>
+<script type="text/plain" data-t="numpy">
+## Crear arrays
+import numpy as np :: Importación habitual
+a = np.array([1, 2, 3]) :: Array 1D
+b = np.array([(1.5, 2, 3), (4, 5, 6)], dtype=float) :: Array 2D con tipo
+np.zeros((3, 4)) :: Ceros
+np.ones((2, 3, 4), dtype=np.int16) :: Unos, en 3D
+np.arange(10, 25, 5) :: Valores con paso fijo: 10, 15, 20
+np.linspace(0, 2, 9) :: 9 valores equidistantes, extremos incluidos
+np.full((2, 2), 7) :: Array constante
+np.eye(2) :: Matriz identidad
+np.random.random((2, 2)) :: Valores aleatorios entre 0 y 1
+np.empty((3, 2)) :: Sin inicializar: contiene valores arbitrarios
+## Inspeccionar
+a.shape :: Dimensiones
+len(a) :: Longitud del primer eje
+b.ndim :: Número de ejes
+b.size :: Número de elementos
+b.dtype :: Tipo de los elementos
+b.dtype.name :: Nombre del tipo
+b.astype(int) :: Convertir de tipo
+## Seleccionar
+a[2] :: Elemento de índice 2
+b[1, 2] :: Fila 1, columna 2
+a[0:2] :: Índices 0 y 1
+b[0:2, 1] :: Filas 0 y 1, columna 1
+b[:1] :: Fila 0 completa
+c[1, ...] :: Igual que c[1, :, :]
+a[::-1] :: Invertido
+a[a < 2] :: Filtro booleano
+b[[1, 0, 1, 0], [0, 1, 2, 0]] :: Elementos (1,0), (0,1), (1,2) y (0,0)
+b[[1, 0, 1, 0]][:, [0, 1, 2, 0]] :: Subconjunto de filas y de columnas
+## Aritmética
+a - b, a + b, a * b, a / b :: Elemento a elemento
+np.subtract(a, b), np.add(b, a)⏎np.multiply(a, b), np.divide(a, b) :: Lo mismo, como función
+np.exp(b), np.sqrt(b), np.log(a) :: Exponencial, raíz y logaritmo natural
+np.sin(a), np.cos(b) :: Trigonometría en radianes
+e.dot(f) :: Producto matricial; igual que e @ f
+a == b, a < 2 :: Comparar por elemento
+np.array_equal(a, b) :: ¿Son iguales enteros?
+## Resumir
+a.sum(), a.min(), a.mean() :: Suma, mínimo y media
+b.max(axis=0) :: Máximo de cada columna !! Es fácil confundirse: axis=0 recorre las filas y da un valor por columna.
+b.cumsum(axis=1) :: Suma acumulada por fila
+np.median(b) :: Mediana !! `b.median()` no existe en los arrays.
+np.corrcoef(a, d) :: Coeficientes de correlación !! `a.corrcoef()` no existe.
+np.std(b) :: Desviación típica
+## Cambiar la forma
+b.T :: Transponer; igual que np.transpose(b)
+b.ravel() :: Aplanar
+g.reshape(3, -1) :: Cambiar forma; -1 se calcula solo !! Solo vale -1, no otros negativos.
+h.resize((2, 6)) :: Cambiar el tamaño del propio array
+np.append(h, g) :: Añadir al final
+np.insert(a, 1, 5) :: Insertar un 5 en la posición 1
+np.delete(a, [1]) :: Quitar la posición 1
+## Combinar y dividir
+np.concatenate((a, d), axis=0) :: Concatenar
+np.vstack((a, b)) :: Apilar en vertical (np.r_[e, f] une por filas)
+np.hstack((e, f)) :: Apilar en horizontal
+np.column_stack((a, d)) :: Vectores como columnas; igual que np.c_[a, d]
+np.hsplit(a, 3) :: Dividir en 3 partes, en horizontal
+np.vsplit(c, 2) :: Dividir en 2 partes, en vertical
+## Copiar y ordenar
+a.view() :: Vista: comparte los datos con el original
+a.copy() :: Copia independiente
+a.sort() :: Ordenar en el sitio
+c.sort(axis=0) :: Ordenar por un eje
+## Guardar y cargar
+np.save("mi_array", a)⏎np.load("mi_array.npy") :: Un array en binario
+np.savez("arrays.npz", a, b) :: Varios arrays
+np.loadtxt("datos.txt") :: Leer texto
+np.genfromtxt("datos.csv", delimiter=",") :: Leer CSV; admite huecos
+np.savetxt("datos.txt", a, delimiter=" ") :: Guardar como texto
+## Tipos y ayuda
+np.int64, np.float32 :: Entero de 64 bits / decimal de 32 bits !! float32 es precisión simple, no doble. La doble es float64.
+np.complex128, np.bool_, np.object_ :: Complejo, booleano y objeto !! Sustituyen a `np.complex` y `np.object`, ya retirados.
+np.bytes_, np.str_ :: Textos de longitud fija !! En NumPy 2 sustituyen a `np.string_` y `np.unicode_`.
+np.info(np.ndarray.dtype) :: Ver la ayuda
+</script>
+<script type="text/plain" data-t="pandas">
+## Crear un DataFrame
+import pandas as pd :: Importación habitual
+df = pd.DataFrame(⏎    {"a": [4, 5, 6], "b": [7, 8, 9]},⏎    index=[1, 2, 3]) :: Por columnas
+df = pd.DataFrame(⏎    [[4, 7], [5, 8], [6, 9]],⏎    index=[1, 2, 3], columns=["a", "b"]) :: Por filas
+pd.MultiIndex.from_tuples(⏎    [("d", 1), ("d", 2), ("e", 2)],⏎    names=["n", "v"]) :: Índice de varios niveles
+## Reorganizar
+pd.melt(df) :: De ancho a largo: columnas → filas
+df.pivot(columns="var", values="val") :: De largo a ancho: filas → columnas
+pd.concat([df1, df2]) :: Unir filas
+pd.concat([df1, df2], axis=1) :: Unir columnas
+df.sort_values("mpg", ascending=False) :: Ordenar de mayor a menor
+df.rename(columns={"y": "year"}) :: Renombrar columnas
+df.sort_index() :: Ordenar por índice
+df.reset_index() :: Índice → columna
+df.drop(columns=["Length", "Height"]) :: Quitar columnas
+## Elegir filas
+df[df.Length > 7] :: Filas que cumplen la condición
+df.query("Length > 7 and Width < 8") :: Lo mismo, como texto
+df.query('Name.str.startswith("abc")', engine="python") :: Usar métodos de texto en query
+df.drop_duplicates() :: Quitar filas repetidas
+df.sample(n=10)⏎df.sample(frac=0.5) :: Muestra al azar: 10 filas / la mitad
+df.nlargest(5, "value")⏎df.nsmallest(5, "value") :: Los 5 mayores / menores
+df.head(5), df.tail(5) :: Primeras / últimas filas
+## Elegir columnas
+df["width"] :: Una columna (Series)
+df[["width", "length"]] :: Varias columnas
+df.filter(regex="^Sepal") :: Columnas cuyo nombre cumple una expresión regular
+## Filas y columnas
+df.loc[:, "x2":"x4"] :: Por nombre; ambos extremos incluidos
+df.loc[df["a"] > 10, ["a", "c"]] :: Condición y columnas concretas
+df.iloc[10:20] :: Por posición: filas 10 a 19 !! La fila 20 no se incluye.
+df.iloc[:, [1, 2, 5]] :: Columnas en posiciones 1, 2 y 5
+df.iat[1, 2]⏎df.at[4, "A"] :: Un solo valor, por posición / por etiqueta
+## Condiciones
+df.col.isin(valores) :: ¿Está en la lista?
+pd.isnull(obj), pd.notnull(obj) :: ¿Es NaN? / ¿no lo es?
+(cond1) & (cond2) | ~(cond3) :: y, o, no. Usa siempre paréntesis
+df.any(), df.all() :: ¿Alguno / todos?
+## Expresiones regulares
+"\." :: Contiene un punto
+"Length$" :: Termina en Length
+"^Sepal" :: Empieza por Sepal
+"^x[1-5]$" :: x seguida de un número del 1 al 5
+"^(?!Species$).*" :: Todo menos «Species»
+## Resumir
+df.shape, len(df) :: (filas, columnas) / número de filas
+df.describe() :: Estadísticas de cada columna
+df["w"].value_counts() :: Contar cada valor distinto
+df["w"].nunique() :: Cuántos valores distintos hay
+df.sum(), df.count(), df.median() :: Suma, no nulos y mediana
+df.min(), df.max(), df.mean() :: Mínimo, máximo y media
+df.var(), df.std() :: Varianza y desviación típica
+df.quantile([0.25, 0.75]) :: Cuantiles
+df.apply(funcion) :: Aplicar una función
+## Valores que faltan
+df.dropna() :: Quitar filas con algún NaN
+df.fillna(valor) :: Rellenar los NaN
+## Crear columnas
+df["Volumen"] = df.Length * df.Height * df.Depth :: Añadir una columna
+df.assign(Area=lambda df: df.Length * df.Height) :: Añadir varias, encadenable
+pd.qcut(df.col, 4, labels=False) :: Repartir en 4 grupos de igual tamaño
+df.clip(lower=-10, upper=10) :: Recortar a unos límites
+df.abs(), df.max(axis=1) :: Valor absoluto / máximo por fila
+## Agrupar
+df.groupby(by="col") :: Agrupar por una columna
+df.groupby(level="ind") :: Agrupar por un nivel del índice
+df.groupby("col").size() :: Tamaño de cada grupo
+df.groupby("col").agg("mean") :: Resumir cada grupo
+.shift(1), .shift(-1) :: Desplazar una fila abajo / arriba
+.cumsum(), .cummax(), .cummin(), .cumprod() :: Acumulados
+.rank(method="dense") :: Ranking sin huecos; también min, first o pct=True
+## Combinar tablas
+pd.merge(adf, bdf, how="left", on="x1") :: Todas las filas de adf
+pd.merge(adf, bdf, how="right", on="x1") :: Todas las filas de bdf
+pd.merge(adf, bdf, how="inner", on="x1") :: Solo las que están en ambas
+pd.merge(adf, bdf, how="outer", on="x1") :: Todas las de ambas
+adf[adf.x1.isin(bdf.x1)] :: Filas de adf con pareja en bdf
+adf[~adf.x1.isin(bdf.x1)] :: Filas de adf sin pareja en bdf
+pd.merge(ydf, zdf, how="outer", indicator=True)⏎  .query('_merge == "left_only"')⏎  .drop(columns=["_merge"]) :: Diferencia: en ydf y no en zdf. Enciérralo entre paréntesis para partirlo en líneas
+## Ventanas y gráficos
+df.rolling(7).mean() :: Media móvil de 7 filas
+df.expanding().sum() :: Cálculo acumulado
+df.plot.hist() :: Histograma de cada columna
+df.plot.scatter(x="w", y="h") :: Dispersión
+## Encadenar métodos
+df = (pd.melt(df)⏎  .rename(columns={"variable": "var", "value": "val"})⏎  .query("val >= 200")) :: Casi todos los métodos devuelven un DataFrame, así que se pueden seguir
+</script>
+<script type="text/plain" data-t="scipy">
+## Preparar matrices
+from scipy import linalg, sparse :: linalg amplía numpy.linalg
+A = np.random.random((2, 2)) :: Matriz aleatoria
+D = np.array([[3, 4], [5, 6]]) :: Matriz a mano !! `np.mat` se retiró en NumPy 2. Usa arrays normales.
+np.asmatrix(b) :: Convertir en matrix (no recomendado hoy)
+np.eye(3, k=1) :: Unos en la diagonal superior !! Con k=1 no es la matriz identidad.
+np.identity(2) :: Identidad 2×2
+## Operaciones básicas
+linalg.inv(A) :: Inversa !! `A.I` solo funciona con np.matrix.
+A.T :: Transpuesta
+A.conj().T :: Transpuesta conjugada !! `A.H` solo funciona con np.matrix.
+np.trace(A) :: Traza
+linalg.det(A) :: Determinante
+np.linalg.matrix_rank(C) :: Rango
+linalg.norm(A) :: Norma de Frobenius
+linalg.norm(A, 1) :: Norma L1: máxima suma de columna
+linalg.norm(A, np.inf) :: Norma infinito: máxima suma de fila
+## Resolver sistemas
+linalg.solve(A, b) :: Resolver A·x = b
+linalg.lstsq(F, E) :: Solución por mínimos cuadrados
+linalg.pinv(C) :: Pseudoinversa !! `pinv2` se retiró de SciPy; pinv ya usa SVD.
+## Productos
+A @ D :: Producto matricial
+np.multiply(D, A) :: Elemento a elemento
+np.dot(A, D), np.vdot(A, D) :: Producto escalar / de vectores
+np.inner(A, D), np.outer(A, D) :: Producto interno / externo
+np.tensordot(A, D) :: Producto tensorial contraído
+np.kron(A, D) :: Producto de Kronecker
+np.add(A, D), np.subtract(A, D), np.divide(A, D) :: Suma, resta y división
+## Descomposiciones
+la, v = linalg.eig(A) :: Autovalores y autovectores
+v[:, 0] :: Primer autovector (van en columnas)
+linalg.eigvals(A) :: Solo los autovalores
+U, s, Vh = linalg.svd(B) :: Valores singulares (SVD)
+M, N = B.shape⏎Sig = linalg.diagsvd(s, M, N) :: Construir la matriz sigma de la SVD
+P, L, U = linalg.lu(C) :: Descomposición LU
+## Funciones de matrices
+linalg.expm(A) :: Exponencial de matriz !! `expm2` y `expm3` se retiraron de SciPy.
+linalg.logm(A) :: Logaritmo
+linalg.sqrtm(A) :: Raíz cuadrada
+linalg.signm(A) :: Signo !! Está en scipy.linalg, no en NumPy.
+linalg.sinm(D), linalg.cosm(D), linalg.tanm(A) :: Trigonométricas
+linalg.sinhm(D), linalg.coshm(D), linalg.tanhm(A) :: Hiperbólicas
+linalg.funm(A, lambda x: x * x) :: Cualquier función
+## Matrices dispersas
+sparse.csr_matrix(C) :: Comprimida por filas
+sparse.csc_matrix(D) :: Comprimida por columnas
+sparse.dok_matrix(A) :: Diccionario de claves
+S.todense() :: Dispersa → completa
+sparse.isspmatrix_csc(S) :: ¿Es CSC?
+sparse.linalg.inv(I) :: Inversa (import scipy.sparse.linalg)
+sparse.linalg.norm(I) :: Norma
+sparse.linalg.spsolve(H, I) :: Resolver un sistema disperso
+sparse.linalg.expm(I) :: Exponencial
+sparse.linalg.eigs(F, 1) :: Autovalores principales
+sparse.linalg.svds(H, 2) :: SVD parcial
+## Índices y forma
+np.mgrid[0:5, 0:5] :: Malla densa
+np.ogrid[0:2, 0:2] :: Malla abierta
+np.r_[3, [0]*5, -1:1:10j] :: Unir por filas; 10j significa 10 puntos
+b.flatten() :: Aplanar (devuelve copia)
+np.vsplit(d, 2) :: Dividir en vertical
+## Polinomios y funciones
+p = np.poly1d([3, 4, 5]) :: Polinomio 3x² + 4x + 5
+np.vectorize(mifuncion) :: Aplicar una función normal a arrays
+np.select([c < 4], [c * 2]) :: Elegir valores según condiciones
+np.real(b), np.imag(b) :: Parte real / imaginaria
+np.real_if_close(c, tol=1000) :: Pasar a real si la parte imaginaria es casi 0
+np.angle(b, deg=True) :: Ángulo de un complejo, en grados
+np.unwrap(g) :: Corregir saltos de fase
+np.logspace(0, 10, 3) :: Valores en escala logarítmica
+np.asarray(np.pi, dtype="f") :: Convertir de tipo !! Sustituye a `np.cast['f']`, retirado en NumPy 2.
+## Combinatoria y derivadas
+from scipy.special import factorial, comb :: Antes estaban en scipy.misc !! El módulo `scipy.misc` ya no existe.
+factorial(a) :: Factorial
+comb(10, 3, exact=True) :: Combinaciones de 10 en 3: 120
+np.gradient(y, x) :: Derivada numérica de unos datos !! Alternativa actual a `misc.derivative`, ya retirado.
+help(linalg.diagsvd) :: Ver la ayuda
+</script>
+<script type="text/plain" data-t="matplotlib">
+## Lo básico
+import numpy as np⏎import matplotlib.pyplot as plt⏎X = np.linspace(0, 2*np.pi, 100)⏎Y = np.cos(X)⏎fig, ax = plt.subplots()⏎ax.plot(X, Y, color="green")⏎fig.savefig("figure.pdf")⏎plt.show() :: Un gráfico completo de principio a fin
+## Gráficos básicos
+ax.plot(X, Y, "o--") :: Líneas. Opciones: color, marker, linestyle
+ax.scatter(X, Y, s=tam, c=col) :: Dispersión. s tamaños, c colores, cmap
+ax.bar(x, height)⏎ax.barh(y, width) :: Barras verticales / horizontales
+ax.imshow(Z) :: Imagen o matriz. cmap, interpolation, extent, origin
+ax.contour(X, Y, Z)⏎ax.contourf(X, Y, Z) :: Curvas de nivel / rellenas
+ax.pcolormesh(X, Y, Z) :: Malla de color. vmin, vmax, cmap
+ax.quiver(X, Y, U, V) :: Campo de flechas
+ax.pie(X) :: Tarta. explode, labels, colors, radius
+ax.text(x, y, "texto") :: Texto. va, ha, size, weight
+ax.fill_between(X, Y1, Y2) :: Rellenar entre curvas
+## Gráficos avanzados
+ax.step(X, Y) :: Escalones. where
+ax.boxplot(X) :: Cajas. notch, bootstrap, widths
+ax.errorbar(X, Y, xerr, yerr) :: Barras de error !! El orden real es X, Y, yerr, xerr: escribe siempre los nombres, `yerr=…`.
+ax.hist(X, bins=20) :: Histograma. range, density, weights
+ax.violinplot(D) :: Violín. positions, widths
+ax.barbs(X, Y, U, V) :: Barbas de viento
+ax.eventplot(positions) :: Eventos en el tiempo
+ax.hexbin(X, Y, C) :: Hexágonos. gridsize, bins
+## Distribuir subgráficos
+fig, axs = plt.subplots(3, 3) :: Rejilla de 3×3
+G = fig.add_gridspec(3, 3)⏎ax = fig.add_subplot(G[0, :]) :: Rejilla a medida: aquí, toda la primera fila
+ax.inset_axes([0.6, 0.6, 0.3, 0.3]) :: Un gráfico dentro de otro
+plt.subplots_adjust(left=.1, wspace=.3, hspace=.3) :: Ajustar márgenes y separación
+fig.tight_layout() :: Ajuste automático
+## Ejes y títulos
+ax.set_title("Título")⏎fig.suptitle("Título general") :: Títulos
+ax.set_xlabel("x"), ax.set_ylabel("y") :: Nombres de los ejes
+ax.set_xlim(0, 10) :: Límites
+ax.set_xticks([0, 5, 10], ["a", "b", "c"]) :: Marcas y etiquetas
+ax.set_xscale("log") :: Escala: linear, log, symlog, logit
+ax.grid() :: Cuadrícula
+ax.tick_params(axis="x", rotation=90) :: Girar etiquetas
+ax.set_axis_off() :: Ocultar los ejes
+plt.gcf(), plt.gca() :: Figura / ejes actuales
+plt.subplot(projection="polar") :: Proyección: polar o 3d
+## Leyenda y anotaciones
+ax.legend(loc="upper right") :: Leyenda. labels, title, frameon
+ax.legend(loc="center left", bbox_to_anchor=(1.1, .5)) :: Leyenda fuera, a la derecha
+fig.colorbar(mappable, ax=ax) :: Barra de color !! Es un método de la figura, no de los ejes.
+ax.annotate("texto", xy=(1, 1), xytext=(2, 2),⏎    arrowprops=dict(arrowstyle="->")) :: Anotación con flecha. Estilos: ->, -|>, simple, fancy, wedge
+text = r"$\frac{-e^{i\pi}}{2^n}$" :: Fórmulas con LaTeX
+## Líneas, marcas y colores
+linestyle="--" :: "-" continua, ":" puntos, "--" rayas, "-." raya y punto
+marker="o" :: . o s P X * p D < > ^ v 1 2 3 4 + x | _
+markevery=10 :: Marca cada 10 puntos
+color="C0" :: Color del ciclo, de C0 a C9
+color="#FF0000BB" :: También nombre, (R,G,B,A) o gris "0.5"
+alpha=0.25 :: Transparencia
+capstyle="round" :: Remate: butt, round, projecting
+## Mapas de color
+plt.get_cmap("viridis") :: Obtener un mapa
+plt.get_cmap("viridis_r") :: Al revés
+plt.get_cmap("viridis", 10) :: En 10 tonos
+viridis, plasma, inferno, magma, cividis :: Uniformes: la opción segura por defecto
+Greys, Blues, Greens, YlOrBr, PuBuGn :: Secuenciales: de menos a más
+RdBu, PiYG, Spectral, coolwarm, seismic :: Divergentes: con un punto central
+tab10, tab20, Set2, Paired, Accent :: Cualitativos: categorías
+twilight :: Cíclico: ángulos u horas
+## Marcas de los ejes
+from matplotlib import ticker :: Localizadores y formatos
+ax.xaxis.set_major_locator(ticker.MultipleLocator(0.5)) :: Una marca cada 0,5
+ticker.MaxNLocator(n=4) :: Como mucho 4 intervalos
+ticker.FixedLocator([0, 1, 5]) :: Posiciones fijas
+ticker.AutoLocator(), ticker.NullLocator() :: Automático / ninguna
+ticker.LogLocator(base=10) :: Logarítmico
+ax.xaxis.set_major_formatter(ticker.PercentFormatter(xmax=5)) :: Mostrar como porcentaje
+ticker.FormatStrFormatter("%d") :: Con formato %
+ticker.StrMethodFormatter("{x}") :: Con formato {}
+ticker.FuncFormatter(lambda x, pos: f"[{x:.2f}]") :: Con tu función
+## Estilos y texto
+plt.style.use("ggplot") :: default, classic, grayscale, ggplot, fast, bmh
+plt.style.use("seaborn-v0_8") :: Estilo seaborn !! Desde Matplotlib 3.6 el nombre `seaborn` pasó a llamarse así.
+mpl.rc("axes", linewidth=1) :: Cambiar valores por defecto (import matplotlib as mpl)
+ax.text(.5, .5, "Hola", family="serif", size="large", weight="bold") :: Fuente. serif, sans, cursive, monospace
+## ¿Cómo…?
+fig.set_size_inches(w, h) :: Cambiar el tamaño
+fig.savefig("figure.pdf", transparent=True) :: Guardar con fondo transparente
+fig.clear(), ax.clear() :: Limpiar
+plt.close("all") :: Cerrar todas las figuras
+ax.set_xticks([]) :: Quitar marcas
+ax.spines["top"].set_visible(False) :: Ocultar el borde superior
+ax.legend(frameon=False) :: Leyenda sin marco
+ax.fill_between(X, Y + error, Y - error) :: Error como banda sombreada
+ax.add_patch(plt.Rectangle((0, 0), 1, 1)) :: Dibujar un rectángulo
+ax.axvline(x=0.5) :: Línea vertical
+ax.plot(X, Y, clip_on=False) :: Dibujar fuera del marco
+fig.patch.set_facecolor("grey") :: Color de fondo
+gray = 0.2989*R + 0.5870*G + 0.1140*B :: Imagen RGB → gris
+plt.show(block=False)⏎plt.pause(1) :: Mostrar un segundo !! `fig.show()` no admite `block`; `plt.show()` sí.
+## Rendimiento
+ax.plot(X, Y, marker="o", ls="") :: Más rápido que scatter con muchos puntos
+im.set_data(Z) :: Más rápido que borrar y volver a llamar a imshow
+## Animación y eventos
+import matplotlib.animation as mpla⏎T = np.linspace(0, 2*np.pi, 100)⏎line, = plt.plot(T, np.sin(T))⏎def animate(i):⏎    line.set_ydata(np.sin(T + i/50))⏎anim = mpla.FuncAnimation(plt.gcf(), animate, interval=5)⏎plt.show() :: Onda animada
+def on_click(event):⏎    print(event)⏎fig.canvas.mpl_connect("button_press_event", on_click) :: Reaccionar a un clic
+## Teclas en la ventana
+Ctrl+S / Ctrl+W :: Guardar / cerrar
+R :: Vista inicial
+F :: Pantalla completa
+P / O :: Mover / zoom a un rectángulo
+G :: Cuadrícula. Con Mayús, la secundaria !! Son las teclas por defecto; se pueden cambiar en rcParams.
+L :: Escala logarítmica en Y. Con Mayús, en X
+## Diez reglas para una buena figura
+Conoce a tu público :: Regla 1
+Identifica tu mensaje :: Regla 2
+Adapta la figura al medio :: Regla 3
+El pie de figura no es opcional :: Regla 4
+No te fíes de los valores por defecto :: Regla 5
+Usa el color con eficacia :: Regla 6
+No engañes al lector :: Regla 7
+Evita los adornos inútiles :: Regla 8
+El mensaje va antes que la belleza :: Regla 9
+Usa la herramienta adecuada :: Regla 10
+</script>
+<script type="text/plain" data-t="seaborn">
+## Los cinco pasos
+import matplotlib.pyplot as plt⏎import seaborn as sns⏎tips = sns.load_dataset("tips")⏎sns.set_style("whitegrid")⏎g = sns.lmplot(x="tip", y="total_bill", data=tips, aspect=2)⏎g.set_axis_labels("Propina", "Cuenta (USD)")⏎g.set(xlim=(0, 10), ylim=(0, 100))⏎plt.title("Título")⏎plt.show() :: Datos → estética → gráfico → ajustes → mostrar !! `plt.show()` no lleva el gráfico como argumento.
+## Datos
+titanic = sns.load_dataset("titanic")⏎iris = sns.load_dataset("iris") :: Datos de ejemplo (se descargan)
+data = pd.DataFrame({"x": np.arange(1, 101),⏎    "y": np.random.normal(0, 4, 100)}) :: Datos propios
+uniform_data = np.random.rand(10, 12) :: Matriz para un heatmap
+## Estética
+sns.set_theme() :: Estilo por defecto !! Nombre actual de `sns.set()`.
+sns.set_style("whitegrid") :: Fondo: darkgrid, whitegrid, dark, white, ticks
+sns.set_style("ticks", {"xtick.major.size": 8, "ytick.major.size": 8}) :: Estilo con parámetros
+with sns.axes_style("whitegrid"):⏎    ... :: Estilo temporal
+sns.set_context("talk") :: Escala: paper, notebook, talk, poster
+sns.set_context("notebook", font_scale=1.5,⏎    rc={"lines.linewidth": 2.5}) :: Escala a medida
+f, ax = plt.subplots(figsize=(5, 6)) :: Figura y ejes
+## Colores
+sns.set_palette("husl", 3) :: Fijar la paleta
+sns.color_palette("husl") :: Obtener una paleta; con with es temporal
+sns.set_palette(["#9b59b6", "#3498db", "#e74c3c"]) :: Paleta propia
+## Categorías
+sns.stripplot(x="species", y="petal_length", data=iris) :: Puntos por categoría
+sns.swarmplot(x="species", y="petal_length", data=iris) :: Puntos sin solaparse
+sns.barplot(x="sex", y="survived", hue="class", data=titanic) :: Media e intervalo de confianza, con barras
+sns.countplot(x="deck", data=titanic, color="seagreen") :: Contar observaciones
+sns.pointplot(x="class", y="survived", hue="sex", data=titanic,⏎    palette={"male": "g", "female": "m"},⏎    markers=["^", "o"], linestyles=["-", "--"]) :: Media e intervalo, con puntos unidos
+sns.boxplot(x="alive", y="age", hue="adult_male", data=titanic) :: Cajas
+sns.boxplot(data=iris, orient="h") :: Cajas de todas las columnas, en horizontal
+sns.violinplot(x="age", y="sex", hue="survived", data=titanic) :: Violín
+## Regresión
+sns.regplot(x="sepal_width", y="sepal_length", data=iris, ax=ax) :: Puntos y recta de regresión
+sns.lmplot(x="sepal_width", y="sepal_length", hue="species", data=iris) :: Regresión por grupos o paneles
+## Distribución y matrices
+sns.histplot(data.y, kde=False, color="b") :: Histograma !! Sustituye a `sns.distplot`, obsoleto. Para la curva: `sns.kdeplot`.
+sns.heatmap(uniform_data, vmin=0, vmax=1) :: Mapa de calor
+## Varios paneles
+g = sns.FacetGrid(titanic, col="survived", row="sex")⏎g.map(plt.hist, "age") :: Un panel por subgrupo
+sns.catplot(x="pclass", y="survived", hue="sex",⏎    data=titanic, kind="point") :: Categórico en paneles !! Sustituye a `sns.factorplot`, retirado.
+sns.pairplot(iris) :: Todas las variables por parejas
+h = sns.PairGrid(iris)⏎h.map(plt.scatter) :: Parejas, a medida
+sns.jointplot(x="sepal_length", y="sepal_width",⏎    data=iris, kind="kde") :: Dos variables y sus distribuciones !! Hoy x e y van con nombre, no por posición.
+i = sns.JointGrid(x="x", y="y", data=data)⏎i.plot(sns.regplot, sns.histplot) :: Lo mismo, a medida
+## Personalizar
+g.despine(left=True) :: Quitar el borde izquierdo
+g.set_axis_labels("Survived", "Sex") :: Nombres de ambos ejes
+g.set_ylabels("Survived") :: Nombre del eje Y
+g.set_xticklabels(rotation=45) :: Girar etiquetas
+h.set(xlim=(0, 5), ylim=(0, 5), xticks=[0, 2.5, 5]) :: Límites y marcas
+plt.title("Título"), plt.xlabel("x"), plt.ylabel("y") :: Títulos
+plt.xlim(0, 10), plt.ylim(0, 100) :: Límites
+plt.setp(ax, yticks=[0, 5]) :: Cambiar una propiedad
+plt.tight_layout() :: Ajustar márgenes
+## Guardar y cerrar
+plt.show() :: Mostrar
+plt.savefig("foo.png", transparent=True) :: Guardar, aquí con fondo transparente
+plt.cla(), plt.clf(), plt.close() :: Limpiar ejes / figura / cerrar ventana
+</script>
+<script type="text/plain" data-t="sklearn">
+## Ejemplo completo
+from sklearn import neighbors, datasets, preprocessing⏎from sklearn.model_selection import train_test_split⏎from sklearn.metrics import accuracy_score⏎iris = datasets.load_iris()⏎X, y = iris.data[:, :2], iris.target⏎X_train, X_test, y_train, y_test = train_test_split(⏎    X, y, random_state=33)⏎scaler = preprocessing.StandardScaler().fit(X_train)⏎X_train = scaler.transform(X_train)⏎X_test = scaler.transform(X_test)⏎knn = neighbors.KNeighborsClassifier(n_neighbors=5)⏎knn.fit(X_train, y_train)⏎y_pred = knn.predict(X_test)⏎accuracy_score(y_test, y_pred) :: Cargar → separar → escalar → entrenar → predecir → evaluar
+## Datos
+X = np.random.random((10, 5))⏎y = np.array(["M","M","F","F","M","F","M","M","F","F"])⏎X[X < 0.7] = 0 :: Datos numéricos: arrays, matrices dispersas o DataFrames !! Debe haber una etiqueta por fila.
+X_train, X_test, y_train, y_test = train_test_split(⏎    X, y, random_state=0) :: Separar entrenamiento y prueba
+## Preprocesar
+scaler = StandardScaler().fit(X_train)⏎X_train_s = scaler.transform(X_train)⏎X_test_s = scaler.transform(X_test) :: Estandarizar: media 0 y varianza 1. Ajusta solo con entrenamiento
+scaler = Normalizer().fit(X_train)⏎scaler.transform(X_train) :: Normalizar cada fila a norma 1
+binarizer = Binarizer(threshold=0.0).fit(X)⏎binarizer.transform(X) :: Convertir en 0 y 1 según un umbral
+enc = LabelEncoder()⏎y = enc.fit_transform(y) :: Etiquetas de texto → números
+from sklearn.impute import SimpleImputer⏎imp = SimpleImputer(missing_values=np.nan, strategy="mean")⏎imp.fit_transform(X_train) :: Rellenar valores que faltan !! Sustituye a `Imputer`, retirado.
+poly = PolynomialFeatures(5)⏎poly.fit_transform(X) :: Crear variables polinómicas
+from sklearn.preprocessing import (StandardScaler, Normalizer,⏎    Binarizer, LabelEncoder, PolynomialFeatures) :: Importaciones de este apartado
+## Modelos supervisados
+from sklearn.linear_model import LinearRegression⏎lr = LinearRegression() :: Regresión lineal !! El parámetro `normalize=True` se retiró; usa StandardScaler antes.
+from sklearn.svm import SVC⏎svc = SVC(kernel="linear") :: Máquina de vectores de soporte
+from sklearn.naive_bayes import GaussianNB⏎gnb = GaussianNB() :: Naive Bayes
+from sklearn import neighbors⏎knn = neighbors.KNeighborsClassifier(n_neighbors=5) :: K vecinos más cercanos
+## Modelos no supervisados
+from sklearn.decomposition import PCA⏎pca = PCA(n_components=0.95) :: Reducir dimensiones conservando el 95 % de la varianza
+from sklearn.cluster import KMeans⏎k_means = KMeans(n_clusters=3, random_state=0) :: Agrupar en 3 clústeres
+## Entrenar y predecir
+lr.fit(X, y) :: Entrenar con etiquetas
+k_means.fit(X_train) :: Entrenar sin etiquetas
+pca.fit_transform(X_train) :: Ajustar y transformar
+svc.predict(X_test) :: Predecir etiquetas o valores
+knn.predict_proba(X_test) :: Probabilidad de cada clase
+k_means.predict(X_test) :: Asignar clúster
+## Evaluar clasificación
+knn.score(X_test, y_test) :: Exactitud directa del modelo
+accuracy_score(y_test, y_pred) :: Exactitud
+print(classification_report(y_test, y_pred)) :: Precisión, recall, F1 y soporte
+print(confusion_matrix(y_test, y_pred)) :: Matriz de confusión
+from sklearn.metrics import (accuracy_score,⏎    classification_report, confusion_matrix) :: Importaciones
+## Evaluar regresión
+mean_absolute_error(y_true, y_pred) :: Error absoluto medio
+mean_squared_error(y_test, y_pred) :: Error cuadrático medio
+r2_score(y_true, y_pred) :: R²: 1 es perfecto
+from sklearn.metrics import (mean_absolute_error,⏎    mean_squared_error, r2_score) :: Importaciones
+## Evaluar clústeres
+adjusted_rand_score(y_true, y_pred) :: Índice Rand ajustado
+homogeneity_score(y_true, y_pred) :: Homogeneidad
+v_measure_score(y_true, y_pred) :: Medida V
+from sklearn.metrics import (adjusted_rand_score,⏎    homogeneity_score, v_measure_score) :: Importaciones
+## Validar y afinar
+from sklearn.model_selection import cross_val_score⏎print(cross_val_score(knn, X_train, y_train, cv=4)) :: Validación cruzada con 4 particiones !! `sklearn.cross_validation` ya no existe.
+from sklearn.model_selection import GridSearchCV⏎params = {"n_neighbors": np.arange(1, 3),⏎    "metric": ["euclidean", "cityblock"]}⏎grid = GridSearchCV(estimator=knn, param_grid=params)⏎grid.fit(X_train, y_train)⏎print(grid.best_score_, grid.best_estimator_.n_neighbors) :: Probar todas las combinaciones !! `sklearn.grid_search` ya no existe.
+from sklearn.model_selection import RandomizedSearchCV⏎params = {"n_neighbors": range(1, 5),⏎    "weights": ["uniform", "distance"]}⏎rs = RandomizedSearchCV(estimator=knn, cv=4, n_iter=8,⏎    param_distributions=params, random_state=5)⏎rs.fit(X_train, y_train)⏎print(rs.best_score_) :: Probar combinaciones al azar
+</script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V=['#440154','#46327e','#365c8d','#277f8e','#1fa187','#4ac16d','#a0da39','#fde725'];
+const T=[['vscode','VS Code','Monta un proyecto','Elige sistema, nombre y paquetes. Los comandos se escriben solos, listos para pegar en la terminal.'],
+['python','Python','Corta una lista','Escribe un índice o un tramo y mira qué elementos salen. El final nunca se incluye.'],
+['numpy','NumPy','Selecciona en una matriz','Cambia la expresión, o toca una celda, y la matriz ilumina lo que devuelve NumPy.'],
+['pandas','Pandas','Une dos tablas','Cambia el tipo de unión y observa qué filas sobreviven y dónde aparecen los NaN.'],
+['scipy','SciPy','Mueve una matriz 2 × 2','El cuadrado gris es el original. La forma de color es lo que la matriz A hace con él.'],
+['matplotlib','Matplotlib','Diseña una línea','Combina color, trazo y marca. Debajo tienes el código exacto.'],
+['seaborn','Seaborn','¿Qué gráfico necesito?','Elige lo que quieres contar y te digo la función. Los dibujos son esquemas de ejemplo.'],
+['sklearn','Scikit-learn','Lee una matriz de confusión','Mueve aciertos y errores y mira cómo cambia cada métrica.']]
+.map((a,i)=>({id:a[0],name:a[1],h:a[2],d:a[3],c:V[i],on:i<4?'#fff':'#1d0a26'}));
+for(const t of T){t.g=[];for(const l of $(`script[data-t=${t.id}]`).textContent.trim().split('\n')){if(l.startsWith('## ')){t.g.push({n:l.slice(3),r:[]});continue}
+ const i=l.indexOf(' :: ');const [d,n]=l.slice(i+4).split(' !! ');const c=l.slice(0,i).replaceAll('⏎','\n');t.g.at(-1).r.push({c,d,n,id:t.id+'|'+c,t})}}
+const all=T.flatMap(t=>t.g.flatMap(g=>g.r.map(r=>(r.g=g.n,r))));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const fav=new Set(store.get('chuleta-fav',[]));
+const S={t:'numpy',q:'',f:false,lab:{}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+all.forEach(r=>r.x=norm([r.c,r.d,r.n||'',r.g,r.t.name].join(' ')));
+const isKey=r=>/^(Ctrl|Alt|Shift|F\d+|[RFPGL])\b/.test(r.c)&&(r.t.id==='vscode'||r.g==='Teclas en la ventana');
+const KW=/^(import|from|as|def|return|class|for|in|if|elif|else|while|try|except|finally|with|lambda|and|or|not|is|raise|del|break|continue|pass|match|case|None|True|False)$/;
+function hl(s){return s.replace(/(#(?![0-9A-Fa-f]{6}).*)|("""[^]*?"""|[rfb]?"(?:\\.|[^"\\\n])*"|[rfb]?'(?:\\.|[^'\\\n])*')|(\b\d[\w.]*)|([A-Za-z_]\w*)(?=(\(?))|[^]/g,(m,co,st,nu,id,p)=>{const e=esc(m);return co?`<span class=co>${e}</span>`:st?`<span class=st>${e}</span>`:nu?`<span class=nu>${e}</span>`:id&&KW.test(id)?`<span class=k>${e}</span>`:id&&p?`<span class=f>${e}</span>`:e})}
+const keys=s=>s.split(/( \/ (?!$)| (?!\/))/).map(p=>/^ (\/ )?$/.test(p)?(p===' '?' ':' / '):p.split(/\+(?!$)/).map(k=>`<kbd>${esc(k)}</kbd>`).join('+')).join('');
+const note=n=>esc(n).replace(/`(.+?)`/g,'<code>$1</code>');
+const row=r=>`<div class="r"><button class="c" data-c="${esc(r.id)}" aria-label="Copiar: ${esc(r.c)}"><code>${isKey(r)?keys(r.c):r.t.id==='vscode'?esc(r.c):hl(r.c)}</code><span class="d">${esc(r.d)}</span></button><button class="s" data-s="${esc(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favorita">${fav.has(r.id)?'★':'☆'}</button>${r.n?`<p class="n">${note(r.n)}</p>`:''}</div>`;
+function draw(){
+ const t=T.find(t=>t.id===S.t),terms=norm(S.q).split(/\s+/).filter(Boolean),glob=terms.length||S.f;
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',!glob&&b.dataset.t===S.t));
+ $('#favs').setAttribute('aria-pressed',S.f);
+ $('#lab').hidden=glob;$('#jump').hidden=glob;document.body.style.setProperty('--c',t.c);
+ const gs=[];let n=0;
+ for(const u of glob?T:[t])for(const g of u.g){const r=g.r.filter(r=>(!S.f||fav.has(r.id))&&terms.every(w=>r.x.includes(w)));if(r.length){gs.push({g,u,r});n+=r.length}}
+ $('#info').textContent=!glob?`${n} entradas. Toca un código para copiarlo.`:n?`${n} ${n===1?'resultado':'resultados'}${S.f?' en favoritas':' en todos los temas'}`:S.f&&!terms.length?'Aún no tienes favoritas. Toca la estrella de cualquier entrada para guardarla aquí.':`Nada coincide con «${S.q}». Prueba con otra palabra o con el nombre de la función.`;
+ $('#jump').innerHTML=t.g.map((g,i)=>`<a href="#" data-j="${i}">${esc(g.n)}</a>`).join('');
+ $('#list').innerHTML=gs.map(({g,u,r})=>`<section class="g ${r.length>9?'big':''}" style="--c:${u.c}"><h3>${esc(g.n)}${glob?`<small>${u.name}</small>`:''}</h3>${r.map(row).join('')}</section>`).join('');
+}
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1500)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);toast('Copiado')}catch{toast('No se pudo copiar: selecciona el texto')}};
+/* laboratorios */
+const mix=v=>{v=Math.max(0,Math.min(1,v))*7;const i=Math.min(6,Math.floor(v)),f=v-i,h=(c,k)=>parseInt(c.slice(1+2*k,3+2*k),16);return`rgb(${[0,1,2].map(k=>Math.round(h(V[i],k)*(1-f)+h(V[i+1],k)*f))})`};
+function idx(s,n){s=s.trim();if(s==='...')s=':';if(/^-?\d+$/.test(s)){let i=+s;if(i<0)i+=n;if(i<0||i>=n)throw`IndexError: el índice ${s} está fuera (hay ${n})`;return{one:1,i:[i]}}
+ const m=s.match(/^(-?\d+)?\s*:\s*(-?\d+)?\s*(?::\s*(-?\d+)?)?$/);if(!m)throw'Escribe algo como 1:4, ::2 o -1';
+ const st=m[3]===undefined?1:+m[3];if(!st)throw'ValueError: el paso no puede ser 0';
+ const fix=(v,d)=>{if(v===undefined)return d;v=+v;if(v<0)v+=n;return st>0?Math.max(0,Math.min(n,v)):Math.max(-1,Math.min(n-1,v))};
+ const a=fix(m[1],st>0?0:n-1),b=fix(m[2],st>0?n:-1),r=[];for(let i=a;st>0?i<b:i>b;i+=st)r.push(i);return{i:r}}
+const chips=(a,cls='')=>`<div class="chips ${cls}">${a.map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+const press=(e,v)=>$$('.chips button',e).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const st=(k,d)=>S.lab[k]??={...d};
+const L={
+numpy(e){const s=st('numpy',{x:'a[1:4, ::2]'});e.innerHTML=`<label for="npx"><b>a = np.arange(40).reshape(5, 8)</b></label><input type="text" id="npx" spellcheck="false" autocapitalize="off" autocomplete="off">${chips(['a[1:4, ::2]','a[2]','a[:, -1]','a[::-1, 0]','a[a > 25]','a[a % 3 == 0]'])}<div class="grid" style="grid-template-columns:22px repeat(8,minmax(0,1fr))"></div><pre class="out" aria-live="polite"></pre>`;
+ const g=$('.grid',e);g.innerHTML='<small></small>'+[...Array(8).keys()].map(i=>`<small>${i}</small>`).join('')+[...Array(5).keys()].map(r=>`<small>${r}</small>`+[...Array(8).keys()].map(c=>{const v=r*8+c;return`<button data-n="${v}" style="background:${mix(v/39)};color:${v<23?'#fff':'#1d0a26'}">${v}</button>`}).join('')).join('');
+ const up=()=>{const i=$('#npx');if(i.value!==s.x)i.value=s.x;press(e,s.x);let on,o;try{const m=s.x.trim().match(/^a\[(.+)\]$/);if(!m)throw'La expresión debe tener la forma a[…]';const b=m[1].match(/^\(?a\s*(?:%\s*(\d+)\s*)?(==|!=|<=|>=|<|>)\s*(-?\d+)\)?$/);
+  if(b){on=[...Array(40).keys()].filter(v=>{const x=b[1]?v%+b[1]:v,y=+b[3];return{'==':x===y,'!=':x!==y,'<':x<y,'>':x>y,'<=':x<=y,'>=':x>=y}[b[2]]});o=`shape (${on.length},)\n[${on.join(' ')}]`}
+  else{const p=m[1].split(',');if(p.length>2)throw'IndexError: la matriz solo tiene 2 ejes';const R=idx(p[0],5),C=idx(p[1]??':',8);on=R.i.flatMap(r=>C.i.map(c=>r*8+c));
+   if(R.one&&C.one)o='un solo valor: '+on[0];else if(R.one||C.one)o=`shape (${on.length},)\n[${on.join(' ')}]`;else o=`shape (${R.i.length}, ${C.i.length})\n[${R.i.map(r=>'['+C.i.map(c=>String(r*8+c).padStart(2)).join(' ')+']').join('\n ')}]`}}catch(x){on=[];o=typeof x==='string'?x:'No entiendo esa expresión'}
+  const z=new Set(on);$$('button',g).forEach(b=>b.classList.toggle('off',!z.has(+b.dataset.n)));$('.out',e).textContent=o};
+ $('#npx').oninput=x=>{s.x=x.target.value;up()};e.onclick=x=>{const b=x.target.closest('button');if(!b)return;s.x=b.dataset.v??`a[${Math.floor(b.dataset.n/8)}, ${b.dataset.n%8}]`;up()};up()},
+python(e){const s=st('python',{x:'lst[1:4]'}),D=[10,20,30,40,50];e.innerHTML=`<label for="pyx"><b>lst = [10, 20, 30, 40, 50]</b></label><input type="text" id="pyx" spellcheck="false" autocapitalize="off" autocomplete="off">${chips(['lst[1:4]','lst[:-1]','lst[-2]','lst[::2]','lst[::-1]','lst[::-2]','lst[-3:-1]'])}<div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div><pre class="out" aria-live="polite"></pre>`;
+ const g=$('.grid',e);g.innerHTML=D.map((_,i)=>`<small>${i}</small>`).join('')+D.map((v,i)=>`<button data-n="${i}" style="min-height:72px;font-size:22px;background:${V[i+1]};color:${i<3?'#fff':'#1d0a26'}">${v}</button>`).join('')+D.map((_,i)=>`<small>${i-5}</small>`).join('');
+ const up=()=>{const i=$('#pyx');if(i.value!==s.x)i.value=s.x;press(e,s.x);let r={i:[]},o;try{const m=s.x.trim().match(/^lst\[(.+)\]$/);if(!m)throw'La expresión debe tener la forma lst[…]';r=idx(m[1],5);o='→ '+(r.one?D[r.i[0]]:`[${r.i.map(i=>D[i]).join(', ')}]`)}catch(x){o=typeof x==='string'?x:'No entiendo esa expresión'}
+  $$('button',g).forEach(b=>b.classList.toggle('off',!r.i.includes(+b.dataset.n)));$('.out',e).textContent=o};
+ $('#pyx').oninput=x=>{s.x=x.target.value;up()};e.onclick=x=>{const b=x.target.closest('button');if(!b)return;s.x=b.dataset.v??`lst[${b.dataset.n}]`;up()};up()},
+pandas(e){const s=st('pandas',{x:'left'}),A={A:1,B:2,C:3},B={A:'T',B:'F',D:'T'};const tb=(n,h,r)=>`<table><caption>${n}</caption><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(q=>`<tr>${q.map(v=>`<td class="${v==='NaN'?'nan':''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+ const f={isin:'con pareja','~isin':'sin pareja'};e.innerHTML=chips(['left','right','inner','outer','isin','~isin'])+'<div id="mo" style="display:grid;gap:14px"></div>';
+ const up=()=>{press(e,s.x);const semi=s.x in f,k={left:'ABC',right:'ABD',inner:'AB',outer:'ABCD',isin:'AB','~isin':'C'}[s.x].split(''),fl=/right|outer/.test(s.x);
+  const code=semi?`adf[${s.x[0]==='~'?'~':''}adf.x1.isin(bdf.x1)]`:`pd.merge(adf, bdf, how="${s.x}", on="x1")`;
+  $('#mo').innerHTML=`<div class="tri">${tb('adf',['x1','x2'],Object.entries(A))}${tb('bdf',['x1','x3'],Object.entries(B))}${tb('resultado',semi?['x1','x2']:['x1','x2','x3'],k.map(x=>[x,x in A?(fl?A[x].toFixed(1):A[x]):'NaN',...(semi?[]:[B[x]??'NaN'])]))}</div><pre class="out">${hl(code)}</pre><button class="cp" data-cp="${esc(code)}">Copiar código</button>`};
+ e.onclick=x=>{const b=x.target.closest('[data-v]');if(b){s.x=b.dataset.v;up()}};up()},
+scipy(e){const s=st('scipy',{a:1.5,b:.5,c:-.5,d:1});e.innerHTML=`<div class="two"><div class="nums">${['a','b','c','d'].map((k,i)=>`<label for="sp${k}"><span>A[${i>>1}, ${i%2}] <b></b></span><input type="range" id="sp${k}" min="-2" max="2" step="0.25"></label>`).join('')}</div><svg viewBox="-3.2 -3.2 6.4 6.4" style="max-height:300px" role="img" aria-label="Cuadrado unidad transformado por A"></svg></div><div class="kpi"></div><pre class="out"></pre>`;
+ const f=x=>(Math.abs(x)<5e-4?0:x).toFixed(2);const up=()=>{for(const k of'abcd'){const i=$('#sp'+k);i.value=s[k];$('b',i.parentNode).textContent=s[k]}
+  const{a,b,c,d}=s,det=a*d-b*c,tr=a+d,q=tr*tr/4-det,z=q>=0?[tr/2+Math.sqrt(q),tr/2-Math.sqrt(q)].map(f):[f(tr/2)+' + '+f(Math.sqrt(-q))+'j',f(tr/2)+' − '+f(Math.sqrt(-q))+'j'];
+  const P=(x,y)=>`${a*x+b*y},${-(c*x+d*y)}`;
+  let g='';for(let i=-3;i<=3;i++)g+=`<path d="M${i} -3.2V3.2M-3.2 ${i}H3.2" stroke="var(--line)" stroke-width="${i?.02:.05}"/>`;
+  $('svg',e).innerHTML=g+`<rect x="0" y="-1" width="1" height="1" fill="var(--mut)" opacity=".35"/><polygon points="${P(0,0)} ${P(1,0)} ${P(1,1)} ${P(0,1)}" fill="#1fa187" fill-opacity=".75" stroke="var(--ink)" stroke-width=".04" stroke-linejoin="round"/><path d="M0 0L${P(1,0)}" stroke="#d1495b" stroke-width=".1"/><path d="M0 0L${P(0,1)}" stroke="light-dark(#365c8d,#9dc1ff)" stroke-width=".1"/>`;
+  $('.kpi',e).innerHTML=`<div><b>${f(det)}</b>linalg.det(A)</div><div><b>${f(tr)}</b>np.trace(A)</div>`;
+  $('.out',e).textContent=`linalg.eigvals(A) → ${z.join(',  ')}\nlinalg.inv(A) → `+(Math.abs(det)<1e-9?'LinAlgError: matriz singular':`[[${f(d/det)}, ${f(-b/det)}], [${f(-c/det)}, ${f(a/det)}]]`)};
+ e.oninput=x=>{s[x.target.id.slice(-1)]=+x.target.value;up()};up()},
+matplotlib(e){const s=st('matplotlib',{c:'C1',l:'--',m:'o',w:2}),C={C0:'#1f77b4',C1:'#ff7f0e',C2:'#2ca02c',C3:'#d62728',C4:'#9467bd',C5:'#8c564b',C6:'#e377c2',C7:'#7f7f7f',C8:'#bcbd22',C9:'#17becf'};
+ const o={c:['color',Object.keys(C)],l:['linestyle',['-','--',':','-.','']],m:['marker',['','o','s','^','D','x','+','*']],w:['linewidth',[1,2,3,5]]};
+ e.innerHTML=`<svg viewBox="0 0 520 250" role="img" aria-label="Coseno con el estilo elegido" style="background:#fff;border-radius:8px"></svg><div class="sel">${Object.entries(o).map(([k,[n,v]])=>`<label for="mp${k}">${n}<select id="mp${k}">${v.map(x=>`<option value="${x}">${x===''?'ninguno':x}</option>`).join('')}</select></label>`).join('')}</div><pre class="out"></pre><button class="cp" data-cp="">Copiar código</button>`;
+ const up=()=>{for(const k in o)$('#mp'+k).value=s[k];const X=i=>50+i*4.4,Y=i=>115-Math.cos(i/100*2*Math.PI)*88,c=C[s.c],w=+s.w*1.4;const da={'-':'','--':[3.7*w,1.6*w],':':[w,1.65*w],'-.':[6.4*w,1.6*w,w,1.6*w]}[s.l];
+  const mk=(x,y)=>({o:`<circle cx="${x}" cy="${y}" r="5"/>`,s:`<rect x="${x-5}" y="${y-5}" width="10" height="10"/>`,'^':`<path d="M${x} ${y-6}l6 11h-12z"/>`,D:`<path d="M${x} ${y-7}l7 7-7 7-7-7z"/>`,x:`<path d="M${x-5} ${y-5}l10 10m0-10l-10 10" stroke="${c}" stroke-width="2"/>`,'+':`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c}" stroke-width="2"/>`,'*':`<path d="${[...Array(10).keys()].map(i=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?3:8;return(i?'L':'M')+(x+r*Math.cos(a))+' '+(y+r*Math.sin(a))}).join('')}z"/>`}[s.m]||'');
+  $('svg',e).innerHTML=`<rect x="36" y="14" width="468" height="202" fill="none" stroke="#222"/>${[0,1,2,3,4,5,6].map(v=>`<path d="M${50+v*70.03} 216v5" stroke="#222"/><text x="${50+v*70.03}" y="238" text-anchor="middle" font-size="14" fill="#222">${v}</text>`).join('')}${[-1,0,1].map(v=>`<path d="M36 ${115-v*88}h-5" stroke="#222"/><text x="28" y="${120-v*88}" text-anchor="end" font-size="14" fill="#222">${v}</text>`).join('')}${s.l?`<path d="${[...Array(101).keys()].map(i=>(i?'L':'M')+X(i)+' '+Y(i)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${da}"/>`:''}<g fill="${c}">${[...Array(11).keys()].map(i=>mk(X(i*10),Y(i*10))).join('')}</g>`;
+  const code=`X = np.linspace(0, 2*np.pi, 101)\nfig, ax = plt.subplots()\nax.plot(X, np.cos(X), color="${s.c}", linestyle="${s.l}",\n        linewidth=${s.w}${s.m?`, marker="${s.m}", markevery=10`:''})\nplt.show()`;$('.out',e).innerHTML=hl(code);$('.cp',e).dataset.cp=code};
+ e.onchange=x=>{s[x.target.id.slice(-1)]=x.target.value;up()};up()},
+seaborn(e){const s=st('seaborn',{x:'Comparar medias'}),c=['#46327e','#1fa187','#a0da39'];const rnd=(i,k=1)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5;return v-Math.floor(v)},nn=(i,k)=>(rnd(i,k)+rnd(i,k+7)+rnd(i,k+13)-1.5);
+ const P=(n,f)=>[...Array(n).keys()].map(f).join(''),ink='var(--ink)';const pts=()=>P(3,g=>P(22,i=>`<circle cx="${100+g*150+nn(i,g+1)*36}" cy="${165-g*42+nn(i,g+4)*40}" r="5" fill="${c[g]}" stroke="${ink}" stroke-width=".7"/>`));
+ const G={'Comparar medias':['sns.barplot(x="sex", y="survived", hue="class", data=titanic)','Media de cada grupo con su intervalo de confianza.',()=>[70,120,165].map((h,g)=>`<rect x="${60+g*150}" y="${215-h}" width="90" height="${h}" fill="${c[g]}"/><path d="M${105+g*150} ${200-h}v32" stroke="${ink}" stroke-width="4"/>`).join('')],
+ 'Contar casos':['sns.countplot(x="deck", data=titanic)','Cuántas filas hay en cada categoría.',()=>[40,110,150,85,65,30].map((h,g)=>`<rect x="${40+g*76}" y="${215-h}" width="56" height="${h}" fill="#277f8e"/>`).join('')],
+ 'Ver tendencia entre grupos':['sns.pointplot(x="class", y="survived", hue="sex", data=titanic)','Medias unidas por líneas: el cambio se ve en la pendiente.',()=>[[40,60,120],[110,160,190]].map((q,k)=>`<path d="${q.map((y,i)=>(i?'L':'M')+(100+i*150)+' '+y).join('')}" fill="none" stroke="${c[k]}" stroke-width="4"/>${q.map((y,i)=>`<circle cx="${100+i*150}" cy="${y}" r="8" fill="${c[k]}"/>`).join('')}`).join('')],
+ 'Mediana y atípicos':['sns.boxplot(x="alive", y="age", data=titanic)','Mediana, cuartiles y valores atípicos.',()=>[0,1,2].map(g=>{const y=130-g*32;return`<path d="M${100+g*150} ${y-55}v130" stroke="${ink}" stroke-width="2"/><rect x="${60+g*150}" y="${y-24}" width="80" height="58" fill="${c[g]}" stroke="${ink}" stroke-width="2"/><path d="M${60+g*150} ${y+4}h80" stroke="${g===2?'#1d0a26':'#fff'}" stroke-width="4"/>`}).join('')+`<circle cx="100" cy="42" r="5" fill="${ink}"/>`],
+ 'Forma por categoría':['sns.violinplot(x="age", y="sex", data=titanic)','La distribución completa de cada grupo.',()=>[0,1,2].map(g=>{const x=100+g*150,q=i=>(8+44*Math.exp(-((i-10-g*2)**2)/22));return`<path d="M${x} 25${P(21,i=>`L${x+q(i)} ${28+i*9}`)}L${x} 215${P(21,i=>`L${x-q(20-i)} ${28+(20-i)*9}`)}z" fill="${c[g]}" stroke="${ink}" stroke-width="1.5"/>`}).join('')],
+ 'Ver cada punto':['sns.stripplot(x="species", y="petal_length", data=iris)','Todas las observaciones. Usa swarmplot para que no se solapen.',pts],
+ 'Relación entre dos variables':['sns.regplot(x="sepal_width", y="sepal_length", data=iris)','Nube de puntos con recta de regresión. Por grupos: lmplot.',()=>P(45,i=>{const x=50+rnd(i)*410;return`<circle cx="${x}" cy="${195-x*.33+nn(i,3)*44}" r="5" fill="#277f8e"/>`})+`<path d="M45 180L465 42" stroke="#d1495b" stroke-width="4"/>`],
+ 'Distribución de una variable':['sns.histplot(data.y)','Cuántos valores caen en cada intervalo.',()=>P(14,i=>{const h=8+170*Math.exp(-((i-6.3)**2)/12);return`<rect x="${40+i*32}" y="${215-h}" width="30" height="${h}" fill="#46327e"/>`})],
+ 'Matriz de valores':['sns.heatmap(uniform_data, vmin=0, vmax=1)','El color codifica el valor de cada celda.',()=>P(60,i=>`<rect x="${40+(i%10)*45}" y="${20+Math.floor(i/10)*33}" width="43" height="31" fill="${mix(rnd(i))}"/>`)],
+ 'Todo contra todo':['sns.pairplot(iris)','Todas las parejas de variables: ideal para empezar a explorar.',()=>P(3,r=>P(3,k=>{const x=45+k*150,y=16+r*68;return`<rect x="${x}" y="${y}" width="140" height="60" fill="none" stroke="${ink}" opacity=".4"/>`+(r===k?P(8,i=>{const h=6+44*Math.exp(-((i-3.5)**2)/5);return`<rect x="${x+8+i*15.5}" y="${y+60-h}" width="14" height="${h}" fill="${c[r]}"/>`}):P(18,i=>{const u=rnd(i,r+k);return`<circle cx="${x+12+u*116}" cy="${y+44-u*28+nn(i,r*3+k)*14}" r="3" fill="#277f8e"/>`}))}))]};
+ e.innerHTML=`<svg viewBox="0 0 500 232" role="img"></svg><div><p id="sbd" style="margin:0"></p></div><pre class="out"></pre>${chips(Object.keys(G),'t')}<button class="cp" data-cp="">Copiar código</button>`;
+ const up=()=>{press(e,s.x);const g=G[s.x];$('svg',e).innerHTML=g[2]()+`<path d="M30 8V216H490" fill="none" stroke="${ink}" stroke-width="2"/>`;$('svg',e).setAttribute('aria-label','Esquema: '+s.x);$('#sbd').textContent=g[1];$('.out',e).innerHTML=hl(g[0]);$('.cp',e).dataset.cp=g[0]};
+ e.onclick=x=>{const b=x.target.closest('[data-v]');if(b){s.x=b.dataset.v;up()}};up()},
+sklearn(e){const s=st('sklearn',{a:50,b:10,c:5,d:35}),N={a:'Negativos bien clasificados (VN)',b:'Falsas alarmas (FP)',c:'Positivos que se escaparon (FN)',d:'Positivos detectados (VP)'};
+ e.innerHTML=`<div class="nums">${Object.keys(N).map(k=>`<label for="sk${k}"><span>${N[k]} <b></b></span><input type="range" id="sk${k}" min="0" max="100"></label>`).join('')}</div><div class="kpi"></div><pre class="out"></pre>`;
+ const up=()=>{for(const k in N){const i=$('#sk'+k);i.value=s[k];$('b',i.parentNode).textContent=s[k];i.parentNode.style.background=`color-mix(in srgb,${/[ad]/.test(k)?'#1fa187':'#d1495b'} ${8+s[k]*.45}%,var(--bg))`}
+  const{a,b,c,d}=s,dv=(x,y)=>y?x/y:0;const M=[['Exactitud',dv(a+d,a+b+c+d),'aciertos del total'],['Precisión',dv(d,d+b),'de lo marcado, acierta'],['Recall',dv(d,d+c),'de lo real, detecta'],['F1',dv(2*d,2*d+b+c),'equilibrio entre ambas']];
+  $('.kpi',e).innerHTML=M.map(m=>`<div style="--p:${m[1]*100}%"><b>${(m[1]*100).toFixed(1).replace('.',',')} %</b>${m[0]}: ${m[2]}<i></i></div>`).join('');$('.out',e).textContent=`confusion_matrix(y_test, y_pred)\n[[${a} ${b}]\n [${c} ${d}]]`};
+ e.oninput=x=>{s[x.target.id.slice(-1)]=+x.target.value;up()};up()},
+vscode(e){const s=st('vscode',{o:'Windows',n:'mi_proyecto',p:['numpy','pandas','matplotlib']}),K=['numpy','pandas','scipy','matplotlib','seaborn','scikit-learn','requests'];
+ e.innerHTML=`${chips(['Windows','macOS / Linux'],'t os')}<label for="vsn"><b>Nombre de la carpeta</b></label><input type="text" id="vsn" spellcheck="false" autocapitalize="off" autocomplete="off">${chips(K,'pk')}<pre class="out"></pre><button class="cp" data-cp="">Copiar comandos</button>`;$('#vsn').value=s.n;
+ const up=()=>{$$('.os button',e).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.o));$$('.pk button',e).forEach(b=>b.setAttribute('aria-pressed',s.p.includes(b.dataset.v)));const w=s.o==='Windows',n=s.n.replace(/[^\p{L}\p{N}_.-]+/gu,'_')||'mi_proyecto';
+  const code=[`mkdir ${n}`,`cd ${n}`,`${w?'python':'python3'} -m venv venv`,w?'.\\venv\\Scripts\\activate':'source venv/bin/activate',...(s.p.length?['pip install '+s.p.join(' ')]:[]),'git init','code .'].join('\n');$('.out',e).textContent=code;$('.cp',e).dataset.cp=code};
+ $('#vsn').oninput=x=>{s.n=x.target.value;up()};e.onclick=x=>{const b=x.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if(b.closest('.os'))s.o=v;else s.p=s.p.includes(v)?s.p.filter(k=>k!==v):[...s.p,v];up()};up()}
+};
+function lab(){const t=T.find(t=>t.id===S.t),e=$('#lb');$('#lab').style.cssText=`--c:${t.c};--on:${t.on}`;$('#lt').textContent=t.h;$('#ld').textContent=t.d;e.onclick=e.oninput=e.onchange=null;L[t.id](e)}
+function go(id,save=true){if(!T.some(t=>t.id===id))id='numpy';S.t=id;S.q='';S.f=false;$('#q').value='';lab();draw();if(save)store.set('chuleta-tema',id);const b=$(`#tabs [data-t=${id}]`),p=$('#tabs');p.scrollLeft=b.offsetLeft-p.offsetLeft-60}
+/* práctica */
+let Q=[],ok=0,tot=0,cur;
+const fc=$('#fc'),dlg=$('#dlg');
+function start(){const pool=(S.f?all.filter(r=>fav.has(r.id)):all.filter(r=>r.t.id===S.t)).filter(r=>r.c.split('\n').length<5&&!/^(Importa|Regla)/.test(r.d));Q=pool.map(r=>[Math.random(),r]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);if(!Q.length)return toast('Guarda alguna favorita primero');ok=0;tot=Q.length;next();dlg.showModal()}
+function next(){cur=Q.shift();const hd=`<header><span>${ok} de ${tot} aprendidas</span><button data-a="x">Cerrar</button></header>`;
+ fc.innerHTML=cur?`${hd}<div><small>${cur.t.name}: ${esc(cur.g)}</small><div class="ask">${esc(cur.d)}</div></div><div class="b"><button class="full" data-a="show">Ver la respuesta</button></div>`:`${hd}<div class="ask">¡Ronda completa! Has repasado ${tot} ${tot===1?'tarjeta':'tarjetas'}.</div><div class="b"><button class="full" data-a="again">Otra ronda</button></div>`}
+fc.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='x')dlg.close();if(a==='show'){$('.b',fc).insertAdjacentHTML('beforebegin',`<pre>${isKey(cur)?keys(cur.c):cur.t.id==='vscode'?esc(cur.c):hl(cur.c)}</pre>`);$('.b',fc).innerHTML='<button data-a="no">Repasar luego</button><button class="y" data-a="yes">Me la sabía</button>'}
+ if(a==='yes'){ok++;next()}if(a==='no'){Q.push(cur);next()}if(a==='again'){dlg.close();start()}};
+/* eventos */
+$('#tabs').innerHTML=T.map(t=>`<button role="tab" data-t="${t.id}" style="--c:${t.c}">${t.name}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;go(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t);const y=$('#lab').offsetTop-$('nav').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('#q').oninput=e=>{S.q=e.target.value;draw();const y=$('nav').offsetTop;if(S.q&&scrollY>y)scrollTo(0,$('main').offsetTop-$('nav').offsetHeight)};
+$('#favs').onclick=()=>{S.f=!S.f;draw()};$('#prac').onclick=start;
+$('#jump').onclick=e=>{const a=e.target.closest('[data-j]');if(!a)return;e.preventDefault();const s=$$('#list .g')[a.dataset.j];scrollTo({top:s.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-14})};
+$('#list').onclick=e=>{const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]');if(c)copy(all.find(r=>r.id===c.dataset.c).c);if(s){const i=s.dataset.s,on=!fav.has(i);on?fav.add(i):fav.delete(i);store.set('chuleta-fav',[...fav]);if(S.f)draw();else{s.setAttribute('aria-pressed',on);s.textContent=on?'★':'☆'}}};
+$('#lb').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.dataset.cp)});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&!dlg.open){e.preventDefault();$('#q').focus()}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const boot=d=>{if(d?.lab)S.lab=d.lab;go(d?.t||location.hash.slice(1)||store.get('chuleta-tema','numpy'),false);if(d?.q||d?.f){S.q=d.q||'';S.f=!!d.f;$('#q').value=S.q;draw()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:S.t,q:S.q,f:S.f,lab:S.lab}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<script src="/assets/js/volver.js"></script>
+</body></html>

@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: chuleta interactiva de Python para datos"
+description: "De VS Code a Scikit-learn: 578 entradas con buscador, tarjetas de práctica y un laboratorio por tema."
+date: 2026-12-28
+categories: [recurso]
+destacada: false
+---
+
+He publicado una **chuleta interactiva de Python para datos**: VS Code, Python, NumPy, Pandas, SciPy, Matplotlib, Seaborn y Scikit-learn en una sola página y en español. Puedes buscar en todos los temas, copiar el código con un toque, guardar tus favoritas y repasar con tarjetas. Cada tema tiene además un pequeño laboratorio para probar.
+
+[Ver el recurso →](../recursos/chuleta-python-datos/index.html)
