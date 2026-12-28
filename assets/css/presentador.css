@@ -329,4 +329,4 @@
 }
 
 /* El aviso de novedad sube encima del menú: su hueco original no debe separar la franja de la cabecera */
-#banner-listing:not(:has(.wb-banner)) { display: none; }
+#listing-banner:not(:has(.wb-banner)) { display: none; }
