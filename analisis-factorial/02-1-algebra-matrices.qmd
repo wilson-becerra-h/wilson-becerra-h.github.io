@@ -1,5 +1,6 @@
 ---
 title: "2.1 · Álgebra de matrices"
+description-meta: "Álgebra de matrices para el análisis factorial: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

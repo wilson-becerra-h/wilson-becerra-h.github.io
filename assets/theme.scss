@@ -416,3 +416,8 @@ main :is(p, li, td, figcaption) a:not(.wb-btn, .wb-card, .wb-colab, .wb-pill, .w
 .navbar .dropdown-menu { background: var(--wb-card); border: 1px solid var(--wb-line); border-radius: 10px;
   .dropdown-item { color: var(--wb-soft); font-family: 'Space Grotesk', sans-serif; font-size: .9rem; padding: .55rem 1rem; &:hover, &:focus { background: var(--wb-card-2); color: var(--wb-gold); } }
 }
+// ---------- Móvil: nada se sale por la derecha ----------
+// Las direcciones largas se parten y las fórmulas anchas se deslizan (la clase wb-formula-ancha la pone assets/site.html)
+main.content { p, li, dd, td { overflow-wrap: break-word; } a.uri { overflow-wrap: anywhere; } }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+mjx-container.wb-formula-ancha { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }

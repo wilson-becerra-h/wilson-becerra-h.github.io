@@ -1,5 +1,6 @@
 ---
 title: "3.4 · La rotación de factores"
+description-meta: "La rotación de factores en el análisis factorial exploratorio: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

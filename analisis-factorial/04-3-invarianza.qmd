@@ -1,5 +1,6 @@
 ---
 title: "4.3 · Invarianza factorial"
+description-meta: "Invarianza factorial: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

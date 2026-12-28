@@ -1,5 +1,6 @@
 ---
 title: "3.2 · Métodos de extracción de factores"
+description-meta: "Métodos de extracción de factores en el análisis factorial exploratorio: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

@@ -1,5 +1,6 @@
 ---
 title: "4.2 · Fases en la elaboración del modelo"
+description-meta: "Fases en la elaboración de un modelo de análisis factorial confirmatorio: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

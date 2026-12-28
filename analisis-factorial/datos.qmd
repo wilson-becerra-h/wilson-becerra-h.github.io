@@ -1,5 +1,6 @@
 ---
 title: "Datos"
+description-meta: "Datos del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

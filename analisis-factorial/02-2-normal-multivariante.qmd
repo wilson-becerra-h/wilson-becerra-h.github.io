@@ -1,5 +1,6 @@
 ---
 title: "2.2 · Distribución normal multivariante"
+description-meta: "La distribución normal multivariante en el análisis factorial: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

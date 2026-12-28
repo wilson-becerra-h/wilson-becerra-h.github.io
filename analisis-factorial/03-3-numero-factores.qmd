@@ -1,5 +1,6 @@
 ---
 title: "3.3 · Reglas para la selección de factores"
+description-meta: "Reglas para decidir cuántos factores seleccionar: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

@@ -1,5 +1,6 @@
 ---
 title: "4.4 · Otros modelos AFC"
+description-meta: "Otros modelos de análisis factorial confirmatorio: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

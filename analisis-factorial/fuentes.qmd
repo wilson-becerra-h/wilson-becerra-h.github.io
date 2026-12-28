@@ -1,5 +1,6 @@
 ---
 title: "Fuentes y bibliografía"
+description-meta: "Fuentes y bibliografía del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

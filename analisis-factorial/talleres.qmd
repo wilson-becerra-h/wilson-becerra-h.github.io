@@ -1,5 +1,6 @@
 ---
 title: "Talleres prácticos"
+description-meta: "Talleres prácticos del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

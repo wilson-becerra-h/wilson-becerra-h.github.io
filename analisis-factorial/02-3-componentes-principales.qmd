@@ -1,5 +1,6 @@
 ---
 title: "2.3 · Análisis de componentes principales"
+description-meta: "Análisis de componentes principales: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

@@ -1,5 +1,6 @@
 ---
 title: "Recursos"
+description-meta: "Recursos del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

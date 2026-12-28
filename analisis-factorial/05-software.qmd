@@ -1,5 +1,6 @@
 ---
 title: "5 · Software para análisis factorial"
+description-meta: "Software para análisis factorial: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

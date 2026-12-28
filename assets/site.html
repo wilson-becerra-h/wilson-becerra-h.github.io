@@ -131,3 +131,21 @@
 </script>
 <script src="/assets/js/registro.js"></script>
 <script src="/assets/js/volver.js"></script>
+<script>
+// Fórmulas dentro del texto más anchas que su párrafo: se deslizan en vez de ensanchar la página
+(function () {
+  function ajustar() {
+    document.querySelectorAll('main mjx-container:not([display="true"])').forEach(function (f) {
+      f.classList.remove("wb-formula-ancha");
+      f.removeAttribute("tabindex");
+      if (f.closest("table")) return;   // las tablas ya se deslizan enteras
+      var caja = f.closest("p, li, dd, figcaption");
+      if (caja && f.getBoundingClientRect().width > caja.clientWidth) { f.classList.add("wb-formula-ancha"); f.tabIndex = 0; }
+    });
+  }
+  window.addEventListener("load", function () {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(ajustar);
+  });
+  var espera; window.addEventListener("resize", function () { clearTimeout(espera); espera = setTimeout(ajustar, 200); });
+})();
+</script>

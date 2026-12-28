@@ -1,5 +1,6 @@
 ---
 title: "1 · Introducción al análisis factorial"
+description-meta: "Introducción al análisis factorial: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

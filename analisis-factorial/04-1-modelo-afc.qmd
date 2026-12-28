@@ -1,5 +1,6 @@
 ---
 title: "4.1 · El modelo AFC"
+description-meta: "El modelo de análisis factorial confirmatorio (AFC): página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}

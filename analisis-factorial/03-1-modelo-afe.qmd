@@ -1,5 +1,6 @@
 ---
 title: "3.1 · El modelo AFE y sus supuestos"
+description-meta: "El modelo de análisis factorial exploratorio (AFE) y sus supuestos: página del libro en línea «Análisis factorial 2027»."
 ---
 
 {{< include _lanzamiento.qmd >}}
