@@ -1,0 +1,62 @@
+---
+title: "Depurador visual de Python"
+description: "Aprende a leer código: 200 preguntas tipo test y ocho estructuras de datos animadas, con un depurador paso a paso que funciona en el navegador."
+date: 2026-12-28T13:45:00
+categories: [Python, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Captura del depurador: el código de un recorrido en anchura, sus variables y el grafo dibujado con los nodos visitados en color"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el depurador →</a>
+</p>
+```
+
+Escribir código se practica mucho; leerlo, bastante menos. Con este depurador ves qué hace Python **en cada línea**: qué variable cambia, si se cumple una condición y qué función se está ejecutando.
+
+[![El recorrido de un grafo, línea a línea.](thumbnail.png){fig-alt="Captura del depurador con el código, las variables y un grafo de seis nodos"}](app/index.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| Practicar | 200 preguntas de condicionales, funciones, bucles y todo mezclado, de básico a avanzado |
+| Estructuras | Hash map, pila, cola, lista enlazada, árbol, grafo, heap y búsqueda binaria, animados junto a su código |
+| Tu código | Escribe tu propio programa y depúralo igual que los ejemplos |
+
+## Cómo practicar
+
+1. Lee el programa y **decide qué hace** antes de mirar las opciones.
+2. Responde. Hasta entonces, la ejecución no se ve.
+3. Recorre el programa paso a paso, sobre todo si has fallado. El filtro **Mis fallos** guarda los que conviene repetir.
+
+## Los controles
+
+Son los de un editor como VS Code, y añaden dos: ir **hacia atrás** y reproducir el programa como una animación.
+
+| Control | Tecla | Qué hace |
+|:--|:--|:--|
+| Continuar | F5 | Avanza hasta el siguiente punto de interrupción |
+| Paso por encima | F10 | Ejecuta la línea sin entrar en las funciones |
+| Entrar | F11 | Entra en la función |
+| Salir | Mayús + F11 | Termina la función y vuelve a quien la llamó |
+| Paso atrás | ← | Vuelve al paso anterior |
+
+Toca el número de una línea para poner o quitar un punto de interrupción.
+
+## Qué hay detrás
+
+Los ejemplos y las preguntas se ejecutaron con Python y se guardó cada paso, así que se abren al momento. «Tu código» se ejecuta en tu navegador con [Pyodide](https://pyodide.org/), que se descarga la primera vez. Admite programas de hasta 1500 pasos y no permite usar `input()`.
+
+Tu código y tu avance se guardan **solo en tu navegador**.
+
+## Para seguir
+
+- Consulta la sintaxis en la [chuleta interactiva de Python para datos](../chuleta-python-datos/index.qmd).
+- Pasa a los datos con el [laboratorio de EDA](../laboratorio-eda/index.qmd).

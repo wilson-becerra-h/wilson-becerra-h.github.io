@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: depurador visual de Python"
+description: "200 preguntas para aprender a leer código y ocho estructuras de datos animadas, con un depurador paso a paso en el navegador."
+date: 2026-12-28T13:45:00
+categories: [recurso]
+destacada: false
+---
+
+He publicado un **depurador visual de Python**. Respondes qué hace un programa y después lo recorres línea a línea, viendo cómo cambian las variables. Incluye 200 preguntas, de condicionales a recursividad, y ocho estructuras de datos animadas.
+
+[Ver el recurso →](../recursos/depurador-python/index.html)
