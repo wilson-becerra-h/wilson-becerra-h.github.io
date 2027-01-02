@@ -82,3 +82,13 @@ footer{background:var(--pan);padding-block:28px}footer .w{display:grid;gap:10px;
 .tres .caja{padding:8px 6px}.tres .caja>button{font-size:16px}
 .g4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 @media(min-width:1000px){#familias .pan:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:28px;grid-template-rows:auto auto 1fr}#familias .pan:last-child svg{grid-row:1/4}}
+/* relación entre campos */
+.rel{display:grid;gap:22px;align-items:start}.lienzo,.lado{display:grid;gap:14px;align-content:start}
+@media(min-width:860px){.rel{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}}
+#rel{display:block;width:100%;max-width:600px;margin:auto;aspect-ratio:1;background:#08080a;border:1px solid var(--line);border-radius:18px}
+#rel text{font-family:inherit;font-weight:700;fill:#fff;paint-order:stroke;stroke:#08080a;stroke-width:3px;stroke-linejoin:round}
+#rel tspan[fill]{fill:#C0C0C8}
+.lienzo .fila{justify-content:center}
+#vistas button[aria-pressed=true],#casos button[aria-pressed=true]{background:var(--ink);color:#0F0F11;font-weight:600;border-color:var(--ink)}
+#piezas button{border-color:var(--c)}#piezas button[aria-pressed=true]{background:var(--c);color:#0F0F11;font-weight:600}
+p.ficha{display:block;min-height:6.2em}

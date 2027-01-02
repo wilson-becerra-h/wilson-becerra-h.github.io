@@ -6,6 +6,6 @@ categories: [recurso]
 destacada: false
 ---
 
-Nuevo laboratorio para entender la inteligencia artificial desde cero: un mapa que ordena la IA simbólica, el aprendizaje por refuerzo, la IA generativa y los LLM, cuatro pruebas que funcionan en la página, los autores clave, libros y una ruta de ocho semanas.
+Nuevo laboratorio para entender la inteligencia artificial desde cero: esquemas animados que muestran cómo se relacionan la ciencia de datos, el machine learning, el deep learning y la IA generativa, un mapa que ordena la IA simbólica, el aprendizaje por refuerzo, la IA generativa y los LLM, cuatro pruebas que funcionan en la página, los autores clave, libros y una ruta de ocho semanas.
 
 [Ver el recurso →](../recursos/laboratorio-introduccion-ia/index.html)

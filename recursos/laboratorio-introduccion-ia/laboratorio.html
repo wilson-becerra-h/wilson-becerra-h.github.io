@@ -7,16 +7,34 @@
 <link rel="stylesheet" href="app/estilo.css">
 </head><body>
 <nav aria-label="Secciones"><div class="w" id="nav">
-<a href="#mapa">Mapa</a><a href="#tipos">Tipos</a><a href="#probar">Pruébalo</a><a href="#ayuda">Para qué sirve</a><a href="#autores">Autores</a><a href="#ruta">Ruta</a><a href="#practicar">Practicar</a><a href="#leer">Leer</a><a href="#explicar">Explicarlo</a><a href="#repaso">Repaso</a>
+<a href="#relacion">Cómo se relacionan</a><a href="#mapa">Mapa</a><a href="#tipos">Tipos</a><a href="#probar">Pruébalo</a><a href="#ayuda">Para qué sirve</a><a href="#autores">Autores</a><a href="#ruta">Ruta</a><a href="#practicar">Practicar</a><a href="#leer">Leer</a><a href="#explicar">Explicarlo</a><a href="#repaso">Repaso</a>
 </div></nav>
 <main>
 <noscript><p class="w">Este laboratorio necesita JavaScript.</p></noscript>
 
+<section id="relacion"><div class="w">
+<h1>La inteligencia artificial, desde cero</h1>
+<p class="lead">IA, ciencia de datos, machine learning, deep learning, IA generativa y LLM. ¿Qué va dentro de qué? Depende de cómo lo mires. Elige una perspectiva y las piezas se recolocan.</p>
+<div class="op" id="vistas" role="group" aria-label="Perspectivas"></div>
+<div class="rel">
+<div class="lienzo"><svg id="rel" viewBox="0 0 400 400" role="img"></svg>
+<div class="fila"><button class="btn" id="recorrido">Ver las cinco seguidas</button><button class="btn" id="mover">Parar movimiento</button></div></div>
+<div class="lado">
+<h2 id="relT"></h2><p id="relP"></p>
+<dl><div><dt>Qué aclara</dt><dd id="relSi"></dd></div><div><dt>Qué esconde</dt><dd id="relNo"></dd></div></dl>
+<div class="op" id="piezas" role="group" aria-label="Piezas"></div>
+<p class="ficha" id="relDef" aria-live="polite"></p>
+</div></div>
+<div class="pan" style="--c:var(--gen)"><h3>Entonces, ¿el deep learning está dentro de la IA generativa, o al revés?</h3>
+<p>Ni una cosa ni la otra: <b>se cruzan</b>. Hay deep learning que no genera nada y hay IA generativa sin deep learning. Como casi todo lo generativo que usamos hoy es profundo, muchos esquemas dibujan la generativa dentro. Es una simplificación útil, no una regla. Compruébalo: elige un ejemplo y mira dónde cae.</p>
+<div class="op" id="casos" role="group" aria-label="Ejemplos"></div></div>
+</div></section>
+
 <section id="mapa"><div class="w"><div class="hero">
 <div>
-<h1>La inteligencia artificial, en un mapa</h1>
+<h2>El mapa, pieza a pieza</h2>
 <p class="lead">La IA es el campo que construye sistemas capaces de hacer tareas que asociamos con la inteligencia: reconocer, decidir, aprender o conversar.</p>
-<p>Las cajas del mapa van unas dentro de otras. Un LLM es IA generativa, que es aprendizaje profundo, que es aprendizaje automático, que es IA. Toca una caja para ver qué significa.</p>
+<p>Este mapa sigue la vista más habitual, con unas cajas dentro de otras. Un LLM es IA generativa, que es aprendizaje profundo, que es aprendizaje automático, que es IA. Toca una caja para ver qué significa.</p>
 <div class="ficha" id="ficha" aria-live="polite"></div>
 </div>
 <div class="caja" style="--c:#C8C8CE" id="cajas">
@@ -188,6 +206,7 @@ Un LLM predice cómo sigue un texto. Por eso ayuda tanto a escribir, y por eso h
 <h3>Diez palabras para llevarte</h3><dl class="g2" id="glosario"></dl></div></section>
 </main>
 <footer><div class="w"><p>Laboratorio de introducción a la IA, de Wilson Becerra.</p><p>Las pruebas son versiones reducidas para entender la idea. Enlaces y datos revisados en enero de 2027.</p></div></footer>
+<script src="app/relacion.js"></script>
 <script src="app/laboratorio.js"></script>
 <script src="/assets/js/volver.js"></script>
 </body></html>
