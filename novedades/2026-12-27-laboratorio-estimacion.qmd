@@ -1,6 +1,6 @@
 ---
 title: "Nuevo recurso: Laboratorio de estimación"
-description: "17 módulos interactivos de estadística: intervalos de confianza, valor p, tamaño del efecto, metaanálisis, regresión, ANOVA y ciencia abierta."
+description: "23 módulos interactivos de estadística, con todos los capítulos del libro: intervalos de confianza, valor p, tamaño del efecto, metaanálisis, regresión, ANOVA y ciencia abierta."
 date: 2026-12-27T19:00:00
 categories: [recurso]
 destacada: false

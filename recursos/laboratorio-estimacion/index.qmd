@@ -1,6 +1,6 @@
 ---
 title: "Laboratorio de estimación: de la media al metaanálisis"
-description: "Laboratorio interactivo de estadística con 17 módulos: muestreo, intervalos de confianza, valor p, d de Cohen, metaanálisis, regresión, ANOVA y ciencia abierta, con simuladores, retos y examen."
+description: "Laboratorio interactivo de estadística con 23 módulos que recorren los 16 capítulos de Introduction to the New Statistics: muestreo, intervalos de confianza, valor p, d de Cohen, metaanálisis, regresión, ANOVA y ciencia abierta, con simuladores, retos y examen."
 date: 2026-12-27T19:00:00
 categories: [estadística, tamaño del efecto, intervalos de confianza, metaanálisis]
 lenguaje: Interactivo
@@ -28,13 +28,36 @@ resources:
 
 | Bloque | Qué practicas |
 |:--|:--|
-| Las bases | Variables y diseño, descriptivos con datos que se arrastran, curva normal, muestreo y error típico |
+| Las bases | Una encuesta de principio a fin, variables y diseño, fiabilidad y validez, descriptivos con datos que se arrastran, curva normal, muestreo y error típico |
 | Estimar | Intervalos de confianza y valor $p$, con miles de estudios simulados |
 | Comparar | Dos grupos, diseño pareado y $d$ de Cohen, con calculadoras para tus propios datos |
 | Acumular | Metaanálisis editable, sesgo de publicación, precisión y potencia |
 | Relacionar | Correlación, regresión, proporciones, riesgo y $\chi^2$ |
-| Diseños amplios | Contrastes, ANOVA, interacción y ciencia abierta |
+| Diseños amplios | Contrastes, ANOVA, medidas repetidas, interacción, ensayos con control, ciencia abierta, plan de investigación y datos masivos |
 | Practicar | Guía para elegir análisis, 14 tipos de reto, examen mezclado, glosario, fórmulas y tablas |
+
+## Mapa del libro, capítulo a capítulo
+
+El laboratorio cubre los 16 capítulos del manual de Cumming y Calin-Jageman (2024). Cada enlace abre el módulo que corresponde.
+
+| Cap. | De qué trata | Módulos |
+|:--|:--|:--|
+| 1 | Preguntar y responder con datos | [La idea completa en una encuesta](laboratorio.html#panorama), [Preguntas, variables y diseño](laboratorio.html#preguntas) |
+| 2 | Fundamentos para no engañarse | [Preguntas, variables y diseño](laboratorio.html#preguntas), [Medir bien y no elegir lo que conviene](laboratorio.html#medir) |
+| 3 | Dibujar y describir datos | [Describir y dibujar datos](laboratorio.html#describir) |
+| 4 | Curva normal y muestreo | [Curva normal y puntuación z](laboratorio.html#normal), [Muestreo y error típico](laboratorio.html#muestreo) |
+| 5 | Intervalos de confianza y tamaño del efecto | [Intervalos de confianza](laboratorio.html#intervalos) |
+| 6 | Valor p y prueba de hipótesis | [El valor p y sus trampas](laboratorio.html#valor-p) |
+| 7 | Dos grupos independientes | [Dos grupos independientes](laboratorio.html#dos-grupos), [Tamaño del efecto: la d de Cohen](laboratorio.html#tamano-efecto) |
+| 8 | Diseño pareado | [Diseño pareado (antes y después)](laboratorio.html#pareado), [Tamaño del efecto: la d de Cohen](laboratorio.html#tamano-efecto) |
+| 9 | Metaanálisis | [Metaanálisis](laboratorio.html#metaanalisis) |
+| 10 | Ciencia abierta y planificación | [Ciencia abierta](laboratorio.html#ciencia-abierta), [Planificar: precisión y potencia](laboratorio.html#planificar) |
+| 11 | Correlación | [Correlación](laboratorio.html#correlacion) |
+| 12 | Regresión | [Regresión lineal](laboratorio.html#regresion) |
+| 13 | Frecuencias, proporciones y riesgo | [Proporciones, riesgo y ji cuadrado](laboratorio.html#proporciones) |
+| 14 | Un factor con varios niveles | [Varios grupos: contrastes y ANOVA](laboratorio.html#anova), [Las mismas personas, tres o más veces](laboratorio.html#repetidas) |
+| 15 | Dos factores | [Dos factores: la interacción](laboratorio.html#factorial), [El ensayo con antes y después](laboratorio.html#mixto) |
+| 16 | El futuro: investigar mejor | [De la idea al informe: tu plan](laboratorio.html#plan), [Cuando hay muchísimos datos](laboratorio.html#muchos-datos), [Ciencia abierta](laboratorio.html#ciencia-abierta) |
 
 ## Cómo está organizado cada módulo
 
@@ -68,8 +91,12 @@ Todo funciona en el navegador, sin instalar nada, y los datos que pegues no sale
 
 ## Referencias
 
+Anscombe, F. J. (1973). Graphs in statistical analysis. *The American Statistician, 27*(1), 17-21. <https://doi.org/10.1080/00031305.1973.10478966>
+
 Bonett, D. G. (2008). Confidence intervals for standardized linear contrasts of means. *Psychological Methods, 13*(2), 99-109. <https://doi.org/10.1037/1082-989X.13.2.99>
 
 Cumming, G., y Calin-Jageman, R. (2024). *Introduction to the new statistics: Estimation, open science, and beyond* (2.ª ed.). Routledge.
+
+Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. *Science, 349*(6251), aac4716. <https://doi.org/10.1126/science.aac4716>
 
 Zou, G. Y. (2007). Toward using confidence intervals to compare correlations. *Psychological Methods, 12*(4), 399-413. <https://doi.org/10.1037/1082-989X.12.4.399>

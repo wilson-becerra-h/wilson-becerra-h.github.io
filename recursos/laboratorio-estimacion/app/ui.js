@@ -14,7 +14,7 @@ const tex = s => s.replace(/\$\$([^$]+)\$\$/g, (_, m) => `<div class="fx">${kate
 const div = (host, cls = '', html = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; host.append(d); return d; };
 // Guía del módulo abierto: explica cada simulador y cada panel, y lleva las calculadoras al paso «Aplícalo»
 let GA = null;
-const APLICA = ['Analiza tus datos', 'Calcula e interpreta el tuyo', 'Calculadora: una r o dos', 'Convierte entre medidas', 'Al revés: del percentil a la puntuación', 'Lista de control para tu estudio'];
+const APLICA = ['Analiza tus datos', 'Calcula e interpreta el tuyo', 'Calculadora: una r o dos', 'Convierte entre medidas', 'Al revés: del percentil a la puntuación', 'Lista de control para tu estudio', 'Escribe tu plan'];
 const tarjeta = (host, titulo, texto = '') => {
   const g = GA?.fig?.[titulo], d = div(APLICA.includes(titulo) && host._apl || host, 'card', `<h3>${titulo}</h3>${texto ? `<p>${tex(texto)}</p>` : ''}`);
   if (g) div(d, 'guia', `<h4>Qué estás viendo</h4><p>${g[0]}</p><h4>Prueba esto</h4><ol>${g[1].map(x => `<li>${x}</li>`).join('')}</ol><h4>Qué te enseña</h4><p>${g[2]}</p>`);

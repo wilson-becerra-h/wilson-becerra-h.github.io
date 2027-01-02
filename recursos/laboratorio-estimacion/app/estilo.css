@@ -82,3 +82,5 @@ section>h2{margin:0}section>.src{margin:.3em 0 0;font-size:1rem}
 .como li{margin:.5em 0}a.b{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}a.b.p{color:#0F0F11}.nav2{align-items:center}
 @media(max-width:940px){.pas{top:66px}}
 @media(max-width:760px){.pas a{flex:1 1 0;padding:8px 4px;font-size:0;gap:0}.pas i{font-size:1rem}.pas a[aria-current]{flex:3 1 auto;font-size:.95rem;gap:8px}.pal{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr);gap:0}.exp dd{margin-bottom:5px}}
+.plan{list-style:none;padding:0;margin:14px 0}.plan li{margin:0 0 14px}.plan label b{display:block;color:var(--ink);font:600 1rem/1.3 var(--ui)}.plan label span{display:block;font-size:.95rem;margin:2px 0 6px}.plan textarea{min-height:58px}
+.lk{display:block;margin:0 0 8px;line-height:1.35}
