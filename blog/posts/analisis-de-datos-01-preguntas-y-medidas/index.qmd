@@ -227,10 +227,10 @@ Con más estudiantes, los dos montones se estrechan, pero el de arriba sigue en 
 Una comparación de medias no es «explicativa» ni «descriptiva» por sí misma. Lo que permite hablar de causas es, sobre todo, **cómo se recogieron los datos**:
 
 - **Observacional.** Registras lo que ocurre sin intervenir. Sirve para describir y relacionar.
-- **Cuasiexperimental o selectivo.** Comparas grupos que ya existían, como dos clases, o aplicas un programa sin sortear. Hay algo de control, pero los grupos pueden ser distintos de partida.
+- **Cuasiexperimental o selectivo.** Comparas grupos que ya existían, como dos barrios, o aplicas un programa sin sortear. Hay algo de control, pero los grupos pueden ser distintos de partida.
 - **Experimental.** Tú creas las condiciones y el azar decide quién va a cada una. Es la vía más directa para explicar.
 
-A veces no se puede sortear: nadie asignaría a personas al azar a fumar. Entonces se puede ajustar por las variables de confusión que se hayan medido y apoyarse en una buena teoría. Ayuda mucho, pero nunca garantiza que no falte ninguna.
+A veces no se puede sortear: nadie dejaría a personas sin empleo al azar para estudiar sus efectos. Entonces se puede ajustar por las variables de confusión que se hayan medido y apoyarse en una buena teoría. Ayuda mucho, pero nunca garantiza que no falte ninguna.
 
 ## 6. ¿Qué significan tus números?
 
@@ -243,7 +243,7 @@ La segunda pregunta previa es qué has medido. Un 2 puede ser «grupo B», «seg
 | **Intervalo** | Además, cuánto más, porque hay una unidad constante | Temperatura en °C |
 | **Razón** | Además, cuántas veces más, porque el cero es ausencia | Minutos de estudio, número de faltas |
 
-**¿Por qué 20 °C no es el doble de 10 °C?** Cambia de unidad y lo verás: son 68 °F y 50 °F, y 68 no es el doble de 50. En cambio, 20 minutos son el doble de 10, también si los pasas a segundos. Si una afirmación depende de la unidad elegida, no habla del fenómeno, sino de la regla.
+**¿Por qué 30 °C no es el doble de 15 °C?** Cambia de unidad y lo verás: son 86 °F y 59 °F, y 86 no es el doble de 59. En cambio, 50 minutos son el doble de 25, también si los pasas a segundos. Si una afirmación depende de la unidad elegida, no habla del fenómeno, sino de la regla.
 
 ### Una media que cambia de ganador
 
