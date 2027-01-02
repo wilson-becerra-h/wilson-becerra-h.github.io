@@ -1,0 +1,321 @@
+id,sexo,edad,zona,estudios,horas_sueno,estres,ansiedad,apoyo,autoestima,satisfaccion,fuma,ejercicio
+1,Hombre,45,Rural,Universidad,6.2,23,25,14,28,3,No,Frecuente
+2,Mujer,24,Urbana,Secundaria,7.3,18,17,21,21,4,No,Nunca
+3,Hombre,48,Urbana,Primaria,6.4,10,12,30,30,4,No,Nunca
+4,Hombre,23,Urbana,Primaria,6.7,22,35,13,23,2,Si,A veces
+5,Mujer,18,Urbana,Secundaria,7.8,15,18,23,34,2,No,Frecuente
+6,Hombre,46,Urbana,Primaria,7.4,19,17,19,33,4,No,Nunca
+7,Hombre,43,Urbana,Secundaria,6.3,17,14,30,31,3,No,A veces
+8,Mujer,44,Rural,Secundaria,8.0,24,25,6,22,2,Si,Nunca
+9,Hombre,56,Urbana,Universidad,7.4,14,18,15,29,2,No,Frecuente
+10,Mujer,30,Urbana,Secundaria,8.7,13,5,22,30,4,No,Frecuente
+11,Hombre,47,Urbana,Primaria,6.1,21,28,19,29,4,No,Nunca
+12,Hombre,32,Urbana,Secundaria,7.0,10,14,22,37,4,No,Nunca
+13,Mujer,44,Urbana,Secundaria,6.4,32,33,10,28,3,Si,A veces
+14,Mujer,28,Urbana,Universidad,5.6,23,25,18,31,3,No,Frecuente
+15,Hombre,22,Rural,Universidad,5.7,22,25,16,25,1,No,Frecuente
+16,Hombre,24,Urbana,Secundaria,7.0,9,9,30,27,4,No,A veces
+17,Mujer,36,Rural,Universidad,7.5,16,17,21,26,4,No,A veces
+18,Mujer,30,Urbana,Secundaria,6.4,17,24,22,31,4,Si,Frecuente
+19,Hombre,49,Urbana,Primaria,6.7,10,19,18,36,2,No,A veces
+20,Mujer,52,Rural,Secundaria,8.3,9,0,27,40,5,No,Nunca
+21,Mujer,26,Urbana,Primaria,6.7,27,28,20,29,3,No,A veces
+22,Mujer,40,Rural,Secundaria,6.4,14,30,21,24,2,Si,Frecuente
+23,Mujer,35,Urbana,Universidad,7.9,21,20,14,30,5,No,A veces
+24,Mujer,36,Rural,Secundaria,6.3,24,25,24,27,3,Si,Frecuente
+25,Hombre,40,Urbana,Secundaria,7.5,13,11,24,28,5,No,Nunca
+26,Hombre,46,Rural,Secundaria,6.4,22,16,14,26,3,No,A veces
+27,Hombre,33,Urbana,Primaria,6.9,18,29,15,23,4,No,Nunca
+28,Mujer,43,Rural,Secundaria,6.6,17,23,21,35,3,Si,A veces
+29,Hombre,38,Rural,Secundaria,6.3,25,13,18,29,4,No,Frecuente
+30,Hombre,52,Rural,Primaria,7.0,18,21,14,32,2,Si,Nunca
+31,Mujer,35,Rural,Universidad,8.9,5,11,20,33,3,No,Frecuente
+32,Hombre,42,Urbana,Secundaria,7.7,9,14,23,32,5,Si,Frecuente
+33,Hombre,25,Rural,Primaria,6.9,17,11,19,33,4,No,A veces
+34,Hombre,38,Urbana,Secundaria,8.3,20,25,17,29,3,No,Nunca
+35,Mujer,20,Rural,Primaria,4.9,18,22,21,37,3,No,A veces
+36,Mujer,25,Rural,Secundaria,7.1,26,18,18,26,5,Si,A veces
+37,Mujer,54,Urbana,Secundaria,6.1,12,15,18,29,2,Si,Nunca
+38,Hombre,36,Urbana,Secundaria,5.6,16,23,21,31,3,No,Frecuente
+39,Hombre,52,Urbana,Primaria,6.3,16,22,26,33,5,No,Frecuente
+40,Mujer,35,Urbana,Universidad,6.7,15,14,26,28,5,Si,Nunca
+41,Mujer,34,Rural,Universidad,5.7,18,29,20,26,5,No,Frecuente
+42,Mujer,43,Urbana,Secundaria,7.0,24,25,18,33,1,Si,Nunca
+43,Mujer,25,Urbana,Universidad,5.1,16,22,20,29,3,Si,A veces
+44,Mujer,47,Rural,Secundaria,7.5,14,20,21,29,5,No,Nunca
+45,Mujer,23,Rural,Secundaria,7.5,16,11,23,32,5,Si,A veces
+46,Mujer,43,Rural,Primaria,9.1,7,10,18,29,2,No,Nunca
+47,Mujer,42,Urbana,Secundaria,7.6,18,12,19,35,3,No,A veces
+48,Hombre,22,Rural,Secundaria,6.5,18,11,21,28,4,No,Frecuente
+49,Mujer,32,Urbana,Universidad,6.3,24,24,14,29,5,No,A veces
+50,Hombre,31,Urbana,Universidad,7.4,22,18,19,31,4,Si,Frecuente
+51,Hombre,46,Urbana,Universidad,7.4,13,14,21,27,5,No,A veces
+52,Hombre,34,Urbana,Secundaria,5.3,23,27,23,30,3,No,A veces
+53,Mujer,23,Urbana,Primaria,5.0,23,24,21,32,2,No,Nunca
+54,Hombre,28,Urbana,Universidad,7.7,14,13,16,37,4,No,Frecuente
+55,Mujer,23,Urbana,Secundaria,7.3,15,21,13,30,2,No,A veces
+56,Hombre,29,Urbana,Universidad,5.6,26,24,15,28,4,No,Frecuente
+57,Hombre,30,Urbana,Primaria,8.4,8,14,12,31,2,No,Nunca
+58,Mujer,19,Rural,Primaria,7.2,25,35,13,20,2,No,A veces
+59,Hombre,52,Urbana,Secundaria,6.5,20,23,15,31,3,No,A veces
+60,Mujer,38,Urbana,Primaria,6.6,27,16,16,33,4,No,Nunca
+61,Hombre,26,Urbana,Universidad,7.5,11,0,21,31,5,No,Frecuente
+62,Mujer,20,Rural,Primaria,6.7,12,22,17,22,2,Si,Nunca
+63,Mujer,41,Urbana,Universidad,6.7,21,27,18,22,4,No,A veces
+64,Mujer,36,Urbana,Universidad,7.8,21,21,19,28,5,No,A veces
+65,Hombre,42,Urbana,Secundaria,5.8,25,35,15,23,1,Si,Frecuente
+66,Hombre,24,Urbana,Secundaria,7.2,20,27,12,31,3,Si,Nunca
+67,Hombre,48,Urbana,Universidad,7.2,17,24,15,29,1,No,A veces
+68,Hombre,54,Urbana,Universidad,8.2,16,15,13,28,5,No,A veces
+69,Mujer,41,Rural,Universidad,7.3,19,24,26,32,5,No,Frecuente
+70,Mujer,30,Rural,Secundaria,7.9,9,20,26,31,3,No,Frecuente
+71,Mujer,54,Rural,Primaria,8.0,18,29,18,24,2,No,A veces
+72,Hombre,48,Urbana,Universidad,8.3,16,17,21,27,5,No,A veces
+73,Mujer,18,Rural,Secundaria,6.1,27,27,26,28,4,No,Nunca
+74,Hombre,27,Urbana,Secundaria,6.7,14,21,26,35,3,No,A veces
+75,Mujer,37,Urbana,Secundaria,6.8,13,13,24,35,2,No,Frecuente
+76,Hombre,36,Urbana,Primaria,9.1,21,24,23,36,4,No,Frecuente
+77,Hombre,37,Rural,Primaria,8.2,15,10,25,32,4,No,Nunca
+78,Hombre,43,Urbana,Universidad,7.5,23,34,14,27,3,No,Frecuente
+79,Mujer,20,Rural,Secundaria,7.6,18,32,9,22,2,Si,Nunca
+80,Hombre,30,Urbana,Primaria,7.0,10,25,15,25,3,No,Nunca
+81,Mujer,45,Urbana,Universidad,8.5,14,18,21,27,5,No,Nunca
+82,Mujer,64,Rural,Universidad,6.8,24,21,14,23,4,No,Frecuente
+83,Mujer,32,Urbana,Universidad,7.8,22,25,17,31,2,No,Frecuente
+84,Mujer,30,Urbana,Secundaria,7.4,23,25,19,27,1,No,Frecuente
+85,Hombre,26,Urbana,Universidad,6.0,15,18,19,25,1,No,Frecuente
+86,Hombre,29,Rural,Secundaria,8.3,17,21,13,23,4,No,A veces
+87,Mujer,20,Rural,Universidad,7.7,9,26,18,27,3,No,A veces
+88,Hombre,53,Urbana,Secundaria,7.1,9,14,24,32,4,Si,Nunca
+89,Mujer,38,Urbana,Secundaria,6.0,17,26,22,29,4,No,Nunca
+90,Mujer,46,Urbana,Secundaria,7.8,17,22,19,24,2,No,Frecuente
+91,Hombre,46,Urbana,Secundaria,6.3,25,23,18,23,2,No,Frecuente
+92,Mujer,32,Urbana,Primaria,5.7,22,24,26,23,5,Si,Nunca
+93,Mujer,46,Urbana,Secundaria,8.3,21,16,27,33,4,Si,Nunca
+94,Hombre,30,Urbana,Universidad,6.9,9,22,14,27,3,No,A veces
+95,Mujer,23,Urbana,Secundaria,7.3,20,18,16,34,4,No,Frecuente
+96,Mujer,53,Urbana,Universidad,7.8,12,10,16,30,5,No,Frecuente
+97,Mujer,38,Rural,Primaria,8.5,20,19,22,31,2,No,A veces
+98,Mujer,21,Urbana,Secundaria,5.8,19,24,19,26,4,No,A veces
+99,Hombre,31,Urbana,Primaria,5.1,22,24,17,22,4,Si,Frecuente
+100,Hombre,42,Urbana,Universidad,8.2,16,11,27,37,5,Si,A veces
+101,Hombre,26,Rural,Secundaria,6.6,17,20,21,24,4,Si,A veces
+102,Hombre,31,Urbana,Secundaria,7.2,12,17,15,32,2,No,A veces
+103,Mujer,18,Rural,Universidad,7.9,13,14,19,35,5,No,Frecuente
+104,Mujer,32,Urbana,Universidad,8.6,11,19,18,25,3,No,Frecuente
+105,Hombre,18,Urbana,Universidad,6.2,11,14,26,30,5,Si,Frecuente
+106,Mujer,38,Urbana,Secundaria,6.4,20,32,9,23,2,No,A veces
+107,Mujer,35,Urbana,Secundaria,4.7,26,32,19,24,4,Si,A veces
+108,Mujer,26,Rural,Universidad,7.3,7,7,20,35,5,No,Nunca
+109,Mujer,30,Urbana,Secundaria,6.9,30,26,25,23,3,No,Nunca
+110,Mujer,33,Urbana,Universidad,7.0,18,26,19,22,3,No,Frecuente
+111,Hombre,45,Rural,Primaria,8.9,13,14,23,32,5,No,Nunca
+112,Mujer,53,Rural,Universidad,5.7,16,29,23,24,2,No,Frecuente
+113,Hombre,47,Urbana,Universidad,5.2,21,29,10,27,2,No,A veces
+114,Hombre,37,Urbana,Universidad,5.8,18,22,16,24,3,Si,Nunca
+115,Mujer,34,Rural,Secundaria,7.6,15,13,16,27,2,No,A veces
+116,Mujer,31,Urbana,Secundaria,5.2,28,18,19,34,5,No,Nunca
+117,Mujer,49,Urbana,Universidad,5.7,22,22,12,24,3,No,A veces
+118,Hombre,42,Urbana,Secundaria,7.4,16,27,21,24,2,Si,A veces
+119,Mujer,31,Urbana,Universidad,5.6,19,13,17,30,4,No,Frecuente
+120,Mujer,38,Urbana,Universidad,6.1,36,43,20,24,1,No,Frecuente
+121,Hombre,36,Rural,Secundaria,5.6,21,34,7,23,1,No,Frecuente
+122,Mujer,34,Rural,Secundaria,7.5,21,9,20,31,3,Si,Nunca
+123,Mujer,22,Urbana,Secundaria,6.0,27,23,20,34,2,Si,A veces
+124,Hombre,24,Urbana,Primaria,7.7,13,26,11,22,1,Si,Frecuente
+125,Mujer,43,Urbana,Secundaria,6.2,17,29,17,26,4,No,A veces
+126,Mujer,42,Rural,Secundaria,7.1,13,20,21,32,3,Si,A veces
+127,Mujer,18,Urbana,Universidad,5.9,20,20,29,27,4,No,A veces
+128,Hombre,38,Rural,Universidad,7.7,21,30,15,29,2,No,A veces
+129,Mujer,27,Urbana,Secundaria,4.1,30,35,19,27,1,No,A veces
+130,Mujer,36,Urbana,Secundaria,9.2,13,5,14,28,4,Si,Frecuente
+131,Hombre,50,Urbana,Universidad,7.2,17,14,21,35,3,No,Frecuente
+132,Hombre,36,Urbana,Secundaria,5.5,20,17,11,33,3,No,Nunca
+133,Mujer,26,Rural,Secundaria,6.0,25,26,15,22,1,No,Nunca
+134,Mujer,44,Urbana,Universidad,6.7,6,21,19,31,5,No,Frecuente
+135,Mujer,23,Urbana,Universidad,7.0,30,23,18,26,1,No,Frecuente
+136,Hombre,43,Rural,Secundaria,6.1,17,10,16,30,3,No,A veces
+137,Hombre,37,Urbana,Universidad,8.2,21,25,16,29,2,No,Nunca
+138,Hombre,43,Urbana,Secundaria,6.7,15,5,15,34,4,No,A veces
+139,Mujer,31,Rural,Primaria,6.1,21,20,23,29,4,No,Frecuente
+140,Hombre,25,Urbana,Secundaria,6.9,15,19,18,26,4,No,A veces
+141,Mujer,18,Rural,Universidad,7.9,18,32,11,28,1,No,Nunca
+142,Hombre,71,Rural,Primaria,5.3,28,31,21,24,3,No,Nunca
+143,Hombre,58,Urbana,Universidad,6.0,28,39,21,24,2,No,Nunca
+144,Mujer,37,Urbana,Secundaria,8.2,10,7,25,31,4,No,Frecuente
+145,Mujer,30,Urbana,Secundaria,7.3,15,17,27,31,1,Si,Nunca
+146,Mujer,27,Urbana,Secundaria,7.0,12,10,19,28,5,Si,A veces
+147,Hombre,75,Urbana,Universidad,9.1,19,19,26,31,1,No,Frecuente
+148,Hombre,29,Rural,Universidad,8.7,19,24,20,28,2,No,Nunca
+149,Mujer,40,Urbana,Secundaria,5.6,25,22,22,31,4,No,A veces
+150,Hombre,23,Rural,Universidad,5.3,15,21,16,30,4,No,Frecuente
+151,Hombre,30,Urbana,Universidad,7.4,18,20,19,36,3,No,Nunca
+152,Hombre,39,Urbana,Secundaria,8.0,15,27,17,27,4,Si,Nunca
+153,Mujer,25,Urbana,Secundaria,6.7,21,27,9,25,1,Si,Nunca
+154,Mujer,39,Urbana,Secundaria,7.4,20,20,17,27,2,No,Nunca
+155,Hombre,38,Urbana,Primaria,6.2,26,29,11,22,2,Si,A veces
+156,Hombre,39,Rural,Secundaria,7.8,22,6,20,38,4,Si,A veces
+157,Mujer,31,Rural,Primaria,5.6,29,33,7,21,1,No,A veces
+158,Mujer,22,Rural,Secundaria,7.2,26,29,19,21,4,Si,A veces
+159,Mujer,31,Urbana,Secundaria,7.6,23,24,10,24,2,Si,Frecuente
+160,Hombre,24,Urbana,Universidad,6.7,20,22,14,30,3,No,A veces
+161,Hombre,22,Urbana,Secundaria,7.0,21,24,17,23,3,Si,A veces
+162,Mujer,26,Rural,Universidad,7.0,20,26,21,33,3,No,Nunca
+163,Mujer,54,Urbana,Secundaria,7.9,21,25,13,29,5,Si,Frecuente
+164,Mujer,52,Rural,Primaria,6.1,30,31,18,27,3,Si,Nunca
+165,Mujer,66,Urbana,Secundaria,8.3,22,21,24,27,5,No,A veces
+166,Hombre,47,Rural,Secundaria,5.2,22,19,18,27,3,No,Nunca
+167,Mujer,18,Rural,Universidad,8.3,16,9,21,35,4,No,Frecuente
+168,Mujer,35,Urbana,Universidad,7.3,23,17,18,31,5,No,Frecuente
+169,Mujer,29,Urbana,Universidad,7.9,21,20,25,29,5,Si,A veces
+170,Mujer,29,Urbana,Secundaria,8.3,16,9,23,27,4,No,A veces
+171,Hombre,40,Rural,Universidad,7.4,11,15,25,33,3,No,Frecuente
+172,Hombre,21,Rural,Primaria,8.4,6,4,18,28,4,No,Nunca
+173,Hombre,62,Urbana,Secundaria,7.7,27,25,18,29,2,Si,A veces
+174,Mujer,35,Urbana,Universidad,7.0,26,39,4,20,1,Si,Frecuente
+175,Hombre,18,Urbana,Primaria,8.1,18,35,13,23,2,Si,A veces
+176,Mujer,34,Urbana,Secundaria,8.5,25,28,13,25,2,No,Frecuente
+177,Mujer,29,Rural,Universidad,5.0,31,17,23,27,5,No,Frecuente
+178,Mujer,38,Urbana,Primaria,7.2,16,17,16,28,2,No,Nunca
+179,Mujer,20,Urbana,Secundaria,4.6,35,41,13,24,1,No,A veces
+180,Hombre,27,Urbana,Universidad,7.0,26,31,17,26,3,No,A veces
+181,Mujer,43,Rural,Secundaria,7.0,27,23,15,29,4,Si,A veces
+182,Hombre,28,Urbana,Universidad,6.9,19,11,13,30,3,No,Nunca
+183,Mujer,30,Urbana,Secundaria,8.3,20,22,12,27,2,No,A veces
+184,Hombre,20,Urbana,Universidad,8.2,18,12,23,29,5,No,Nunca
+185,Hombre,45,Urbana,Secundaria,7.9,16,9,26,29,5,No,A veces
+186,Mujer,18,Rural,Primaria,4.0,26,19,18,36,4,No,A veces
+187,Mujer,39,Urbana,Secundaria,8.6,22,20,20,30,4,Si,Frecuente
+188,Mujer,40,Rural,Secundaria,6.3,23,10,23,36,5,Si,A veces
+189,Mujer,24,Rural,Secundaria,3.9,23,24,16,26,5,No,Frecuente
+190,Hombre,33,Urbana,Universidad,7.1,10,11,20,38,4,Si,A veces
+191,Mujer,36,Urbana,Secundaria,6.7,23,24,12,34,4,Si,A veces
+192,Hombre,48,Urbana,Universidad,6.6,22,27,8,23,3,Si,A veces
+193,Mujer,24,Urbana,Primaria,8.6,13,24,14,30,4,Si,Nunca
+194,Hombre,48,Rural,Secundaria,6.7,12,22,24,23,4,No,A veces
+195,Mujer,29,Urbana,Secundaria,5.9,15,18,18,28,3,No,Frecuente
+196,Hombre,41,Urbana,Universidad,8.0,18,16,12,28,3,No,Frecuente
+197,Mujer,39,Rural,Primaria,5.9,12,8,21,34,3,No,Nunca
+198,Hombre,42,Rural,Secundaria,8.1,19,9,25,36,5,Si,Nunca
+199,Hombre,21,Rural,Secundaria,5.9,20,19,14,27,2,No,Frecuente
+200,Mujer,44,Urbana,Secundaria,7.7,19,22,22,31,5,No,A veces
+201,Mujer,23,Urbana,Universidad,9.1,24,19,29,31,4,No,A veces
+202,Mujer,24,Rural,Secundaria,8.1,20,14,17,38,4,No,Nunca
+203,Mujer,24,Rural,Secundaria,6.2,13,12,19,25,4,Si,Nunca
+204,Hombre,51,Urbana,Primaria,5.2,28,37,15,22,2,Si,Nunca
+205,Hombre,34,Urbana,Universidad,6.5,21,14,11,29,4,No,Nunca
+206,Mujer,27,Urbana,Secundaria,5.2,18,27,12,26,3,No,A veces
+207,Hombre,24,Urbana,Secundaria,8.6,7,14,23,23,4,No,A veces
+208,Mujer,23,Urbana,Secundaria,8.1,16,12,21,28,4,Si,A veces
+209,Mujer,46,Urbana,Secundaria,4.5,22,29,18,29,2,No,A veces
+210,Hombre,28,Rural,Universidad,6.5,23,22,29,32,5,No,A veces
+211,Hombre,20,Rural,Universidad,7.5,13,16,17,21,4,Si,A veces
+212,Mujer,34,Urbana,Secundaria,8.0,21,13,19,29,1,No,Nunca
+213,Mujer,65,Urbana,Universidad,5.7,23,22,23,30,5,No,Frecuente
+214,Mujer,23,Urbana,Secundaria,7.0,16,11,16,30,2,No,A veces
+215,Mujer,34,Urbana,Universidad,5.7,26,22,14,26,5,No,A veces
+216,Mujer,20,Rural,Universidad,6.6,21,31,16,17,3,No,Nunca
+217,Hombre,30,Rural,Primaria,7.8,18,18,13,24,2,No,Nunca
+218,Mujer,34,Rural,Universidad,4.7,24,16,19,28,5,No,A veces
+219,Hombre,25,Urbana,Secundaria,7.0,23,27,20,32,3,Si,A veces
+220,Mujer,45,Urbana,Universidad,7.9,22,29,16,23,5,No,Frecuente
+221,Hombre,36,Urbana,Universidad,5.1,36,47,8,20,1,Si,Frecuente
+222,Hombre,18,Urbana,Secundaria,6.0,20,27,16,23,2,No,Frecuente
+223,Hombre,27,Urbana,Universidad,8.7,14,20,12,28,2,No,Frecuente
+224,Mujer,27,Urbana,Secundaria,7.0,25,11,16,35,4,No,Nunca
+225,Mujer,39,Urbana,Secundaria,8.0,8,15,20,30,5,No,A veces
+226,Mujer,75,Urbana,Universidad,7.7,26,17,26,30,4,No,A veces
+227,Hombre,27,Urbana,Primaria,8.5,26,19,26,35,3,Si,Nunca
+228,Mujer,30,Urbana,Primaria,8.1,29,34,12,21,2,No,Nunca
+229,Hombre,30,Urbana,Secundaria,7.0,22,25,19,28,1,No,Frecuente
+230,Hombre,26,Urbana,Secundaria,6.2,20,24,16,25,3,No,Frecuente
+231,Mujer,19,Urbana,Secundaria,7.8,22,29,20,30,2,Si,Nunca
+232,Mujer,33,Urbana,Universidad,5.9,15,25,28,28,4,No,Frecuente
+233,Mujer,20,Urbana,Universidad,6.3,23,20,22,34,1,No,Frecuente
+234,Hombre,40,Urbana,Universidad,6.5,19,16,21,37,4,No,Frecuente
+235,Mujer,19,Urbana,Universidad,6.6,25,40,17,21,1,No,Frecuente
+236,Hombre,36,Urbana,Universidad,5.7,16,27,16,31,3,No,Nunca
+237,Mujer,29,Urbana,Primaria,6.9,23,24,18,33,2,No,A veces
+238,Mujer,29,Urbana,Secundaria,7.8,16,12,22,31,1,Si,Nunca
+239,Hombre,37,Rural,Universidad,5.1,14,19,27,28,5,No,A veces
+240,Mujer,18,Urbana,Universidad,4.6,19,34,22,30,2,Si,A veces
+241,Hombre,27,Urbana,Secundaria,6.3,21,20,18,29,3,Si,Frecuente
+242,Mujer,35,Urbana,Primaria,7.0,22,28,19,26,2,No,A veces
+243,Hombre,37,Urbana,Primaria,7.4,0,0,23,36,3,No,A veces
+244,Hombre,18,Urbana,Secundaria,7.3,11,17,28,31,4,No,Frecuente
+245,Hombre,22,Rural,Universidad,6.8,23,21,29,32,4,Si,Nunca
+246,Hombre,49,Urbana,Universidad,9.2,26,37,14,27,2,No,A veces
+247,Mujer,34,Urbana,Secundaria,7.7,24,31,12,27,1,No,Frecuente
+248,Hombre,34,Urbana,Secundaria,7.1,15,17,24,28,3,No,A veces
+249,Mujer,23,Urbana,Universidad,7.7,14,11,23,33,3,No,Frecuente
+250,Hombre,35,Rural,Secundaria,7.3,25,18,25,27,3,No,Frecuente
+251,Mujer,30,Urbana,Secundaria,6.7,17,14,28,28,4,No,A veces
+252,Mujer,23,Rural,Primaria,7.3,24,29,18,27,1,No,Nunca
+253,Mujer,50,Urbana,Secundaria,6.5,12,16,23,34,5,No,Nunca
+254,Mujer,23,Rural,Universidad,6.5,19,26,14,20,4,No,Frecuente
+255,Mujer,35,Urbana,Secundaria,8.4,24,22,26,34,4,Si,A veces
+256,Mujer,18,Rural,Secundaria,5.1,27,35,19,34,2,No,A veces
+257,Mujer,45,Rural,Primaria,6.3,23,36,18,31,3,Si,A veces
+258,Mujer,22,Urbana,Universidad,6.2,15,24,13,15,4,No,Frecuente
+259,Mujer,39,Rural,Primaria,7.6,19,23,26,32,3,No,A veces
+260,Hombre,37,Urbana,Universidad,5.7,21,14,24,32,5,Si,Frecuente
+261,Mujer,42,Rural,Primaria,7.2,25,13,22,34,4,No,Nunca
+262,Mujer,20,Urbana,Secundaria,7.3,15,16,12,34,4,No,Frecuente
+263,Mujer,24,Urbana,Universidad,7.7,14,22,15,29,5,No,Frecuente
+264,Mujer,32,Urbana,Secundaria,7.9,17,10,24,27,4,No,Nunca
+265,Mujer,36,Urbana,Primaria,7.0,20,16,18,27,5,No,A veces
+266,Hombre,74,Urbana,Primaria,6.3,17,24,20,29,3,No,Nunca
+267,Mujer,29,Urbana,Universidad,6.9,16,18,21,31,4,No,Frecuente
+268,Mujer,39,Urbana,Universidad,5.2,18,23,17,31,4,No,Frecuente
+269,Hombre,19,Urbana,Secundaria,8.1,14,10,24,33,4,No,Frecuente
+270,Mujer,48,Rural,Primaria,5.9,19,31,9,30,1,No,A veces
+271,Mujer,37,Rural,Primaria,6.6,16,17,27,28,3,Si,A veces
+272,Mujer,19,Urbana,Universidad,6.5,21,20,27,29,3,No,Frecuente
+273,Mujer,36,Urbana,Universidad,9.1,11,6,21,36,5,No,A veces
+274,Mujer,44,Urbana,Universidad,6.3,18,12,23,33,5,No,Frecuente
+275,Hombre,32,Rural,Universidad,6.7,30,40,18,31,2,No,Frecuente
+276,Hombre,28,Urbana,Secundaria,8.4,6,2,28,32,5,No,Frecuente
+277,Mujer,22,Rural,Primaria,7.3,17,18,16,22,5,No,A veces
+278,Hombre,18,Urbana,Universidad,6.2,22,23,14,26,4,No,Frecuente
+279,Hombre,35,Rural,Secundaria,8.0,23,14,21,35,5,No,Frecuente
+280,Hombre,24,Urbana,Primaria,6.7,24,19,16,26,3,No,A veces
+281,Hombre,58,Rural,Universidad,7.8,24,27,17,23,2,No,Frecuente
+282,Mujer,21,Urbana,Secundaria,8.4,19,4,27,37,5,Si,A veces
+283,Mujer,52,Urbana,Universidad,6.2,21,34,9,24,1,No,Frecuente
+284,Mujer,30,Urbana,Primaria,5.8,18,11,22,33,4,No,Nunca
+285,Mujer,39,Urbana,Secundaria,6.3,22,15,14,29,4,No,Frecuente
+286,Mujer,40,Rural,Secundaria,7.6,20,8,20,27,5,Si,Frecuente
+287,Hombre,32,Urbana,Secundaria,9.1,20,18,21,39,3,No,Nunca
+288,Mujer,67,Urbana,Secundaria,7.6,16,30,21,24,1,No,Nunca
+289,Mujer,28,Rural,Secundaria,7.7,23,33,11,28,1,No,Frecuente
+290,Mujer,49,Urbana,Universidad,6.5,25,29,19,21,3,No,Frecuente
+291,Mujer,23,Urbana,Universidad,7.0,10,11,22,30,4,No,Frecuente
+292,Mujer,49,Urbana,Primaria,7.3,18,20,29,25,3,Si,Nunca
+293,Hombre,56,Urbana,Universidad,5.0,21,26,21,23,1,No,A veces
+294,Hombre,18,Urbana,Universidad,6.5,19,26,13,21,1,No,Nunca
+295,Mujer,45,Rural,Primaria,6.4,19,26,15,29,1,No,Nunca
+296,Mujer,43,Urbana,Universidad,7.0,10,27,14,26,4,No,Nunca
+297,Hombre,23,Urbana,Secundaria,8.1,6,15,25,33,3,No,Nunca
+298,Mujer,38,Urbana,Universidad,7.1,18,29,23,29,2,No,Nunca
+299,Hombre,32,Urbana,Secundaria,7.9,15,21,11,22,2,Si,Frecuente
+300,Mujer,49,Rural,Secundaria,7.6,25,34,16,24,2,Si,Nunca
+301,Hombre,28,Urbana,Universidad,7.6,9,15,26,25,4,No,Frecuente
+302,Hombre,22,Rural,Primaria,6.5,16,14,14,35,4,No,Nunca
+303,Mujer,60,Urbana,Secundaria,6.8,24,19,22,32,4,No,Nunca
+304,Mujer,56,Urbana,Primaria,7.0,20,28,17,26,3,No,Nunca
+305,Mujer,18,Rural,Primaria,6.6,25,26,20,21,2,Si,A veces
+306,Mujer,33,Urbana,Primaria,7.3,16,26,16,31,2,No,A veces
+307,Hombre,23,Urbana,Universidad,6.1,16,24,12,24,2,No,A veces
+308,Hombre,36,Rural,Secundaria,7.9,25,27,14,21,1,Si,A veces
+309,Mujer,51,Urbana,Secundaria,7.0,23,19,21,23,4,No,Frecuente
+310,Mujer,41,Rural,Universidad,5.5,13,4,26,40,5,No,Frecuente
+311,Mujer,35,Urbana,Primaria,8.2,14,22,18,32,3,Si,Nunca
+312,Hombre,29,Urbana,Universidad,8.5,27,22,21,27,4,No,Nunca
+313,Mujer,35,Urbana,Universidad,8.3,18,17,22,33,4,No,Frecuente
+314,Mujer,35,Rural,Secundaria,6.2,36,34,13,17,1,No,Nunca
+315,Mujer,27,Rural,Universidad,6.0,24,31,14,30,3,No,Frecuente
+316,Mujer,28,Urbana,Secundaria,6.7,19,18,22,31,4,No,Nunca
+317,Hombre,51,Urbana,Secundaria,6.2,21,19,21,36,2,No,Frecuente
+318,Mujer,57,Rural,Secundaria,7.8,28,25,15,29,1,Si,Frecuente
+319,Hombre,41,Urbana,Secundaria,6.2,22,25,10,23,3,No,Frecuente
+320,Hombre,37,Urbana,Universidad,6.6,18,22,16,22,5,Si,Frecuente

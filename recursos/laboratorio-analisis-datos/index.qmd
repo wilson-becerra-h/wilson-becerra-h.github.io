@@ -1,0 +1,58 @@
+---
+title: "Superlaboratorio de análisis de datos: de describir a modelar"
+description: "45 temas con fórmulas paso a paso, más de 250 gráficas, código en R y Python, 11 simuladores y 115 problemas resueltos, desde la media hasta la regresión de Cox."
+date: 2027-01-02T09:00:00
+categories: [estadística, regresión, R, Python, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Portada del laboratorio: una gran curva normal dividida en tres capas, describir e inferir, comparar y predecir, y modelar"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#guia">¿Qué prueba uso?</a>
+</p>
+```
+
+¿Qué prueba uso, de dónde sale la fórmula y cómo leo el resultado? Este laboratorio responde a las tres preguntas en cada tema. Se organiza en **tres capas** que se apoyan unas en otras: primero describes e infieres, después comparas y predices, y al final construyes modelos.
+
+[![La portada: cada capa de la curva lleva a sus temas.](thumbnail.png){fig-alt="Portada del laboratorio con una curva normal dividida en tres capas"}](app/index.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| [Capa 1. Describir e inferir](app/index.html#capa1) | Medida, descriptivos, curva normal, intervalos, contrastes y correlación |
+| [Capa 2. Comparar y predecir](app/index.html#capa2) | Potencia, pruebas no paramétricas, riesgo, ANOVA y regresión lineal |
+| [Capa 3. Modelar](app/index.html#capa3) | ANCOVA, modelos multinivel, regresión logística, Poisson y supervivencia |
+| [Elegir prueba](app/index.html#guia) | Unas pocas preguntas que te llevan a la técnica adecuada |
+| [Cuadros](app/index.html#cuadros) | Sinópticos, supuestos, tamaños del efecto, formulario y plantillas para el informe |
+| [Simuladores](app/index.html#simuladores) | 11 simuladores para mover los datos y ver qué cambia |
+| [Problemas](app/index.html#problemas) | 115 problemas con solución, por capa y nivel |
+| [Datos](app/index.html#datos) | 21 bases simuladas y todo el código, para descargar |
+
+## Cómo está hecho cada tema
+
+1. **Cuadro metodológico.** Cuándo se usa, qué contrasta y qué supone.
+2. **Teoría y fórmulas a fondo.** De dónde sale cada fórmula, con cálculos a mano.
+3. **Ejemplo.** Un caso con datos simulados y sus gráficas.
+4. **Código.** El mismo análisis en R y en Python, con su salida real.
+5. **Lectura.** Cómo se interpreta, cómo se redacta y qué errores evitar.
+6. **Problemas.** Para resolver a mano o con código.
+
+En regresión lineal y logística hay un apartado amplio sobre los **errores**: residuos, valores atípicos y casos influyentes, con una gráfica para cada uno.
+
+## Antes de empezar
+
+- El código se ha ejecutado completo y 142 resultados se han comparado entre R y Python.
+- Tu progreso se guarda **solo en tu navegador**.
+
+## Para seguir
+
+- Si empiezas con R, practica antes con el [laboratorio de R](../laboratorio-r/index.qmd).
+- Para explorar los datos antes de analizarlos, usa el [catálogo visual de EDA](../catalogo-visual-eda/index.qmd).

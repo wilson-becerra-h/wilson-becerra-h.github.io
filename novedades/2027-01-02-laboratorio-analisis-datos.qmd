@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Superlaboratorio de análisis de datos"
+description: "45 temas, de la media a la regresión de Cox, con fórmulas paso a paso, más de 250 gráficas y código en R y Python."
+date: 2027-01-02T09:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo para aprender análisis de datos en tres capas: describir e inferir, comparar y predecir, y modelar. Cada tema explica de dónde salen las fórmulas, trae un ejemplo con código en R y Python y termina con problemas resueltos.
+
+[Ver el recurso →](../recursos/laboratorio-analisis-datos/index.html)
