@@ -33,7 +33,6 @@ resources:
 | [Pruébalo](laboratorio.html#probar) | Reglas, spam, un robot que aprende y un predictor de palabras |
 | [Para qué sirve](laboratorio.html#ayuda) | En qué ayuda la IA y qué conviene vigilar |
 | [Autores](laboratorio.html#autores) | De Turing a ChatGPT, con la idea de cada uno |
-| [Máster UAM](laboratorio.html#master) | Qué se estudia en un máster de IA, asignatura a asignatura |
 | [Ruta](laboratorio.html#ruta) y [práctica](laboratorio.html#practicar) | Ocho semanas desde cero y ejercicios por niveles |
 | [Leer](laboratorio.html#leer) | Libros, cursos y vídeos, con idioma y dificultad |
 | [Explicarlo](laboratorio.html#explicar) | Un guion de cinco minutos y las confusiones más comunes |
@@ -47,7 +46,6 @@ resources:
 
 ## Antes de empezar
 
-- La selección de temas toma como guía las asignaturas del [Máster Universitario en Inteligencia Artificial de la UAM](https://www.uam.es/uam/en/master-universitario-inteligencia-artificial), curso 2026-2027. Los textos y esquemas son propios. No es material oficial de la universidad.
 - Es una introducción. Algunas divisiones se simplifican, y el propio laboratorio avisa de dónde.
 
 ## Para seguir

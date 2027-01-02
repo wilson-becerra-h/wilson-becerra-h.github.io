@@ -199,20 +199,6 @@ const H = [
 ];
 $("linea").innerHTML = H.map(h => `<li style="--c:${C[h[1]] || h[1]}"><time>${h[0]}</time><div><b>${h[2]}</b><p>${h[3]}</p></div></li>`).join("");
 
-/* ---------- máster ---------- */
-$("oblig").innerHTML = [
-  ["sim", "IA Simbólica", "Representar conocimiento y razonar con reglas."],
-  ["ref", "Aprendizaje por Refuerzo", "Aprender a decidir con premios y castigos."],
-  ["dl", "Aprendizaje Profundo", "Redes neuronales de muchas capas."],
-  ["gen", "IA Generativa", "Crear texto, imágenes y otros contenidos."],
-  ["gen", "Procesamiento de Lenguaje Natural", "Que la máquina trabaje con el lenguaje humano."],
-  ["dl", "Visión Artificial", "Interpretar imágenes y vídeo."],
-  ["ml", "IA Explicable", "Entender por qué un modelo decide lo que decide."],
-  ["ml", "Ética y Regulación de la IA", "Usarla de forma justa, segura y legal."],
-  ["ml", "Optimización, Simulación y Control", "Buscar la mejor solución y gobernar sistemas."],
-  ["ml", "Investigación, Desarrollo e Innovación en IA", "Convertir una idea en un estudio o un proyecto."]
-].map(a => `<div class="asig" style="--c:${["ml"].includes(a[0]) ? "#77777f" : C[a[0]]}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join("");
-
 /* ---------- ruta ---------- */
 const S = [
   ["El mapa", "El mapa y los tipos de este laboratorio", "Clasifica cinco aplicaciones que uses a diario", "distingues IA, aprendizaje automático y LLM"],
