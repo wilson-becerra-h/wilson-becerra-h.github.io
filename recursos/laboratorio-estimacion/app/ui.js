@@ -12,8 +12,24 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // $...$ en línea y $$...$$ en bloque
 const tex = s => s.replace(/\$\$([^$]+)\$\$/g, (_, m) => `<div class="fx">${katex.renderToString(m, { displayMode: true, throwOnError: false })}</div>`).replace(/\$([^$]+)\$/g, (_, m) => katex.renderToString(m, { throwOnError: false }));
 const div = (host, cls = '', html = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; host.append(d); return d; };
-const tarjeta = (host, titulo, texto = '') => div(host, 'card', `<h3>${titulo}</h3>${texto ? `<p>${tex(texto)}</p>` : ''}`);
-const nums = a => `<div class="nums">${a.map(([l, v, c]) => `<div><b class="${c || ''}">${v}</b>${l}</div>`).join('')}</div>`;
+// Guía del módulo abierto: explica cada simulador y cada panel, y lleva las calculadoras al paso «Aplícalo»
+let GA = null;
+const APLICA = ['Analiza tus datos', 'Calcula e interpreta el tuyo', 'Calculadora: una r o dos', 'Convierte entre medidas', 'Al revés: del percentil a la puntuación', 'Lista de control para tu estudio'];
+const tarjeta = (host, titulo, texto = '') => {
+  const g = GA?.fig?.[titulo], d = div(APLICA.includes(titulo) && host._apl || host, 'card', `<h3>${titulo}</h3>${texto ? `<p>${tex(texto)}</p>` : ''}`);
+  if (g) div(d, 'guia', `<h4>Qué estás viendo</h4><p>${g[0]}</p><h4>Prueba esto</h4><ol>${g[1].map(x => `<li>${x}</li>`).join('')}</ol><h4>Qué te enseña</h4><p>${g[2]}</p>`);
+  return d;
+};
+// Explicación corta de cada cifra: se lee al pasar el cursor, al tocar o con el tabulador
+const DIC = [
+  [/^Medias?$|^M$/, 'La suma de los datos repartida a partes iguales.'], [/^Mediana/, 'El valor que deja la mitad de los datos a cada lado.'], [/^DT de las diferencias/, 'Cuánto varía el cambio de una persona a otra. Si es pequeña, el intervalo es corto.'], [/^DT de los residuos/, 'Cuánto suele fallar la recta con cada persona, en unidades de Y.'], [/^(Desviación típica|DT)$/, 'Cuánto se suelen alejar los datos de su media.'], [/^Rango intercuartílico/, 'La anchura de la mitad central de los datos.'],
+  [/^N$|^n$/, 'Número de datos o personas.'], [/^Error típico/, 'Cuánto suele fallar la media de una muestra de este tamaño.'], [/^DT de las medias/, 'Cuánto varían entre sí las medias que has sacado. Debería parecerse al error típico.'], [/^Margen de error/, 'Lo que se suma y se resta a la estimación para formar el intervalo.'], [/^t crítica/, 'El número por el que se multiplica el error típico. Crece cuando hay pocos datos.'],
+  [/^IC.*(δ|d\b)/, 'Tramo de valores de la d verdadera que encajan bien con los datos.'], [/IC (de|del)/, 'Tramo de valores de la población que encajan bien con los datos.'], [/^t\(/, 'A cuántos errores típicos está el resultado del cero. Entre paréntesis, los grados de libertad.'], [/^p\b(?! más)/, 'Lo raro que sería un resultado así, o más extremo, si no hubiera efecto.'], [/^(Diferencia( \(2 − 1\))?|Cambio medio)$/, 'La mejor estimación de cuánto se diferencian las dos medias.'],
+  [/^d corregida/, 'La d ajustada para que no exagere con muestras pequeñas.'], [/^d\b/, 'La diferencia medida en desviaciones típicas. Como referencia: 0,2 pequeña, 0,5 mediana, 0,8 grande.'], [/^Efecto conjunto/, 'El promedio de todos los estudios, dando más peso a los más precisos.'], [/^Razón de rombos/, 'Cerca de 1, los estudios coinciden. Por encima de 1,3, difieren más de lo que explica el azar.'], [/^τ/, 'Cuánto varía el efecto verdadero de un estudio a otro, en unidades de d.'], [/^I²/, 'Parte de la variación entre estudios que no se debe al azar.'],
+  [/^Potencia/, 'Probabilidad de obtener p menor que alfa si el efecto vale lo supuesto.'], [/^N para el/, 'Personas necesarias para llegar a esa potencia.'], [/^r²/, 'Parte de la variación que comparten las dos variables.'], [/^r\b/, 'Correlación: de −1 a 1, lo cerca que está la nube de una línea recta.'], [/^Pendiente/, 'Cuánto cambia la predicción por cada unidad más de X.'], [/^Ordenada/, 'Lo que predice la recta cuando X vale cero.'],
+  [/^Diferencia de riesgos/, 'Un porcentaje menos el otro. Por ejemplo, −0,20 son 20 casos menos de cada 100.'], [/^Riesgo relativo/, 'Cuántas veces un riesgo es el otro. Un 0,50 quiere decir la mitad.'], [/^Razón de ventajas/, 'Compara casos frente a no casos en cada grupo. Un 1 significa que no hay diferencia.'], [/^NNT/, 'Cuántas personas hay que atender para que haya un caso menos (o más).'], [/^χ²/, 'Cuánto se alejan los recuentos de los esperados si no hubiera relación.'], [/^φ/, 'Fuerza de la relación en una tabla 2 × 2. Un 0 es ninguna.'],
+  [/^F\(/, 'Variación entre grupos dividida entre la variación dentro de los grupos.'], [/^η²/, 'Parte de las diferencias totales que se debe al grupo.'], [/^ω²/, 'Como η², pero corregida para que no exagere.'], [/^Contraste/, 'El resultado de la comparación que has elegido, en puntos.'], [/^z\b/, 'A cuántas desviaciones típicas está de la media.'], [/^Percentil/, 'Porcentaje de personas que quedan por debajo.'], [/^Solapamiento/, 'Parte que comparten las dos curvas.']];
+const nums = a => `<div class="nums">${a.map(([l, v, c]) => { const q = DIC.find(k => k[0].test(l)); return `<div><b class="${c || ''}">${v}</b>${q ? `<span class="dic" tabindex="0" data-t="${q[1]}" aria-label="${l}: ${q[1]}">${l}</span>` : l}</div>`; }).join('')}</div>`;
 const say = t => `<p class="say">${t}</p>`;
 const apa = t => `<div class="apa"><p>${t}</p><button class="b" data-copy>Copiar</button></div>`;
 let uid = 0;
@@ -89,7 +105,10 @@ function pregunta(host, q, id, done) {
 }
 // Globo de información y botón de copiar
 const tip = document.createElement('div'); tip.className = 'tip'; document.body.append(tip);
-document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-t]'); if (!t || !t.dataset.t) { if (!e.target.closest?.('[data-hov]')) tip.style.opacity = 0; return; } tip.textContent = t.dataset.t; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = clamp(e.clientX + 14, 6, innerWidth - w - 6) + 'px'; tip.style.top = Math.max(6, e.clientY - 44) + 'px'; });
+const globo = e => { const t = e.target.closest?.('[data-t]'); if (!t || !t.dataset.t) { if (!e.target.closest?.('[data-hov]')) tip.style.opacity = 0; return; } tip.textContent = t.dataset.t; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = clamp(e.clientX + 14, 6, innerWidth - w - 6) + 'px'; tip.style.top = Math.max(6, e.clientY - tip.offsetHeight - 14) + 'px'; };
+['pointermove', 'pointerdown'].forEach(k => document.addEventListener(k, globo));
+document.addEventListener('focusin', e => { const t = e.target.closest?.('.dic'); if (!t || !t.matches(':focus-visible')) return; const b = t.getBoundingClientRect(); globo({ target: t, clientX: b.left, clientY: b.top }); });
+document.addEventListener('focusout', e => { if (e.target.closest?.('.dic')) tip.style.opacity = 0; });
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = b.previousElementSibling.innerText; navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); }, () => b.textContent = 'Selecciona el texto'); });
 // Registro de módulos
 const MOD = []; const modulo = (g, id, t, d, o) => MOD.push({ g, id, t, d, ...o });

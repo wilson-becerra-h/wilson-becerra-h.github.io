@@ -18,10 +18,11 @@ const lienzo = (w, h, k) => {
   (k.H || []).filter(v => v[2]).forEach(([y, c, t]) => o += `<text x="${w - e.r - 4}" y="${Y(y) - 5}" text-anchor="end" class="k hl">${t}</text>`);
   return [o, e];
 };
-const rejilla = (host, tit = 'Análisis en detalle') => { div(host, 'an', `<h4>${tit}</h4>`); return div(host, 'rej'); };
+const rejilla = host => { const d = document.createElement('details'); d.className = 'an'; d.innerHTML = '<summary></summary><p class="src">No hacen falta para entender lo básico. Cada uno responde a una pregunta más concreta y cambia con lo que mueves en el simulador.</p>'; host.append(d); const g = div(d, 'rej'); g._h = host; return g; };
 function panel(g, tit, cfg, cap = '', alto = 250) {
-  const p = div(g, 'pan', `<h4>${tit}</h4>`), ley = div(p, 'ley'); let K, E;
-  const host = g.parentElement, r = fig(p, () => typeof alto === 'function' ? alto() : alto, (w, h) => { K = cfg(w); const [s, e] = lienzo(w, h, K); E = e; ley.innerHTML = (K.S || []).concat(K.ley || []).filter(q => q.n).map(q => `<span><i style="background:${q.d ? `repeating-linear-gradient(90deg,${q.c} 0 5px,transparent 5px 8px)` : q.c}"></i>${q.n}</span>`).join(''); return s + '<g class="hv"></g>'; }, { alt: tit });
+  const q = GA?.pan?.[tit], p = div(g, 'pan', `<h4>${tit}</h4>` + (q ? `<dl class="exp"><dt>Qué es</dt><dd>${q[0]}</dd><dt>Para qué sirve</dt><dd>${q[1]}</dd><dt>Cómo se lee</dt><dd>${q[2]}</dd></dl>` : '')), ley = div(p, 'ley'); let K, E;
+  const sm = $('summary', g.parentElement), np = $$('.pan', g).length; if (sm) sm.textContent = np > 1 ? `Para profundizar: ${np} gráficos más, explicados uno a uno` : 'Para profundizar: un gráfico más, explicado';
+  const host = g._h || g.parentElement, r = fig(p, () => typeof alto === 'function' ? alto() : alto, (w, h) => { K = cfg(w); const [s, e] = lienzo(w, h, K); E = e; ley.innerHTML = (K.S || []).concat(K.ley || []).filter(q => q.n).map(q => `<span><i style="background:${q.d ? `repeating-linear-gradient(90deg,${q.c} 0 5px,transparent 5px 8px)` : q.c}"></i>${q.n}</span>`).join(''); return s + '<g class="hv"></g>'; }, { alt: tit });
   if (cap) div(p, 'cap', cap); (host._ex ??= []).push(r);
   const s = $('svg', p); s.dataset.hov = 1;
   s.addEventListener('pointermove', ev => {

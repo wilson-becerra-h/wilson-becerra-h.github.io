@@ -36,9 +36,15 @@ resources:
 | Diseños amplios | Contrastes, ANOVA, interacción y ciencia abierta |
 | Practicar | Guía para elegir análisis, 14 tipos de reto, examen mezclado, glosario, fórmulas y tablas |
 
-Cada módulo se explica en **tres niveles** (sencillo, intermedio y avanzado) e incluye errores frecuentes, código en R y preguntas con explicación.
+## Cómo está organizado cada módulo
 
-Debajo de cada simulador hay un apartado de **análisis en detalle**, con gráficos que responden a lo que cambias arriba: curvas de compatibilidad, mapas de potencia, diagnóstico de residuos, influencia de cada dato o cada estudio, sesgo y precisión según el tamaño de la muestra. Pasa el cursor por encima para leer los valores exactos.
+Todos siguen los mismos cinco pasos, para que no tengas que adivinar qué estás mirando:
+
+1. **Entiende.** La idea con un ejemplo cotidiano, para qué sirve, el vocabulario y la teoría en tres niveles de detalle.
+2. **Ejemplo.** Un caso resuelto paso a paso, con las cuentas a la vista.
+3. **Experimenta.** Un simulador que explica qué estás viendo, qué puedes probar y qué te enseña. Debajo hay más gráficos, y cada uno dice qué es, para qué sirve y cómo se lee.
+4. **Aplícalo.** Los pasos para hacerlo con tus datos, calculadoras, errores frecuentes y código en R.
+5. **Comprueba.** Preguntas con explicación y un resumen de tres frases.
 
 ## Las fórmulas clave
 
