@@ -1,0 +1,8 @@
+d = data.frame(grupo = rep(c("A", "B"), each = 60)); set.seed(4)
+d$x = rnorm(120, 20, 4); d$y = ifelse(d$grupo == "A", 50, 60) + 1.5 * (d$x - 20) + rnorm(120, 0, 6)
+co = scale_colour_manual(values = c(PRE, POS)); fi = scale_fill_manual(values = c(PRE, POS))
+a = ggplot(d, aes(y)) + geom_histogram(bins = 14, fill = POS, alpha = .7) + labs(title = "geom_histogram()", x = NULL, y = NULL)
+b = ggplot(d, aes(x, y, colour = grupo)) + geom_point(size = 1.8) + co + labs(title = "geom_point()", x = NULL, y = NULL)
+c3 = ggplot(d, aes(y, fill = grupo)) + geom_density(alpha = .5, colour = NA) + fi + labs(title = "geom_density()", x = NULL, y = NULL)
+e = ggplot(d, aes(x, y, colour = grupo)) + geom_smooth(method = "lm", formula = y ~ x, se = TRUE) + co + labs(title = "geom_smooth()", x = NULL, y = NULL)
+(a + b) / (c3 + e) & theme(plot.title = element_text(size = 12, face = "bold"))

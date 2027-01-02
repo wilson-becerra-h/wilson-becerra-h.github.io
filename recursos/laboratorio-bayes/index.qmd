@@ -1,0 +1,74 @@
+---
+title: "Laboratorio de Bayes: estadística bayesiana desde cero"
+description: "Curso interactivo de estadística bayesiana en 16 niveles: 120 pasos con gráficos que se mueven, ejemplos resueltos, ejercicios, exámenes y código en Python y R que se ejecuta en el navegador."
+date: 2027-01-02T08:00:00
+categories: [estadística bayesiana, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Python y R
+image: thumbnail.png
+image-alt: "Portada del laboratorio: la curva de lo que creemos sobre una moneda después de dieciséis tiradas, con los botones Cara y Cruz"
+resources:
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="app/index.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="app/index.html#n1">Empezar por el nivel 1</a>
+</p>
+```
+
+Bayes sirve para **cambiar de opinión con datos, en la medida justa**. En este laboratorio, elaborado por Wilson Becerra, lo ves ocurrir: tiras una moneda y la curva de lo que crees se mueve contigo. Empieza sin dar nada por sabido y llega hasta los modelos jerárquicos y la regresión.
+
+[![Cada tirada cambia la curva de lo que creemos sobre la moneda.](thumbnail.png){fig-alt="Portada del laboratorio con la curva posterior de una moneda y los botones Cara y Cruz"}](app/index.html)
+
+## El recorrido
+
+| Bloque | Niveles |
+|:--|:--|
+| Entender la idea | [1. La idea](app/index.html#n1), [2. Probabilidad](app/index.html#n2), [3. Regla de Bayes](app/index.html#n3), [4. La moneda exacta](app/index.html#n4) |
+| Poner a trabajar al ordenador | [5. MCMC](app/index.html#n5), [6. JAGS y Stan](app/index.html#n6), [7. Modelos jerárquicos](app/index.html#n7) |
+| Decidir | [8. Comparar modelos](app/index.html#n8), [9. Valor p y ROPE](app/index.html#n9), [10. Cuántos datos](app/index.html#n10) |
+| Modelos para datos reales | [11. Grupos y medidas](app/index.html#n11), [12. Regresión](app/index.html#n12), [13. Varios grupos](app/index.html#n13), [14. Otros datos](app/index.html#n14) |
+| Contarlo | [15. Contar tu análisis](app/index.html#n15) |
+| Herramienta | [16. Taller de R](app/index.html#n16) |
+
+## Qué hay en cada nivel
+
+- **Clase.** Cada paso explica una sola idea, con un gráfico para tocar y un ejemplo con números. Si algo no se entiende, pulsa «Explícamelo más fácil».
+- **Mapa.** Un mapa mental y el esquema del nivel, paso a paso.
+- **Ejercicios.** Con pistas de una en una y números nuevos cada vez.
+- **Código.** Cada trozo de programa aparece junto a la idea y la fórmula que representa.
+- **Examen.** Verdadero o falso, completar, leer código, encontrar fallos de método y tomar decisiones.
+
+Aparte tienes [todos los gráficos](app/index.html#graficos), con láminas de ggplot2 y figuras en 3D, unas [chuletas que se mueven](app/index.html#chuletas) y un [glosario](app/index.html#palabras).
+
+## La fórmula que lo sostiene todo
+
+$$
+\underbrace{p(\theta\mid D)}_{\text{posterior}}=\frac{\overbrace{p(D\mid\theta)}^{\text{verosimilitud}}\;\overbrace{p(\theta)}^{\text{previa}}}{\underbrace{p(D)}_{\text{evidencia}}}
+$$
+
+Lo que crees después es lo que creías antes, corregido por lo bien que cada explicación predice los datos. Con una moneda y una previa beta, la cuenta se queda en una suma: se parte de $\text{beta}(a, b)$, salen $z$ caras en $N$ tiradas y se llega a $\text{beta}(a + z,\; b + N - z)$.
+
+## Antes de empezar
+
+- **Python y R se ejecutan en tu navegador**, sin instalar nada. La primera vez tardan un poco, porque se descargan enteros; mejor con wifi.
+- **JAGS y Stan necesitan un ordenador.** En la página puedes leer esos programas junto a su salida real.
+- Parte de los datos de los gráficos son simulados o inventados para el ejemplo.
+- Tu avance se guarda **solo en tu navegador**.
+
+## De dónde sale
+
+El temario sigue los 25 capítulos de *Doing Bayesian Data Analysis*, de John K. Kruschke, y un [índice](app/index.html#capitulos) dice en qué paso se trata cada apartado. Las explicaciones, los ejercicios y los gráficos son propios: acompañan al libro, no lo sustituyen. Este recurso no está afiliado al autor ni a la editorial.
+
+## Para seguir
+
+- Si la curva normal te suena lejana, pasa antes por el [laboratorio de la curva normal](../laboratorio-curva-normal/index.qmd).
+- Compara este enfoque con el clásico en el [laboratorio de estimación](../laboratorio-estimacion/index.qmd).
+- Para predecir con datos, sigue con el [laboratorio de machine learning](../laboratorio-machine-learning/index.qmd).
+
+## Referencias
+
+Kruschke, J. K. (2015). *Doing Bayesian data analysis: A tutorial with R, JAGS, and Stan* (2.ª ed.). Academic Press.

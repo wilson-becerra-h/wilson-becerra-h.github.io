@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: laboratorio de Bayes"
+description: "Estadística bayesiana desde cero en 16 niveles, con gráficos que se mueven, ejercicios, exámenes y código en Python y R en el navegador."
+date: 2027-01-02T08:00:00
+categories: [recurso]
+destacada: false
+---
+
+He publicado un **laboratorio de estadística bayesiana** que empieza desde cero. Son 16 niveles en pasos cortos, cada uno con un gráfico para tocar y un ejemplo resuelto. Incluye ejercicios con pistas, exámenes y programas en Python y R que se ejecutan en la propia página.
+
+[Ver el recurso →](../recursos/laboratorio-bayes/index.html)
