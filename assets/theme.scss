@@ -421,3 +421,11 @@ main :is(p, li, td, figcaption) a:not(.wb-btn, .wb-card, .wb-colab, .wb-pill, .w
 main.content { p, li, dd, td { overflow-wrap: break-word; } a.uri { overflow-wrap: anywhere; } }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 mjx-container.wb-formula-ancha { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+
+/* Pestañas (R / Python): la activa también se lee sobre fondo oscuro */
+.panel-tabset .nav-tabs .nav-link.active {
+  color: #E3B95F;
+  background: #1C1C21;
+  border-color: #55555E #55555E transparent;
+  text-decoration: none;
+}

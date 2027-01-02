@@ -1,0 +1,339 @@
+---
+title: "Quienes usan la app sacan mejor nota. ¿Es gracias a la app?"
+description: "Qué puede responder un análisis de datos y qué no: describir, relacionar o explicar, y qué significan los números que mides. Con simulador y código en R y Python. Primera entrega de la serie Análisis de datos."
+date: 2027-01-02T09:00:00
+categories: [análisis de datos, metodología, estadística]
+image: portada.png
+image-alt: "Diferencia de nota entre quienes usan una app y quienes no: cuando cada estudiante elige es mucho mayor que cuando se decide por sorteo, que se acerca al efecto real de 0,3 puntos"
+---
+
+::: {.callout-note appearance="simple"}
+**Serie Análisis de datos, entrega 1.** Cada semana, un paso: de las primeras preguntas a los modelos avanzados, con ejemplos propios y código en R y Python.
+:::
+
+```{r}
+#| label: preparacion
+#| include: false
+library(ggplot2)
+
+oro <- "#E3B95F"; marfil <- "#E8E2D4"; salvia <- "#8FB8A8"
+coma <- function(x, d = 1) sub("-", "−", formatC(x, format = "f", digits = d, decimal.mark = ","))
+
+tema <- theme_minimal(base_size = 17) +
+  theme(
+    plot.background  = element_rect(fill = "#0F0F11", colour = NA),
+    panel.background = element_rect(fill = "#0F0F11", colour = NA),
+    panel.grid.major = element_line(colour = "#26262B"),
+    panel.grid.minor = element_blank(),
+    text             = element_text(colour = "#C8C8CE"),
+    axis.text        = element_text(colour = "#C8C8CE"),
+    strip.text       = element_text(colour = "#EDEDEF", size = 16),
+    plot.margin      = margin(16, 20, 10, 12)
+  )
+
+set.seed(2027)
+n <- 1000
+efecto <- 0.3
+
+simula <- function(asignacion) {
+  motivacion <- rnorm(n)
+  app <- if (asignacion == "elige") motivacion + rnorm(n) > 0 else sample(rep(c(TRUE, FALSE), n / 2))
+  nota <- 6 + efecto * app + 0.9 * motivacion + rnorm(n)
+  data.frame(asignacion, app, motivacion, nota = pmin(10, pmax(0, nota)))
+}
+datos <- rbind(simula("elige"), simula("sorteo"))
+medias <- aggregate(cbind(nota, motivacion) ~ app + asignacion, datos, mean)
+dif <- function(a, v = "nota") with(medias[medias$asignacion == a, ], get(v)[app] - get(v)[!app])
+```
+
+Una red de institutos compara las notas de 1000 estudiantes. Quienes usan una app de repaso tienen, de media, **`r coma(dif("elige"))` puntos más** que quienes no la usan. La dirección ya piensa en comprarla para todo el mundo.
+
+El cálculo está bien hecho. La conclusión, quizá no. Antes de elegir una prueba estadística conviene responder a dos preguntas: **¿qué quiero saber?** y **¿qué significan mis números?** De eso va esta primera entrada.
+
+## 1. Para qué sirve analizar datos
+
+Si todo el mundo respondiera igual, bastaría con observar a una persona. Pero dos estudiantes con la misma app y el mismo profesor sacan notas distintas. El análisis de datos existe para sacar conclusiones **a pesar de esa variación**, y trabaja en dos pasos:
+
+- **Estadística descriptiva:** resume lo que has observado. «En estos 1000 estudiantes, la nota media es tal».
+- **Estadística inferencial:** usa lo observado para decir algo de quienes no has observado. «En institutos parecidos, la diferencia estará entre tanto y tanto».
+
+El segundo paso es un salto, y solo se sostiene si la muestra representa bien a la población. Ninguna fórmula arregla una muestra mal elegida.
+
+## 2. Tres preguntas que parecen la misma
+
+Con la misma app se pueden hacer tres preguntas de distinto nivel:
+
+| Nivel | Pregunta | Qué necesitas |
+|:--|:--|:--|
+| **Descriptivo** | ¿Cuántos estudiantes la usan? ¿Qué nota sacan? | Observar y medir bien |
+| **Relacional** | ¿Sacan más nota quienes la usan? | Medir las dos cosas en las mismas personas |
+| **Explicativo** | ¿Sube la nota *porque* la usan? | Controlar quién la usa y descartar otras causas |
+
+La red ha respondido a la segunda y quiere decidir con la tercera. El problema es que **los estudiantes eligieron** si usar la app, y es fácil imaginar que los más motivados la descargan más y también estudian más.
+
+La motivación sería entonces una **variable de confusión**: influye en quién usa la app y, por otro camino, en la nota.
+
+## 3. El mismo cálculo, dos respuestas
+
+Como los datos son simulados, aquí sí sabemos la verdad: la app sube la nota **0,3 puntos**. Comparemos dos formas de hacer el estudio, con 1000 estudiantes en cada una. En la primera, cada cual decide si la usa. En la segunda, se decide **por sorteo**.
+
+```{r}
+#| label: fig-disenos
+#| code-fold: true
+#| code-summary: "Ver el código del gráfico"
+#| fig-cap: "Notas según el uso de la app en los dos estudios. Cada punto es un estudiante; la línea gruesa es la media de su grupo. Datos simulados con un efecto real de 0,3 puntos."
+#| fig-alt: "Dos paneles. Cuando cada estudiante elige, la media de quienes usan la app queda claramente por encima. Cuando se sortea, las dos medias están mucho más cerca"
+#| fig-width: 8
+#| fig-height: 5.2
+#| warning: false
+titulos <- c(elige = "Cada cual elige", sorteo = "Se decide por sorteo")
+etiquetas <- data.frame(
+  asignacion = c("elige", "sorteo"),
+  texto = paste0("Diferencia: ", coma(c(dif("elige"), dif("sorteo")), 2), " puntos")
+)
+
+g <- ggplot(datos, aes(app, nota)) +
+  geom_jitter(aes(colour = app), width = 0.24, height = 0, alpha = 0.3, size = 1.2) +
+  geom_line(data = medias, aes(group = 1), colour = "#EDEDEF", linetype = "dashed", linewidth = 0.7) +
+  geom_errorbar(data = medias, aes(ymin = nota, ymax = nota), width = 0.6, colour = "#EDEDEF", linewidth = 1.6) +
+  geom_text(data = etiquetas, aes(x = 1.5, y = 10.8, label = texto), colour = "#EDEDEF", size = 5) +
+  facet_wrap(~asignacion, labeller = labeller(asignacion = titulos)) +
+  scale_colour_manual(values = c(`FALSE` = salvia, `TRUE` = oro), guide = "none") +
+  scale_x_discrete(labels = c(`FALSE` = "Sin app", `TRUE` = "Con app")) +
+  scale_y_continuous(breaks = seq(0, 10, 2), limits = c(0, 11.1)) +
+  labs(x = NULL, y = "Nota") +
+  tema +
+  theme(panel.grid.major.x = element_blank(), panel.spacing = unit(1.6, "lines"))
+
+ggsave("portada.png", g, width = 8, height = 4.5, dpi = 150)
+g
+```
+
+La operación es idéntica en los dos paneles, una resta de medias. Cuando cada cual elige, sale **`r coma(dif("elige"), 2)`**; cuando se sortea, **`r coma(dif("sorteo"), 2)`**, mucho más cerca del 0,3 real.
+
+¿De dónde salen los puntos que sobran? Con esta simulación se puede calcular. Llamemos $\tau$ al efecto de la app y $\beta$ a lo que sube la nota por cada punto de motivación:
+
+$$
+\underbrace{\bar{Y}_{\text{con}} - \bar{Y}_{\text{sin}}}_{\text{lo que ves}} \;\approx\; \underbrace{\tau}_{\text{efecto de la app}} + \underbrace{\beta\,(\bar{M}_{\text{con}} - \bar{M}_{\text{sin}})}_{\text{ventaja de partida}}
+$$
+
+Cuando cada cual elige, los dos grupos se llevan `r coma(dif("elige", "motivacion"), 2)` puntos de motivación antes de empezar. Con $\beta = 0{,}9$, eso añade `r coma(0.9 * dif("elige", "motivacion"), 2)` puntos a la nota que no tienen nada que ver con la app. El sorteo no elimina la motivación: **la reparte**, y la ventaja de partida queda en `r coma(0.9 * dif("sorteo", "motivacion"), 2)`.
+
+Compruébalo con una muestra enorme, para que el azar apenas influya:
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+#| label: grande
+set.seed(1)
+n <- 1e6
+motivacion <- rnorm(n)
+
+diferencia <- function(app) {
+  nota <- 6 + 0.3 * app + 0.9 * motivacion + rnorm(n)
+  mean(nota[app]) - mean(nota[!app])
+}
+
+round(c(
+  elige  = diferencia(motivacion + rnorm(n) > 0),
+  sorteo = diferencia(runif(n) < 0.5)
+), 2)
+```
+
+## Python
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(1)
+n = 1_000_000
+motivacion = rng.normal(size=n)
+
+def diferencia(app):
+    nota = 6 + 0.3 * app + 0.9 * motivacion + rng.normal(size=n)
+    return nota[app].mean() - nota[~app].mean()
+
+print("elige ", round(diferencia(motivacion + rng.normal(size=n) > 0), 2))
+print("sorteo", round(diferencia(rng.random(n) < 0.5), 2))
+```
+
+```
+elige  1.31
+sorteo 0.3
+```
+
+:::
+
+Un millón de estudiantes no corrige el error. **El tamaño de la muestra reduce el azar, no la confusión.**
+
+## 4. Pruébalo tú
+
+Cada pulsación repite 300 veces los dos estudios y dibuja las diferencias que se obtienen. La línea discontinua marca el efecto real. Prueba tres cosas: pon el efecto de la app a 0, sube el número de estudiantes y, por último, baja a 0 la influencia de la motivación.
+
+```{=html}
+<style>
+.wb-ad{background:#0F0F11;border:1px solid #26262B;border-radius:16px;padding:1.2rem;margin:1.2rem 0;font-family:'Space Grotesk',system-ui,sans-serif;color:#EDEDEF}
+.wb-ad label{display:grid;grid-template-columns:12.5rem 1fr 3.4rem;gap:.7rem;align-items:center;font-size:.9rem;margin:.3rem 0}
+.wb-ad input{width:100%;height:32px;accent-color:#E3B95F}.wb-ad output{font-weight:600;text-align:right}
+.wb-ad button{background:#E3B95F;color:#0F0F11;border:1px solid #E3B95F;border-radius:999px;padding:.55rem 1.1rem;margin:.7rem 0 .2rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.wb-ad button:focus-visible{outline:3px solid #8FB8A8;outline-offset:2px}
+.wb-ad svg{display:block;width:100%}.wb-ad svg text{font-size:13px;fill:#C8C8CE;font-family:inherit}
+.wb-ad .wb-t{font-size:.95rem;margin:1rem 0 .2rem;font-weight:600}
+.wb-ad p{font-size:.95rem;margin:.8rem 0 0;color:#C8C8CE}
+@media(max-width:560px){.wb-ad label{grid-template-columns:1fr auto;gap:0 .7rem}.wb-ad label input{grid-row:2;grid-column:1/-1}}
+</style>
+<div class="wb-ad" id="wbad">
+<label>Efecto real de la app <input type="range" data-k="t" min="0" max="1.5" step="0.1" value="0.3"><output></output></label>
+<label>Influencia de la motivación <input type="range" data-k="b" min="0" max="1.5" step="0.1" value="0.9"><output></output></label>
+<label>Estudiantes por estudio <input type="range" data-k="n" min="50" max="1000" step="50" value="400"><output></output></label>
+<button type="button">Repetir los 300 estudios</button>
+<div class="wb-t">Cada cual elige</div>
+<svg data-g="0" height="140" role="img" aria-label="Diferencias obtenidas en 300 estudios en los que cada estudiante elige"></svg>
+<div class="wb-t">Se decide por sorteo</div>
+<svg data-g="1" height="140" role="img" aria-label="Diferencias obtenidas en 300 estudios con asignación por sorteo"></svg>
+<p aria-live="polite"></p>
+</div>
+<script>
+(function(){
+var r=document.getElementById('wbad'),q=r.querySelectorAll('input'),S=r.querySelectorAll('svg'),v={},res=[[],[]],A=-1,B=4.5,an=.1,col=['#E3B95F','#8FB8A8'];
+function f(x,d){return x.toFixed(d).replace(/^-(0([.]0+)?)$/,'$1').replace('.',',').replace('-','−')}
+function z(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283185307*Math.random())}
+function leer(){q.forEach(function(e){v[e.dataset.k]=+e.value;e.parentNode.querySelector('output').textContent=e.dataset.k==='n'?e.value:f(+e.value,1)})}
+function estudio(sorteo){var s=[0,0],c=[0,0];for(var i=0;i<v.n;i++){var m=z(),a=sorteo?i%2:(m+z()>0?1:0);s[a]+=v.t*a+v.b*m+z();c[a]++}return c[0]&&c[1]?s[1]/c[1]-s[0]/c[0]:0}
+function simula(){for(var g=0;g<2;g++){res[g]=[];for(var k=0;k<300;k++)res[g].push(estudio(g===1))}pinta()}
+function pinta(){var med=[];
+ S.forEach(function(s,g){var W=s.clientWidth||600,X=function(x){return 12+(x-A)/(B-A)*(W-24)},n=Math.round((B-A)/an),b=[],i,h='';
+  for(i=0;i<n;i++)b.push(0);
+  res[g].forEach(function(d){b[Math.max(0,Math.min(n-1,Math.floor((d-A)/an)))]++});
+  var mx=Math.max.apply(0,b);
+  for(i=-1;i<=4;i++)h+='<path d="M'+X(i)+' 18V112" stroke="#26262B"/><text x="'+X(i)+'" y="130" text-anchor="middle">'+f(i,0)+'</text>';
+  b.forEach(function(c,k){if(c)h+='<rect x="'+(X(A+k*an)+.5)+'" y="'+(112-c/mx*88)+'" width="'+(X(A+an)-X(A)-1)+'" height="'+(c/mx*88)+'" fill="'+col[g]+'" fill-opacity=".85"/>'});
+  h+='<path d="M'+X(v.t)+' 16V112" stroke="#EDEDEF" stroke-width="2" stroke-dasharray="6 5"/><text x="'+X(v.t)+'" y="11" text-anchor="middle">Real: '+f(v.t,1)+'</text>';
+  s.innerHTML=h;med.push(res[g].reduce(function(a,c){return a+c},0)/300)});
+ r.querySelector('p').textContent='Diferencia media, en puntos de nota: '+f(med[0],2)+' si cada cual elige y '+f(med[1],2)+' si se sortea. El efecto real es '+f(v.t,1)+'.'}
+q.forEach(function(e){e.addEventListener('input',function(){leer();simula()})});
+r.querySelector('button').addEventListener('click',simula);
+var w;window.addEventListener('resize',function(){clearTimeout(w);w=setTimeout(pinta,150)});
+leer();simula()})();
+</script>
+```
+
+Con más estudiantes, los dos montones se estrechan, pero el de arriba sigue en el sitio equivocado. Solo coincide con el real cuando la motivación deja de influir en la nota.
+
+## 5. El nivel lo pone el diseño, no la técnica
+
+Una comparación de medias no es «explicativa» ni «descriptiva» por sí misma. Lo que permite hablar de causas es, sobre todo, **cómo se recogieron los datos**:
+
+- **Observacional.** Registras lo que ocurre sin intervenir. Sirve para describir y relacionar.
+- **Cuasiexperimental o selectivo.** Comparas grupos que ya existían, como dos clases, o aplicas un programa sin sortear. Hay algo de control, pero los grupos pueden ser distintos de partida.
+- **Experimental.** Tú creas las condiciones y el azar decide quién va a cada una. Es la vía más directa para explicar.
+
+A veces no se puede sortear: nadie asignaría a personas al azar a fumar. Entonces se puede ajustar por las variables de confusión que se hayan medido y apoyarse en una buena teoría. Ayuda mucho, pero nunca garantiza que no falte ninguna.
+
+## 6. ¿Qué significan tus números?
+
+La segunda pregunta previa es qué has medido. Un 2 puede ser «grupo B», «segundo puesto», «2 °C» o «2 horas», y no admite las mismas operaciones en cada caso. Stevens (1946) propuso cuatro escalas, y cada una añade algo a la anterior:
+
+| Escala | Qué puedes afirmar | Ejemplo |
+|:--|:--|:--|
+| **Nominal** | Son iguales o distintos | Usa la app o no, centro de estudios |
+| **Ordinal** | Además, uno tiene más que otro | Nivel de estudios, puesto en una carrera |
+| **Intervalo** | Además, cuánto más, porque hay una unidad constante | Temperatura en °C |
+| **Razón** | Además, cuántas veces más, porque el cero es ausencia | Minutos de estudio, número de faltas |
+
+**¿Por qué 20 °C no es el doble de 10 °C?** Cambia de unidad y lo verás: son 68 °F y 50 °F, y 68 no es el doble de 50. En cambio, 20 minutos son el doble de 10, también si los pasas a segundos. Si una afirmación depende de la unidad elegida, no habla del fenómeno, sino de la regla.
+
+### Una media que cambia de ganador
+
+Cinco personas valoran la app A y otras cinco la app B, de 1 («muy mala») a 5 («muy buena»). Si solo nos fiamos del orden, la etiqueta más alta podría valer 5 o 10: seguiría siendo la más alta. Veamos qué pasa:
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+#| label: recodificar
+A <- c(3, 3, 3, 3, 3)
+B <- c(1, 2, 2, 4, 5)
+
+# Mismo orden, otros números: el 5 pasa a valer 10
+nuevo <- c(1, 2, 3, 4, 10)
+
+data.frame(
+  app           = c("A", "B"),
+  media_1a5     = c(mean(A), mean(B)),
+  media_nueva   = c(mean(nuevo[A]), mean(nuevo[B])),
+  mediana_1a5   = c(median(A), median(B)),
+  mediana_nueva = c(median(nuevo[A]), median(nuevo[B]))
+)
+```
+
+## Python
+
+```python
+import numpy as np
+
+A = np.array([3, 3, 3, 3, 3])
+B = np.array([1, 2, 2, 4, 5])
+nuevo = np.array([1, 2, 3, 4, 10])   # el 5 pasa a valer 10
+
+for app, x in {"A": A, "B": B}.items():
+    y = nuevo[x - 1]                 # en Python se cuenta desde 0
+    print(app, x.mean(), y.mean(), np.median(x), np.median(y))
+```
+
+```
+A 3.0 3.0 3.0 3.0
+B 2.8 3.8 2.0 2.0
+```
+
+:::
+
+Con los números de siempre gana A. Con los otros, igual de ordenados, gana B. La mediana, que solo usa el orden, da el mismo ganador las dos veces.
+
+¿Significa esto que nunca se puede hacer la media de un cuestionario? **No.** Es un debate abierto desde hace décadas. Muchas escalas de actitudes, dolor o ansiedad dicen más que un simple orden, sobre todo si suman varios ítems, y en la práctica suelen tratarse como si fueran de intervalo. Lo importante es saber que estás aceptando un supuesto: que la distancia entre 1 y 2 se parece a la que hay entre 4 y 5. El programa calculará la media de todos modos, aunque le des códigos postales.
+
+## Antes de abrir R o Python
+
+1. **¿Qué quiero saber?** Describir, relacionar o explicar.
+2. **¿Cómo se formaron los grupos?** Si no hubo sorteo, ¿qué más los diferencia?
+3. **¿A quién representa mi muestra?**
+4. **¿Qué significa un punto más en cada variable?**
+
+## Ponte a prueba
+
+<details><summary>Un estudio observa que quienes desayunan rinden más. ¿Qué nivel alcanza?</summary>
+
+Relacional. Nadie decidió por sorteo quién desayuna, y quienes lo hacen pueden diferir en horas de sueño, horarios o situación familiar. No demuestra que desayunar mejore el rendimiento.
+</details>
+
+<details><summary>Se sortea qué 60 pacientes reciben un recordatorio por SMS y cuáles no, y se cuentan las citas perdidas. ¿Qué nivel y qué escala?</summary>
+
+Explicativo, porque el azar forma los grupos. El número de citas perdidas es de razón: el cero significa ninguna, y 4 son el doble de 2. El grupo (con o sin SMS) es nominal.
+</details>
+
+<details><summary>«Con 50 000 participantes, la confusión deja de ser un problema». ¿Verdadero o falso?</summary>
+
+Falso. Una muestra mayor da una estimación más estable, pero estable alrededor del mismo valor equivocado. Súbelo en el simulador y míralo.
+</details>
+
+<details><summary>Ana puntúa 40 en una escala de ansiedad de 0 a 80 y Luis, 20. ¿Tiene Ana el doble de ansiedad?</summary>
+
+No se puede afirmar. Un 0 en el cuestionario no significa ausencia total de ansiedad, así que los cocientes no tienen sentido. Sí es razonable decir que Ana puntúa más alto.
+</details>
+
+## Conclusión
+
+En el caso de la app, el cálculo era correcto y la pregunta era otra. Para decidir la compra haría falta sortear quién la usa durante un trimestre, o al menos comparar a estudiantes con una motivación parecida. **Primero la pregunta, luego los números y, al final, la técnica.**
+
+En la próxima entrada: variables, muestras y probabilidad, las piezas con las que se construye todo lo demás.
+
+## Referencias
+
+::: {style="font-size: .85em;"}
+Pardo, A., Ruiz, M. Á., y San Martín, R. (2009). *Análisis de datos en ciencias sociales y de la salud I*. Síntesis.
+
+Stevens, S. S. (1946). On the theory of scales of measurement. *Science*, *103*(2684), 677-680. <https://doi.org/10.1126/science.103.2684.677>
+:::

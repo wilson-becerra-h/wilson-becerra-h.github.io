@@ -1,0 +1,11 @@
+---
+title: "Empieza la serie Análisis de datos: una entrada a la semana"
+description: "La primera entrada: por qué una diferencia entre grupos no siempre es un efecto, con simulador y código en R y Python."
+date: 2027-01-02T09:00:00
+categories: [blog]
+destacada: false
+---
+
+Empieza en el blog la serie **Análisis de datos**: una entrada a la semana, desde las primeras preguntas hasta los modelos avanzados. La primera explica qué puede responder un análisis y qué no, y qué significan los números que medimos.
+
+[Leer la entrada →](../blog/posts/analisis-de-datos-01-preguntas-y-medidas/index.html)
