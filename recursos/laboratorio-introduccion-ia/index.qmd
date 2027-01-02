@@ -33,7 +33,7 @@ resources:
 | [Tipos](laboratorio.html#tipos) | Un esquema de cada tipo, con su uso y su límite |
 | [Pruébalo](laboratorio.html#probar) | Reglas, spam, un robot que aprende y un predictor de palabras |
 | [LLM en la práctica](laboratorio.html#llm) | ChatGPT, Claude y otros: cómo funcionan, cómo pedirles las cosas y qué revisar |
-| [Agentes y skills](laboratorio.html#agentes) | Qué son, cómo se crean y cuándo merecen la pena |
+| [Agentes y skills](laboratorio.html#agentes) | Qué es cada cosa por dentro (archivo, carpeta o programa), cómo se crean y cuándo merecen la pena |
 | [Para qué sirve](laboratorio.html#ayuda) | En qué ayuda la IA y qué conviene vigilar |
 | [Autores](laboratorio.html#autores) | De Turing a ChatGPT, con la idea de cada uno |
 | [Ruta](laboratorio.html#ruta) y [práctica](laboratorio.html#practicar) | Ocho semanas desde cero y ejercicios por niveles |

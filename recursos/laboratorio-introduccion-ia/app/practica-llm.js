@@ -21,6 +21,21 @@ const prompt = () => PZ.filter((_, i) => $("pz" + i).checked).map(p => p[1]).joi
 const pinta = () => { $("prompt").textContent = prompt() || "Sin piezas no hay petición. Marca al menos la tarea."; $("copiarPrompt").disabled = !prompt(); $("copiadoP").textContent = ""; };
 $("piezasPrompt").addEventListener("change", pinta); pinta(); copia("copiarPrompt", "copiadoP", prompt);
 
+/* ---------- qué es cada cosa ---------- */
+const LT = [
+  ["#ea8aa0", "LLM", "Archivos enormes llenos de números", "En los servidores de la empresa. Si es abierto, también puede estar en tu ordenador.", "modelo/\n├ config.json      (cómo es)\n├ tokenizer.json   (sus tokens)\n└ model.safetensors\n   0.0132  -0.2170  0.0841 …\n   miles de millones de números", "No es una base de datos con frases que puedas consultar. Guarda los números que ajustó al aprender."],
+  ["#C8C8CE", "Asistente", "Una aplicación", "En una página web o en el móvil: ChatGPT, Claude, Gemini.", "┌ Asistente ─────────────┐\n│ Tú:  Resume este texto │\n│ IA:  Claro. El texto…  │\n│ [ Escribe aquí       ] │\n└────────────────────────┘", "Es la ventana y los botones. El LLM trabaja detrás."],
+  ["#E3B95F", "Prompt", "Un texto que escribes tú", "En el cuadro del chat. No hay que guardarlo en ningún sitio.", "Explícame la correlación\ncon un ejemplo cotidiano.", "Puede ser una línea o varias páginas, y llevar archivos adjuntos."],
+  ["#8FB8A8", "Skill", "Una carpeta con un archivo de texto", "En tu cuenta del asistente o en una carpeta de tu ordenador.", "resumen-de-articulo/\n├ SKILL.md      (obligatorio)\n├ plantilla.docx   (opcional)\n└ ejemplo.md       (opcional)", "SKILL.md se abre con el Bloc de notas. Dentro pone el nombre, cuándo usarla y los pasos."],
+  ["#7d9dea", "Herramienta", "Un programa pequeño que hace una sola cosa", "Dentro de la aplicación o en un servicio conectado, como tu calendario.", "buscar_web(\"sueño y memoria\")\n→ 10 resultados\n\nleer_calendario(\"martes\")\n→ libre a las 10:00", "El LLM pide usarla. Quien la ejecuta es la aplicación."],
+  ["#E3B95F", "Agente", "Un programa que une todo lo anterior", "Dentro del asistente o en un código propio. No es un archivo suelto.", "objetivo = \"reunir al grupo\"\nrepite hasta cumplirlo:\n   pregunta al LLM qué hacer\n   usa la herramienta\n   apunta el resultado", "Es un LLM con instrucciones, herramientas y un ciclo que se repite."]
+];
+$("literal").innerHTML = LT.map(x => `<article class="pan" style="--c:${x[0]}"><h3>${x[1]}</h3><p><b>${x[2]}.</b></p><pre>${x[4]}</pre><dl><div><dt>Dónde está</dt><dd>${x[3]}</dd></div><div><dt>Para no confundirse</dt><dd>${x[5]}</dd></div></dl></article>`).join("");
+const cj = (x, y, w, t, s, c) => `<rect x="${x}" y="${y}" width="${w}" height="56" rx="9" fill="#17171A" stroke="${c}" stroke-width="2"/><text x="${x + w / 2}" y="${y + 25}" style="font-weight:700">${t}</text><text x="${x + w / 2}" y="${y + 43}" style="font-size:12.5px;fill:#C0C0C8">${s}</text>`;
+const fe = (x1, y1, x2, y2, t, tx, ty) => { const g = Math.atan2(y2 - y1, x2 - x1), q = d => `${x2 - 9 * Math.cos(g + d)},${y2 - 9 * Math.sin(g + d)}`; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#A9A9B2" stroke-width="2"/><polygon points="${x2},${y2} ${q(.45)} ${q(-.45)}" fill="#A9A9B2"/><text x="${tx}" y="${ty}" style="font-size:12.5px;fill:#C0C0C8">${t}</text>`; };
+$("encaje").innerHTML = cj(4, 90, 64, "Tú", "persona", "#C8C8CE") + cj(128, 90, 104, "Asistente", "aplicación", "#E3B95F") + cj(258, 6, 98, "LLM", "números", "#ea8aa0") + cj(258, 90, 98, "Skill", "carpeta", "#8FB8A8") + cj(246, 174, 110, "Herramienta", "programa", "#7d9dea") +
+  fe(70, 118, 126, 118, "prompt", 98, 109) + fe(205, 88, 256, 46, "consulta", 200, 60) + fe(234, 118, 256, 118, "lee", 245, 109) + fe(205, 148, 244, 192, "ejecuta", 196, 184);
+
 /* ---------- agente ---------- */
 const P = [["Piensa", 160, 50, "#7d9dea"], ["Actúa", 258, 190, "#E3B95F"], ["Observa", 62, 190, "#8FB8A8"]];
 const A = [
