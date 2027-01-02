@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de introducción a la IA"
+description: "Qué es la IA, cómo se clasifica y por dónde empezar: un mapa, cuatro pruebas interactivas y una ruta de ocho semanas."
+date: 2027-01-02T09:05:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio para entender la inteligencia artificial desde cero: un mapa que ordena la IA simbólica, el aprendizaje por refuerzo, la IA generativa y los LLM, cuatro pruebas que funcionan en la página, los autores clave, libros y una ruta de ocho semanas.
+
+[Ver el recurso →](../recursos/laboratorio-introduccion-ia/index.html)

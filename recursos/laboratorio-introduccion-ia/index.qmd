@@ -1,0 +1,74 @@
+---
+title: "Laboratorio de introducción a la IA: qué es, cómo se clasifica y por dónde empezar"
+description: "Un mapa para entender la IA desde cero: tipos, autores, usos y límites, con cuatro pruebas interactivas, libros recomendados y una ruta de ocho semanas."
+date: 2027-01-02T09:05:00
+categories: [inteligencia artificial, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Interactivo
+image: thumbnail.png
+image-alt: "Mapa de la inteligencia artificial: IA simbólica y aprendizaje automático, que contiene el aprendizaje profundo, la IA generativa y los LLM"
+resources:
+  - laboratorio.html
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#ruta">Ver la ruta de ocho semanas</a>
+</p>
+```
+
+¿Es lo mismo IA que ChatGPT? ¿Dónde encajan la IA simbólica, el refuerzo o los LLM? Este laboratorio, elaborado por Wilson Becerra, responde con un mapa y pocas palabras técnicas. No hace falta saber programar ni matemáticas.
+
+[![La IA, en un mapa.](thumbnail.png){fig-alt="Cajas anidadas: la IA contiene la IA simbólica y el aprendizaje automático, y este contiene el aprendizaje profundo, la IA generativa y los LLM"}](laboratorio.html)
+
+## Qué vas a encontrar
+
+| Sección | Para qué sirve |
+|:--|:--|
+| [Mapa](laboratorio.html#mapa) | Ver cómo se clasifica la IA y tres preguntas que la ordenan |
+| [Tipos](laboratorio.html#tipos) | Un esquema de cada tipo, con su uso y su límite |
+| [Pruébalo](laboratorio.html#probar) | Reglas, spam, un robot que aprende y un predictor de palabras |
+| [Para qué sirve](laboratorio.html#ayuda) | En qué ayuda la IA y qué conviene vigilar |
+| [Autores](laboratorio.html#autores) | De Turing a ChatGPT, con la idea de cada uno |
+| [Máster UAM](laboratorio.html#master) | Qué se estudia en un máster de IA, asignatura a asignatura |
+| [Ruta](laboratorio.html#ruta) y [práctica](laboratorio.html#practicar) | Ocho semanas desde cero y ejercicios por niveles |
+| [Leer](laboratorio.html#leer) | Libros, cursos y vídeos, con idioma y dificultad |
+| [Explicarlo](laboratorio.html#explicar) | Un guion de cinco minutos y las confusiones más comunes |
+| [Repaso](laboratorio.html#repaso) | Seis preguntas y diez palabras clave |
+
+## Cómo usarlo
+
+1. **Si tienes diez minutos**, mira el mapa y haz una de las pruebas.
+2. **Si quieres aprender**, sigue la ruta de ocho semanas.
+3. **Si tienes que explicarlo**, usa el guion junto al mapa.
+
+## Antes de empezar
+
+- La selección de temas toma como guía las asignaturas del [Máster Universitario en Inteligencia Artificial de la UAM](https://www.uam.es/uam/en/master-universitario-inteligencia-artificial), curso 2026-2027. Los textos y esquemas son propios. No es material oficial de la universidad.
+- Es una introducción. Algunas divisiones se simplifican, y el propio laboratorio avisa de dónde.
+
+## Para seguir
+
+- El [laboratorio de machine learning](../laboratorio-machine-learning/index.qmd), para ver cómo aprende cada modelo.
+- El [laboratorio de modelos de lenguaje](../laboratorio-llm/index.qmd), para abrir un GPT por dentro.
+
+## Referencias
+
+Boden, M. A. (2017). *Inteligencia artificial*. Turner.
+
+Coeckelbergh, M. (2021). *Ética de la inteligencia artificial*. Cátedra.
+
+López de Mántaras, R., y Meseguer, P. (2017). *Inteligencia artificial*. CSIC; Los Libros de la Catarata.
+
+Mitchell, M. (2024). *Inteligencia artificial: guía para seres pensantes*. Capitán Swing.
+
+Russell, S., y Norvig, P. (2021). *Artificial intelligence: A modern approach* (4.ª ed.). Pearson.
+
+Sutton, R. S., y Barto, A. G. (2018). *Reinforcement learning: An introduction* (2.ª ed.). MIT Press.
+
+Turing, A. M. (1950). Computing machinery and intelligence. *Mind, 59*(236), 433-460. https://doi.org/10.1093/mind/LIX.236.433
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., y Polosukhin, I. (2017). *Attention is all you need*. arXiv. https://doi.org/10.48550/arXiv.1706.03762

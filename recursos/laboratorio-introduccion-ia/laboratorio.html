@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de introducción a la IA</title>
+<meta name="description" content="Qué es la inteligencia artificial, cómo se clasifica, quién la creó y cómo empezar a aprenderla. Con esquemas, cuatro pruebas interactivas, libros y una ruta de ocho semanas.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
+<link rel="stylesheet" href="app/estilo.css">
+</head><body>
+<nav aria-label="Secciones"><div class="w" id="nav">
+<a href="#mapa">Mapa</a><a href="#tipos">Tipos</a><a href="#probar">Pruébalo</a><a href="#ayuda">Para qué sirve</a><a href="#autores">Autores</a><a href="#master">Máster UAM</a><a href="#ruta">Ruta</a><a href="#practicar">Practicar</a><a href="#leer">Leer</a><a href="#explicar">Explicarlo</a><a href="#repaso">Repaso</a>
+</div></nav>
+<main>
+<noscript><p class="w">Este laboratorio necesita JavaScript.</p></noscript>
+
+<section id="mapa"><div class="w"><div class="hero">
+<div>
+<h1>La inteligencia artificial, en un mapa</h1>
+<p class="lead">La IA es el campo que construye sistemas capaces de hacer tareas que asociamos con la inteligencia: reconocer, decidir, aprender o conversar.</p>
+<p>Las cajas del mapa van unas dentro de otras. Un LLM es IA generativa, que es aprendizaje profundo, que es aprendizaje automático, que es IA. Toca una caja para ver qué significa.</p>
+<div class="ficha" id="ficha" aria-live="polite"></div>
+</div>
+<div class="caja" style="--c:#C8C8CE" id="cajas">
+ <button data-k="ia">Inteligencia artificial<small>Todo el campo</small></button>
+ <div class="dos">
+  <div class="caja" style="--c:var(--sim)"><button data-k="sim">IA simbólica<small>Reglas escritas por personas</small></button><ul class="ejs"><li>Sistemas expertos</li><li>Lógica y deducción</li><li>Planificación y búsqueda</li></ul></div>
+  <div class="caja" style="--c:var(--ml)"><button data-k="ml">Aprendizaje automático<small>Aprende a partir de datos o de experiencia</small></button>
+   <div class="tres">
+    <div class="caja" style="--c:var(--ml)"><button data-k="sup">Supervisado<small>Con respuestas</small></button></div>
+    <div class="caja" style="--c:var(--ml)"><button data-k="nos">No supervisado<small>Sin respuestas</small></button></div>
+    <div class="caja" style="--c:var(--ref)"><button data-k="ref">Por refuerzo<small>Con premios</small></button></div>
+   </div>
+   <div class="caja" style="--c:var(--dl)"><button data-k="dl">Aprendizaje profundo<small>Redes neuronales de muchas capas</small></button>
+    <div class="caja" style="--c:var(--gen)"><button data-k="gen">IA generativa<small>Crea texto, imagen, audio o código</small></button>
+     <div class="caja" style="--c:var(--gen)"><button data-k="llm">LLM<small>Modelos grandes de lenguaje: los que hay detrás de ChatGPT, Claude o Gemini</small></button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+
+<h2>Tres preguntas que ordenan la clasificación</h2>
+<p>«Simbólica», «de refuerzo», «generativa» y «LLM» no son cuatro cajones del mismo armario. Cada palabra responde a una pregunta distinta, y por eso un mismo sistema puede llevar varias etiquetas.</p>
+<table><thead><tr><th>Pregunta</th><th>Respuestas posibles</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>¿De dónde sale lo que sabe?</td><td>De <b>reglas</b> que alguien escribe (simbólica) o de <b>datos y experiencia</b> (aprendizaje automático)</td><td data-l="Ejemplo">Un programa de impuestos sigue reglas. Un filtro de spam aprende de correos.</td></tr>
+<tr><td>¿Cómo aprende?</td><td>Con respuestas (<b>supervisado</b>), sin ellas (<b>no supervisado</b>) o con premios (<b>por refuerzo</b>)</td><td data-l="Ejemplo">Clasificar radiografías, agrupar clientes, jugar al ajedrez.</td></tr>
+<tr><td>¿Qué produce?</td><td>Una <b>predicción o decisión</b> (predictiva) o <b>contenido nuevo</b> (generativa)</td><td data-l="Ejemplo">«Este correo es spam» frente a «Aquí tienes un correo escrito».</td></tr>
+</tbody></table>
+<p class="nota">El mapa simplifica a propósito. El aprendizaje profundo no es una cuarta forma de aprender, sino una herramienta que se usa en las tres, y hay modelos generativos sencillos que no son profundos. Un asistente como ChatGPT combina varias piezas: una red profunda que aprende de textos y se ajusta después con refuerzo.</p>
+<p class="nota">También se clasifica por alcance. Toda la IA de hoy se suele considerar <b>estrecha</b> o limitada, aunque los LLM ya sirven para muchas tareas. La IA <b>general</b>, capaz de aprender cualquier tarea humana, sigue siendo un objetivo y se discute hasta cómo definirla.</p>
+</div></section>
+
+<section id="tipos"><div class="w"><h2>Cada tipo, con su esquema</h2>
+<div class="g3" id="familias"></div>
+<h3>¿A qué tipo pertenece?</h3><p>Elige una respuesta para cada caso. Verás la explicación al momento.</p>
+<div id="quiz1"></div><p class="res" id="nota1" aria-live="polite"></p>
+</div></section>
+
+<section id="probar"><div class="w"><h2>Pruébalo: cuatro ideas en miniatura</h2>
+<p>Son versiones muy pequeñas, pero funcionan de verdad en esta página. Antes de pulsar, intenta adivinar qué va a pasar.</p>
+<div class="g2">
+<div class="pan" style="--c:var(--sim)"><h3>IA simbólica: tú marcas, las reglas deciden</h3>
+<p>¿Qué animal es? El programa recorre las reglas en orden y aplica la primera que se cumple.</p>
+<div class="op" id="rasgos"></div><ol class="reglas" id="reglas"></ol><p class="res" id="rSim" aria-live="polite"></p>
+<p class="nota">Fíjate: puedes ver por qué decide, pero no sabe nada que no esté escrito. Marca solo «ladra».</p></div>
+
+<div class="pan" style="--c:var(--ml)"><h3>Aprendizaje supervisado: enséñale qué es spam</h3>
+<p>Nadie escribe reglas. El programa cuenta qué palabras aparecen en cada grupo. Cambia las etiquetas y mira cómo cambia lo que aprende.</p>
+<div id="ejemplos"></div>
+<label for="nuevo">Mensaje nuevo para clasificar</label><input type="text" id="nuevo" value="gana un premio gratis mañana" autocomplete="off"><p class="res" id="rSup" aria-live="polite"></p>
+<p class="nota">Si le enseñas mal, aprende mal. Por eso importan tanto los datos.</p></div>
+
+<div class="pan" style="--c:var(--ref)"><h3>Aprendizaje por refuerzo: un robot busca la salida</h3>
+<p>Empieza en la casilla marcada sin saber nada. Llegar a la meta da 10 puntos, caer en un hoyo quita 10 y cada paso cuesta un poco.</p>
+<div class="mundo" id="mundo" role="img" aria-label="Tablero de 5 por 4 con el camino que ha aprendido el robot"></div>
+<div class="fila"><button class="btn" id="e1">1 intento</button><button class="btn pri" id="e50">50 intentos</button><button class="btn" id="e0">Olvidar todo</button></div>
+<p class="res" id="rRef" aria-live="polite"></p>
+<p class="nota">Las flechas son la mejor acción que conoce en cada casilla. Nadie le ha dicho el camino.</p></div>
+
+<div class="pan" style="--c:var(--gen)"><h3>LLM: ¿qué palabra viene después?</h3>
+<p>Este modelo de juguete ha leído 12 frases. Mira la última palabra y calcula cuál suele seguirla. Elige tú o déjale seguir.</p>
+<p class="frase" id="frase" aria-live="polite"></p><div id="sig"></div>
+<div class="fila"><button class="btn pri" id="azar">Que elija él</button><button class="btn" id="otra">Empezar otra frase</button></div>
+<p class="nota">Un LLM real tiene en cuenta todo el texto anterior, no solo la última palabra, y ha leído muchísimo más. La tarea básica es la misma: predecir cómo sigue. Por eso puede sonar bien y equivocarse.</p></div>
+</div></div></section>
+
+<section id="ayuda"><div class="w"><h2>En qué nos ayuda la IA</h2>
+<table><thead><tr><th>Ámbito</th><th>Qué hace</th><th>Tipo habitual</th></tr></thead><tbody>
+<tr><td>Salud</td><td>Señala zonas sospechosas en una imagen médica para que las revise un profesional</td><td data-l="Tipo">Supervisado y profundo</td></tr>
+<tr><td>Educación y psicología</td><td>Adapta ejercicios, resume textos, ayuda a redactar y clasificar respuestas abiertas</td><td data-l="Tipo">Supervisado y LLM</td></tr>
+<tr><td>Oficina</td><td>Redacta, traduce, resume y escribe código</td><td data-l="Tipo">LLM</td></tr>
+<tr><td>Comercio y ocio</td><td>Recomienda productos, series o música y agrupa clientes parecidos</td><td data-l="Tipo">Supervisado y no supervisado</td></tr>
+<tr><td>Robótica y juegos</td><td>Aprende a moverse o a jugar probando</td><td data-l="Tipo">Por refuerzo</td></tr>
+<tr><td>Trámites y planificación</td><td>Comprueba requisitos, organiza turnos y calcula rutas</td><td data-l="Tipo">Simbólica</td></tr>
+</tbody></table>
+<h3>Lo que conviene vigilar</h3>
+<div class="g4">
+<div class="pan"><h3>Puede inventar</h3><p>Un LLM escribe lo que suena probable, no lo que ha comprobado. Verifica datos, citas y cifras.</p></div>
+<div class="pan"><h3>Hereda sesgos</h3><p>Si los datos tratan peor a un grupo, el modelo tiende a repetirlo.</p></div>
+<div class="pan"><h3>Maneja datos sensibles</h3><p>No pegues información personal, clínica o confidencial sin saber qué se hace con ella.</p></div>
+<div class="pan"><h3>Tiene normas</h3><p>El Reglamento europeo de IA distingue, en general, usos prohibidos, de alto riesgo, con deber de avisar y de riesgo mínimo. Se aplica por fases. Consulta el <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=es">texto oficial</a>.</p></div>
+</div></div></section>
+
+<section id="autores"><div class="w"><h2>Los autores que conviene conocer</h2>
+<p>No hace falta memorizarlos. Con saber qué idea aportó cada uno ya puedes contar la historia entera. El color indica el tipo de IA.</p>
+<ol class="linea" id="linea"></ol></div></section>
+
+<section id="master"><div class="w"><h2>Qué se estudia en el máster de la UAM</h2>
+<p>El Máster Universitario en Inteligencia Artificial de la Universidad Autónoma de Madrid dura un curso y suma 60 créditos: 30 obligatorios, 18 optativos y 12 de trabajo final. Estas son sus diez asignaturas obligatorias en el curso 2026-2027, explicadas en una frase.</p>
+<div class="g2" id="oblig"></div>
+<h3>Optativas, por temas</h3><p>Hay 21 y se cursan seis.</p>
+<table><thead><tr><th>Tema</th><th>Asignaturas</th></tr></thead><tbody>
+<tr><td>Matemáticas del aprendizaje</td><td>Aprendizaje Bayesiano · Aprendizaje Automático basado en Grafos · Métodos Funcionales en Aprendizaje Automático · Procesos Estocásticos</td></tr>
+<tr><td>Texto, audio, imagen y tiempo</td><td>Aplicaciones del Procesamiento de Lenguaje Natural · Aprendizaje Profundo para señales de audio, para imagen y vídeo, y para información biométrica (tres asignaturas) · Procesamiento de Información Temporal</td></tr>
+<tr><td>Construir sistemas</td><td>Despliegues de Altas Prestaciones y en la Nube · Realidad Virtual y Aumentada · Sistemas de Recomendación · Sistemas Multiagente · Robótica Inteligente</td></tr>
+<tr><td>Aplicaciones</td><td>IA para Imagen Médica · IA para Radiocomunicaciones · IA para Ciberseguridad e Internet · Industria Inteligente</td></tr>
+<tr><td>Cerebro y neurotecnología</td><td>Neurociencia Computacional · Neurociencia Computacional Avanzada · IA para Neurociencia y Neurotecnología</td></tr>
+</tbody></table>
+<p><b>Qué piden para entrar:</b> una titulación de ciencias, tecnología, ingeniería o matemáticas, con base de cálculo, álgebra, probabilidad, estadística y programación. Esa lista también te dice qué repasar si quieres llegar lejos.</p>
+<p class="nota">Fuentes: <a href="https://www.uam.es/uam/media/doc/1607020814842/inteligencia-artificial-26-27.pdf">oferta académica 2026-2027</a> y <a href="https://www.uam.es/uam/en/master-universitario-inteligencia-artificial">página del máster</a>. Las frases, los grupos y las recomendaciones de este laboratorio son propios. No es material oficial de la UAM ni reproduce sus guías docentes.</p>
+</div></section>
+
+<section id="ruta"><div class="w"><h2>Una ruta de ocho semanas desde cero</h2>
+<p>Calcula unas tres horas por semana, sin prisa. Marca lo que termines: se guarda solo en este navegador.</p>
+<div class="prog" aria-hidden="true"><b id="barra"></b></div><p id="hecho" aria-live="polite"></p>
+<ol class="sem" id="semanas"></ol></div></section>
+
+<section id="practicar"><div class="w"><h2>Qué practicar y cómo</h2>
+<p>Primero toca, después cambia y al final construye. En cada ejercicio, repite estos cuatro pasos:</p>
+<div class="g4">
+<div class="pan"><h3>Predice</h3><p>Escribe qué crees que va a pasar.</p></div><div class="pan"><h3>Prueba</h3><p>Hazlo y cambia una sola cosa cada vez.</p></div><div class="pan"><h3>Explica</h3><p>Cuéntalo en dos frases, sin palabras técnicas.</p></div><div class="pan"><h3>Apunta</h3><p>Guarda qué falló y qué probarías después.</p></div></div>
+<div class="g3">
+<div class="pan" style="--c:var(--ml)"><h3>Nivel 1: sin programar</h3><ul>
+<li><a href="https://quickdraw.withgoogle.com/?locale=es">Quick, Draw!</a> (10 min). Dibuja y mira cuándo acierta la red. ¿Qué dibujo la confunde?</li>
+<li><a href="https://teachablemachine.withgoogle.com/">Teachable Machine</a> (30 min). Enséñale dos objetos con tu cámara. Repite con pocas fotos y compara.</li>
+<li>Un asistente de IA (20 min). Pregunta algo que domines y busca sus errores.</li></ul></div>
+<div class="pan" style="--c:var(--dl)"><h3>Nivel 2: mover las piezas</h3><ul>
+<li><a href="https://playground.tensorflow.org/">TensorFlow Playground</a> (30 min, en inglés). Añade capas hasta separar la espiral.</li>
+<li><a href="../laboratorio-machine-learning/index.html">Laboratorio de machine learning</a>. Mira cómo aprende cada modelo.</li>
+<li><a href="../laboratorio-llm/index.html">Laboratorio de modelos de lenguaje</a>. Abre un GPT pequeño por dentro.</li></ul></div>
+<div class="pan" style="--c:var(--ref)"><h3>Nivel 3: primer código</h3><ul>
+<li><a href="https://www.kaggle.com/learn">Kaggle Learn</a> (en inglés). Cursos breves y gratuitos de Python y pandas, con ejercicios.</li>
+<li>Un clasificador sencillo con scikit-learn y los datos de flores <i>iris</i>.</li>
+<li>Un proyecto tuyo: una pregunta, unos datos abiertos, un modelo simple y media página con lo que has aprendido.</li></ul></div>
+</div></div></section>
+
+<section id="leer"><div class="w"><h2>Qué leer y dónde aprender</h2>
+<p><b>Si solo lees uno, que sea el de Melanie Mitchell.</b> Está en español, no pide matemáticas y explica tanto lo que la IA hace como lo que no.</p>
+<div class="g3">
+<div class="pan" style="--c:var(--ml)"><h3>Para empezar, en español</h3><ul class="lib">
+<li><b>Inteligencia artificial: guía para seres pensantes</b><small>Melanie Mitchell. Capitán Swing, 2024.</small></li>
+<li><b>Inteligencia artificial</b><small>Margaret A. Boden. Turner, 2017. Breve y con buena historia del campo.</small></li>
+<li><b>Inteligencia artificial</b><small>Ramon López de Mántaras y Pedro Meseguer. CSIC y Catarata, 2017. Divulgación corta.</small></li>
+<li><b>Ética de la inteligencia artificial</b><small>Mark Coeckelbergh. Cátedra, 2021.</small></li></ul></div>
+<div class="pan" style="--c:var(--ref)"><h3>Para dar el siguiente paso</h3><ul class="lib">
+<li><b>Aprende Machine Learning con Scikit-Learn, Keras y TensorFlow</b><small>Aurélien Géron. Anaya Multimedia, 3.ª edición. Práctico, con Python.</small></li>
+<li><b><a href="https://www.statlearning.com">An Introduction to Statistical Learning</a></b><small>James, Witten, Hastie, Tibshirani y Taylor. En inglés y gratis en su web. Muy cómodo si vienes de la estadística.</small></li></ul></div>
+<div class="pan" style="--c:var(--dl)"><h3>Obras de consulta</h3><ul class="lib">
+<li><b><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a></b><small>Russell y Norvig, 4.ª edición. El manual general. Hay edición en español de una versión anterior, <i>Inteligencia artificial: un enfoque moderno</i>.</small></li>
+<li><b><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a></b><small>Sutton y Barto, 2018. En inglés y gratis.</small></li>
+<li><b><a href="https://www.deeplearningbook.org/">Deep Learning</a></b><small>Goodfellow, Bengio y Courville, 2016. En inglés y gratis. Exige matemáticas.</small></li>
+<li><b><a href="https://christophm.github.io/interpretable-ml-book/">Interpretable Machine Learning</a></b><small>Christoph Molnar. En inglés y gratis. Cómo explicar un modelo.</small></li></ul></div>
+</div>
+<h3>Cursos y vídeos</h3>
+<table><thead><tr><th>Recurso</th><th>Para quién</th><th>Idioma</th></tr></thead><tbody>
+<tr><td><a href="https://www.elementsofai.com/es">Elements of AI</a></td><td>Quien empieza de cero. Gratuito, de la Universidad de Helsinki y MinnaLearn, sin programación</td><td data-l="Idioma">Español</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=MRIv2IwFTPg">¿Qué es una red neuronal?, de DotCSV</a></td><td>Quien prefiere un vídeo corto y claro</td><td data-l="Idioma">Español</td></tr>
+<tr><td><a href="https://developers.google.com/machine-learning/crash-course?hl=es-419">Curso intensivo de aprendizaje automático, de Google</a></td><td>Quien ya conoce lo básico y quiere la parte técnica</td><td data-l="Idioma">Español</td></tr>
+<tr><td><a href="https://www.3blue1brown.com/topics/neural-networks">Redes neuronales, de 3Blue1Brown</a></td><td>Quien quiere <i>ver</i> cómo aprende una red y cómo funciona un GPT</td><td data-l="Idioma">Inglés</td></tr>
+<tr><td><a href="https://cs50.harvard.edu/ai/">CS50 AI, de Harvard</a></td><td>Quien ya programa en Python. Recorre casi todo el mapa</td><td data-l="Idioma">Inglés</td></tr>
+<tr><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Curso de LLM, de Hugging Face</a></td><td>Más adelante: pide buen nivel de Python y base de aprendizaje profundo</td><td data-l="Idioma">Inglés, con parte en español</td></tr>
+</tbody></table>
+<h3>Cómo buscar por tu cuenta</h3>
+<ul><li>Busca también en inglés: <i>machine learning</i>, <i>reinforcement learning</i>, <i>symbolic AI</i>, <i>large language models</i>.</li>
+<li>Para artículos científicos, usa <a href="https://scholar.google.es/">Google Académico</a> y empieza por las revisiones (<i>review</i> o <i>survey</i>).</li>
+<li>En <a href="https://arxiv.org/">arXiv</a> encontrarás lo más reciente, pero muchos textos aún no han pasado revisión por pares.</li>
+<li>Mira la fecha. En IA generativa, un texto de hace dos años puede estar desfasado. Las ideas básicas aguantan mucho mejor.</li></ul>
+</div></section>
+
+<section id="explicar"><div class="w"><h2>Cómo explicarlo en cinco minutos</h2>
+<p>Un guion que puedes leer tal cual o adaptar. Leerlo lleva unos dos minutos. Con el <a href="#mapa">mapa</a> delante y una de las <a href="#probar">pruebas</a>, llegas a cinco.</p>
+<div class="pan"><p class="guion" id="guion">La inteligencia artificial es un campo amplio: máquinas que hacen tareas que asociamos con la inteligencia.
+
+Hay dos grandes caminos. En el primero, una persona escribe las reglas, como en una receta de cocina. Es la IA simbólica. En el segundo, la máquina aprende a partir de ejemplos o de experiencia. Es el aprendizaje automático.
+
+Se puede aprender de tres maneras. Con un profesor que corrige: supervisado. Ordenando cosas por parecido, sin que nadie diga los grupos: no supervisado. Y probando, con premios y castigos, como al aprender a montar en bici: por refuerzo.
+
+Cuando se aprende con redes neuronales de muchas capas, hablamos de aprendizaje profundo. Con él funcionan el reconocimiento de caras y la traducción automática.
+
+Si el sistema crea algo nuevo, como un texto o una imagen, es IA generativa. Y si está especializado en lenguaje y ha aprendido con cantidades enormes de texto, es un LLM, como los que hay detrás de ChatGPT, Claude o Gemini.
+
+Un LLM predice cómo sigue un texto. Por eso ayuda tanto a escribir, y por eso hay que comprobar lo que dice.</p>
+<div class="fila"><button class="btn pri" id="copiar">Copiar el guion</button><span id="copiado" aria-live="polite"></span></div></div>
+<h3>Confusiones frecuentes</h3>
+<div class="g2">
+<div class="pan"><h3>«IA es lo mismo que ChatGPT»</h3><p>ChatGPT es un producto basado en LLM, que son una parte pequeña del mapa. La IA existe como campo desde 1956.</p></div>
+<div class="pan"><h3>«La IA simbólica está muerta»</h3><p>Sigue en planificadores, sistemas de reglas y verificación. También se combina con redes: es la IA neurosimbólica.</p></div>
+<div class="pan"><h3>«Generativa y predictiva son opuestas»</h3><p>Un LLM genera texto prediciendo fragmento a fragmento. Lo que cambia es para qué se usa el resultado.</p></div>
+<div class="pan"><h3>«Si aprende, entiende»</h3><p>Aprender aquí significa ajustar números para fallar menos. Si eso es entender o no sigue en debate.</p></div>
+</div></div></section>
+
+<section id="repaso"><div class="w"><h2>Repaso</h2><div id="quiz2"></div><p class="res" id="nota2" aria-live="polite"></p>
+<h3>Diez palabras para llevarte</h3><dl class="g2" id="glosario"></dl></div></section>
+</main>
+<footer><div class="w"><p>Laboratorio de introducción a la IA, de Wilson Becerra. Toma como guía las asignaturas del Máster Universitario en Inteligencia Artificial de la UAM, pero es independiente: no es material oficial.</p><p>Las pruebas son versiones reducidas para entender la idea. Enlaces y datos revisados en enero de 2027.</p></div></footer>
+<script src="app/laboratorio.js"></script>
+<script src="/assets/js/volver.js"></script>
+</body></html>
