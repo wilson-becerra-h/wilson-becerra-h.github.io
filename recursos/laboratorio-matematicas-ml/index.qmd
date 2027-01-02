@@ -1,0 +1,80 @@
+---
+title: "Laboratorio de matemáticas para machine learning"
+description: "Las matemáticas del machine learning desde cero: once módulos con una idea sencilla, simuladores que se arrastran, fórmulas en LaTeX, ejemplos a mano, demostraciones y Python en el navegador."
+date: 2027-01-02T08:00:00
+categories: [matemáticas, machine learning, aprendizaje, ciencia de datos]
+body-classes: wb-datos
+include-before-body: ../../assets/datos-nav.html
+lenguaje: Python
+image: thumbnail.png
+image-alt: "Superficie de error en tres dimensiones con varias bolas doradas que bajan siguiendo el gradiente"
+resources:
+  - laboratorio.html
+  - app/**
+---
+
+```{=html}
+<p style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem">
+  <a class="wb-btn wb-btn-primary" href="laboratorio.html">Abrir el laboratorio →</a>
+  <a class="wb-btn wb-btn-ghost" href="laboratorio.html#algebra">Empezar por álgebra lineal</a>
+</p>
+```
+
+Detrás de cada algoritmo de machine learning hay unas pocas ideas matemáticas que se repiten. Este laboratorio, elaborado por Wilson Becerra, las explica **desde cero y sin esconder las fórmulas**: primero con una comparación de la vida diaria, después con un gráfico que mueves con el dedo y, al final, con su notación de verdad.
+
+[![La portada del laboratorio: cada bola baja por la superficie de error siguiendo el gradiente.](thumbnail.png){fig-alt="Superficie de error en tres dimensiones con varias bolas doradas que bajan siguiendo el gradiente"}](laboratorio.html)
+
+## Qué vas a encontrar
+
+- **[Álgebra lineal](laboratorio.html#algebra).** ¿Qué le hace una matriz al espacio? Mueves las columnas de la matriz y un sistema de ecuaciones.
+- **[Geometría analítica](laboratorio.html#geometria).** ¿Cuánto se parecen dos vectores? Mueves un vector y su sombra; la forma de cada norma.
+- **[Autovalores y SVD](laboratorio.html#descomposiciones).** ¿Qué es lo importante de una tabla? Mueves direcciones que no giran y una foto que se comprime.
+- **[Cálculo vectorial](laboratorio.html#calculo).** ¿Hacia dónde baja el error? Mueves una tangente y el gradiente de una neurona.
+- **[Probabilidad](laboratorio.html#probabilidad).** ¿Cuánto debo creer lo que veo? Ajustas una prueba médica y una gaussiana en dos dimensiones.
+- **[Optimización](laboratorio.html#optimizacion).** ¿Cómo se llega al mínimo? Mueves la tasa de aprendizaje, el momento y una restricción.
+- **[Verosimilitud](laboratorio.html#verosimilitud).** ¿Qué parámetros explican mejor los datos? Mueves una campana sobre los datos y una moneda.
+- **[Regresión lineal](laboratorio.html#regresion).** ¿Cómo predecir sin memorizar? Mueves el grado de un polinomio y la incertidumbre.
+- **[PCA](laboratorio.html#pca).** ¿Cómo resumir muchas variables? Mueves el ángulo desde el que miras los datos.
+- **[Mezclas gaussianas y EM](laboratorio.html#mezclas).** ¿Cómo encontrar grupos sin etiquetas? Das los dos pasos del algoritmo.
+- **[SVM](laboratorio.html#svm).** ¿Cuál es la frontera más segura? Mueves los puntos, el margen y el kernel.
+
+Además hay un [formulario](laboratorio.html#formulario) con buscador: cada fórmula se copia en LaTeX, lista para tus apuntes o tu trabajo.
+
+## Cómo está hecho cada módulo
+
+1. **Entender.** La idea en pocas palabras y la fórmula leída símbolo a símbolo.
+2. **Explorar.** Simuladores con retos. La fórmula cambia mientras arrastras, con los mismos colores que el gráfico.
+3. **Teoría.** Definiciones y teoremas, bien escritos.
+4. **A mano.** Un ejemplo resuelto con números pequeños.
+5. **Demostración.** Para quien quiera saber por qué. Se puede saltar.
+6. **Código.** Python con NumPy, que puedes cambiar y ejecutar en la propia página.
+7. **Practicar.** Preguntas y ejercicios con números nuevos cada vez.
+
+## Por dónde empezar
+
+- **Si hace tiempo que no ves matemáticas,** sigue el orden de los módulos y quédate al principio en «Entender», «Explorar» y «A mano».
+- **Si ya usas modelos y quieres saber qué hay debajo,** ve al modelo que utilices: cada uno indica qué módulos necesita.
+- **Si buscas una sola idea,** que sea esta. Entrenar casi cualquier modelo es repetir un paso cuesta abajo:
+
+$$
+\boldsymbol\theta_{i+1} = \boldsymbol\theta_i - \gamma\,\nabla L(\boldsymbol\theta_i)
+$$
+
+donde $\boldsymbol\theta$ son los parámetros, $L$ es el error y $\gamma$ es lo largo que es el paso.
+
+## Antes de empezar
+
+- Los datos de los simuladores son inventados.
+- La primera vez que ejecutas código, Python se descarga en tu navegador y tarda un poco más.
+- Tu avance, tu código y las fotos que pruebes se quedan en tu dispositivo.
+
+## Para seguir
+
+- Pon las matemáticas a trabajar en el [laboratorio de machine learning](../laboratorio-machine-learning/index.qmd).
+- Descubre cómo se usan en los modelos de lenguaje con el [laboratorio de LLM](../laboratorio-llm/index.qmd).
+
+## Referencias
+
+El laboratorio sigue el orden de temas de este libro, que sus autores ofrecen gratis en [mml-book.com](https://mml-book.com). Los textos, ejemplos, gráficos y ejercicios son propios.
+
+Deisenroth, M. P., Faisal, A. A., y Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press.

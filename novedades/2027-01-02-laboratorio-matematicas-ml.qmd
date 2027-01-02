@@ -1,0 +1,11 @@
+---
+title: "Nuevo recurso: Laboratorio de matemáticas para machine learning"
+description: "Once módulos para entender desde cero las matemáticas del machine learning, con simuladores, fórmulas en LaTeX y Python en el navegador."
+date: 2027-01-02T08:00:00
+categories: [recurso]
+destacada: false
+---
+
+Nuevo laboratorio interactivo con las matemáticas que hay detrás del machine learning, de las matrices a las SVM. Cada módulo empieza con una idea sencilla, sigue con un gráfico que puedes mover y termina con la fórmula, un ejemplo a mano y código en Python que se ejecuta en la página.
+
+[Ver el recurso →](../recursos/laboratorio-matematicas-ml/index.html)
