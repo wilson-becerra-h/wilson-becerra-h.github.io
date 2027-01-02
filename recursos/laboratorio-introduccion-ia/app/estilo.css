@@ -92,3 +92,16 @@ footer{background:var(--pan);padding-block:28px}footer .w{display:grid;gap:10px;
 #vistas button[aria-pressed=true],#casos button[aria-pressed=true]{background:var(--ink);color:#0F0F11;font-weight:600;border-color:var(--ink)}
 #piezas button{border-color:var(--c)}#piezas button[aria-pressed=true]{background:var(--c);color:#0F0F11;font-weight:600}
 p.ficha{display:block;min-height:6.2em}
+/* LLM, agentes y skills */
+.pasos{display:grid;gap:10px;padding-left:1.4em}.pasos li::marker{color:var(--c);font-weight:700}
+.prompt,.comp .guion{background:#08080a;border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:none;font-size:16px}
+.prompt{min-height:9.5em}
+.btn:disabled{opacity:.5;cursor:default}
+.ag{display:grid;gap:16px}@media(min-width:760px){.ag{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+#ciclo{max-width:440px;margin:auto}#ciclo text{font-weight:700;font-size:16px}#ciclo #vuelta{font-weight:400;font-size:14px;fill:#C0C0C8}
+#ciclo circle{transition:fill .35s}
+.diario{list-style:none;padding:0;display:grid;gap:8px;align-content:start;height:340px;overflow-y:auto}.diario li{border-left:4px solid var(--c);padding:4px 0 4px 12px}
+#conSkill button[aria-pressed=true]{background:var(--ml);border-color:var(--ml);color:#0F0F11;font-weight:600}
+.comp>div{display:grid;gap:6px;align-content:start}
+pre{margin:0;background:#08080a;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#ciclo circle{transition:none}}

@@ -1,6 +1,6 @@
 ---
 title: "Laboratorio de introducción a la IA: qué es, cómo se clasifica y por dónde empezar"
-description: "Esquemas animados para entender la IA desde cero: cómo se relaciona con la ciencia de datos, tipos, autores, usos y límites, con cuatro pruebas interactivas, libros recomendados y una ruta de ocho semanas."
+description: "Esquemas animados para entender la IA desde cero: cómo se relaciona con la ciencia de datos, tipos, LLM, agentes y skills, autores, usos y límites, con pruebas interactivas, libros recomendados y una ruta de ocho semanas."
 date: 2027-01-02T09:05:00
 categories: [inteligencia artificial, aprendizaje, ciencia de datos]
 body-classes: wb-datos
@@ -32,12 +32,14 @@ resources:
 | [Mapa](laboratorio.html#mapa) | Ver cómo se clasifica la IA y tres preguntas que la ordenan |
 | [Tipos](laboratorio.html#tipos) | Un esquema de cada tipo, con su uso y su límite |
 | [Pruébalo](laboratorio.html#probar) | Reglas, spam, un robot que aprende y un predictor de palabras |
+| [LLM en la práctica](laboratorio.html#llm) | ChatGPT, Claude y otros: cómo funcionan, cómo pedirles las cosas y qué revisar |
+| [Agentes y skills](laboratorio.html#agentes) | Qué son, cómo se crean y cuándo merecen la pena |
 | [Para qué sirve](laboratorio.html#ayuda) | En qué ayuda la IA y qué conviene vigilar |
 | [Autores](laboratorio.html#autores) | De Turing a ChatGPT, con la idea de cada uno |
 | [Ruta](laboratorio.html#ruta) y [práctica](laboratorio.html#practicar) | Ocho semanas desde cero y ejercicios por niveles |
 | [Leer](laboratorio.html#leer) | Libros, cursos y vídeos, con idioma y dificultad |
 | [Explicarlo](laboratorio.html#explicar) | Un guion de cinco minutos y las confusiones más comunes |
-| [Repaso](laboratorio.html#repaso) | Seis preguntas y diez palabras clave |
+| [Repaso](laboratorio.html#repaso) | Ocho preguntas y doce palabras clave |
 
 ## Cómo usarlo
 

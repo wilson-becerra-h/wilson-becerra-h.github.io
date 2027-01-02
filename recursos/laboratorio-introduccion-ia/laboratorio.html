@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio de introducción a la IA</title>
-<meta name="description" content="Qué es la inteligencia artificial, cómo se clasifica, quién la creó y cómo empezar a aprenderla. Con esquemas, cuatro pruebas interactivas, libros y una ruta de ocho semanas.">
+<meta name="description" content="Qué es la inteligencia artificial, cómo se clasifica, quién la creó y cómo empezar a aprenderla. Con esquemas, ejemplos de LLM, agentes y skills, pruebas interactivas, libros y una ruta de ocho semanas.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/css/fuentes.css">
 <link rel="stylesheet" href="app/estilo.css">
 </head><body>
 <nav aria-label="Secciones"><div class="w" id="nav">
-<a href="#relacion">Cómo se relacionan</a><a href="#mapa">Mapa</a><a href="#tipos">Tipos</a><a href="#probar">Pruébalo</a><a href="#ayuda">Para qué sirve</a><a href="#autores">Autores</a><a href="#ruta">Ruta</a><a href="#practicar">Practicar</a><a href="#leer">Leer</a><a href="#explicar">Explicarlo</a><a href="#repaso">Repaso</a>
+<a href="#relacion">Cómo se relacionan</a><a href="#mapa">Mapa</a><a href="#tipos">Tipos</a><a href="#probar">Pruébalo</a><a href="#llm">LLM</a><a href="#agentes">Agentes y skills</a><a href="#ayuda">Para qué sirve</a><a href="#autores">Autores</a><a href="#ruta">Ruta</a><a href="#practicar">Practicar</a><a href="#leer">Leer</a><a href="#explicar">Explicarlo</a><a href="#repaso">Repaso</a>
 </div></nav>
 <main>
 <noscript><p class="w">Este laboratorio necesita JavaScript.</p></noscript>
@@ -102,6 +102,91 @@
 <p class="nota">Un LLM real tiene en cuenta todo el texto anterior, no solo la última palabra, y ha leído muchísimo más. La tarea básica es la misma: predecir cómo sigue. Por eso puede sonar bien y equivocarse.</p></div>
 </div></div></section>
 
+<section id="llm"><div class="w"><h2>LLM en la práctica: ChatGPT, Claude y compañía</h2>
+<p>Conviene separar dos cosas. El <b>modelo</b> es el motor que predice texto. El <b>asistente</b> es la aplicación con la que hablas, que le añade memoria, búsqueda web o lectura de archivos.</p>
+<table><thead><tr><th>Asistente</th><th>Modelos</th><th>Empresa o entidad</th><th>¿Se pueden descargar?</th></tr></thead><tbody>
+<tr><td>ChatGPT</td><td data-l="Modelos">GPT</td><td data-l="De">OpenAI</td><td data-l="Descargable">Los principales, no. Tiene una familia abierta, gpt-oss</td></tr>
+<tr><td>Claude</td><td data-l="Modelos">Claude: Opus, Sonnet, Haiku y otros</td><td data-l="De">Anthropic</td><td data-l="Descargable">No</td></tr>
+<tr><td>Gemini</td><td data-l="Modelos">Gemini</td><td data-l="De">Google</td><td data-l="Descargable">No. Su familia abierta es Gemma</td></tr>
+<tr><td>Vibe, antes Le Chat</td><td data-l="Modelos">Mistral</td><td data-l="De">Mistral AI, de Francia</td><td data-l="Descargable">Varios, sí</td></tr>
+<tr><td>DeepSeek y Qwen</td><td data-l="Modelos">DeepSeek, Qwen</td><td data-l="De">DeepSeek y Alibaba, de China</td><td data-l="Descargable">Muchos, sí</td></tr>
+<tr><td>Sin asistente propio</td><td data-l="Modelos">ALIA</td><td data-l="De">Barcelona Supercomputing Center, con dinero público</td><td data-l="Descargable">Sí. Entrenado en castellano y en las lenguas cooficiales</td></tr>
+</tbody></table>
+<p class="nota">Revisado en enero de 2027. Las versiones cambian cada pocos meses, así que aquí solo van las familias. Para empezar sirve cualquiera: aprende a pedir bien con uno y después compara.</p>
+
+<h3>Cómo funciona por dentro, sin fórmulas</h3>
+<div class="g2">
+<div class="pan" style="--c:var(--dl)"><h3>Cómo se fabrica</h3><ol class="pasos"><li><b>Lee muchísimo texto</b> y aprende a predecir cómo sigue.</li><li><b>Practica con ejemplos</b> de buenas respuestas.</li><li><b>Recibe valoraciones</b> y se ajusta, a menudo con refuerzo.</li></ol></div>
+<div class="pan" style="--c:var(--gen)"><h3>Qué pasa cuando le escribes</h3><ol class="pasos"><li><b>Parte tu mensaje</b> en trozos, los tokens.</li><li><b>Calcula</b> qué trozo encaja mejor a continuación.</li><li><b>Lo añade y repite</b> hasta terminar la respuesta.</li></ol></div>
+</div>
+
+<h3>¿En qué lenguaje se usa?</h3>
+<p>En el tuyo. Le hablas en español, como a una persona, y eso se llama <b>prompt</b>. Solo necesitas programar si quieres meter un LLM dentro de otra aplicación. Entonces se suele usar Python o JavaScript. Para construir los modelos, lo habitual es Python.</p>
+
+<div class="pan" style="--c:var(--ref)"><h3>Monta un buen prompt</h3><p>Quita y pon piezas. Una petición clara suele mejorar más el resultado que cambiar de asistente.</p>
+<div class="op" id="piezasPrompt"></div><p class="guion prompt" id="prompt" aria-live="polite"></p>
+<div class="fila"><button class="btn pri" id="copiarPrompt">Copiar el prompt</button><span id="copiadoP" aria-live="polite"></span></div></div>
+
+<h3>Para qué usarlo, y qué revisar</h3>
+<table><thead><tr><th>Tarea</th><th>Qué puedes pedir</th><th>Qué revisar tú</th></tr></thead><tbody>
+<tr><td>Estudiar</td><td>«Explícame la validez con un ejemplo y hazme tres preguntas»</td><td data-l="Revisa">Que la explicación coincida con tu manual</td></tr>
+<tr><td>Escribir</td><td>«Acorta este correo y hazlo más amable»</td><td data-l="Revisa">Que siga diciendo lo que querías decir</td></tr>
+<tr><td>Resumir</td><td>«Resume este informe en cinco ideas y cita la página»</td><td data-l="Revisa">Que las ideas y las páginas existan</td></tr>
+<tr><td>Analizar datos</td><td>«Escribe el código para comparar estos dos grupos y explícalo»</td><td data-l="Revisa">Que el análisis sea el adecuado y el código haga lo que dice</td></tr>
+<tr><td>Pensar mejor</td><td>«Dame tres objeciones serias a mi propuesta»</td><td data-l="Revisa">Cuáles tienen peso de verdad</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="agentes"><div class="w"><h2>Agentes y skills</h2>
+<p>Un LLM por sí solo contesta. Un <b>agente</b> hace: recibe un objetivo, decide los pasos y usa herramientas. Una <b>skill</b> le enseña tu forma de hacer una tarea concreta.</p>
+<div class="g4">
+<div class="pan" style="--c:var(--gen)"><h3>LLM</h3><p>Alguien que ha leído mucho y contesta.</p></div>
+<div class="pan" style="--c:var(--dl)"><h3>Herramientas</h3><p>Sus manos: buscar, abrir archivos, calcular, enviar.</p></div>
+<div class="pan" style="--c:var(--ref)"><h3>Agente</h3><p>Un ayudante que se organiza para cumplir un encargo.</p></div>
+<div class="pan" style="--c:var(--ml)"><h3>Skill</h3><p>La guía de la casa: «aquí esto se hace así».</p></div>
+</div>
+
+<div class="pan" style="--c:var(--ref)"><h3>Un agente, paso a paso</h3>
+<p><b>Encargo:</b> «Busca un hueco para la reunión del grupo y avisa a todos». Pulsa y mira cómo da vueltas al ciclo.</p>
+<div class="ag"><svg id="ciclo" viewBox="0 0 320 250" role="img" aria-label="Ciclo de un agente: piensa, actúa y observa, y vuelve a empezar hasta cumplir el objetivo"></svg>
+<ol id="diario" tabindex="0" aria-label="Diario del agente" class="diario" aria-live="polite"></ol></div>
+<div class="fila"><button class="btn pri" id="agSig">Siguiente paso</button><button class="btn" id="agCero">Empezar de nuevo</button></div>
+<p class="nota">Es una simulación con datos inventados. Fíjate en que pide permiso antes de escribir a otras personas: esa pausa se la pones tú.</p></div>
+
+<div class="pan" style="--c:var(--ml)"><h3>La misma petición, sin skill y con skill</h3>
+<p>Pides: «Resúmeme este artículo».</p>
+<div class="op" id="conSkill" role="group" aria-label="Comparar"><button aria-pressed="true">Sin skill</button><button aria-pressed="false">Con skill</button></div>
+<div class="g2 comp"><div><p class="nota">Qué tiene delante el asistente</p><pre id="skA" tabindex="0"></pre></div><div><p class="nota">Qué responde (ejemplo inventado)</p><p class="guion" id="skB" aria-live="polite"></p></div></div>
+<p class="nota">No hace falta nombrarla. El asistente lee primero solo la descripción de cada skill y abre las instrucciones cuando encajan con lo que pides.</p></div>
+
+<h3>Cómo se crean</h3>
+<div class="g2">
+<div class="pan" style="--c:var(--ml)"><h3>Una skill</h3><ol class="pasos">
+<li><b>Elige una tarea que repites</b> y que explicas siempre igual.</li>
+<li><b>Escribe cuándo usarla y cómo hacerla.</b> Es un archivo de texto, SKILL.md, dentro de una carpeta.</li>
+<li><b>Añade un ejemplo</b> de buen resultado y, si hace falta, plantillas.</li>
+<li><b>Pruébala</b> con tres peticiones distintas y corrige.</li></ol>
+<p>No tienes que programar. También puedes pedirle al propio asistente que la redacte contigo.</p>
+<p><button class="btn" id="copiarSkill">Copiar una skill de ejemplo</button> <span id="copiadoS" aria-live="polite"></span></p></div>
+<div class="pan" style="--c:var(--ref)"><h3>Un agente</h3><ol class="pasos">
+<li><b>Define un objetivo</b> y cómo sabrás que está cumplido.</li>
+<li><b>Dale solo las herramientas necesarias</b>, como el calendario o una carpeta.</li>
+<li><b>Pon límites:</b> qué no puede hacer y cuándo debe preguntarte.</li>
+<li><b>Empieza con algo pequeño</b>, mira cada paso y amplía después.</li></ol>
+<p>Muchos asistentes ya traen funciones de agente. Con código se montan a medida, casi siempre en Python o JavaScript.</p></div>
+</div>
+
+<h3>Cuándo merece la pena cada cosa</h3>
+<table><thead><tr><th>Usa…</th><th>Cuando…</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Un prompt</td><td>Es algo puntual</td><td data-l="Ejemplo">Mejorar un párrafo</td></tr>
+<tr><td>Una skill</td><td>Repites la tarea y quieres siempre el mismo criterio. Ahorra explicaciones y se puede compartir</td><td data-l="Ejemplo">Resumir artículos con tu plantilla o revisar referencias APA</td></tr>
+<tr><td>Un agente</td><td>Hay varios pasos, usa herramientas y no sabes de antemano el camino</td><td data-l="Ejemplo">Buscar fuentes, compararlas y preparar un informe</td></tr>
+<tr><td>Nada de esto</td><td>Una regla fija o una hoja de cálculo lo resuelven. Es más barato y más fiable</td><td data-l="Ejemplo">Sumar una columna</td></tr>
+</tbody></table>
+<p><b>Cuidado con los permisos.</b> Un agente que se equivoca no solo escribe algo falso: puede enviarlo, borrarlo o comprarlo. Dale los permisos justos y exige confirmación para lo que no se pueda deshacer. Y lee cualquier skill ajena antes de instalarla, porque puede incluir código.</p>
+<p class="nota">Para ampliar: <a href="https://support.claude.com/es/articles/12512176-que-son-las-skills">qué son las skills en Claude</a>, <a href="https://help.openai.com/es-es/articles/20001066-skills-en-chatgpt">skills en ChatGPT</a> (según el plan), <a href="https://agentskills.io/">el formato abierto Agent Skills</a>, que creó Anthropic y usan varias herramientas (en inglés), y <a href="https://www.anthropic.com/engineering/building-effective-agents">cómo construir agentes eficaces</a> (en inglés).</p>
+</div></section>
+
 <section id="ayuda"><div class="w"><h2>En qué nos ayuda la IA</h2>
 <table><thead><tr><th>Ámbito</th><th>Qué hace</th><th>Tipo habitual</th></tr></thead><tbody>
 <tr><td>Salud</td><td>Señala zonas sospechosas en una imagen médica para que las revise un profesional</td><td data-l="Tipo">Supervisado y profundo</td></tr>
@@ -192,7 +277,9 @@ Cuando se aprende con redes neuronales de muchas capas, hablamos de aprendizaje 
 
 Si el sistema crea algo nuevo, como un texto o una imagen, es IA generativa. Y si está especializado en lenguaje y ha aprendido con cantidades enormes de texto, es un LLM, como los que hay detrás de ChatGPT, Claude o Gemini.
 
-Un LLM predice cómo sigue un texto. Por eso ayuda tanto a escribir, y por eso hay que comprobar lo que dice.</p>
+Un LLM predice cómo sigue un texto. Por eso ayuda tanto a escribir, y por eso hay que comprobar lo que dice.
+
+Si además le damos un objetivo y herramientas, y él decide los pasos, tenemos un agente. Y una skill es la guía que le enseña nuestra forma de hacer una tarea.</p>
 <div class="fila"><button class="btn pri" id="copiar">Copiar el guion</button><span id="copiado" aria-live="polite"></span></div></div>
 <h3>Confusiones frecuentes</h3>
 <div class="g2">
@@ -203,10 +290,11 @@ Un LLM predice cómo sigue un texto. Por eso ayuda tanto a escribir, y por eso h
 </div></div></section>
 
 <section id="repaso"><div class="w"><h2>Repaso</h2><div id="quiz2"></div><p class="res" id="nota2" aria-live="polite"></p>
-<h3>Diez palabras para llevarte</h3><dl class="g2" id="glosario"></dl></div></section>
+<h3>Doce palabras para llevarte</h3><dl class="g2" id="glosario"></dl></div></section>
 </main>
 <footer><div class="w"><p>Laboratorio de introducción a la IA, de Wilson Becerra.</p><p>Las pruebas son versiones reducidas para entender la idea. Enlaces y datos revisados en enero de 2027.</p></div></footer>
 <script src="app/relacion.js"></script>
+<script src="app/practica-llm.js"></script>
 <script src="app/laboratorio.js"></script>
 <script src="/assets/js/volver.js"></script>
 </body></html>

@@ -89,6 +89,8 @@ quiz("quiz2", "nota2", [
   ["¿Por qué un LLM puede inventar una cita?", ["Porque predice texto probable", "Porque quiere engañar", "Porque no tiene conexión"], 0, "Produce lo que suele seguir a un texto. Que suene bien no garantiza que sea cierto."],
   ["¿Qué necesita el aprendizaje supervisado?", ["Premios", "Reglas escritas", "Ejemplos con respuesta"], 2, "Los premios son del refuerzo y las reglas, de la IA simbólica."],
   ["¿Quién propuso en 1950 el juego de la imitación, hoy llamado test de Turing?", ["Alan Turing", "Geoffrey Hinton", "John McCarthy"], 0, "McCarthy puso nombre al campo y Hinton impulsó las redes neuronales."],
+  ["Quieres que tus resúmenes sigan siempre la misma plantilla. ¿Qué te conviene?", ["Un agente con acceso a tu correo", "Una skill", "Entrenar un modelo"], 1, "Es una tarea repetida con un criterio fijo. Una skill guarda esas instrucciones."],
+  ["¿Qué distingue a un agente de un chat normal?", ["Que decide pasos y usa herramientas", "Que nunca se equivoca", "Que tiene voz"], 0, "Por eso conviene limitar sus permisos y revisar lo que hace."],
   ["Empiezas de cero. ¿Qué conviene hacer primero?", ["Leer Deep Learning entero", "Entender el mapa y trastear sin programar", "Entrenar tu propio LLM"], 1, "Primero la idea general y después los detalles. El código llega mejor cuando sabes para qué lo quieres."]
 ]);
 
@@ -207,7 +209,7 @@ const S = [
   ["Aprender con datos", "El tema de aprendizaje automático de Elements of AI", "Teachable Machine, con pocas y con muchas fotos", "explicas por qué se prueba con datos nuevos"],
   ["Redes neuronales", "El primer vídeo de DotCSV o de 3Blue1Brown", "TensorFlow Playground, cambiando una cosa cada vez", "dices qué hace una capa sin usar fórmulas"],
   ["Aprender con premios", "La introducción del libro de Sutton y Barto", "El robot de este laboratorio: compara 1, 10 y 50 intentos", "das un ejemplo propio de agente, acción y premio"],
-  ["IA generativa y LLM", "Los capítulos de lenguaje de Mitchell", "Pide lo mismo de tres formas a un asistente y comprueba los datos", "explicas por qué un LLM puede inventar"],
+  ["LLM, agentes y skills", "Las secciones de LLM y de agentes de este laboratorio", "Pide lo mismo de tres formas a un asistente y escribe tu primera skill", "explicas por qué un LLM puede inventar y qué hace un agente"],
   ["Ética y explicarlo", "Un capítulo de Coeckelbergh", "Presenta el mapa a alguien en cinco minutos", "te entiende una persona que no sabe del tema"]
 ];
 let hechas = []; try { hechas = JSON.parse(localStorage.getItem("intro-ia-ruta")) || []; } catch (e) { hechas = []; }
@@ -232,7 +234,8 @@ $("glosario").innerHTML = [
   ["Datos de entrenamiento", "Los ejemplos con los que aprende."], ["Etiqueta", "La respuesta correcta que acompaña a un ejemplo."],
   ["Red neuronal", "Muchas operaciones sencillas conectadas por capas."], ["Parámetro", "Cada número que el modelo ajusta al aprender."],
   ["Sobreajuste", "Memorizar los ejemplos y fallar con casos nuevos."], ["Token", "El trozo de texto que lee un LLM: una palabra o parte de ella."],
-  ["Prompt", "Lo que le pides a un modelo generativo."], ["Alucinación", "Una respuesta falsa que suena convincente."]
+  ["Prompt", "Lo que le pides a un modelo generativo."], ["Alucinación", "Una respuesta falsa que suena convincente."],
+  ["Agente", "Un LLM con un objetivo y herramientas que decide los pasos."], ["Skill", "Instrucciones guardadas para hacer una tarea siempre a tu manera."]
 ].map(g => `<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("");
 
 /* ---------- sección actual en el menú ---------- */
