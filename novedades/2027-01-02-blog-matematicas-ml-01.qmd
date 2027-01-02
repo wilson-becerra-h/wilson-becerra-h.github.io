@@ -1,0 +1,11 @@
+---
+title: "Nueva serie en el blog: matemáticas para machine learning"
+description: "Cada sábado, una idea matemática con fórmulas, simulador y Python. La primera: sistemas de ecuaciones con tickets de cafetería."
+date: 2027-01-02T08:30:00
+categories: [blog]
+destacada: false
+---
+
+Empieza en el blog la serie **Matemáticas para machine learning**: 24 entradas, una cada sábado, que siguen el recorrido del libro de Deisenroth, Faisal y Ong (2020). La primera parte de unos tickets de cafetería para explicar los sistemas de ecuaciones y llegar a la regresión lineal, con un simulador y código en Python.
+
+[Leer la entrada →](../blog/posts/mates-ml-01-sistemas-lineales/index.html)
